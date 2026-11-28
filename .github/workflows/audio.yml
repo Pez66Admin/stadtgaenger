@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: "Stimme (z. B. coral, nova, sage, shimmer, ash, onyx)"
-        default: "coral"
+        description: "Stimme (Standard shimmer; z. B. coral, nova, sage, ash, onyx)"
+        default: "shimmer"
       limit:
         description: "Höchstens so viele Dateien (0 = alle, 3 = Probe)"
         default: "0"

@@ -3,12 +3,12 @@
 // Aufruf in GitHub Actions: OPENAI_API_KEY ist ein Repository-Secret.
 import fs from "node:fs"; import { execFileSync } from "node:child_process";
 const KEY = process.env.OPENAI_API_KEY; if (!KEY) { console.error("OPENAI_API_KEY fehlt (Repository-Secret)."); process.exit(1); }
-const VOICE = process.env.VOICE || "coral";
+const VOICE = process.env.VOICE || "shimmer";
 const LIMIT = +(process.env.LIMIT || 0);   // 0 = alle
 const INSTR = "Sprich natürliches, akzentfreies Hochdeutsch. Du bist eine warme, ruhige Stadtführerin, die Reisenden vor Ort etwas erzählt. Lebendig, aber nicht übertrieben, mit natürlichen Pausen zwischen den Absätzen.";
 const texts = JSON.parse(fs.readFileSync("audio/texts.json","utf8"));
 const manPath = "audio/manifest.json"; const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath,"utf8")) : {};
-const todo = texts.filter(t => !man[t.key] || man[t.key].h !== t.h || !fs.existsSync(`audio/${t.key}.mp3`));
+const todo = texts.filter(t => !man[t.key] || man[t.key].h !== t.h || (man[t.key].v||"coral") !== VOICE || !fs.existsSync(`audio/${t.key}.mp3`));
 console.log(`${todo.length} von ${texts.length} Texten sind neu oder geändert, ${todo.reduce((a,t)=>a+t.text.length,0)} Zeichen.`);
 const parts = t => { if (t.length <= 3000) return [t]; const out=[]; let cur=""; for (const s of t.split(/(?<=[.!?])\s+/)){ if ((cur+" "+s).length > 3000){ out.push(cur); cur=s; } else cur = cur ? cur+" "+s : s; } if (cur) out.push(cur); return out; };
 async function tts(input){
@@ -41,7 +41,7 @@ for (const t of todo){
   const raw = `audio/${t.key}.raw.mp3`; fs.writeFileSync(raw, Buffer.concat(bufs));
   // Klein halten: Mono, 48 kbit/s (ca. 0,35 MB pro Minute)
   execFileSync("ffmpeg", ["-y","-loglevel","error","-i",raw,"-ac","1","-ar","24000","-b:a","48k",`audio/${t.key}.mp3`]); fs.unlinkSync(raw);
-  man[t.key] = {h:t.h, kb: Math.round(fs.statSync(`audio/${t.key}.mp3`).size/1024)};
+  man[t.key] = {h:t.h, v:VOICE, kb: Math.round(fs.statSync(`audio/${t.key}.mp3`).size/1024)};
   fs.writeFileSync(manPath, JSON.stringify(man));
   n++; console.log(`✓ ${t.key} (${man[t.key].kb} KB)`);
 }
