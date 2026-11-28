@@ -285,7 +285,7 @@ body.home header.top{display:none}
 
 <div class="sheet" id="sheet" hidden></div>
 <div class="sheet citysheet" id="citySheet" hidden></div>
-<div class="player" id="player" hidden><span class="pt" id="playerText">Vorlesen</span><button id="pBack" aria-label="15 Sekunden zurück">↺15</button><button id="pPause">Pause</button><button id="pFwd" aria-label="15 Sekunden vor">15↻</button><button id="pRate" aria-label="Vorlesetempo">1×</button><button id="pStop" aria-label="Stopp">✕</button></div>
+<div class="player" id="player" hidden><span class="pt" id="playerText">Vorlesen</span><button id="pBack" aria-label="15 Sekunden zurück">↺15</button><button id="pPause">Pause</button><button id="pFwd" aria-label="15 Sekunden vor">15↻</button><button id="pRate" aria-label="Vorlesetempo">1×</button><button id="pHelp" aria-label="Natürlichere Stimme" title="Natürlichere Stimme">?</button><button id="pStop" aria-label="Stopp">✕</button></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -875,8 +875,12 @@ function voiceHelpHTML(){
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), android = /Android/.test(ua), mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua);
   const br = /CriOS/.test(ua)?"Chrome":/FxiOS/.test(ua)?"Firefox":/EdgiOS|Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/Chrome/.test(ua)?"Chrome":/Firefox/.test(ua)?"Firefox":"Safari";
   let steps;
-  if (ios) steps = [`<b>Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch</b> öffnen.`, `<b>Anna (Premium)</b>, <b>Helena (Erweitert)</b> oder <b>Markus (Erweitert)</b> antippen und laden (einige hundert MB, am besten im WLAN).`, `${br} ganz schließen (in der App-Übersicht nach oben wischen) und neu öffnen.`];
-  else if (android) steps = [`<b>Einstellungen → System → Sprachen → Sprachausgabe</b> (je nach Gerät auch unter Bedienungshilfen) öffnen.`, `Als Engine <b>Sprachausgabe von Google</b> wählen, dann aufs Zahnrad → <b>Sprachdaten installieren → Deutsch</b> und eine Stimme laden.`, `${br} neu starten.`];
+  if (ios) steps = [`Wichtig vorab: iOS gibt Websites nur die einfachen Kompakt-Stimmen, auch wenn du bessere geladen hast. Die schönen Stimmen nutzt du über die Vorlesefunktion des iPhones selbst:`,
+    `<b>Einstellungen → Bedienungshilfen → Gesprochene Inhalte</b> öffnen und <b>„Auswahl sprechen“</b> und <b>„Bildschirminhalt sprechen“</b> einschalten.`,
+    `Dort unter <b>Stimmen → Deutsch</b> z. B. <b>Anna (Premium)</b> oder <b>Petra (Erweitert)</b> laden und auswählen (einige hundert MB, am besten im WLAN).`,
+    `In der App einen Abschnitt der Führung <b>lange drücken und markieren</b>, dann im Menü <b>„Sprechen“</b> tippen.`,
+    `Oder die ganze Seite: <b>mit zwei Fingern vom oberen Rand nach unten wischen</b>. Das iPhone liest dann alles vor, mit eigener Steuerleiste für Tempo und Pause.`];
+  else if (android) steps = [`<b>Einstellungen → System → Sprachen → Sprachausgabe</b> öffnen (je nach Gerät auch unter <b>Bedienungshilfen → Text-in-Sprache</b>).`, `Als bevorzugte Engine <b>Sprachausgabe von Google</b> wählen. Dann aufs Zahnrad → <b>Sprachdaten installieren → Deutsch (Deutschland)</b> und eine Stimme in <b>hoher Qualität</b> laden.`, `${br} ganz schließen und neu öffnen. Die App nimmt dann automatisch die neue Stimme.`];
   else if (mac) steps = [`<b>Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Systemstimme → Stimmen verwalten</b> öffnen.`, `Unter Deutsch <b>Anna (Premium)</b> oder eine <b>Erweitert</b>-Stimme laden.`, `Den Browser neu starten.${br==="Chrome"?" In Safari klappt es am besten.":""}`];
   else if (win) steps = [`Am natürlichsten klingt es in <b>Microsoft Edge</b>: Dort gibt es die Stimmen <b>Katja</b>, <b>Conrad</b> oder <b>Amala Online (Natural)</b> ohne Download.`, `Alternativ <b>Einstellungen → Zeit und Sprache → Sprache</b> → Deutsch hinzufügen und die Sprachausgabe installieren.`];
   else steps = [`In den Systemeinstellungen eine deutsche Sprachausgabe-Stimme installieren und den Browser neu starten.`];
@@ -884,9 +888,12 @@ function voiceHelpHTML(){
 }
 function maybeVoiceHint(){
   if (!SP.synth || store.get("voiceHint", 0) || goodVoice() || !deVoices().length && !SP.synth.getVoices().length) return;
-  store.set("voiceHint", 1);
+  store.set("voiceHint", 1); showVoiceHelp(true);
+}
+function showVoiceHelp(first){
+  document.querySelector(".voicehint")?.remove();
   const d = document.createElement("div"); d.className = "voicehint";
-  d.innerHTML = `<b>Tipp: Natürlichere Stimme</b><p style="margin:4px 0 0">Auf deinem Gerät ist nur eine einfache deutsche Stimme installiert. Eine viel natürlichere bekommst du kostenlos so:</p>${voiceHelpHTML()}<div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn small primary" type="button">Verstanden</button></div>`;
+  d.innerHTML = `<b>Tipp: Natürlichere Stimme</b><p style="margin:4px 0 0">${first ? "Die Stimme klingt etwas künstlich? " : ""}So bekommst du kostenlos eine viel natürlichere:</p>${voiceHelpHTML()}<div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn small primary" type="button">Verstanden</button></div>`;
   d.style.cssText = "position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:560px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.9rem;max-height:70vh;overflow:auto";
   d.querySelector("button").onclick = () => d.remove(); document.body.appendChild(d);
 }
@@ -949,6 +956,7 @@ function stopSpeak(){ SP.stopped=true; if(SP.synth) SP.synth.cancel(); if(SP.tts
 function playerShow(){ $("#player").hidden=false; $("#pBack").hidden=$("#pFwd").hidden=!SP.synth; $("#playerText").textContent=SP.title; $("#pPause").textContent="Pause"; $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×"; }
 function playerHide(){ $("#player").hidden=true; }
 $("#pStop").onclick = stopSpeak;
+$("#pHelp").onclick = () => showVoiceHelp(false);
 $("#pBack").onclick = () => jump(-15);
 $("#pFwd").onclick = () => jump(15);
 $("#pPause").onclick = () => { if(!SP.synth){ SP.tts?.stop?.(); playerHide(); return; }
@@ -981,7 +989,7 @@ function openDetail(id, inTour){
       <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[1,1.1,1.2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>
       <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label>
       <button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
-    <details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer">Natürlichere Stimme?</summary>${voiceHelpHTML()}</details>
+    <details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Tipp: Natürlichere Stimme</summary>${voiceHelpHTML()}</details>
     ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
     <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? renderLong(long) : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
     <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
