@@ -1,0 +1,24 @@
+name: Google-Schlüssel eintragen
+# Schreibt den Browser-Schlüssel aus dem Secret GOOGLE_MAPS_KEY in key.json.
+# Browser-Schlüssel sind immer öffentlich sichtbar. Schutz: in der Google Cloud nur für
+# https://pez66admin.github.io/* und nur für Maps JavaScript API + Places API (New) freigeben.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: key.json schreiben
+        env:
+          K: ${{ secrets.GOOGLE_MAPS_KEY }}
+        run: |
+          if [ -z "$K" ]; then echo "Secret GOOGLE_MAPS_KEY fehlt"; exit 1; fi
+          node -e 'require("fs").writeFileSync("key.json", JSON.stringify({google: process.env.K}))'
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add key.json
+          git diff --cached --quiet && echo "unverändert" && exit 0
+          git commit -m "Google-Schlüssel aktualisiert"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

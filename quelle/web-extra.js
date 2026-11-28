@@ -448,36 +448,121 @@ function pauseCenter(){
 // Abstand eines Punkts zur Strecke a-b in km
 function segDist(p, a, b){ const k = Math.cos(a.lat*Math.PI/180)*111.32, ax=a.lon*k, ay=a.lat*110.57, bx=b.lon*k, by=b.lat*110.57, px=p.lon*k, py=p.lat*110.57;
   const dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy; let t = L2 ? ((px-ax)*dx+(py-ay)*dy)/L2 : 0; t=Math.max(0,Math.min(1,t)); return Math.hypot(px-(ax+t*dx), py-(ay+t*dy)); }
+// Schnellwahl: Gruppen für unterwegs
+const PG = [{k:"hunger", n:"Hunger", i:"🍜", c:["street","lokal","fein","snack"]}, {k:"kaffee", n:"Kaffee & Kuchen", i:"☕", c:["cafe","sweet"]},
+  {k:"suess", n:"Süßes & Eis", i:"🍨", c:["sweet","eis"]}, {k:"drinks", n:"Drinks & Wein", i:"🍷", c:["bar"]}, {k:"alles", n:"Alles", i:"✨", c:PK.map(x=>x.k)}];
+const PICON = {street:"🍜", lokal:"🍛", fein:"🍽️", cafe:"☕", sweet:"🍰", eis:"🍨", snack:"🥟", bar:"🍷"};
+const MICH = {star:"Michelin-Stern", bib:"Bib Gourmand", sel:"Michelin-Empfehlung"};
+Object.assign(PAUSE, {good: store.get("pauseGood", true), price: store.get("pausePrice", 0), sort: "near", gcache:{}, sel:null});
+const normN = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"");
+const sameName = (a, b) => { a = normN(a); b = normN(b); if (a.length < 4 || b.length < 4) return a===b; return a.includes(b.slice(0,12)) || b.includes(a.slice(0,12)); };
+
+// ---- Google-Bewertungen (nur mit Schlüssel in key.json, sonst OpenStreetMap allein) ----
+const GOO = {key:undefined, lib:null, fail:false};
+async function gKey(){
+  if (GOO.key !== undefined) return GOO.key;
+  try { const r = await fetch("key.json", {cache:"no-cache"}); GOO.key = r.ok ? ((await r.json()).google || null) : null; } catch(e){ GOO.key = null; }
+  return GOO.key;
+}
+async function gLib(){
+  if (GOO.lib) return GOO.lib; if (GOO.fail) return null;
+  const k = await gKey(); if (!k) return null;
+  try {
+    if (!window.google?.maps?.importLibrary) await new Promise((ok, no) => { window.__gmReady = ok; window.gm_authFailure = () => { GOO.fail = true; no(new Error("auth")); };
+      const s = document.createElement("script"); s.async = true; s.onerror = no;
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(k)}&v=weekly&loading=async&language=de&callback=__gmReady`; document.head.appendChild(s); });
+    GOO.lib = await google.maps.importLibrary("places"); return GOO.lib;
+  } catch(e){ GOO.fail = true; console.warn("Google Places nicht verfügbar", e); return null; }
+}
+const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub"]};
+const groupOf = k => ["cafe","sweet","eis"].includes(k) ? "cafe" : k==="bar" ? "bar" : "food";
+const GPRICE = {FREE:0, INEXPENSIVE:1, MODERATE:2, EXPENSIVE:3, VERY_EXPENSIVE:4, PRICE_LEVEL_INEXPENSIVE:1, PRICE_LEVEL_MODERATE:2, PRICE_LEVEL_EXPENSIVE:3, PRICE_LEVEL_VERY_EXPENSIVE:4};
+function gKinds(pl){
+  const t = pl.primaryType || (pl.types||[])[0] || "", ty = pl.types||[], pr = GPRICE[pl.priceLevel] ?? null, k = new Set();
+  if (/ice_cream/.test(t)) k.add("eis");
+  if (/cafe|coffee|tea_house/.test(t)) k.add("cafe");
+  if (/bakery|dessert|cake|confection|chocolate|donut/.test(t)) { k.add("sweet"); if (/bakery/.test(t)) k.add("snack"); }
+  if (/bar|pub|wine|brewery|cocktail|lounge/.test(t)) k.add("bar");
+  if (/fast_food|food_court|sandwich|snack/.test(t)) { k.add("street"); k.add("snack"); }
+  if (!k.size && (/restaurant|meal|food/.test(t) || ty.includes("restaurant"))) k.add(pr>=3 ? "fein" : "lokal");
+  return [...k];
+}
+async function gNearby(c, R, groups){
+  const lib = await gLib(); if (!lib) return null;
+  const out = [];
+  for (const g of groups){
+    const key = `${g}|${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
+    if (!PAUSE.gcache[key]){
+      try {
+        const {places} = await lib.Place.searchNearby({fields:["id","displayName","location","rating","userRatingCount","priceLevel","googleMapsURI","primaryType","types","regularOpeningHours","utcOffsetMinutes","businessStatus","websiteURI"],
+          locationRestriction:{center:{lat:c.lat, lng:c.lon}, radius:Math.min(R, 3000)}, includedTypes:GTYPES[g], maxResultCount:20,
+          rankPreference: lib.SearchNearbyRankPreference?.POPULARITY, language:"de"});
+        PAUSE.gcache[key] = await Promise.all(places.filter(p => !p.businessStatus || p.businessStatus==="OPERATIONAL").map(async p => {
+          let on = null; try { on = p.regularOpeningHours ? await p.isOpen() : null; } catch(e){}
+          return {gid:p.id, n:p.displayName, lat:p.location.lat(), lon:p.location.lng(), r:p.rating||null, rn:p.userRatingCount||0,
+            pr: GPRICE[p.priceLevel] ?? null, url:p.googleMapsURI||"", web:p.websiteURI||"", on: on===undefined ? null : on,
+            ohTxt: p.regularOpeningHours?.weekdayDescriptions?.[(new Date().getDay()+6)%7] || "", kinds:gKinds(p)}; }));
+      } catch(e){ console.warn("searchNearby", g, e); PAUSE.gcache[key] = []; if (/auth|denied|key/i.test(String(e))) GOO.fail = true; }
+    }
+    out.push(...PAUSE.gcache[key]);
+  }
+  return out;
+}
+// Michelin: strenger Namensvergleich, damit „Sambal“ nicht jedes Lokal mit Sambal im Namen markiert
+const mCore = s => normN((s||"").replace(/\b(restaurant|restoran|cafe|café|kedai kopi|kitchen|eatery|penang|george ?town|the)\b/gi, " "));
+function michelinOf(n){ const M = S.city.michelin; if (!M || !n) return null; const a = mCore(n); if (a.length < 3) return null;
+  for (const lv of ["star","bib","sel"]) if ((M[lv]||[]).some(m => { const b = mCore(m); if (a===b) return true; const [sh, lo] = a.length < b.length ? [a,b] : [b,a]; return sh.length >= 9 && lo.startsWith(sh); })) return lv;
+  return null; }
+const gmSearch = x => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.n + ", " + (S.city.gq || S.city.name))}`;
+
 function curatedFood(){
   const own = (S.city.food||[]).map(f => ({...f, id:"t"+f.n, tip:true}));
   const pois = S.city.prep ? S.city.pois.filter(p=>p.c==="essen").map(p => ({id:"p"+p.id, pid:p.id, n:p.n, lat:p.lat, lon:p.lon, kinds:p.fk||["street"], s:p.s, oh:"", tip:true})) : [];
   return [...pois, ...own];
 }
+const stars = x => x.g?.r ? `<span class="pzr">★ ${x.g.r.toFixed(1).replace(".",",")}</span> <span class="pzrn">(${x.g.rn.toLocaleString("de-DE")})</span>` : "";
+const euro = n => n ? "€".repeat(n) : "";
 function pauseRender(){
-  const sh = $("#pauseSheet"); if (sh.hidden) return;
-  const ctr = PAUSE.ctr, nx = PAUSE.mode==="way" ? PAUSE.next : null;
-  const ref = PAUSE.ctr.c; const walk = km => Math.max(1, Math.round(km*DETOUR/WALK_KMH*60));
+  const sh = $("#pauseSheet"); if (!sh || sh.hidden) return;
+  const ctr = PAUSE.ctr, nx = PAUSE.mode==="way" ? PAUSE.next : null, hasG = PAUSE.hasG;
+  const ref = ctr.c; const walk = km => Math.max(1, Math.round(km*DETOUR/WALK_KMH*60));
+  $("#pzGoodBox").hidden = !hasG; $("#pzPrice").hidden = !hasG; $("#pzSortBox").hidden = !hasG;
   let list = PAUSE.items.filter(x => x.kinds.some(k => PAUSE.cats.has(k)));
-  list.forEach(x => { x.d = dist(ref, x); x.on = x.oh ? openNow(x.oh) : null; x.way = nx ? segDist(x, ref, nx.p) : null; });
+  list.forEach(x => { x.d = dist(ref, x); x.on = x.g && x.g.on !== null ? x.g.on : x.oh ? openNow(x.oh) : null;
+    x.um = nx ? Math.max(0, dist(ref, x) + dist(x, nx.p) - dist(ref, nx.p)) : null; x.way = nx ? segDist(x, ref, nx.p) : null; });
   if (nx) list = list.filter(x => x.way < 0.15 && dist(x, nx.p) < dist(ref, nx.p) + 0.15);
-  else list = list.filter(x => x.d*1000 <= PAUSE.r || (x.tip && x.d*1000 <= PAUSE.r*2));
+  else list = list.filter(x => x.d*1000 <= PAUSE.r || ((x.tip || x.mich) && x.d*1000 <= PAUSE.r*2));
   if (PAUSE.open) list = list.filter(x => x.on !== false);
-  list.sort((a,b) => (b.tip?1:0)-(a.tip?1:0) || (b.on===true)-(a.on===true) || a.d-b.d);
-  const tipsShown = list.filter(x=>x.tip).length; list = [...list.filter(x=>x.tip), ...list.filter(x=>!x.tip).slice(0, 60)];
-  $("#pzCount").textContent = PAUSE.loading ? "Suche …" : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n : ctr.label}` : "";
-  const box = $("#pzList");
-  box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. ${tipsShown?"":"Bitte gleich nochmal versuchen."}</div>`
-    : list.length ? list.map(x => `<div class="pz" data-pz="${esc(x.id)}">
-      <i style="background:${PKN[x.kinds.find(k=>PAUSE.cats.has(k))||x.kinds[0]].c}"></i>
-      <div class="pzb"><b>${esc(x.n)}</b>${x.tip?' <span class="gemtag">Tipp</span>':""}
-        <small>${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
-        ${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}
-        <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':x.oh?"":" · Öffnungszeiten unbekannt"}</small>
-        ${x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}</div>
-      <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a>${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}</div></div>`).join("")
-    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. Mehr Arten wählen oder den Umkreis vergrößern.</div>`;
-  box.querySelectorAll("[data-pid]").forEach(b => b.onclick = () => { $("#pauseSheet").hidden = true; openDetail(+b.dataset.pid); });
-  box.querySelectorAll(".pz").forEach(el => el.querySelector("b").onclick = () => { const x = list.find(y=>y.id===el.dataset.pz); if (x && PAUSE.map){ PAUSE.map.map.setView([x.lat,x.lon], 18); PAUSE.mk[x.id]?.openTooltip(); $("#pzMap").scrollIntoView({behavior:"smooth", block:"center"}); } });
+  let hidden = 0;
+  if (hasG && PAUSE.good){ const n0 = list.length; list = list.filter(x => x.tip || x.mich || (x.g && x.g.r >= 4.2 && x.g.rn >= 30)); hidden = n0 - list.length; }
+  if (hasG && PAUSE.price){ list = list.filter(x => { const p = x.g?.pr; return p==null || (PAUSE.price===3 ? p>=3 : p===PAUSE.price); }); }
+  const score = x => (x.g?.r || 0) * Math.log10(10 + (x.g?.rn||0)) + (x.mich==="star"?6:x.mich?3:0) + (x.tip?2:0);
+  list.sort(PAUSE.sort==="best" ? (a,b) => score(b)-score(a) : nx ? (a,b) => a.um-b.um : (a,b) => a.d-b.d);
+  list = list.slice(0, 60);
+  $("#pzCount").textContent = PAUSE.loading ? "Suche …" : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n+", sortiert nach Umweg" : ctr.label+", sortiert nach "+(PAUSE.sort==="best"?"Bewertung":"Entfernung")}${hidden?` · ${hidden} schwächer bewertete ausgeblendet`:""}` : "";
+  const box = $("#pzList"), T = S.tour && S.tour.stops.length;
+  const kindOf = x => x.kinds.find(k=>PAUSE.cats.has(k)) || x.kinds[0];
+  box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. Bitte gleich nochmal versuchen.</div>`
+    : list.length ? list.map(x => { const open = PAUSE.sel===x.id; return `<div class="pz${open?" open":""}" data-pz="${esc(x.id)}">
+      <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
+      <div class="pzb"><b>${esc(x.n)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
+        <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
+        <small>${nx ? (x.um < 0.03 ? "kein Umweg" : `Umweg ca. ${walk(x.um)} Min.`) : `${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß`}${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':(x.oh||x.g?.ohTxt)?"":" · Öffnungszeiten unbekannt"}</small>
+        ${open ? `${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}${x.g?.ohTxt?`<small class="pzoh">Heute: ${esc(x.g.ohTxt.replace(/^[^:]+:\s*/,""))}</small>`:x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}
+          ${x.tip && x.chk?`<small class="pzoh">Tipp geprüft ${esc(x.chk)}${!x.pid && !x.osm && !x.g?", Lage ungefähr":""}</small>`:""}${x.mich?`<small class="pzoh">Laut Michelin-Guide ${esc(S.city.michelin.year||"")}, bitte vorher prüfen.</small>`:""}
+          <div class="links" style="margin-top:6px"><a class="btn small primary" data-go="${esc(x.id)}" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a>
+          <a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"In Google Maps":"Bewertungen ansehen"}</a>
+          ${(x.web||x.g?.web)?`<a class="btn small" href="${esc(x.web||x.g.web)}" target="_blank" rel="noopener">Website</a>`:""}${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}
+          ${T?`<button class="btn small" data-cont="${esc(x.id)}" type="button">Danach: Tour ab hier fortsetzen</button>`:""}</div>`
+        : `<small class="pzmore">Tippen für Details und Weg</small>`}</div></div>`; }).join("")
+    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. ${hidden?"„Nur gut bewertete“ ausschalten, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
+  box.querySelectorAll("[data-pid]").forEach(b => b.onclick = e => { e.stopPropagation(); $("#pauseSheet").hidden = true; openDetail(+b.dataset.pid); });
+  box.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===a.dataset.go); if (x){ store.set("pauseAt", {city:S.city.id, n:x.n, lat:x.lat, lon:x.lon, at:Date.now()}); if (S.tour && typeof renderTour==="function") renderTour(); } });
+  box.querySelectorAll("[data-cont]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===b.dataset.cont); if (!x) return;
+    store.set("pauseAt", null); $("#pauseSheet").hidden = true; document.body.classList.remove("sheet-open"); replanFrom({lat:x.lat, lon:x.lon, n:x.n}); });
+  box.querySelectorAll(".pz").forEach(el => el.onclick = e => { if (e.target.closest("a,button")) return; const id = el.dataset.pz;
+    PAUSE.sel = PAUSE.sel===id ? null : id; pauseRender(); const x = list.find(y=>y.id===id);
+    if (x && PAUSE.sel && PAUSE.map){ PAUSE.map.map.setView([x.lat,x.lon], 17); PAUSE.mk[x.id]?.openTooltip(); } });
   // Karte
   requestAnimationFrame(() => {
     if (!PAUSE.map) PAUSE.map = makeMap($("#pzMap"));
@@ -486,11 +571,13 @@ function pauseRender(){
     if (!ctr.me) LEAF.circleMarker([ref.lat, ref.lon], {radius:7, color:"#1E2A30", weight:2, fillColor:"#fff", fillOpacity:1}).addTo(m.layer).bindTooltip(esc(ctr.label.replace(/^bei /,"")));
     if (nx){ LEAF.polyline([[ref.lat,ref.lon],[nx.p.lat,nx.p.lon]], {color:"#0E6B66", weight:4, opacity:.6, dashArray:"6 8"}).addTo(m.layer); pts.push([nx.p.lat,nx.p.lon]); }
     else LEAF.circle([ref.lat, ref.lon], {radius:PAUSE.r, color:"#0E6B66", weight:1, fillOpacity:.04}).addTo(m.layer);
-    list.forEach(x => { const col = PKN[x.kinds.find(k=>PAUSE.cats.has(k))||x.kinds[0]].c;
-      const mk = LEAF.marker([x.lat,x.lon], {icon: LEAF.divIcon({className:"", iconSize:[x.tip?20:14,x.tip?20:14], iconAnchor:[x.tip?10:7,x.tip?10:7], html:`<span class="pin" style="background:${col};width:100%;height:100%;${x.tip?"box-shadow:0 0 0 3px #F6D77A":""}"></span>`})}).addTo(m.layer);
-      mk.bindTooltip(esc(x.n), {direction:"right", offset:[8,0], className:"pinlabel"}); mk.on("click", () => { const el = document.querySelector(`[data-pz="${CSS.escape(x.id)}"]`); el?.scrollIntoView({behavior:"smooth", block:"center"}); el?.classList.add("hl"); setTimeout(()=>el?.classList.remove("hl"), 1500); });
+    list.forEach(x => { const k = kindOf(x), big = x.tip || x.mich || PAUSE.sel===x.id, s = big ? 28 : 22;
+      const ring = x.mich ? "box-shadow:0 0 0 3px #C8102E" : x.tip ? "box-shadow:0 0 0 3px #F6D77A" : "";
+      const mk = LEAF.marker([x.lat,x.lon], {zIndexOffset: big?500:0, icon: LEAF.divIcon({className:"", iconSize:[s,s], iconAnchor:[s/2,s/2], html:`<span class="pzpin" style="background:${PKN[k].c};width:${s}px;height:${s}px;font-size:${big?15:12}px;${ring}">${PICON[k]}</span>`})}).addTo(m.layer);
+      mk.bindTooltip(esc(x.n) + (x.g?.r ? " · ★ "+x.g.r.toFixed(1).replace(".",",") : ""), {direction:"right", offset:[10,0], className:"pinlabel"});
+      mk.on("click", () => { PAUSE.sel = x.id; pauseRender(); setTimeout(() => document.querySelector(`[data-pz="${CSS.escape(x.id)}"]`)?.scrollIntoView({behavior:"smooth", block:"center"}), 60); });
       PAUSE.mk[x.id] = mk; pts.push([x.lat,x.lon]); });
-    m.map.fitBounds(pts, {padding:[24,24], maxZoom:17});
+    if (!PAUSE.keepView) m.map.fitBounds(pts, {padding:[24,24], maxZoom:17}); PAUSE.keepView = false;
   });
 }
 async function pauseLoad(){
@@ -499,15 +586,25 @@ async function pauseLoad(){
   const nx = PAUSE.mode==="way" ? PAUSE.next : null;
   let c = ctr.c, R = PAUSE.r;
   if (nx){ c = {lat:(ctr.c.lat+nx.p.lat)/2, lon:(ctr.c.lon+nx.p.lon)/2}; R = Math.min(3000, Math.round(dist(ctr.c, nx.p)*500 + 200)); }
-  PAUSE.items = curatedFood(); PAUSE.loading = true; PAUSE.err = false; pauseRender();
-  try { const osm = await pauseFetch(c, Math.max(R, 400));
-    // OSM-Treffer mit gleichem Namen wie ein Tipp: Tipp bekommt die OSM-Position und Öffnungszeiten
-    const tips = PAUSE.items, norm = s => (s||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
-    const rest = osm.filter(o => { const t = tips.find(t => dist(t,o) < 0.4 && (norm(o.n).includes(norm(t.n).slice(0,10)) || norm(t.n).includes(norm(o.n).slice(0,10))));
-      if (t){ if (!t.pid){ t.lat=o.lat; t.lon=o.lon; } t.oh = t.oh || o.oh; return false; } return true; });
-    PAUSE.items = [...tips, ...rest];
-  } catch(e){ PAUSE.err = true; }
-  PAUSE.loading = false; pauseRender();
+  PAUSE.items = curatedFood(); PAUSE.items.forEach(t => t.mich = michelinOf(t.n)); PAUSE.loading = true; PAUSE.err = false; PAUSE.sel = null; pauseRender();
+  const groups = [...new Set([...PAUSE.cats].map(groupOf))];
+  const [osmR, gR] = await Promise.allSettled([pauseFetch(c, Math.max(R, 400)), gNearby(c, Math.max(R, 400), groups)]);
+  const osm = osmR.status==="fulfilled" ? osmR.value : []; const goo = gR.status==="fulfilled" ? gR.value : null;
+  PAUSE.hasG = !!goo; if (osmR.status!=="fulfilled" && !goo) PAUSE.err = true;
+  const tips = PAUSE.items;
+  // OSM-Treffer mit gleichem Namen wie ein Tipp: Tipp bekommt die OSM-Position und Öffnungszeiten
+  let rest = osm.filter(o => { const t = tips.find(t => dist(t,o) < 0.4 && sameName(t.n, o.n));
+    if (t){ if (!t.pid){ t.lat=o.lat; t.lon=o.lon; } t.osm = true; t.oh = t.oh || o.oh; t.web = t.web || o.web; t.cu = t.cu || o.cu; return false; } return true; });
+  rest = rest.map(o => ({...o}));
+  const all = [...tips, ...rest];
+  // Google-Treffer an vorhandene Orte hängen, sonst neu aufnehmen
+  if (goo) for (const g of goo){
+    const x = all.find(x => !x.g && dist(x, g) < (x.tip ? 0.4 : 0.12) && sameName(x.n, g.n));
+    if (x){ x.g = g; if (x.tip && !x.pid && !x.osm){ x.lat = g.lat; x.lon = g.lon; x.osm = true; } if (!x.tip) x.kinds = [...new Set([...x.kinds, ...g.kinds])]; }
+    else if (g.kinds.length && !all.some(y => y.g?.gid === g.gid)) all.push({id:"g"+g.gid, n:g.n, lat:g.lat, lon:g.lon, kinds:g.kinds, g, oh:"", cu:""});
+  }
+  all.forEach(x => { if (!x.mich) x.mich = michelinOf(x.n); });
+  PAUSE.items = all; PAUSE.loading = false; pauseRender();
 }
 function openPause(opts={}){
   if (!S.chosen) return;
@@ -516,31 +613,52 @@ function openPause(opts={}){
   if (opts.only){ PAUSE.cats = new Set(opts.only); }
   if (opts.mode) PAUSE.mode = opts.mode;
   const hasNext = !!(typeof nextStop==="function" && nextStop());
+  const grpOn = g => g.c.length===PAUSE.cats.size && g.c.every(k=>PAUSE.cats.has(k));
   sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="pzClose">Zurück</button><span class="sp"></span><span class="label">Pause machen</span></div><div class="wrap">
-    <h2>Essen, Trinken, Pause</h2>
-    <div class="seg" id="pzMode" style="margin:4px 0 10px"><button data-m="near" aria-pressed="${PAUSE.mode==="near"}">In der Nähe</button>${hasNext?`<button data-m="way" aria-pressed="${PAUSE.mode==="way"}">Auf dem Weg zum nächsten Stopp</button>`:""}</div>
-    <div class="chips" id="pzCats" style="flex-wrap:wrap;overflow:visible;padding:0;margin:0">${PK.map(x=>`<button class="chip" type="button" data-k="${x.k}" style="--cc:${x.c}" aria-pressed="${PAUSE.cats.has(x.k)}"><i></i>${x.n}</button>`).join("")}</div>
-    <div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn small ghost" id="pzAll" type="button">Alle</button>
+    <h2>Worauf habt ihr Lust?</h2>
+    <div class="pzg" id="pzGroups">${PG.map(g=>`<button type="button" data-g="${g.k}" aria-pressed="${grpOn(g)}"><span>${g.i}</span>${g.n}</button>`).join("")}</div>
+    <div class="seg" id="pzMode" style="margin:10px 0 8px"><button data-m="near" aria-pressed="${PAUSE.mode==="near"}">In der Nähe</button>${hasNext?`<button data-m="way" aria-pressed="${PAUSE.mode==="way"}">Auf dem Weg zum nächsten Stopp</button>`:""}</div>
+    <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap">
       <span id="pzRbox" class="seg" ${PAUSE.mode==="way"?"hidden":""}>${[300,500,1000].map(r=>`<button data-r="${r}" aria-pressed="${PAUSE.r===r}">${r<1000?r+" m":"1 km"}</button>`).join("")}</span>
-      <label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="pzOpen" ${PAUSE.open?"checked":""}> <span>Nur jetzt geöffnet</span></label></div>
-    <p class="note" id="pzCount" style="margin:0 0 8px"></p>
+      <label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="pzOpen" ${PAUSE.open?"checked":""}> <span>Nur jetzt geöffnet</span></label>
+      <label class="row" id="pzGoodBox" style="gap:6px;font-size:.88rem" hidden><input type="checkbox" id="pzGood" ${PAUSE.good?"checked":""}> <span>Nur gut bewertete (ab 4,2 ★)</span></label></div>
+    <details class="pzfine"><summary>Feiner wählen</summary>
+      <div class="chips" id="pzCats" style="flex-wrap:wrap;overflow:visible;padding:0;margin:8px 0 0">${PK.map(x=>`<button class="chip" type="button" data-k="${x.k}" style="--cc:${x.c}" aria-pressed="${PAUSE.cats.has(x.k)}"><i></i>${PICON[x.k]} ${x.n}</button>`).join("")}</div>
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><span class="seg" id="pzPrice" hidden>${[[0,"Jeder Preis"],[1,"€"],[2,"€€"],[3,"€€€+"]].map(([v,n])=>`<button data-p="${v}" aria-pressed="${PAUSE.price===v}">${n}</button>`).join("")}</span>
+      <span class="seg" id="pzSortBox" hidden><button data-s="near" aria-pressed="${PAUSE.sort==="near"}">Nächste zuerst</button><button data-s="best" aria-pressed="${PAUSE.sort==="best"}">Beste zuerst</button></span></div></details>
+    <p class="note" id="pzCount" style="margin:8px 0"></p>
     <div class="mapbox" id="pzMap" style="height:min(36vh,280px)"></div>
     <div id="pzList" style="margin-top:12px"></div>
-    <p class="note">Daten: OpenStreetMap-Mitwirkende. Öffnungszeiten sind nicht immer aktuell. „Tipp“ markiert von uns ausgewählte Orte.</p></div>`;
+    <p class="note" id="pzSrc">Daten: OpenStreetMap-Mitwirkende${""}. Öffnungszeiten sind nicht immer aktuell. „Tipp“ markiert von uns ausgewählte Orte, „Michelin“ Empfehlungen aus dem Michelin-Guide.</p></div>`;
   sh.hidden = false; sh.scrollTop = 0; PAUSE.map = null; document.body.classList.add("sheet-open");
   if (typeof navPush==="function") navPush(false);
+  const syncChips = () => { $("#pzCats").querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed", PAUSE.cats.has(b.dataset.k)));
+    $("#pzGroups").querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed", grpOn(PG.find(g=>g.k===b.dataset.g)))); store.set("pauseCats", [...PAUSE.cats]); };
+  const needG = () => PAUSE.hasG && [...new Set([...PAUSE.cats].map(groupOf))].some(g => !Object.keys(PAUSE.gcache).some(k => k.startsWith(g+"|")));
   $("#pzClose").onclick = () => (typeof navBack==="function" ? navBack() : (sh.hidden = true));
+  $("#pzGroups").onclick = e => { const b = e.target.closest("[data-g]"); if (!b) return; PAUSE.cats = new Set(PG.find(g=>g.k===b.dataset.g).c); syncChips(); needG() ? pauseLoad() : pauseRender(); };
   $("#pzCats").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k;
-    PAUSE.cats.has(k) ? PAUSE.cats.delete(k) : PAUSE.cats.add(k); b.setAttribute("aria-pressed", PAUSE.cats.has(k)); store.set("pauseCats", [...PAUSE.cats]); pauseRender(); };
-  $("#pzAll").onclick = () => { PAUSE.cats = new Set(PK.map(x=>x.k)); store.set("pauseCats", [...PAUSE.cats]); $("#pzCats").querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed", true)); pauseRender(); };
+    PAUSE.cats.has(k) ? PAUSE.cats.delete(k) : PAUSE.cats.add(k); syncChips(); needG() ? pauseLoad() : pauseRender(); };
   $("#pzRbox").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; PAUSE.r = +b.dataset.r; store.set("pauseR", PAUSE.r);
     $("#pzRbox").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pauseLoad(); };
   $("#pzMode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; PAUSE.mode = b.dataset.m;
     $("#pzMode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); $("#pzRbox").hidden = PAUSE.mode==="way"; pauseLoad(); };
+  $("#pzPrice").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; PAUSE.price = +b.dataset.p; store.set("pausePrice", PAUSE.price);
+    $("#pzPrice").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pauseRender(); };
+  $("#pzSortBox").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; PAUSE.sort = b.dataset.s;
+    $("#pzSortBox").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pauseRender(); };
   $("#pzOpen").onchange = e => { PAUSE.open = e.target.checked; store.set("pauseOpen", PAUSE.open); pauseRender(); };
-  pauseLoad();
+  $("#pzGood").onchange = e => { PAUSE.good = e.target.checked; store.set("pauseGood", PAUSE.good); pauseRender(); };
+  pauseLoad().then(() => { if (PAUSE.hasG) $("#pzSrc").textContent = "Orte: OpenStreetMap-Mitwirkende und Google. Bewertungen, Preise und Öffnungszeiten: Google. „Tipp“ markiert von uns ausgewählte Orte, „Michelin“ Empfehlungen aus dem Michelin-Guide."; });
 }
 window.HOOKS.openPause = openPause;
+// Nach einer Pause: auf der Tour-Seite anbieten, ab dem Lokal weiterzumachen
+window.HOOKS.pauseBanner = () => { const p = store.get("pauseAt", null);
+  if (!p || p.city !== S.city?.id || Date.now()-p.at > 4*3600e3 || !S.tour?.stops.length) return "";
+  return `<div class="pzban"><span>☕ Pause bei <b>${esc(p.n)}</b></span><button class="btn small primary" type="button" id="pzCont">Tour ab dort fortsetzen</button><button class="btn small ghost" type="button" id="pzNo">Ausblenden</button></div>`; };
+document.addEventListener("click", e => { const b = e.target.closest("#pzCont,#pzNo"); if (!b) return; const p = store.get("pauseAt", null); store.set("pauseAt", null);
+  if (b.id==="pzCont" && p) replanFrom({lat:p.lat, lon:p.lon, n:p.n}); else b.closest(".pzban")?.remove(); });
+
 // Einstiege: Knopf neben „Zurück“ in der Stopp-Ansicht, auf der Tour-Seite, auf der Karte und auf der Stadt-Startseite
 document.addEventListener("click", e => { const b = e.target.closest("[data-pause]"); if (!b) return; e.preventDefault();
   const only = b.dataset.pause ? b.dataset.pause.split(",") : null; openPause(only ? {only, mode:"near"} : {}); });
