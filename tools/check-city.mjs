@@ -13,13 +13,14 @@ for (const p of pois) {
   for (const c of (p.wp || [])) {
     const [lang, ...rest] = c.split(":"); const title = rest.join(":");
     const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=coordinates|pageimages&piprop=name|thumbnail&pithumbsize=200&titles=${encodeURIComponent(title)}`;
-    try { const j = await (await fetch(u, {headers: UA})).json(); const pg = Object.values(j.query.pages)[0];
+    try { let j; for (let k = 0; k < 4; k++){ const r = await fetch(u, {headers: UA}); const t = await r.text(); try { j = JSON.parse(t); break; } catch(e){ await sleep(5000*(k+1)); } }
+      if (!j) throw new Error("Wikipedia antwortet nicht"); const pg = Object.values(j.query.pages)[0];
       if (pg.missing !== undefined) row.wp.push({c, missing: true});
       else row.wp.push({c, title: pg.title, img: pg.pageimage || null, km: pg.coordinates ? +dist(p, pg.coordinates[0]).toFixed(2) : null, at: pg.coordinates ? [pg.coordinates[0].lat, pg.coordinates[0].lon] : null});
     } catch (e) { row.wp.push({c, err: String(e)}); }
-    await sleep(300);
+    await sleep(1500);
   }
-  try { const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(p.q)}`;
+  if (p.q) try { const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(p.q)}`;
     const j = await (await fetch(u, {headers: UA})).json();
     if (j[0]) row.osm = {name: j[0].display_name.slice(0, 70), km: +dist(p, {lat: +j[0].lat, lon: +j[0].lon}).toFixed(2), at: [+j[0].lat, +j[0].lon]};
   } catch (e) { row.osm = {err: String(e)}; }
