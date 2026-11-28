@@ -121,6 +121,7 @@ body.nocity nav.tabs button:not([data-v="home"]){opacity:.4}
 .mapbox .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:600}
 #mapAll{height:calc(100vh - 260px);min-height:360px;margin-top:12px}
 #mapTour{height:300px;margin-top:12px}
+#mapList{height:min(42vh,320px);margin-top:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
@@ -294,6 +295,8 @@ body.home header.top{display:none}
     <p class="intro" id="cityIntro"></p>
     <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
     <input class="search" id="q" type="search" placeholder="Suchen, z. B. Tempel, Laksa, Fort">
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Karte ausblenden</button></div>
+    <div class="mapbox" id="mapList"></div>
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="row" style="gap:6px"><span class="note" style="margin:0" id="seenCount"></span><button class="btn small" id="seenOnly" hidden>Gesehene zeigen</button><button class="btn small ghost" id="seenReset" hidden>Alle zurücksetzen</button></span><label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="hideSeen"> <span>Gesehene ausblenden</span></label></div>
     <div class="list" id="list"></div>
   </div></section>
@@ -555,6 +558,7 @@ function visiblePois(){
   return S.city.pois.filter(p => S.cats.has(p.c) && (!S.gemOnly || p.g) && (!q || (p.n+" "+p.s+" "+catName(p.c)).toLowerCase().includes(q)));
 }
 function renderList(){
+  requestAnimationFrame(renderListMap);
   const box = $("#list"); const ps = visiblePois().slice().sort((a,b)=> b.r-a.r || a.n.localeCompare(b.n));
   const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]};
   box.innerHTML = ps.length ? "" : `<div class="empty">Keine Treffer. Schalte mehr Kategorien ein oder ändere die Suche.</div>`;
@@ -659,7 +663,17 @@ function drawMap(m, {pois, tour, highlight}){
   if (S.start && !tour) pts.push(P(S.start));
   m.fit(pts); m.redraw();
 }
-let mapAll = null, mapTour = null;
+let mapAll = null, mapTour = null, mapList = null;
+// Karte auf „Entdecken“: zeigt genau die Orte, die die Filter und die Suche oben übrig lassen, dazu deinen Standort
+S.listMap = store.get("listMap", true);
+function renderListMap(){
+  const box = $("#mapList"), b = $("#lmToggle"); if (!box) return;
+  box.hidden = !S.listMap; b.textContent = S.listMap ? "Karte ausblenden" : "Karte zeigen";
+  const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"}${S.listMap?" auf der Karte":""}`;
+  if (!S.listMap || !$("#v-list").classList.contains("on")) return;
+  mapList ??= makeMap(box); mapList.onTap = id => openDetail(id);
+  drawMap(mapList, {pois: visiblePois(), tour: null});
+}
 function renderMapAll(){
   if (!$("#v-map").classList.contains("on")) return;
   const gm=$("#gmOpen"), c=S.start || {lat:S.city.center[0], lon:S.city.center[1]};
@@ -1446,6 +1460,7 @@ function show(v, page){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===(v==="cities" && !S.chosen ? "home" : v)));
   closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
   if (v==="map") requestAnimationFrame(renderMapAll);
+  if (v==="list") requestAnimationFrame(renderListMap);
   if (v==="home") renderHome();
   if (v==="tour") setTourPage(page || (S.tour && S.tour.stops.length ? "tour" : "plan"));
   navPush();
@@ -1464,6 +1479,7 @@ $("#hideSeen").onchange = e => { S.hideSeen = e.target.checked; store.set("hideS
 $("#hCity").onclick = () => show("cities");
 document.body.classList.add("home");
 $("#q").oninput = e => { S.q=e.target.value; renderList(); };
+$("#lmToggle").onclick = () => { S.listMap = !S.listMap; store.set("listMap", S.listMap); renderListMap(); };
 $("#budget").oninput = e => { S.budget=+e.target.value; $("#budgetOut").textContent = fmtDur(S.budget); };
 $("#tcAll").onclick = () => { S.tourCats = new Set(Object.keys(CATS)); store.set("tourCats",[...S.tourCats]); renderTourCats(); };
 $("#tcNone").onclick = () => { S.tourCats = new Set(); store.set("tourCats",[]); renderTourCats(); };
