@@ -332,7 +332,7 @@ function liveBar(m){
       : LIVE.status==="nofix" ? `<span><b>Kein GPS-Signal</b><br><small>Ich versuche es weiter …</small></span><button class="btn small" type="button">Neu</button>`
       : `<span><b>Suche deinen Standort …</b></span>`;
     const b = m.bar.querySelector("button");
-    if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
+    if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour","plan"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
     return; }
   if (!n){ m.bar.hidden = true; return; }
   const km = dist(LIVE.pos, n.p)*DETOUR, min = Math.max(1, Math.round(km/WALK_KMH*60)), here = dist(LIVE.pos, n.p) < 0.05;

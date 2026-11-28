@@ -156,6 +156,8 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 textarea.share{width:100%;min-height:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:.82rem}
 /* Startseite */
 body.home header.top{display:none}
+#v-tour.pg-tour #planner{display:none}
+#v-tour.pg-plan.hastour #tourOut{display:none}
 .homehero.welcome{min-height:330px;background:#0E6B66}
 .homehero.welcome svg.scene{top:0;height:100%}
 .homehero.welcome .txt{padding-bottom:170px}
@@ -262,7 +264,7 @@ body.home header.top{display:none}
 
   <section class="view" id="v-tour"><div class="wrap">
     <div class="panel" id="planner">
-      <h2 style="font-size:1.3rem">Tour planen</h2>
+      <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Tour planen</h2><button class="btn small" id="btnToTour" type="button" hidden>Zur Tour →</button></div>
       <div class="field"><span>Wie viel Zeit hast du?</span>
         <div class="budget" id="budgetOut">3 Std.</div>
         <input type="range" id="budget" min="60" max="600" step="30" value="180" aria-label="Verfügbare Zeit">
@@ -605,7 +607,7 @@ function renderMapAll(){
 function setStartFromXY(x,y){
   const c=S.city.center, k=Math.cos(c[0]*Math.PI/180);
   setCustomStart(c[0] - y/1e4, c[1] + x/(k*1e4), "Gewählter Punkt");
-  S.pickMode=false; toast("Startpunkt gesetzt"); show("tour");
+  S.pickMode=false; toast("Startpunkt gesetzt"); show("tour","plan");
 }
 
 /* ---------- Current location ---------- */
@@ -663,7 +665,7 @@ function startFromHash(h){
   // #start-541722-10033889 (x 1e5) oder vom iPhone-Kurzbefehl #start-5d41722-100d33889 (d = Komma, m = minus)
   const m = h.match(/^start-(m?\d+(?:d\d+)?)-(m?\d+(?:d\d+)?)$/i); if(!m) return false;
   const v = x => { const neg = /^m/i.test(x); x = x.replace(/^m/i,""); const n = /d/i.test(x) ? +x.replace(/d/i,".") : +x/1e5; return (neg?-1:1)*n; };
-  setCustomStart(v(m[1]), v(m[2]), "Mein Standort"); show("tour"); toast("Standort übernommen"); return true;
+  setCustomStart(v(m[1]), v(m[2]), "Mein Standort"); show("tour","plan"); toast("Standort übernommen"); return true;
 }
 
 /* ---------- Planner ---------- */
@@ -684,7 +686,8 @@ function tourTime(start, order, ret){
   let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } if(ret && order.length) t+=leg(prev,start).min; return t;
 }
 const timeOf = s => { const [h,m]=(s||"09:00").split(":").map(Number); return h*60+m; };
-function plan(){
+function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) window.scrollTo(0,0); }
+function planCore(){
   S.seenDirty = false;
   readStart();
   const start=S.start, B=S.budget, ret=S.ret, t0=timeOf($("#startTime").value);
@@ -776,6 +779,7 @@ function googleTour(T){
 function renderTour(){
   queueMicrotask(() => { if (document.querySelector("#v-home.on")) renderHome(); });
   const out=$("#tourOut"); const T=S.tour;
+  { const has = !!(T && T.stops.length); $("#v-tour").classList.toggle("hastour", has); const b=$("#btnToTour"); if (b) b.hidden = !has; if (!has && S.tourPage==="tour") setTourPage("plan"); }
   if (!T){ out.innerHTML=""; return; }
   if (!T.stops.length){ out.innerHTML=`<div class="panel"><b>Keine Tour gefunden.</b><p class="note">Gib mehr Zeit an oder schalte mehr Kategorien ein.</p></div>`; return; }
   const visited = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length;
@@ -785,7 +789,7 @@ function renderTour(){
   T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
     if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
   const ride = T.stops.some(x=>x.leg.mode==="ride");
-  let h = `<div class="panel">
+  let h = `<div class="row" style="margin:0 0 10px"><button class="btn small" id="btnSettings" type="button">← Einstellungen ändern</button></div><div class="panel">
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
     <div class="summary"><div><b>${T.stops.length}</b><span>Stopps</span></div><div><b>${fmtDur(T.total)}</b><span>${fmtClock(T.t0)} bis ${fmtClock(T.t0+T.total)}</span></div><div><b>${fmtKm(T.walkKm)}</b><span>zu Fuß${ride?", plus Fahrten":""}</span></div></div>
     <div class="prog"><i style="width:${visited/T.stops.length*100}%"></i></div>
@@ -1227,7 +1231,7 @@ function renderHome(){
   body.innerHTML = h;
   $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
   body.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { S.budget=+b.dataset.min; $("#budget").value=S.budget; $("#budgetOut").textContent=fmtDur(S.budget);
-    const now=new Date(); $("#startTime").value=fmtClock(Math.ceil((now.getHours()*60+now.getMinutes())/5)*5); show("tour"); plan(); setTimeout(()=>$("#tourOut").scrollIntoView({behavior:"smooth"}),60); });
+    const now=new Date(); $("#startTime").value=fmtClock(Math.ceil((now.getHours()*60+now.getMinutes())/5)*5); show("tour"); plan();  });
   body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
   body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf die Chips, um weitere Kategorien zu zeigen"); });
   $("#hHere").onclick = () => { openCitySheet(); setTimeout(()=>$("#cLoc")?.click(), 50); };
@@ -1289,7 +1293,7 @@ function cityFromHere(here){
   const near = c => dist(here,{lat:c.center[0],lon:c.center[1]}) < 25;
   let city = near(GT) ? GT : null;
   if (!city) for (const n of store.get("cities",[])){ const c=store.get("city-"+n,null); if(c && near(c)){ city=c; break; } }
-  if (city){ setCity(city); setCustomStart(here.lat, here.lon, "Mein Standort"); $("#citySheet").hidden=true; show("tour"); toast(`${city.name} geladen, Start ist dein Standort`); return; }
+  if (city){ setCity(city); setCustomStart(here.lat, here.lon, "Mein Standort"); $("#citySheet").hidden=true; show("tour","plan"); toast(`${city.name} geladen, Start ist dein Standort`); return; }
   if (!sample && !window.HOOKS?.genCity){ msg.textContent = "Für diesen Ort habe ich noch keine Daten. Neue Städte stellt Claude zusammen, wenn du die Seite in deinem Claude-Konto öffnest."; return; }
   genCity(null, here);
 }
@@ -1318,11 +1322,22 @@ Regeln: c ist genau einer von ${Object.keys(CATS).join(", ")}. m = typische Besu
 function adoptCity(city, here){
   store.set("city-"+city.name, city); const list=store.get("cities",[]).filter(n=>n!==city.name); list.unshift(city.name); store.set("cities", list.slice(0,12));
   S.cats = new Set(Object.keys(CATS)); setCity(city); $("#citySheet").hidden=true;
-  if (!here) show("home"); if (here){ setCustomStart(here.lat, here.lon, "Mein Standort"); show("tour"); toast(`${city.name}: Start ist dein Standort`); }
+  if (!here) show("home"); if (here){ setCustomStart(here.lat, here.lon, "Mein Standort"); show("tour","plan"); toast(`${city.name}: Start ist dein Standort`); }
 }
 
 /* ---------- Navigation ---------- */
-function show(v){
+// Tour-Tab hat zwei Seiten: "plan" (Einstellungen) und "tour" (Karte und Stopps)
+function setTourPage(pg){
+  const has = !!(S.tour && S.tour.stops.length); if (pg==="tour" && !has) pg = "plan"; S.tourPage = pg;
+  const v = $("#v-tour"); v.classList.toggle("pg-plan", pg==="plan"); v.classList.toggle("pg-tour", pg==="tour"); v.classList.toggle("hastour", has);
+  const b = $("#btnToTour"); if (b) b.hidden = !has;
+  if (pg==="tour" && v.classList.contains("on")) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#btnSettings")){ setTourPage("plan"); window.scrollTo(0,0); }
+  else if (e.target.closest("#btnToTour")){ setTourPage("tour"); window.scrollTo(0,0); }
+});
+function show(v, page){
   document.body.classList.toggle("home", v==="home" || v==="cities");
   if (v==="cities") renderCities();
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
@@ -1330,7 +1345,7 @@ function show(v){
   closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
   if (v==="map") requestAnimationFrame(renderMapAll);
   if (v==="home") renderHome();
-  if (v==="tour" && S.tour) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
+  if (v==="tour") setTourPage(page || (S.tour && S.tour.stops.length ? "tour" : "plan"));
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { S.pickMode=false; show(b.dataset.v); });
 $("#btnCity").onclick = () => show("cities");
