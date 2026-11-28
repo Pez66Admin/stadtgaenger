@@ -20,9 +20,9 @@ for (const p of pois) {
     } catch (e) { row.wp.push({c, err: String(e)}); }
     await sleep(1500);
   }
-  if (p.q) try { const u = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(p.q)}`;
+  if (p.q) try { const u = `https://nominatim.openstreetmap.org/search?format=json&limit=3&q=${encodeURIComponent(p.q)}`;
     const j = await (await fetch(u, {headers: UA})).json();
-    if (j[0]) row.osm = {name: j[0].display_name.slice(0, 70), km: +dist(p, {lat: +j[0].lat, lon: +j[0].lon}).toFixed(2), at: [+j[0].lat, +j[0].lon]};
+    row.osm = j.map(x => ({name: x.display_name.slice(0, 70), type: x.type, km: +dist(p, {lat: +x.lat, lon: +x.lon}).toFixed(3), at: [+x.lat, +x.lon]}));
   } catch (e) { row.osm = {err: String(e)}; }
   await sleep(1100);
   out.push(row); console.log(JSON.stringify(row));
