@@ -273,7 +273,7 @@ function liveStart(){
     LIVE.pos = {lat:p.coords.latitude, lon:p.coords.longitude}; LIVE.acc = p.coords.accuracy||0;
     if (p.coords.heading!=null && !isNaN(p.coords.heading) && (p.coords.speed||0) > 0.6) LIVE.head = p.coords.heading;
     LIVE.maps.forEach(liveDraw); liveArrive();
-  }, e => { if (e.code===1){ LIVE.watch=null; LIVE.maps.forEach(m=>m.liveBtn&&m.liveBtn.classList.remove("on")); toast("Standort ist nicht freigegeben. Unter Tour → Aktueller Standort steht, wie es geht."); } },
+  }, e => { if (e.code===1){ LIVE.watch=null; LIVE.maps.forEach(m=>{ m.follow=false; m.liveBtn&&m.liveBtn.classList.remove("on"); }); if (LIVE.asked) toast("Standort ist nicht freigegeben. Unter Tour → Aktueller Standort steht, wie es geht."); } },
   {enableHighAccuracy:true, maximumAge:3000, timeout:20000});
 }
 function compassStart(){
@@ -314,7 +314,7 @@ makeMap = function(el){
   const Ctl = LEAF.Control.extend({onAdd(){ const b = LEAF.DomUtil.create("button","livebtn"); b.type="button"; b.title="Mein Standort"; b.setAttribute("aria-label","Mein Standort");
     b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l7 19-7-4-7 4z" fill="currentColor"/></svg>`;
     LEAF.DomEvent.disableClickPropagation(b);
-    b.onclick = () => { liveStart(); compassStart(); m.follow = !m.follow; b.classList.toggle("on", m.follow); if (m.follow && LIVE.pos) m.map.setView([LIVE.pos.lat,LIVE.pos.lon], Math.max(m.map.getZoom(),17)); else if (m.follow) toast("Suche deinen Standort …"); };
+    b.onclick = () => { LIVE.asked = true; liveStart(); compassStart(); m.follow = !m.follow; b.classList.toggle("on", m.follow); if (m.follow && LIVE.pos) m.map.setView([LIVE.pos.lat,LIVE.pos.lon], Math.max(m.map.getZoom(),17)); else if (m.follow) toast("Suche deinen Standort …"); };
     m.liveBtn = b; return b; }});
   new Ctl({position:"topright"}).addTo(m.map);
   m.map.on("dragstart", () => { m.follow=false; m.liveBtn?.classList.remove("on"); });
