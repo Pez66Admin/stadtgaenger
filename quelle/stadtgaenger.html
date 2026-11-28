@@ -864,7 +864,7 @@ const voiceLabel = v => { const base = (v.name||"Stimme").replace(/\s*\(Deutsch.
 const voiceScore = v => (/premium/i.test(vid(v))?100:0) + (/enhanced|erweitert|verbessert/i.test(vid(v))?60:0) + (/natural|neural|online/i.test(v.name)?50:0) + (/google/i.test(v.name)?20:0) - (/compact/i.test(vid(v))?5:0)
   + (/anna|helena|petra|markus|yannick|martin|viktor|katja|conrad|amala|seraphina/i.test(v.name)?10:0) + (/de-DE/i.test(v.lang)?5:0) - (/compact|eloquence|grandma|grandpa|oma|opa|rocko|shelley|flo|reed|sandy|eddy/i.test(v.name)?40:0);
 function deVoices(){ if(!SP.synth) return []; const seen = new Set();
-  return SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang)).filter(v => { const k = v.voiceURI||v.name+v.lang; if (seen.has(k)) return false; seen.add(k); return true; })
+  return SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang)).filter(v => { const k = voiceLabel(v); if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a,b)=>voiceScore(b)-voiceScore(a) || a.name.localeCompare(b.name)); }
 function pickVoice(){ if(!SP.synth) return; const vs = deVoices(); const want = store.get("voice", ""); const wantBest = store.get("voiceBest", -999);
   const mine = want && vs.find(v=>v.voiceURI===want || v.name===want);
