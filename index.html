@@ -416,6 +416,9 @@ const store = {
   set(k, v){ try{ localStorage.setItem("rg-"+k, JSON.stringify(v)); }catch(e){} }
 };
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2600); }
+function toastUndo(msg, undo){ const t=$("#toast"); t.textContent=msg+" "; const b=document.createElement("button"); b.textContent="Rückgängig";
+  b.style.cssText="margin-left:8px;background:none;border:0;color:var(--saffron);font:inherit;font-weight:700;padding:4px 2px;cursor:pointer"; b.onclick=()=>{ t.hidden=true; undo(); }; t.appendChild(b);
+  t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,6000); }
 
 /* ---------- State ---------- */
 const S = {
@@ -983,8 +986,9 @@ function openDetail(id, inTour){
     $("#dPrev").onclick = () => { stopSpeak(); openDetail(T.stops[idx-1].p.id, true); };
     $("#dReplan").onclick = () => replanFrom(p);
     $("#dEnd").onclick = e => { const b=e.currentTarget; if(b.dataset.sure){ endTour(); return; } b.dataset.sure=1; b.textContent="Wirklich beenden?"; b.classList.add("primary"); };
-    $("#dNext").onclick = () => { S.done[key]=1; store.set("done",S.done); renderList(); renderTour(); stopSpeak();
-      if (idx===T.stops.length-1){ closeDetail(); toast("Tour geschafft!"); } else openDetail(T.stops[idx+1].p.id, true); };
+    $("#dNext").onclick = () => { const was = !!S.done[key]; S.done[key]=1; store.set("done",S.done); renderList(); renderTour(); stopSpeak();
+      if (idx===T.stops.length-1){ closeDetail(); toast("Tour geschafft!"); } else openDetail(T.stops[idx+1].p.id, true);
+      if (!was) toastUndo(`${p.n} als gesehen markiert`, () => { delete S.done[key]; store.set("done",S.done); renderList(); renderTour(); toast("Wieder als nicht gesehen markiert"); }); };
   }
 }
 function closeDetail(){ $("#sheet").hidden=true; document.body.classList.remove("sheet-open"); try{ wakeLock?.release(); }catch(e){} }
