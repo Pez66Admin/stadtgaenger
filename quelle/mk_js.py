@@ -10,6 +10,6 @@ for p in P:
     if p.get('l'): d['l']=p['l'].strip()
     if p.get('wp'): d['wp']=p['wp']
     pois.append(d)
-m=dict(MK_META); m['prep']=1; m['pois']=pois
+m=dict(catNames={'tempel':'Tempel, Moscheen & Kirchen','kolonial':'Kolonial & Geschichte','spaziergang':'Ufer & Spaziergänge'}, alias=['Melaka','Malacca','Melaka City'], **MK_META); m['prep']=1; m['pois']=pois
 open('mk-data.js','w').write('// Malakka (Melaka), vorbereitet wie George Town\nconst MK = '+json.dumps(m,ensure_ascii=False)+';\n')
 print(len(pois))
