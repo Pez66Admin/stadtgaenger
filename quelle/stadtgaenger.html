@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: app shell for the phone. Sticky city bar, one view at a time, tab bar pinned to the bottom, detail as a full sheet.
    Palette from George Town shophouses: Peranakan teal, saffron shutters, pale lime-washed walls. */
@@ -164,11 +164,21 @@ body.home header.top{display:none}
 .homehero.welcome{min-height:330px;background:#0E6B66}
 .homehero.welcome svg.scene{top:0;height:100%}
 .homehero.welcome .txt{padding-bottom:170px}
-.homehero.welcome.friend{min-height:440px;background:#123 var(--fphoto) var(--fpos,50% 40%)/cover no-repeat}
+.homehero.welcome.friend{min-height:460px;background:#0B2E3A}
+.homehero.welcome.friend::before{content:"";position:absolute;inset:-4%;background:var(--fphoto) var(--fpos,50% 45%)/cover no-repeat}
 .homehero.welcome.friend svg.scene{display:none}
-.homehero.welcome.friend::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,0) 45%,rgba(0,0,0,.7))}
-.homehero.welcome.friend .txt{position:absolute;left:0;right:0;bottom:0;padding-top:0;padding-bottom:22px}
+.homehero.welcome.friend::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,rgba(8,30,38,.88),rgba(8,30,38,.35) 55%,rgba(8,30,38,0) 80%)}
+.homehero.welcome.friend .txt{position:absolute;left:0;right:0;bottom:0;padding-top:0;padding-bottom:26px;text-align:center}
 .homehero.welcome.friend h1{font-size:clamp(2.1rem,10vw,3.4rem)}
+.friend .fhi{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.friend .ft1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(3.4rem,17vw,5.6rem);line-height:.95;margin-top:14px;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.35);background:linear-gradient(90deg,#FFF6E0,#F6D77A 45%,#FFB59A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.friend .ft2{font-family:var(--f-display);font-weight:700;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.95rem,4.6vw,1.3rem);margin:8px 0 0 .42em}
+.friend .fsub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;font-size:.95rem;letter-spacing:.03em;opacity:.95}
+.friend .fsub::before,.friend .fsub::after{content:"";height:1px;width:32px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85))}
+.friend .fsub::after{transform:scaleX(-1)}
+@media (prefers-reduced-motion: no-preference){ .homehero.welcome.friend::before{animation:kb 28s ease-in-out infinite alternate} @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-2%,-1%)}}
+  .friend .txt > *{animation:fup .9s cubic-bezier(.2,.7,.2,1) both} .friend .txt > :nth-child(2){animation-delay:.12s} .friend .txt > :nth-child(3){animation-delay:.24s} .friend .txt > :nth-child(4){animation-delay:.36s}
+  @keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}} }
 .ctile .cr{position:absolute;right:12px;top:10px;font-size:.62rem;opacity:.75}
 .ctiles{display:grid;gap:12px;margin-top:10px}
 .ctile{position:relative;text-align:left;border:0;border-radius:18px;padding:18px 18px 16px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
@@ -1485,7 +1495,8 @@ window.addEventListener("resize", () => { if($("#v-map").classList.contains("on"
 S.friend = null;
 function applyFriend(){ const F = S.friend, h = document.querySelector("#v-cities .homehero"); if (!F || !h) return;
   h.classList.add("friend"); h.style.setProperty("--fphoto", `url("${F.photo}")`); if (F.pos) h.style.setProperty("--fpos", F.pos);
-  h.querySelector(".greet").textContent = "Hallo " + F.name; h.querySelector("h1").textContent = F.title; h.querySelector(".reg").textContent = F.sub || "";
+  if (F.t1){ h.querySelector(".txt").innerHTML = `<span class="fhi">Hallo ${esc(F.name)}</span><div class="ft1">${esc(F.t1)}</div><div class="ft2">${esc(F.t2||"")}</div><div class="fsub">${esc(F.sub||"")}</div>`; }
+  else { h.querySelector(".greet").textContent = "Hallo " + F.name; h.querySelector("h1").textContent = F.title; h.querySelector(".reg").textContent = F.sub || ""; }
   if (S.view==="home") renderHome(); }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
