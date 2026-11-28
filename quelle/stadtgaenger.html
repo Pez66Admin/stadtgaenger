@@ -197,6 +197,12 @@ body.home header.top{display:none}
 .pzmore{opacity:.7;font-style:italic}
 .pzban{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin:10px 0;border-radius:14px;background:color-mix(in srgb,var(--saffron,#e8a33d) 18%,var(--surface));border:1px solid var(--line)}
 .pzban span{flex:1 1 100%}
+.fwish{margin:14px 0 4px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.fwish h2{font-size:1.15rem;margin:0 0 4px}
+.fwish input{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--bg,#fff);color:var(--ink);min-width:0}
+.fchips{margin:10px 0 2px}.fchips .label{font-size:.78rem}
+.fhead{font-size:1rem;margin:14px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal,#0E6B66);font:inherit;text-decoration:underline;cursor:pointer}
 .pzq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pzq button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:.85rem}
 .pzq span{font-size:1.5rem;line-height:1}
@@ -1554,7 +1560,22 @@ function applyFriend(){ const F = S.friend, h = document.querySelector("#v-citie
   h.classList.add("friend"); h.classList.toggle("light", F.theme==="light"); h.style.setProperty("--fphoto", `url("${F.photo}")`); if (F.pos) h.style.setProperty("--fpos", F.pos);
   if (F.t1){ h.querySelector(".txt").innerHTML = `<span class="fhi">Hallo ${esc(F.name)}</span><div class="ft1">${esc(F.t1)}</div><div class="ft2">${esc(F.t2||"")}</div><div class="fsub">${esc(F.sub||"")}</div>`; }
   else { h.querySelector(".greet").textContent = "Hallo " + F.name; h.querySelector("h1").textContent = F.title; h.querySelector(".reg").textContent = F.sub || ""; }
+  if (F.wish) friendWish(F, h);
   if (S.view==="home") renderHome(); }
+// Reisewunsch: öffnet WhatsApp mit fertiger Nachricht. Ohne Nummer wählt der Freund den Kontakt selbst, so steht keine Nummer im Code.
+function friendWish(F, h){
+  if (document.getElementById("fwish")) return;
+  const box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
+  box.innerHTML = `<h2>Nächste Reise wünschen</h2><p class="note" style="margin:0 0 8px">Wohin soll es zusammen mit ${esc(F.owner||"mir")} gehen? Dann wird die Stadt in bester Qualität vorbereitet.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><input id="fwCity" type="text" placeholder="Stadt, z. B. Lissabon" autocomplete="off" style="flex:2 1 160px">
+    <input id="fwWhen" type="text" placeholder="Wann?" autocomplete="off" style="flex:1 1 110px"></div>
+    <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">✈️ Reise per WhatsApp wünschen</button>`;
+  h.insertAdjacentElement("afterend", box);
+  $("#fwGo").onclick = () => { const c = $("#fwCity").value.trim(), w = $("#fwWhen").value.trim();
+    if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
+    const msg = `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
+    location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
+}
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
   if (f){ if (f==="aus") store.set("friend", null); else if (/^[a-z0-9-]{4,40}$/.test(f)) store.set("friend", f);
