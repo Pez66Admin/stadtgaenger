@@ -8,6 +8,9 @@ on:
       limit:
         description: "Höchstens so viele Dateien (0 = alle, 3 = Probe)"
         default: "0"
+      samples:
+        description: "Nur Stimmproben, z. B. nova,shimmer (leer = normaler Lauf)"
+        default: ""
 permissions:
   contents: write
 concurrency: audio
@@ -27,6 +30,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           VOICE: ${{ inputs.voice }}
           LIMIT: ${{ inputs.limit }}
+          SAMPLES: ${{ inputs.samples }}
         run: node tools/gen-audio.mjs
       - name: Speichern
         run: |

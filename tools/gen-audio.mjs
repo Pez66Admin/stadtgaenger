@@ -22,6 +22,18 @@ async function tts(input){
   }
   throw new Error("Sprachausgabe fehlgeschlagen");
 }
+// Probe-Modus: denselben Text mit mehreren Stimmen sprechen (audio/proben/<stimme>.mp3)
+if (process.env.SAMPLES){
+  fs.mkdirSync("audio/proben", {recursive:true}); const text = texts.find(t=>t.key==="1-s").text;
+  for (const v of process.env.SAMPLES.split(/[ ,]+/).filter(Boolean)){
+    const r = await fetch("https://api.openai.com/v1/audio/speech", {method:"POST", headers:{"Authorization":"Bearer "+KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({model:"gpt-4o-mini-tts", voice:v, input:text, instructions:INSTR, response_format:"mp3"})});
+    if (!r.ok){ console.error(v, r.status, (await r.text()).slice(0,200)); continue; }
+    const raw = `audio/proben/${v}.raw.mp3`; fs.writeFileSync(raw, Buffer.from(await r.arrayBuffer()));
+    execFileSync("ffmpeg", ["-y","-loglevel","error","-i",raw,"-ac","1","-ar","24000","-b:a","48k",`audio/proben/${v}.mp3`]); fs.unlinkSync(raw); console.log("✓ Probe", v);
+  }
+  process.exit(0);
+}
 let n=0;
 for (const t of todo){
   if (LIMIT && n >= LIMIT) break;
