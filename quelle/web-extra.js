@@ -89,7 +89,7 @@ async function wikiInfo(p){
       if (p.wp){ const [lang, ...t] = p.wp.split(":"); page = await wikiPage(lang, t.join(":")); }
       if (!page){
         // Suche auf Englisch (Google-Name) und Deutsch, Treffer muss in der Nähe liegen
-        for (const [lang, q] of [["en", p.q||p.n], ["de", p.n]]){
+        for (const [lang, q] of [["de", p.n], ["en", p.q||p.n]]){
           const d = await getJSON(`https://${lang}.wikipedia.org/w/api.php?`+geo({action:"query", format:"json", origin:"*", generator:"search", gsrsearch:q+" "+S.city.name, gsrlimit:6, prop:"coordinates", colimit:"max"}));
           const pages = Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
           const hit = pages.find(x => x.coordinates && dist(p, {lat:x.coordinates[0].lat, lon:x.coordinates[0].lon}) < 1.2);

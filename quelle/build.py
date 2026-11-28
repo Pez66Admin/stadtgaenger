@@ -17,6 +17,7 @@ css = '''<style>
 .leaflet-tooltip.pinlabel:before{display:none}
 .leaflet-container{font-family:Inter,system-ui,sans-serif;background:var(--surface2)}
 .mapbox{isolation:isolate;z-index:0}
+body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #v-map .mapbox{visibility:hidden}
 .mapbox .leaflet-container{position:absolute;inset:0}
 .mapbox .leaflet-container svg{display:inline;width:auto;height:auto}
 .banner{background-size:cover;background-position:center}
@@ -29,6 +30,7 @@ head = '''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stadtgänger</title>
 <meta name="description" content="Dein Stadtführer: Sehenswürdigkeiten, Touren nach Zeit, Fußrouten und Führungen zum Anhören.">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="theme-color" content="#0E6B66">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
