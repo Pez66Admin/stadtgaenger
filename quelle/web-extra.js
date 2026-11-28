@@ -268,12 +268,13 @@ if (window.LEAF) {
 const LIVE = { pos:null, acc:0, head:null, watch:null, maps:new Set(), arrived:{} };
 const baseMake = makeMap, baseDraw = drawMap;
 function liveStart(){
-  if (LIVE.watch!=null || !navigator.geolocation) return;
+  if (!navigator.geolocation){ LIVE.status="denied"; return; }
+  if (LIVE.watch!=null) return; LIVE.status = LIVE.pos ? "ok" : "search"; LIVE.maps.forEach(liveBar);
   LIVE.watch = navigator.geolocation.watchPosition(p => {
-    LIVE.pos = {lat:p.coords.latitude, lon:p.coords.longitude}; LIVE.acc = p.coords.accuracy||0;
+    LIVE.status = "ok"; LIVE.pos = {lat:p.coords.latitude, lon:p.coords.longitude}; LIVE.acc = p.coords.accuracy||0;
     if (p.coords.heading!=null && !isNaN(p.coords.heading) && (p.coords.speed||0) > 0.6) LIVE.head = p.coords.heading;
     LIVE.maps.forEach(liveDraw); liveArrive();
-  }, e => { if (e.code===1){ LIVE.watch=null; LIVE.maps.forEach(m=>{ m.follow=false; m.liveBtn&&m.liveBtn.classList.remove("on"); }); if (LIVE.asked) toast("Standort ist nicht freigegeben. Unter Tour → Aktueller Standort steht, wie es geht."); } },
+  }, e => { LIVE.status = e.code===1 ? "denied" : "nofix"; LIVE.maps.forEach(liveBar); if (e.code===1){ LIVE.watch=null; LIVE.maps.forEach(m=>{ m.follow=false; m.liveBtn&&m.liveBtn.classList.remove("on"); }); if (LIVE.asked) toast("Standort ist nicht freigegeben. Unter Tour → Aktueller Standort steht, wie es geht."); } },
   {enableHighAccuracy:true, maximumAge:3000, timeout:20000});
 }
 function compassStart(){
@@ -296,8 +297,18 @@ function liveDraw(m){
 }
 function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i<0 ? null : {i, p:T.stops[i].p}; }
 function liveBar(m){
-  if (!m.bar) return; const n = m.tour ? nextStop() : null;
-  if (!n || !LIVE.pos){ m.bar.hidden = true; return; }
+  if (!m.bar) return; const n = nextStop();
+  if (!LIVE.pos){
+    if (!LIVE.status){ m.bar.hidden = true; return; }
+    m.bar.hidden = false;
+    m.bar.innerHTML = LIVE.status==="denied"
+      ? `<span><b>Standort nicht freigegeben</b><br><small>Ohne Freigabe kann ich deine Position nicht zeigen.</small></span><button class="btn small" type="button">Hilfe</button>`
+      : LIVE.status==="nofix" ? `<span><b>Kein GPS-Signal</b><br><small>Ich versuche es weiter …</small></span><button class="btn small" type="button">Neu</button>`
+      : `<span><b>Suche deinen Standort …</b></span>`;
+    const b = m.bar.querySelector("button");
+    if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
+    return; }
+  if (!n){ m.bar.hidden = true; return; }
   const km = dist(LIVE.pos, n.p)*DETOUR, min = Math.max(1, Math.round(km/WALK_KMH*60)), here = dist(LIVE.pos, n.p) < 0.05;
   m.bar.hidden = false;
   m.bar.innerHTML = here ? `<b>Du bist da: ${L_(n.i)} ${esc(n.p.n)}</b><button class="btn small primary" type="button">Infos</button>`
@@ -319,8 +330,8 @@ makeMap = function(el){
   new Ctl({position:"topright"}).addTo(m.map);
   m.map.on("dragstart", () => { m.follow=false; m.liveBtn?.classList.remove("on"); });
   const bar = document.createElement("div"); bar.className="livebar"; bar.hidden=true; el.appendChild(bar); m.bar = bar;
-  try { navigator.permissions?.query({name:"geolocation"}).then(st => { if (st.state==="granted") liveStart(); }); } catch(e){}
-  if (S.start?.custom || locTried) liveStart();
+  // Standort gleich mit der Karte starten (fragt beim ersten Mal nach Erlaubnis)
+  setTimeout(liveStart, 300);
   return m;
 };
 drawMap = function(m, opts){
