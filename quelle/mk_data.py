@@ -16,7 +16,7 @@ Drinnen fällt zuerst die Decke auf: Die Dachbalken sollen jeweils aus einem ein
 
 Über dem Altar hängt ein Fresko des Abendmahls. Auf dem Altar stehen Bibel und Kreuz. Bis heute finden hier sonntags Gottesdienste statt, auf Englisch, Malaiisch und Mandarin.""")
 
-add(id=2,q="Stadthuys Melaka",n="Stadthuys",c="kolonial",lat=2.1941,lon=102.2494,m=40,r=3,
+add(id=2,q="Stadthuys Melaka",n="Stadthuys",c="kolonial",lat=2.19380,lon=102.24897,m=40,r=3,
  s="Das ehemalige Rathaus der Niederländer von etwa 1650 gilt als ältestes niederländisches Gebäude Asiens. Heute ist es ein Museum zur Geschichte Malakkas.",
  t="Eintritt ca. 10 bis 20 RM, oft Kombiticket mit weiteren Museen. Montags teils geschlossen.",wp=["en:Stadthuys"],
  l="""## Vor dem Gebäude
@@ -63,7 +63,7 @@ Der Palast wurde nach traditioneller malaiischer Bauweise errichtet, ganz ohne N
 ## Im Inneren
 Zieh die Schuhe aus und geh durch die Hallen. Du siehst den Thronsaal, Dioramen mit Szenen aus der Geschichte des Sultanats und königliche Gewänder. Erzählt wird auch die Legende von Hang Tuah, dem berühmtesten Krieger Malakkas, und seinem Freund Hang Jebat, die sich am Ende im Kampf gegenüberstanden. Viele Straßen der Altstadt sind nach diesen Helden benannt. Hinter dem Palast liegt ein kleiner, ruhiger Garten.""")
 
-add(id=6,q="Proclamation of Independence Memorial Melaka",n="Gedenkstätte der Unabhängigkeit",c="museum",lat=2.1910,lon=102.2508,m=20,r=1,g=1,
+add(id=6,q="Proclamation of Independence Memorial Melaka",n="Gedenkstätte der Unabhängigkeit",c="museum",lat=2.19191,lon=102.25089,m=20,r=1,g=1,
  s="Kolonialvilla von 1912, heute ein Museum über den Weg Malaysias zur Unabhängigkeit 1957. Kostenlos, ruhig und gut klimatisiert.",
  t="Eintritt frei, montags geschlossen.",wp=["en:Proclamation of Independence Memorial"],
  l="""Das weiße Gebäude mit den zwei Zwiebelkuppeln wurde 1912 als Club für die britische Kolonialgesellschaft gebaut, den Malacca Club. Hier spielten die Briten Billard und tranken ihre Drinks.
@@ -72,7 +72,7 @@ Heute erzählt es eine ganz andere Geschichte: den Weg Malayas in die Unabhängi
 
 In den Räumen siehst du Dokumente, Fotos und Filme aus dieser Zeit. Das Museum ist kostenlos und angenehm kühl, ein guter Ort für eine Pause in der Mittagshitze.""")
 
-add(id=7,q="Maritime Museum Melaka",n="Seefahrtsmuseum (Flor de la Mar)",c="museum",lat=2.1910,lon=102.2466,m=45,r=2,
+add(id=7,q="Maritime Museum Melaka",n="Seefahrtsmuseum (Flor de la Mar)",c="museum",lat=2.19185,lon=102.24644,m=45,r=2,
  s="Nachbau des portugiesischen Segelschiffs Flor de la Mar, das 1511 mit Schätzen aus Malakka sank. Im Schiff ein Museum zur Seefahrtsgeschichte.",
  t="Eintritt ca. 10 bis 20 RM. Steile Treppen im Schiff.",wp=["en:Muzium Samudera", "en:Flor de la Mar"],
  l="""## Vor dem Schiff
@@ -90,7 +90,7 @@ Lange war die Straße für ihre Antiquitätenläden bekannt. Heute findest du hi
 
 Am Wochenende wird die Straße abends zum Nachtmarkt. Dann reihen sich Stände mit Snacks aneinander: Popiah, eine frische Frühlingsrolle, Ananastörtchen, Durian-Puffs, Cendol, und das berühmte Chicken Rice Ball. Es ist voll und laut, aber genau das macht den Reiz aus. An der Bühne am Ende der Straße singen oft Einheimische Karaoke.""")
 
-add(id=9,q="Cheng Hoon Teng Temple",n="Cheng-Hoon-Teng-Tempel",c="tempel",lat=2.1971,lon=102.2465,m=30,r=3,
+add(id=9,q="Cheng Hoon Teng Temple",n="Cheng-Hoon-Teng-Tempel",c="tempel",lat=2.19773,lon=102.24730,m=30,r=3,
  s="Ältester noch genutzter chinesischer Tempel Malaysias, gegründet im 17. Jahrhundert. Prachtvolle Schnitzereien und Porzellanmosaike, ausgezeichnet von der UNESCO.",
  t="Eintritt frei, Spende willkommen. Leise sein und Betende nicht fotografieren.",wp=["en:Cheng Hoon Teng Temple"],
  l="""## Vor dem Tempel
@@ -104,7 +104,7 @@ In der Haupthalle wird Kuan Yin verehrt, die Göttin der Barmherzigkeit. Achte a
 ## Im Seitenhof
 In den Nebengebäuden liegen Ahnenhallen mit Namenstafeln der Kapitane und ihrer Familien. Gegenüber dem Eingang steht ein Ofen, in dem Opferpapier verbrannt wird. Es ist ein lebendiger Tempel: Hier wird gebetet, geplaudert und Tee getrunken.""")
 
-add(id=10,q="Kampung Kling Mosque",n="Kampung-Kling-Moschee",c="tempel",lat=2.1969,lon=102.2462,m=15,r=2,
+add(id=10,q="Kampung Kling Mosque",n="Kampung-Kling-Moschee",c="tempel",lat=2.19673,lon=102.24746,m=15,r=2,
  s="Moschee von 1748 mit einem Minarett, das aussieht wie eine chinesische Pagode. Ein schönes Beispiel für die Stilmischung Malakkas.",
  t="Bedeckte Kleidung, außerhalb der Gebetszeiten. Freitags mittags geschlossen für Besucher.",wp=["en:Kampung Kling Mosque"],
  l="""## Vor der Moschee
@@ -122,7 +122,7 @@ add(id=11,q="Sri Poyyatha Vinayagar Moorthi Temple",n="Sri-Poyyatha-Vinayagar-Te
 
 Der Tempel ist Vinayagar geweiht, besser bekannt als Ganesha, dem Gott mit dem Elefantenkopf. Er räumt Hindernisse aus dem Weg, darum betet man vor neuen Anfängen zu ihm. Zieh die Schuhe aus und wirf einen Blick hinein: Öllampen, Blumenketten und der Duft von Räucherwerk. Zu den Gebetszeiten läuten Glocken und der Priester bringt Opfergaben dar.""")
 
-add(id=12,q="Baba & Nyonya Heritage Museum",n="Baba-Nyonya-Museum",c="museum",lat=2.1959,lon=102.2457,m=60,r=3,
+add(id=12,q="Baba & Nyonya Heritage Museum",n="Baba-Nyonya-Museum",c="museum",lat=2.19535,lon=102.24670,m=60,r=3,
  s="Prachtvolles Stadthaus einer Peranakan-Familie, seit Generationen in Familienbesitz. Führungen zeigen Möbel, Porzellan und Bräuche der Baba-Nyonya.",
  t="Eintritt ca. 25 RM, Führungen etwa stündlich. Drinnen nicht fotografieren.",wp=["en:Baba Nyonya Heritage Museum"],
  l="""## Vor dem Haus
@@ -136,14 +136,14 @@ Drinnen führt dich ein Guide durch das Haus. In der Empfangshalle siehst du sch
 ## Im Obergeschoss
 Oben liegen die Schlafzimmer und das prächtige Brautgemach. Hochzeiten waren bei den Baba-Nyonya tagelange Feste. Achte auf das Porzellan in kräftigem Rosa, Grün und Gelb und die feinen Perlenstickereien der Nyonya-Frauen. Durch ein kleines Guckloch im Boden konnten die Töchter des Hauses heimlich sehen, wer unten zu Besuch kam, denn sie selbst durften sich Fremden nicht zeigen.""")
 
-add(id=13,q="8 Heeren Street Melaka",n="8 Heeren Street",c="viertel",lat=2.1954,lon=102.2463,m=15,r=1,g=1,
+add(id=13,q="8 Heeren Street Melaka",n="8 Heeren Street",c="viertel",lat=2.19480,lon=102.24755,m=15,r=1,g=1,
  s="Kleines restauriertes Ladenhaus aus dem 18. Jahrhundert. Zeigt, wie man ein altes Haus behutsam erhält. Ruhig und kostenlos.",
  t="Eintritt frei, unregelmäßige Öffnungszeiten.",
  l="""Dieses schmale Haus ist ein Musterbeispiel für Denkmalschutz. Es stammt aus dem späten 18. Jahrhundert, aus der niederländischen Zeit, und wurde später von chinesischen Familien umgebaut. Anfang der 2000er Jahre wurde es von Fachleuten restauriert, um zu zeigen, wie man ein historisches Ladenhaus erhält, ohne seinen Charakter zu zerstören.
 
 Drinnen siehst du, wie diese Häuser aufgebaut sind: vorne der Laden, dann ein Lichthof, dahinter Wohnräume, alles sehr lang und schmal. Erklärtafeln zeigen, welche Materialien man verwendete, Kalkputz, Holzbalken, Tonziegel, und wie man sie heute mit traditionellen Techniken repariert. Ein kleiner, ruhiger Ort abseits der vollen Jonker Street.""")
 
-add(id=14,q="Melaka River Cruise",n="Bootsfahrt auf dem Malakka-Fluss",c="spaziergang",lat=2.1938,lon=102.2475,m=45,r=3,sc=1,
+add(id=14,q="Melaka River Cruise",n="Bootsfahrt auf dem Malakka-Fluss",c="spaziergang",lat=2.19257,lon=102.24652,m=45,r=3,sc=1,
  s="Rund 45 Minuten mit dem Boot durch die Stadt, vorbei an bemalten Häusern, Wandbildern und dem malaiischen Dorf Kampung Morten. Abends beleuchtet.",
  t="Ticket ca. 30 RM. Abends nach Sonnenuntergang am schönsten.",open="abends",wp=["en:Malacca River"],
  l="""Der Malakka-Fluss war jahrhundertelang die Lebensader der Stadt. Hier legten die Boote der Händler an, hier wurden Gewürze, Stoffe und Porzellan umgeladen. Lange war der Fluss verschmutzt und vergessen, doch seit den 2000er Jahren wurde er aufwendig gereinigt und die Ufer erneuert.
@@ -185,7 +185,7 @@ Die Fassade mischt europäische und asiatische Elemente. Sie wirkt schlicht und 
 ## In der Kirche
 Drinnen findest du eine Glocke, die 1608 in Goa gegossen worden sein soll, und eine lebensgroße Figur des toten Christus aus Alabaster. Sie wird in der Karwoche bei einer Kerzenprozession durch die Straßen getragen, einem der eindrucksvollsten Feste der Stadt.""")
 
-add(id=18,q="Bukit Cina Melaka",n="Bukit China",c="aussicht",lat=2.2002,lon=102.2565,m=45,r=1,g=1,sc=1,
+add(id=18,q="Bukit Cina Melaka",n="Bukit China",c="aussicht",lat=2.19981,lon=102.25760,m=45,r=1,g=1,sc=1,
  s="Der größte chinesische Friedhof außerhalb Chinas auf einem grünen Hügel. Beliebt bei Joggern, mit Blick über die Stadt.",
  t="Morgens früh oder am späten Nachmittag, sonst heiß. Respektvoll zwischen den Gräbern gehen.",wp=["en:Bukit Cina"],
  l="""Bukit China, der Chinesenhügel, hat eine romantische Legende. Im 15. Jahrhundert soll der Kaiser von China eine Prinzessin namens Hang Li Po geschickt haben, um Sultan Mansur Shah zu heiraten. Der Sultan schenkte ihr und ihrem Gefolge diesen Hügel als Wohnort. Ob die Prinzessin wirklich existierte, ist umstritten, aber die Geschichte wird in Malakka gern erzählt.
@@ -201,7 +201,7 @@ add(id=19,q="Sam Po Kong Temple Melaka",n="Sam-Po-Kong-Tempel und Prinzessinnenb
 
 Gleich daneben liegt der Brunnen der Prinzessin Hang Li Po. Der Legende nach trocknete er auch in größter Dürre nie aus. Später vergiftete man ihn, um feindliche Truppen zu schwächen, die Niederländer ummauerten ihn dann. Heute werfen Besucher Münzen hinein. Wer das tut, so heißt es, kehrt eines Tages nach Malakka zurück.""")
 
-add(id=20,q="Kampung Hulu Mosque",n="Kampung-Hulu-Moschee",c="tempel",lat=2.1993,lon=102.2462,m=10,r=1,g=1,
+add(id=20,q="Kampung Hulu Mosque",n="Kampung-Hulu-Moschee",c="tempel",lat=2.19939,lon=102.24739,m=10,r=1,g=1,
  s="Älteste noch genutzte Moschee Malaysias von 1728 mit pagodenartigem Minarett und gestuftem Dach. Abseits des Trubels.",
  t="Bedeckte Kleidung. Außerhalb der Gebetszeiten fragen, ob man hinein darf.",wp=["en:Kampung Hulu Mosque"],
  l="""Die Kampung-Hulu-Moschee wurde 1728 gebaut und gilt als älteste noch genutzte Moschee Malaysias. Gebaut wurde sie unter den Niederländern, mit Unterstützung eines reichen Malaien namens Dato Shamsudin.
@@ -228,28 +228,28 @@ Die Siedlung wurde in den 1930er Jahren angelegt, um die verstreute Gemeinde zus
 
 Am Abend öffnen am Platz am Meer Restaurants mit gegrilltem Fisch, Krabben in Chilisoße und Devil Curry, einem scharfen Eintopf der Kristang-Küche. An manchen Abenden wird traditionell getanzt, zum Beispiel der Branyo.""")
 
-add(id=23,q="Dutch Graveyard Melaka",n="Holländischer Friedhof",c="kolonial",lat=2.1928,lon=102.2512,m=10,r=1,g=1,
+add(id=23,q="Dutch Graveyard Melaka",n="Holländischer Friedhof",c="kolonial",lat=2.19356,lon=102.25078,m=10,r=1,g=1,
  s="Kleiner, stiller Friedhof am Fuß des St. Paul's Hill. Trotz des Namens liegen hier vor allem Briten, darunter Soldaten des 19. Jahrhunderts.",
  t="Frei zugänglich, schattig.",wp=["en:Dutch Graveyard"],
  l="""Dieser kleine Friedhof wurde in der niederländischen Zeit angelegt, daher sein Name. Doch die meisten der rund 38 Gräber gehören Briten: Soldaten, Offiziere und ihre Familien aus dem 19. Jahrhundert. Viele starben jung, an Tropenkrankheiten oder im Kampf, etwa im Naning-Krieg 1831 gegen einen malaiischen Häuptling im Hinterland.
 
 Der Ort ist ruhig, schattig und wird oft übersehen. Lies ein paar der Inschriften auf den verwitterten Grabsteinen, sie erzählen von Menschen, die tausende Kilometer von zu Hause entfernt ihr Leben verloren.""")
 
-add(id=24,q="Menara Taming Sari",n="Menara Taming Sari",c="aussicht",lat=2.1897,lon=102.2473,m=20,r=1,
+add(id=24,q="Menara Taming Sari",n="Menara Taming Sari",c="aussicht",lat=2.19098,lon=102.24726,m=20,r=1,
  s="Drehturm mit einer Gondel, die sich langsam 80 Meter hoch hebt. Rundumblick über Altstadt, Fluss und Meer.",
  t="Ticket ca. 20 bis 30 RM. Öffnung vorher prüfen, der Turm war zeitweise geschlossen.",wp=["en:Taming Sari Tower", "en:Menara Taming Sari"],
  l="""Der Menara Taming Sari ist ein Aussichtsturm, der sich dreht. Eine runde, verglaste Kabine fährt langsam am Turm hinauf, rund 80 Meter hoch, und dreht sich dabei einmal um sich selbst. Benannt ist er nach Taming Sari, dem legendären Dolch des Kriegers Hang Tuah, der seinem Träger Unverwundbarkeit verliehen haben soll.
 
 Von oben siehst du die roten Dächer der Altstadt, den St. Paul's Hill, den Fluss, die Hochhäuser der Neustadt und die Straße von Malakka mit den Schiffen. So verstehst du in wenigen Minuten den Grundriss der ganzen Stadt. Prüfe vorher, ob der Turm geöffnet ist.""")
 
-add(id=25,q="Middelburg Bastion Melaka",n="Middelburg-Bastion",c="kolonial",lat=2.1934,lon=102.2479,m=10,r=1,g=1,
+add(id=25,q="Middelburg Bastion Melaka",n="Middelburg-Bastion",c="kolonial",lat=2.19411,lon=102.24814,m=10,r=1,g=1,
  s="Rekonstruierte Bastion der alten Stadtmauer am Fluss, mit Kanonen und Blick aufs Wasser.",
  t="Frei zugänglich, gut auf dem Weg zum Fluss.",wp=["en:Middelburg Bastion"],
  l="""Die Middelburg-Bastion war Teil der Befestigung, die die Niederländer um Malakka bauten, benannt nach der Stadt Middelburg in den Niederlanden. Sie sicherte die Flussmündung, den wichtigsten Zugang zur Stadt. Die Briten rissen die Mauern Anfang des 19. Jahrhunderts ab. Was du siehst, ist eine Rekonstruktion von 2007, nachdem bei Bauarbeiten die alten Fundamente entdeckt wurden.
 
 Auf den Mauern stehen Kanonen, die aufs Wasser zielen. Von hier siehst du, wie nah die Stadt am Meer lag, bevor das Land weiter draußen aufgeschüttet wurde.""")
 
-add(id=26,q="Cheng Ho Cultural Museum Melaka",n="Cheng-Ho-Kulturmuseum",c="museum",lat=2.1955,lon=102.2482,m=40,r=1,g=1,
+add(id=26,q="Cheng Ho Cultural Museum Melaka",n="Cheng-Ho-Kulturmuseum",c="museum",lat=2.19533,lon=102.24868,m=40,r=1,g=1,
  s="Museum über Admiral Zheng He, der im 15. Jahrhundert mit riesigen Schatzflotten Malakka besuchte. Mit Modellen seiner Schiffe.",
  t="Eintritt ca. 20 RM.",wp=["en:Cheng Ho Cultural Museum"],
  l="""Dieses Museum ist Zheng He gewidmet, auf Malaiisch Cheng Ho, einem der größten Seefahrer der Geschichte. Anfang des 15. Jahrhunderts führte er im Auftrag des chinesischen Kaisers sieben große Expeditionen durch den Indischen Ozean, bis nach Ostafrika. Seine Schatzschiffe waren viel größer als die Schiffe von Kolumbus.
@@ -263,7 +263,7 @@ add(id=27,q="Chung Wah Chicken Rice Ball",n="Chung Wah Chicken Rice Ball",c="ess
 
 Warum Bällchen? Eine Erklärung lautet, dass man den Reis früher so besser warm halten und den Arbeitern am Hafen mitgeben konnte. Dazu gibt es zartes, gedämpftes oder geröstetes Hühnchen mit Sojasoße und eine scharfe Chilisoße. Chung Wah ist einer der bekanntesten Läden dafür, ein einfaches Kaffeehaus mit Marmortischen. Bestelle eine Portion Hühnchen und für jede Person ein paar Reisbällchen.""")
 
-add(id=28,q="Jonker 88 Melaka",n="Jonker 88 (Cendol)",c="essen",lat=2.1956,lon=102.2466,m=25,r=2,
+add(id=28,q="Jonker 88 Melaka",n="Jonker 88 (Cendol)",c="essen",lat=2.19667,lon=102.24664,m=25,r=2,
  s="Beliebtes Café in einem alten Ladenhaus für Cendol, das kalte Kokos-Dessert mit Palmzucker, und Baba-Laksa.",
  t="Am Wochenende Schlange, unter der Woche am Nachmittag entspannter.",wp=["en:Cendol"],
  l="""Bei Jonker 88 dreht sich alles um Cendol, das Lieblingsdessert in der Hitze. In einer Schale liegt geraspeltes Eis, darüber kommen grüne, weiche Nudeln aus Reismehl mit Pandan, Kokosmilch und vor allem Gula Melaka. Das ist ein dunkler, karamelliger Palmzucker, der nach der Stadt benannt ist und hier besonders gut sein soll. Oft kommen noch rote Bohnen dazu, manchmal auch Durian.
