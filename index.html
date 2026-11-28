@@ -196,6 +196,17 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 textarea.share{width:100%;min-height:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:.82rem}
 /* Startseite */
 body.home header.top{display:none}
+.homehero.welcome{min-height:330px;background:#0E6B66}
+.homehero.welcome svg.scene{top:0;height:100%}
+.homehero.welcome .txt{padding-bottom:170px}
+.ctiles{display:grid;gap:12px;margin-top:10px}
+.ctile{position:relative;text-align:left;border:0;border-radius:18px;padding:18px 18px 16px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
+.ctile small{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.ctile b{font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+.ctile span{font-size:.85rem;opacity:.95}
+.ctile em{position:absolute;right:12px;top:12px;font-style:normal;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.25);padding:3px 9px;border-radius:999px}
+.wopts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wauto{display:grid;gap:8px;margin-top:6px}
 .homehero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);min-height:330px}
 .homehero.t-morning{--sky1:#F6B48A;--sky2:#F9DFA8;--sun:#FFF3C4;--hill:#7FA08A;--hill2:#5E8771}
 .homehero.t-day{--sky1:#2E8FA8;--sky2:#9ED6D3;--sun:#FFF6D6;--hill:#4F8B72;--hill2:#3B6F5A}
@@ -245,6 +256,30 @@ body.home header.top{display:none}
 </div></header>
 
 <main>
+  <section class="view" id="v-cities">
+    <div class="homehero welcome"><svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6B66"/><stop offset=".65" stop-color="#2E9C8F"/><stop offset="1" stop-color="#E9B949"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#wsky)"/>
+  <circle cx="318" cy="70" r="26" fill="#F6D77A" opacity=".9"/>
+  <path d="M0 160 Q60 120 120 150 T240 140 T400 135 V220 H0z" fill="#0B4F4B" opacity=".55"/>
+  <g fill="#083F3C" opacity=".9">
+    <rect x="22" y="128" width="16" height="50"/><path d="M18 128 L30 112 L42 128z"/>
+    <rect x="48" y="140" width="26" height="40"/><path d="M52 140 Q61 122 70 140z"/><rect x="59" y="114" width="4" height="12"/>
+    <rect x="84" y="118" width="12" height="62"/><path d="M84 118 L90 98 L96 118z"/>
+    <rect x="104" y="146" width="30" height="34"/><path d="M100 146 L119 132 L138 146z"/>
+    <rect x="146" y="132" width="18" height="48"/><circle cx="155" cy="128" r="8"/>
+    <rect x="300" y="138" width="22" height="42"/><path d="M296 138 L311 120 L326 138z"/>
+    <rect x="330" y="124" width="14" height="56"/><rect x="352" y="146" width="34" height="34"/><path d="M348 146 Q369 128 390 146z"/>
+  </g>
+  <path d="M0 200 H400 V220 H0z" fill="#062F2D"/>
+  <path d="M40 196 C110 170 150 205 205 182 S300 160 360 176" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
+  <g><circle cx="40" cy="196" r="7" fill="#fff"/><circle cx="40" cy="196" r="3.2" fill="#0E6B66"/></g>
+  <g transform="translate(205 182)"><path d="M0 0 C-9 -12 -9 -22 0 -24 C9 -22 9 -12 0 0z" fill="#E9B949" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-15" r="3.5" fill="#fff"/></g>
+  <g transform="translate(360 176)"><path d="M0 0 C-9 -12 -9 -22 0 -24 C9 -22 9 -12 0 0z" fill="#fff"/><circle cx="0" cy="-15" r="3.5" fill="#0E6B66"/></g>
+</svg>
+      <div class="wrap txt"><div class="greet">Dein Stadtführer</div><h1>Stadtgänger</h1><div class="reg">Touren nach deiner Zeit, Führungen zum Anhören, Wege zu Fuß.</div></div></div>
+    <div class="wrap homebody" id="citiesBody"></div>
+  </section>
   <section class="view on" id="v-home">
     <div class="homehero" id="homeHero"><svg class="scene" id="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       <button class="btn small citybtn" id="hCity">Stadt wechseln</button>
@@ -1186,6 +1221,27 @@ function gemOfDay(){
   if (!pool.length) return null; const d = new Date(); const k = d.getFullYear()*400 + d.getMonth()*32 + d.getDate();
   return pool[k % pool.length];
 }
+// Fertig vorbereitete Städte (volle Qualität). Neue Städte kommen hier dazu.
+const PREPARED = [{c: () => GT, img: "linear-gradient(135deg,#0E6B66,#2E9C8F 60%,#E9B949)", tag: "Penang, Malaysia", info: () => `${GT.pois.length} Orte · Führungen zum Anhören · Geheimtipps`}];
+function renderCities(){
+  const body = $("#citiesBody"); if (!body) return;
+  const auto = store.get("cities", []).filter(n => store.get("city-"+n, null));
+  let h = "";
+  const T = S.tour; const next = T && T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]);
+  if (T && T.stops.length && next) h += `<button class="resume" id="wResume"><small>Deine Tour in ${esc(S.city.name)}</small><span class="arrow">→</span><b>Weiter mit ${esc(next.p.n)}</b></button>`;
+  h += `<div class="homesec"><h2>Fertige Städte</h2><p class="note" style="margin-top:0">Ausgewählte Orte mit Geheimtipps, deutschen Führungen nach Standort und natürlicher Stimme.</p><div class="ctiles">` +
+    PREPARED.map((x,i) => { const c = x.c(); return `<button class="ctile" data-prep="${i}" style="background:${x.img}"><small>${esc(x.tag)}</small><b>${esc(c.name)}</b><span>${esc(x.info())}</span>${S.city.id===c.id?'<em>Aktuell</em>':''}</button>`; }).join("") + `</div></div>`;
+  h += `<div class="homesec"><h2>Jede andere Stadt</h2><p class="note" style="margin-top:0">Automatisch aus OpenStreetMap und Wikipedia: sofort verfügbar, mit einfacheren Inhalten (Wikipedia-Auszüge statt eigener Führungen).</p>
+    <div class="wopts"><button class="btn primary" id="wHere">Aktuellen Standort verwenden</button><button class="btn" id="wSearch">Stadt suchen</button></div>` +
+    (auto.length ? `<div class="wauto">${auto.map(n=>`<button class="cityopt" data-n="${esc(n)}"><b>${esc(n)}</b><span>Automatisch erstellt${S.city.name===n?" · aktuell":""}</span></button>`).join("")}</div>` : "") + `</div>
+    <p class="note">Wünschst du dir eine Stadt in voller Qualität? Sag Claude Bescheid, dann wird sie vorbereitet und erscheint oben bei den fertigen Städten.</p>`;
+  body.innerHTML = h;
+  $("#wResume")?.addEventListener("click", () => show("home"));
+  body.querySelectorAll("[data-prep]").forEach(b => b.onclick = () => { const c = PREPARED[+b.dataset.prep].c(); if (S.city.id!==c.id) setCity(c); show("home"); });
+  body.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { const c=store.get("city-"+b.dataset.n,null); if(c){ if (S.city.name!==c.name || S.city.id==="gt") setCity(c); show("home"); } });
+  $("#wHere").onclick = () => { openCitySheet(); setTimeout(()=>$("#cLoc")?.click(), 50); };
+  $("#wSearch").onclick = () => { openCitySheet(); setTimeout(()=>{ const q=$("#cQ"); if(q){ q.scrollIntoView({block:"center"}); q.focus(); } }, 80); };
+}
 function renderHome(){
   if (!$("#homeBody")) return;
   drawScene();
@@ -1307,7 +1363,8 @@ function adoptCity(city, here){
 
 /* ---------- Navigation ---------- */
 function show(v){
-  document.body.classList.toggle("home", v==="home");
+  document.body.classList.toggle("home", v==="home" || v==="cities");
+  if (v==="cities") renderCities();
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
   closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
@@ -1316,7 +1373,7 @@ function show(v){
   if (v==="tour" && S.tour) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { S.pickMode=false; show(b.dataset.v); });
-$("#btnCity").onclick = openCitySheet;
+$("#btnCity").onclick = () => show("cities");
 $("#skipDone").checked = store.get("skipDone", true);
 $("#skipDone").onchange = e => store.set("skipDone", e.target.checked);
 $("#seenOnly").onclick = () => { S.seenOnly = !S.seenOnly; renderList(); };
@@ -1324,7 +1381,7 @@ $("#seenReset").onclick = e => { const b=e.currentTarget; if(!b.dataset.sure){ b
   S.city.pois.forEach(p => delete S.done[S.city.id+":"+p.id]); store.set("done",S.done); S.seenOnly=false; if(S.tour){ S.seenDirty=true; renderTour(); } renderList(); toast("Alle wieder offen"); };
 S.hideSeen = store.get("hideSeen", false); $("#hideSeen").checked = S.hideSeen;
 $("#hideSeen").onchange = e => { S.hideSeen = e.target.checked; store.set("hideSeen", S.hideSeen); renderList(); };
-$("#hCity").onclick = openCitySheet;
+$("#hCity").onclick = () => show("cities");
 document.body.classList.add("home");
 $("#q").oninput = e => { S.q=e.target.value; renderList(); };
 $("#budget").oninput = e => { S.budget=+e.target.value; $("#budgetOut").textContent = fmtDur(S.budget); };
@@ -1726,6 +1783,7 @@ drawMap = function(m, opts){
   $("#budgetOut").textContent = fmtDur(S.budget);
   const last = store.get("lastCity","gt"); const c = last!=="gt" ? store.get("city-"+last,null) : null;
   setCity(c || GT);
+  if (!/^#(tour|start|tw)-/.test(location.hash)) show("cities");
   if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();
 })();
 </script>
