@@ -244,6 +244,16 @@ body.home header.top{display:none}
 .fhead{font-size:1rem;margin:14px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
 .linkbtn{background:none;border:0;padding:0;color:var(--teal,#0E6B66);font:inherit;text-decoration:underline;cursor:pointer}
 .lmode{display:flex;width:100%;margin:2px 0 10px}.lmode button{flex:1 1 0;font-size:.8rem;padding:8px 4px;white-space:nowrap}
+.homehero.sky{background:#0B1E33}
+.homehero.welcome.sky svg.scene{top:auto;height:auto}
+.homehero.sky .txt{padding-top:54px;padding-bottom:170px}
+.homehero.sky h1{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.homehero.sky .greet{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.homehero.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.25))}
+header.top{overflow:hidden}
+header.top .wrap{position:relative;z-index:1}
+#hsky{position:absolute;right:0;bottom:-1px;height:46px;width:min(62%,320px);opacity:.55;pointer-events:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #hsky{opacity:.5} }
 .pzq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pzq button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:.85rem}
 .pzq span{font-size:1.5rem;line-height:1}
@@ -1306,32 +1316,71 @@ function micAsk(p){
 
 /* ---------- Startseite ---------- */
 function seeded(str){ let h=2166136261; for(const ch of str){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); } return () => { h^=h<<13; h^=h>>>17; h^=h<<5; return ((h>>>0)%10000)/10000; }; }
+/* ---------- Linien-Skylines (Stil wie die Freundes-Startseiten) ---------- */
+// Jede fertige Stadt hat ihre eigene Silhouette mit Wahrzeichen, alle anderen eine allgemeine. Grundlinie y=150, Breite 400.
+const SKY = {
+  gt: { name:"George Town", c:["#4FE3D0","#9FE6A0","#FFD166"], d:
+    // Ladenhäuser, Kapitan-Keling-Moschee mit Minarett, Uhrturm, KOMTAR, Khoo Kongsi, Ladenhäuser, Penang Bridge
+    "M0 150 L0 112 L10 104 L20 112 L20 108 L30 100 L40 108 L40 114 L52 106 L60 114 L60 110 " +
+    "L64 110 L64 96 L70 96 C70 84 80 80 80 72 C80 80 90 84 90 96 L94 96 L94 82 C94 64 106 60 108 50 C110 60 122 64 122 82 L122 96 L126 96 C126 84 136 80 136 72 C136 80 146 84 146 96 L150 96 L150 110 " +
+    "L156 110 L156 58 L154 58 L154 52 C154 44 168 44 168 52 L168 58 L166 58 L166 110 " +
+    "L174 110 L174 74 L180 74 L180 60 C180 52 192 52 192 60 L192 74 L198 74 L198 110 " +
+    "L204 110 L204 38 L208 30 L208 22 L222 22 L222 30 L226 38 L226 110 " +
+    "L234 110 L234 98 L230 92 Q262 86 294 92 L290 98 L290 110 L286 110 L286 100 L238 100 L238 110 " +
+    "L300 110 L300 116 L310 108 L320 116 L320 112 L330 104 L340 112 L340 150 " +
+    "M340 128 L400 128 M372 128 L372 70 L376 70 L376 128 M372 76 L340 128 M372 88 L350 128 M372 100 L360 128 M376 76 L400 112 M376 88 L400 120",
+    x:"M108 50 L108 42 M80 72 L80 66 M136 72 L136 66 M161 44 L161 36 M211 22 L211 14 L219 14 L219 22 M215 14 L215 4" },
+  mk: { name:"Malakka", c:["#FF9A76","#FFD166","#FF5E7E"], d:
+    // Ladenhäuser am Fluss, Christ Church, Uhrturm, Stadthuys, A Famosa, Menara Taming Sari, Masjid Selat, Cheng-Hoon-Teng-Dach
+    "M0 150 L0 116 L10 108 L20 116 L20 112 L30 104 L40 112 L40 150 M40 116 " +
+    "L46 116 L46 92 L78 70 L110 92 L110 116 M70 70 L70 60 L74 54 L78 60 L78 70 M58 116 L58 100 Q62 94 66 100 L66 116 M90 116 L90 100 Q94 94 98 100 L98 116 M110 116 " +
+    "L116 116 L116 62 L124 52 L132 62 L132 116 M120 74 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M132 116 " +
+    "L132 100 L140 92 L180 92 L188 100 L188 116 M188 116 " +
+    "L196 116 L196 96 L200 96 L200 92 L204 92 L204 96 L208 96 L208 92 L212 92 L212 96 L216 96 L216 92 L220 92 L220 96 L224 96 L224 116 M202 116 L202 108 Q210 98 218 108 L218 116 M224 116 " +
+    "L240 116 L240 116 L244 116 L244 40 L238 40 L238 32 L256 32 L256 40 L250 40 L250 116 L262 116 M247 32 L247 14 " +
+    "M262 116 L270 116 L270 100 C270 88 290 88 290 100 L290 116 L300 116 L300 104 C300 96 312 96 312 104 L312 116 L320 116 L320 50 L318 50 L318 44 C318 38 328 38 328 44 L328 50 L326 50 L326 116 L338 116 " +
+    "M262 124 L338 124 M272 124 L272 132 M290 124 L290 132 M308 124 L308 132 M326 124 L326 132 " +
+    "M338 116 L344 116 L344 100 L338 96 Q370 90 402 96",
+    x:"M323 38 L323 30" },
+  any: { name:"", c:["#8E8BFF","#4FE3D0","#B8F2A0"], d:
+    "M0 150 L0 110 L14 110 L14 96 L30 96 L30 114 L44 114 L44 80 L52 70 L60 80 L60 112 L72 112 L72 92 C72 70 104 70 104 92 L104 112 " +
+    "L116 112 L116 66 L122 66 L126 40 L130 66 L136 66 L136 112 L148 112 L148 84 L170 84 L170 112 L182 112 L182 50 L196 38 L196 112 " +
+    "L208 112 L208 60 L228 60 L228 112 L240 112 L240 90 L252 82 L264 90 L264 112 L276 112 L276 30 L280 30 L280 12 L282 12 L282 30 L286 30 L286 112 " +
+    "L298 112 L298 74 L318 74 L318 112 L330 112 L330 94 L346 86 L362 94 L362 112 L376 112 L376 80 L400 80 L400 150", x:"" }
+};
+const SKYBG = {morning:["#2B1E44","#6B3A5A"], day:["#0E3B47","#17616A"], evening:["#2A1840","#5A2048"], night:["#070F22","#12213F"]};
+function skyFor(city){ return SKY[city?.id] || SKY.any; }
+function skySVG(city, tod, opts={}){
+  const s = skyFor(city), bg = SKYBG[tod] || SKYBG.night, rnd = seeded((city?.name||"x") + tod), id = "sk" + (opts.id||"");
+  let h = `<defs><linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient>
+    <linearGradient id="${id}ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${s.c[0]}"/><stop offset=".5" stop-color="${s.c[1]}"/><stop offset="1" stop-color="${s.c[2]}"/></linearGradient>
+    <radialGradient id="${id}gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${s.c[1]}" stop-opacity=".28"/><stop offset="1" stop-color="${s.c[1]}" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="200" fill="url(#${id}bg)"/><circle cx="200" cy="96" r="150" fill="url(#${id}gl)"/>`;
+  if (tod==="night"||tod==="evening") for (let i=0;i<22;i++) h += `<circle cx="${(rnd()*400).toFixed(1)}" cy="${(rnd()*70).toFixed(1)}" r="${(.4+rnd()*.8).toFixed(2)}" fill="#fff" opacity="${(.3+rnd()*.5).toFixed(2)}"/>`;
+  h += `<circle class="sunc" cx="${330+rnd()*30}" cy="${tod==="day"?34:46}" r="${tod==="night"?10:14}" fill="none" stroke="url(#${id}ln)" stroke-width="1.2" opacity=".9"/>`;
+  h += `<path d="${s.d}" fill="${bg[0]}" fill-opacity=".55" stroke="url(#${id}ln)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (s.x) h += `<path d="${s.x}" fill="none" stroke="url(#${id}ln)" stroke-width="1.1" stroke-linecap="round"/>`;
+  h += `<path d="M0 150 L400 150" stroke="url(#${id}ln)" stroke-width="1.1"/>`;
+  for (let i=0;i<6;i++){ const y = 158+i*8, amp = 1.2+i*.3, seg = 22+i*4; let d = `M-10 ${y}`; for (let x=-10; x<420; x+=seg) d += ` q${seg/2} ${-amp} ${seg} 0`;
+    h += `<path d="${d}" fill="none" stroke="url(#${id}ln)" stroke-width=".8" stroke-opacity="${(.7-i*.1).toFixed(2)}"/>`; }
+  return h;
+}
+// Schmale Linien-Skyline im Kopf jeder Seite
+function headerSky(){
+  let el = document.getElementById("hsky");
+  if (!el){ el = document.createElementNS("http://www.w3.org/2000/svg","svg"); el.id = "hsky"; el.setAttribute("viewBox","0 0 400 150"); el.setAttribute("preserveAspectRatio","xMaxYMax meet"); el.setAttribute("aria-hidden","true");
+    document.querySelector("header.top")?.appendChild(el); }
+  const s = skyFor(S.city);
+  el.innerHTML = `<defs><linearGradient id="hskln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${s.c[0]}"/><stop offset=".5" stop-color="${s.c[1]}"/><stop offset="1" stop-color="${s.c[2]}"/></linearGradient></defs>
+    <path d="${s.d}" fill="none" stroke="url(#hskln)" stroke-width="2.4" stroke-linejoin="round"/>${s.x?`<path d="${s.x}" fill="none" stroke="url(#hskln)" stroke-width="2.2"/>`:""}`;
+}
 function drawScene(){
   const rnd = seeded(S.city.name); const hr = new Date().getHours();
   const tod = hr<5||hr>=20 ? "night" : hr<9 ? "morning" : hr<17 ? "day" : "evening";
-  $("#homeHero").className = "homehero t-"+tod;
-  const pal = ["#2F8F86","#E3B23C","#D9715A","#8CC5B5","#F2E6C9","#6FA3C7","#C9577A","#F0C9A0","#4E7FA6"];
-  let h = `<circle class="sunc" cx="${290+rnd()*60}" cy="${tod==="day"?38:62}" r="${tod==="night"?13:20}" fill="var(--sun)" opacity=".95"/>`;
-  if (tod==="night") for(let i=0;i<26;i++) h+=`<circle cx="${rnd()*400}" cy="${rnd()*90}" r="${.5+rnd()*.9}" fill="#fff" opacity="${.4+rnd()*.5}"/>`;
-  h += `<path d="M0 120 C60 70 110 85 160 98 C210 70 250 58 300 82 C340 66 380 76 400 88 V200 H0Z" fill="var(--hill)" opacity=".75"/>`;
-  h += `<path d="M0 138 C70 112 140 120 200 126 C260 110 330 116 400 124 V200 H0Z" fill="var(--hill2)" opacity=".8"/>`;
-  // Reihe von Ladenhäusern
-  let x = -6; const lit = tod==="night"||tod==="evening";
-  while (x < 406){
-    const w = 34 + Math.floor(rnd()*22), top = 112 + Math.floor(rnd()*22), col = pal[Math.floor(rnd()*pal.length)];
-    h += `<rect x="${x}" y="${top}" width="${w}" height="${200-top}" fill="${col}"/>`;
-    h += `<path d="M${x-3} ${top} L${x+w/2} ${top-8-rnd()*6} L${x+w+3} ${top}Z" fill="#8A3B2A" opacity=".9"/>`;
-    h += `<rect x="${x}" y="${top}" width="${w}" height="3" fill="#fff" opacity=".55"/>`;
-    const n = w > 46 ? 3 : 2, ww = (w-8)/n - 4;
-    for (let i=0;i<n;i++){ const wx = x+6+i*(ww+4);
-      h += `<rect x="${wx}" y="${top+10}" width="${ww}" height="22" rx="${ww/2>5?5:2}" fill="${lit && rnd()>.35 ? "#FFD98A" : "#1E3A3A"}" opacity=".9"/>`;
-      h += `<rect x="${wx-2}" y="${top+10}" width="2" height="22" fill="#fff" opacity=".7"/><rect x="${wx+ww}" y="${top+10}" width="2" height="22" fill="#fff" opacity=".7"/>`; }
-    h += `<rect x="${x}" y="${top+38}" width="${w}" height="3" fill="#000" opacity=".18"/>`;
-    for (let i=0;i<n;i++){ const ax = x+4+i*((w-8)/n), aw=(w-8)/n-3;
-      h += `<path d="M${ax} 200 V${top+56} Q${ax+aw/2} ${top+44} ${ax+aw} ${top+56} V200Z" fill="#163030" opacity=".55"/>`; }
-    x += w;
-  }
-  h += `<rect x="0" y="194" width="400" height="6" fill="#163030" opacity=".5"/>`;
+  $("#homeHero").className = "homehero sky t-"+tod;
+  const h = skySVG(S.city, tod, {id:"h"}); headerSky(); $("#homeHero").style.background = (SKYBG[tod]||SKYBG.night)[0];
+  const wl = document.querySelector("#v-cities .homehero.welcome"), ws = wl?.querySelector("svg.scene");
+  if (ws && !wl.dataset.sky){ wl.dataset.sky = 1; wl.classList.add("sky"); wl.style.background = SKYBG.night[0]; ws.setAttribute("viewBox","0 0 400 200"); ws.setAttribute("preserveAspectRatio","xMidYMax meet"); ws.innerHTML = skySVG(null, "night", {id:"w"}); }
   $("#scene").innerHTML = h;
   const greet = tod==="morning" ? "Guten Morgen" : tod==="day" ? "Guten Tag" : tod==="evening" ? "Guten Abend" : "Gute Nacht";
   const wd = new Date().toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"});
