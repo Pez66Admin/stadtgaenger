@@ -712,19 +712,47 @@ function listFoodRender(){
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}</small>
         <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min.${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':""}</small></div>
       <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a><a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google":"Bewertungen"}</a></div></div>`).join("") +
-    (l.length ? `<p class="note">Mehr Auswahl und Filter unter <button class="linkbtn" type="button" data-pause="${[...LF.cats].join(",")}">☕ Pause machen</button>. Sehenswürdigkeiten folgen unten.</p>` : "");
+    (l.length ? `<p class="note">Mehr Auswahl und Filter unter <button class="linkbtn" type="button" data-pause="${[...LF.cats].join(",")}">☕ Pause machen</button>.</p>` : "");
 }
 { const baseRL = renderList, baseRLM = renderListMap, baseRC = renderChips;
   renderChips = function(){ baseRC(); listFoodChips(); };
   renderList = function(){ baseRL(); listFoodRender(); listFoodLoad(); };
-  renderListMap = function(){ baseRLM(); if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
+  renderListMap = function(){ baseRLM(); if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
     const m = mapList; m.food ??= LEAF.layerGroup().addTo(m.map); m.food.clearLayers();
     const l = listFoodVisible(); if (!l.length) return;
-    const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
+    const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${l.length} Lokale auf der Karte` : `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
     l.forEach(x => { const k = x.kinds.find(k=>LF.cats.has(k)) || x.kinds[0], ring = x.mich ? "box-shadow:0 0 0 3px #C8102E" : x.tip ? "box-shadow:0 0 0 3px #F6D77A" : "";
       LEAF.marker([x.lat,x.lon], {icon: LEAF.divIcon({className:"", iconSize:[24,24], iconAnchor:[12,12], html:`<span class="pzpin" style="background:${PKN[k].c};width:24px;height:24px;font-size:13px;${ring}">${PICON[k]}</span>`})})
         .addTo(m.food).bindPopup(`<b>${esc(x.n)}</b>${x.g?.r?"<br>★ "+x.g.r.toFixed(1).replace(".",","):""}<br><a href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a> · <a href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google Maps":"Bewertungen"}</a>`); });
     if (LF.ref) { const b = LEAF.latLngBounds(l.map(x=>[x.lat,x.lon])); m.map.getBounds().contains(b) || m.map.fitBounds(m.map.getBounds().extend(b), {padding:[20,20], maxZoom:17}); }
   };
   if ($("#chips")?.children.length) listFoodChips();
+}
+
+/* ---- 11. Entdecken-Umschalter: Sehenswürdigkeiten | Essen & Trinken | Beides ---- */
+S.lmode = store.get("lmode", "sights");
+{ const baseVP = visiblePois;
+  visiblePois = function(){ return S.lmode==="food" && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
+  const baseLV = listFoodVisible;
+  listFoodVisible = function(){ return S.lmode==="sights" ? [] : baseLV(); };
+  const baseLFL = listFoodLoad;
+  listFoodLoad = function(){ return S.lmode==="sights" ? Promise.resolve() : baseLFL(); };
+  const baseLFR = listFoodRender;
+  listFoodRender = function(){ baseLFR(); lmApply(); };
+}
+function lmApply(){
+  const m = S.lmode, food = m!=="sights", sights = m!=="food";
+  let seg = $("#lmode");
+  if (!seg){ seg = document.createElement("div"); seg.id = "lmode"; seg.className = "seg lmode";
+    seg.innerHTML = `<button data-lm="sights">🏛️ Sehenswürdigkeiten</button><button data-lm="food">🍜 Essen & Trinken</button><button data-lm="both">Beides</button>`;
+    $("#chips").insertAdjacentElement("beforebegin", seg);
+    seg.onclick = e => { const b = e.target.closest("[data-lm]"); if (!b) return; S.lmode = b.dataset.lm; store.set("lmode", S.lmode);
+      if (S.lmode!=="sights" && !LF.cats.size){ LF.cats = new Set(["street","lokal","cafe"]); store.set("listFood", [...LF.cats]); listFoodChips(); }
+      renderList(); }; }
+  seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lm===m));
+  $("#chips").hidden = !sights; $("#fchips") && ($("#fchips").hidden = !food); $("#flist") && ($("#flist").hidden = !food);
+  $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
+  $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
+  $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = `${n} Lokale${S.listMap?" auf der Karte":""}`; }
 }
