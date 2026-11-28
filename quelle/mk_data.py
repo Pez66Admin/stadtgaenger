@@ -1,4 +1,4 @@
-# Malakka (Melaka): Orte, Kurztexte, Tipps und Führungen. Koordinaten aus Ortskenntnis, ca. 50 bis 100 m genau.
+# Malakka (Melaka): Orte, Kurztexte, Tipps und Führungen. Koordinaten mit OpenStreetMap und Wikipedia gegengeprüft (Workflow "Orte prüfen").
 # Felder wie GT: id, q (Google-Name), n, c, lat, lon, m (Minuten), r (1-3), g (Geheimtipp), sc (schöne Strecke), s, t, open, l (## Abschnitte), wp (Wikipedia-Kandidaten)
 P = []
 def add(**k): P.append(k)
@@ -52,7 +52,7 @@ Das Tor heißt Porta de Santiago. Über dem Bogen erkennst du ein Wappen und die
 
 Anfang des 19. Jahrhunderts wollten die Briten die Festung schleifen, damit sie nicht in fremde Hände fiel. Dass dieses Tor stehen blieb, wird oft Stamford Raffles zugeschrieben, dem späteren Gründer Singapurs, der sich für den Erhalt eingesetzt haben soll. Schau dir die Kanonen davor an und stell dir vor, wie hoch und breit die Mauern einst waren.""")
 
-add(id=5,q="Melaka Sultanate Palace Museum",n="Sultanspalast-Museum",c="museum",lat=2.1914,lon=102.2514,m=40,r=2,
+add(id=5,q="Melaka Sultanate Palace Museum",n="Sultanspalast-Museum",c="museum",lat=2.19278,lon=102.25044,m=40,r=2,
  s="Nachbau des Holzpalastes von Sultan Mansur Shah aus dem 15. Jahrhundert, ganz ohne Nägel gebaut. Innen erzählt ein Museum vom Glanz des malaiischen Sultanats.",
  t="Eintritt ca. 5 bis 10 RM. Schuhe vor dem Betreten ausziehen.",wp=["en:Malacca Sultanate Palace Museum","en:Melaka Sultanate Palace Museum"],
  l="""## Vor dem Palast
@@ -74,7 +74,7 @@ In den Räumen siehst du Dokumente, Fotos und Filme aus dieser Zeit. Das Museum 
 
 add(id=7,q="Maritime Museum Melaka",n="Seefahrtsmuseum (Flor de la Mar)",c="museum",lat=2.1910,lon=102.2466,m=45,r=2,
  s="Nachbau des portugiesischen Segelschiffs Flor de la Mar, das 1511 mit Schätzen aus Malakka sank. Im Schiff ein Museum zur Seefahrtsgeschichte.",
- t="Eintritt ca. 10 bis 20 RM. Steile Treppen im Schiff.",wp=["en:Maritime Museum, Malacca","en:Malacca Maritime Museum"],
+ t="Eintritt ca. 10 bis 20 RM. Steile Treppen im Schiff.",wp=["en:Muzium Samudera", "en:Flor de la Mar"],
  l="""## Vor dem Schiff
 Das große Segelschiff ist ein Nachbau der Flor de la Mar, eines portugiesischen Kriegsschiffs. Nach der Eroberung Malakkas 1511 lud Afonso de Albuquerque einen riesigen Teil der Schätze des Sultans an Bord, um sie nach Portugal zu bringen. Doch das Schiff geriet vor Sumatra in einen Sturm und sank. Der Schatz wurde nie gefunden und gehört bis heute zu den großen Legenden der Seefahrt.
 
@@ -83,7 +83,7 @@ Im Inneren des Schiffes führt dich die Ausstellung durch die Seefahrtsgeschicht
 
 add(id=8,q="Jonker Walk Melaka",n="Jonker Street",c="viertel",lat=2.1958,lon=102.2470,m=40,r=3,sc=1,
  s="Die berühmte Altstadtgasse Jalan Hang Jebat mit Ladenhäusern, Antiquitäten, Cafés und Snacks. Freitag bis Sonntag abends großer Nachtmarkt.",
- t="Nachtmarkt Fr bis So etwa 18 bis 23 Uhr. Tagsüber ruhiger und besser für Fotos.",open="abends",wp=["en:Jonker Walk","en:Jonker Street"],
+ t="Nachtmarkt Fr bis So etwa 18 bis 23 Uhr. Tagsüber ruhiger und besser für Fotos.",open="abends",wp=["en:Jonker Walk"],
  l="""Jonker Street, offiziell Jalan Hang Jebat, ist die bekannteste Straße der Altstadt. Ihr Name soll vom niederländischen Wort jonker kommen, ein junger Edelmann. Hier wohnten früher Diener und Händler, später reiche chinesische Familien. In den langen Ladenhäusern lebte man hinten und oben, vorne war das Geschäft.
 
 Lange war die Straße für ihre Antiquitätenläden bekannt. Heute findest du hier neben alten Läden auch viele Cafés, kleine Museen und Souvenirgeschäfte. Schau nach oben: Viele Fassaden haben noch bemalte Fliesen, Holzläden und chinesische Schriftzeichen mit den Namen der früheren Firmen.
@@ -92,7 +92,7 @@ Am Wochenende wird die Straße abends zum Nachtmarkt. Dann reihen sich Stände m
 
 add(id=9,q="Cheng Hoon Teng Temple",n="Cheng-Hoon-Teng-Tempel",c="tempel",lat=2.1971,lon=102.2465,m=30,r=3,
  s="Ältester noch genutzter chinesischer Tempel Malaysias, gegründet im 17. Jahrhundert. Prachtvolle Schnitzereien und Porzellanmosaike, ausgezeichnet von der UNESCO.",
- t="Eintritt frei, Spende willkommen. Leise sein und Betende nicht fotografieren.",wp=["en:Cheng Hoon Teng"],
+ t="Eintritt frei, Spende willkommen. Leise sein und Betende nicht fotografieren.",wp=["en:Cheng Hoon Teng Temple"],
  l="""## Vor dem Tempel
 Der Cheng-Hoon-Teng, der Tempel der Grünen Wolken, gilt als der älteste noch genutzte chinesische Tempel Malaysias. Gegründet wurde er in den 1640er Jahren von Kapitan Tay Kie Ki, dem Anführer der chinesischen Gemeinde unter den Niederländern. Der Tempel vereint drei Lehren: Buddhismus, Taoismus und Konfuzianismus.
 
@@ -115,16 +115,16 @@ Schau dir das Minarett an: Es erinnert mit seinen gestuften Dächern eher an ein
 ## Im Gebetsraum
 Wenn du hineingehen darfst, zieh die Schuhe aus. Achte auf die Säulen im korinthischen Stil, die englischen und portugiesischen Fliesen am Boden und den Kronleuchter. Die Kanzel ist mit Holzschnitzereien im hinduistisch-chinesischen Stil verziert. Im Hof gibt es ein Becken für die rituelle Waschung vor dem Gebet.""")
 
-add(id=11,q="Sri Poyyatha Vinayagar Moorthi Temple",n="Sri-Poyyatha-Vinayagar-Tempel",c="tempel",lat=2.1970,lon=102.2459,m=10,r=1,g=1,
+add(id=11,q="Sri Poyyatha Vinayagar Moorthi Temple",n="Sri-Poyyatha-Vinayagar-Tempel",c="tempel",lat=2.19649,lon=102.24771,m=10,r=1,g=1,
  s="Einer der ältesten Hindu-Tempel Malaysias, um 1781 gebaut und dem elefantenköpfigen Gott Ganesha geweiht. Klein und stimmungsvoll.",
- t="Schuhe ausziehen. Morgens und abends finden die Pujas statt.",wp=["en:Sri Poyyatha Vinayagar Moorthi Temple"],
+ t="Schuhe ausziehen. Morgens und abends finden die Pujas statt.",wp=["en:Sri Poyatha Moorthi Temple"],
  l="""Dieser kleine Tempel wurde um 1781 von der tamilischen Chitty-Gemeinde gebaut, auf Land, das ihnen die Niederländer überließen. Die Chitty sind Nachfahren tamilischer Händler, die sich mit malaiischen und chinesischen Familien vermischten, ähnlich wie die Baba-Nyonya bei den Chinesen. Ihre Gemeinde ist heute sehr klein.
 
 Der Tempel ist Vinayagar geweiht, besser bekannt als Ganesha, dem Gott mit dem Elefantenkopf. Er räumt Hindernisse aus dem Weg, darum betet man vor neuen Anfängen zu ihm. Zieh die Schuhe aus und wirf einen Blick hinein: Öllampen, Blumenketten und der Duft von Räucherwerk. Zu den Gebetszeiten läuten Glocken und der Priester bringt Opfergaben dar.""")
 
 add(id=12,q="Baba & Nyonya Heritage Museum",n="Baba-Nyonya-Museum",c="museum",lat=2.1959,lon=102.2457,m=60,r=3,
  s="Prachtvolles Stadthaus einer Peranakan-Familie, seit Generationen in Familienbesitz. Führungen zeigen Möbel, Porzellan und Bräuche der Baba-Nyonya.",
- t="Eintritt ca. 25 RM, Führungen etwa stündlich. Drinnen nicht fotografieren.",wp=["en:Baba & Nyonya Heritage Museum","en:Baba Nyonya Heritage Museum"],
+ t="Eintritt ca. 25 RM, Führungen etwa stündlich. Drinnen nicht fotografieren.",wp=["en:Baba Nyonya Heritage Museum"],
  l="""## Vor dem Haus
 Dieses Haus in der früheren Heeren Street besteht aus drei zusammengelegten Ladenhäusern und gehört seit 1896 der Familie Chan. Die Familie hat es zum Museum gemacht, um die Kultur der Baba-Nyonya zu zeigen, der Peranakan-Chinesen von Malakka. Sie sind Nachfahren chinesischer Händler, die sich über Jahrhunderte mit malaiischen Familien vermischten.
 
@@ -138,7 +138,7 @@ Oben liegen die Schlafzimmer und das prächtige Brautgemach. Hochzeiten waren be
 
 add(id=13,q="8 Heeren Street Melaka",n="8 Heeren Street",c="viertel",lat=2.1954,lon=102.2463,m=15,r=1,g=1,
  s="Kleines restauriertes Ladenhaus aus dem 18. Jahrhundert. Zeigt, wie man ein altes Haus behutsam erhält. Ruhig und kostenlos.",
- t="Eintritt frei, unregelmäßige Öffnungszeiten.",wp=["en:8 Heeren Street"],
+ t="Eintritt frei, unregelmäßige Öffnungszeiten.",
  l="""Dieses schmale Haus ist ein Musterbeispiel für Denkmalschutz. Es stammt aus dem späten 18. Jahrhundert, aus der niederländischen Zeit, und wurde später von chinesischen Familien umgebaut. Anfang der 2000er Jahre wurde es von Fachleuten restauriert, um zu zeigen, wie man ein historisches Ladenhaus erhält, ohne seinen Charakter zu zerstören.
 
 Drinnen siehst du, wie diese Häuser aufgebaut sind: vorne der Laden, dann ein Lichthof, dahinter Wohnräume, alles sehr lang und schmal. Erklärtafeln zeigen, welche Materialien man verwendete, Kalkputz, Holzbalken, Tonziegel, und wie man sie heute mit traditionellen Techniken repariert. Ein kleiner, ruhiger Ort abseits der vollen Jonker Street.""")
@@ -152,7 +152,7 @@ Die Bootsfahrt führt dich flussaufwärts durch die Altstadt. Du fährst vorbei 
 
 Am schönsten ist die Fahrt nach Sonnenuntergang, wenn die Ufer bunt beleuchtet sind. Halte Ausschau nach Waranen, großen Echsen, die oft am Ufer in der Sonne liegen oder durchs Wasser schwimmen.""")
 
-add(id=15,q="Kampung Morten Melaka",n="Kampung Morten",c="viertel",lat=2.2008,lon=102.2478,m=40,r=2,g=1,sc=1,
+add(id=15,q="Kampung Morten Melaka",n="Kampung Morten",c="viertel",lat=2.20429,lon=102.25018,m=40,r=2,g=1,sc=1,
  s="Malaiisches Dorf mit bunten Holzhäusern auf Stelzen mitten in der Stadt, direkt am Fluss. Ruhig und ursprünglich.",
  t="Hier wohnen Menschen, bitte respektvoll sein. Schöner Fußweg am Fluss hierher.",wp=["en:Kampung Morten"],
  l="""## Im Dorf
@@ -165,7 +165,7 @@ Ein Haus ist besonders: die Villa Sentosa, das Haus des Friedens. Eine Familie h
 
 add(id=16,q="St. Francis Xavier's Church Melaka",n="St.-Franz-Xaver-Kirche",c="kolonial",lat=2.1937,lon=102.2519,m=15,r=2,
  s="Neugotische Kirche von 1849 mit zwei Türmen, erbaut von einem französischen Priester zu Ehren des Missionars Franz Xaver.",
- t="Meist tagsüber offen, Eintritt frei.",wp=["en:St. Francis Xavier's Church, Malacca"],
+ t="Meist tagsüber offen, Eintritt frei.",
  l="""## Vor der Kirche
 Die St.-Franz-Xaver-Kirche wurde 1849 von dem französischen Priester Pater Farve gebaut, an einer Stelle, an der zuvor eine portugiesische Kirche stand. Mit ihren beiden Türmen erinnert sie an gotische Kathedralen in Frankreich, etwa an die Kathedrale von Saint-Pierre in Montpellier, die als Vorbild gedient haben soll.
 
@@ -174,7 +174,7 @@ Sie ist dem heiligen Franz Xaver gewidmet, dem Jesuiten, der im 16. Jahrhundert 
 ## In der Kirche
 Drinnen ist es hell und ruhig. Achte auf die Buntglasfenster und die Gedenktafel für den Bischof, der die Gemeinde lange führte. Hier treffen sich bis heute Katholiken verschiedener Herkunft: Eurasier mit portugiesischen Wurzeln, Chinesen und Inder.""")
 
-add(id=17,q="St. Peter's Church Melaka",n="St.-Peters-Kirche",c="kolonial",lat=2.2000,lon=102.2523,m=15,r=1,g=1,
+add(id=17,q="St. Peter's Church Melaka",n="St.-Peters-Kirche",c="kolonial",lat=2.20233,lon=102.25324,m=15,r=1,g=1,
  s="Älteste katholische Kirche Malaysias von 1710, gebaut von portugiesischstämmigen Katholiken unter niederländischer Herrschaft. Ruhig und kaum besucht.",
  t="Meist vormittags offen. Zu Ostern finden hier große Prozessionen statt.",wp=["en:St. Peter's Church, Malacca"],
  l="""## Vor der Kirche
@@ -194,7 +194,7 @@ Später wurde der Hügel zum Friedhof der chinesischen Gemeinde. Mit über 12.00
 
 Heute ist Bukit China auch ein Park: Einheimische joggen hier, machen Tai Chi oder gehen spazieren. Von oben hast du einen schönen Blick über die Stadt. In den 1980er Jahren sollte der Hügel für Bauprojekte eingeebnet werden. Die chinesische Gemeinde sammelte damals Geld und Unterschriften und rettete ihn.""")
 
-add(id=19,q="Sam Po Kong Temple Melaka",n="Sam-Po-Kong-Tempel und Prinzessinnenbrunnen",c="tempel",lat=2.1988,lon=102.2556,m=15,r=1,g=1,
+add(id=19,q="Sam Po Kong Temple Melaka",n="Sam-Po-Kong-Tempel und Prinzessinnenbrunnen",c="tempel",lat=2.19596,lon=102.25552,m=15,r=1,g=1,
  s="Kleiner Tempel am Fuß von Bukit China, gewidmet dem Admiral Zheng He. Daneben der Brunnen der Prinzessin Hang Li Po, der nie austrocknen soll.",
  t="Eintritt frei. Gut mit Bukit China kombinieren.",wp=["en:Poh San Teng Temple","en:Hang Li Poh's Well"],
  l="""Der kleine Tempel am Fuß von Bukit China heißt Poh San Teng und wurde 1795 gebaut, damit die Angehörigen ihre Verstorbenen ehren konnten, ohne bei schlechtem Wetter auf den Hügel steigen zu müssen. Verehrt wird hier auch Admiral Zheng He, auf Chinesisch Sam Po Kong. Er war ein chinesischer Seefahrer, der Anfang des 15. Jahrhunderts mit riesigen Flotten mehrmals nach Malakka kam und die Beziehungen zwischen China und dem Sultanat festigte.
@@ -208,7 +208,7 @@ add(id=20,q="Kampung Hulu Mosque",n="Kampung-Hulu-Moschee",c="tempel",lat=2.1993
 
 Achte auf die Bauweise: Das Dach steigt in drei Stufen pyramidenförmig an, ein Stil, der aus Java stammt und an alte Tempel erinnert. Das Minarett sieht aus wie eine kleine Pagode, mit chinesisch geschwungenen Dachecken. Diese Mischung ist typisch für die frühen Moscheen der Region. Hier merkst du, wie viele Kulturen in Malakka zusammenflossen. Die Moschee liegt in einer ruhigen Wohngegend, nur wenige Minuten von der Jonker Street entfernt, und doch kommen kaum Touristen her.""")
 
-add(id=21,q="Masjid Selat Melaka",n="Meerenge-Moschee",c="tempel",lat=2.1857,lon=102.2410,m=30,r=2,sc=1,
+add(id=21,q="Masjid Selat Melaka",n="Meerenge-Moschee",c="tempel",lat=2.17900,lon=102.24904,m=30,r=2,sc=1,
  s="Die schwimmende Moschee auf der künstlichen Insel Pulau Melaka, auf Stelzen über dem Wasser. Zum Sonnenuntergang besonders schön.",
  t="Grab ca. 10 Min. Bedeckte Kleidung, Umhänge am Eingang. Zum Abendgebet voll.",open="abends",wp=["en:Malacca Straits Mosque","en:Melaka Straits Mosque"],
  l="""## Vor der Moschee
@@ -219,9 +219,9 @@ Ihr Stil mischt nahöstliche und malaiische Elemente. Das Minarett dient auch al
 ## Im Gebetsraum
 Wenn du hineingehst, zieh die Schuhe aus und nimm einen der Umhänge am Eingang. Durch die Buntglasfenster fällt farbiges Licht in den Raum. Durch die großen Fenster zur Seeseite blickst du direkt aufs Meer. Ein friedlicher Ort, besonders wenn der Gebetsruf über das Wasser schallt.""")
 
-add(id=22,q="Portuguese Settlement Melaka",n="Portugiesische Siedlung",c="viertel",lat=2.1832,lon=102.2652,m=60,r=1,g=1,
+add(id=22,q="Portuguese Settlement Melaka",n="Portugiesische Siedlung",c="viertel",lat=2.18419,lon=102.26750,m=60,r=1,g=1,
  s="Viertel der Kristang, der Nachfahren portugiesischer Siedler, mit eigener Sprache. Abends Seafood-Restaurants am Meer und manchmal Tanz.",
- t="Grab ca. 10 Min. Abends zum Essen kommen, besonders am Wochenende.",open="abends",wp=["en:Portuguese Settlement, Malacca","en:Portuguese Settlement"],
+ t="Grab ca. 10 Min. Abends zum Essen kommen, besonders am Wochenende.",open="abends",wp=["en:Portuguese Settlement, Malacca"],
  l="""Hier lebt eine der ungewöhnlichsten Gemeinschaften Malaysias: die Kristang. Sie sind Nachfahren portugiesischer Soldaten und Siedler, die nach 1511 nach Malakka kamen und malaiische, indische und chinesische Frauen heirateten. Über fünfhundert Jahre haben sie ihre eigene Sprache bewahrt, ein altes Kreol-Portugiesisch, das heute nur noch wenige hundert Menschen fließend sprechen.
 
 Die Siedlung wurde in den 1930er Jahren angelegt, um die verstreute Gemeinde zusammenzubringen. Viele Kristang sind katholisch, und zu Weihnachten und zum Fest des heiligen Petrus im Juni schmücken sie ihre Häuser und Boote.
@@ -230,14 +230,14 @@ Am Abend öffnen am Platz am Meer Restaurants mit gegrilltem Fisch, Krabben in C
 
 add(id=23,q="Dutch Graveyard Melaka",n="Holländischer Friedhof",c="kolonial",lat=2.1928,lon=102.2512,m=10,r=1,g=1,
  s="Kleiner, stiller Friedhof am Fuß des St. Paul's Hill. Trotz des Namens liegen hier vor allem Briten, darunter Soldaten des 19. Jahrhunderts.",
- t="Frei zugänglich, schattig.",wp=["en:Dutch Graveyard, Malacca","en:Dutch Graveyard"],
+ t="Frei zugänglich, schattig.",wp=["en:Dutch Graveyard"],
  l="""Dieser kleine Friedhof wurde in der niederländischen Zeit angelegt, daher sein Name. Doch die meisten der rund 38 Gräber gehören Briten: Soldaten, Offiziere und ihre Familien aus dem 19. Jahrhundert. Viele starben jung, an Tropenkrankheiten oder im Kampf, etwa im Naning-Krieg 1831 gegen einen malaiischen Häuptling im Hinterland.
 
 Der Ort ist ruhig, schattig und wird oft übersehen. Lies ein paar der Inschriften auf den verwitterten Grabsteinen, sie erzählen von Menschen, die tausende Kilometer von zu Hause entfernt ihr Leben verloren.""")
 
 add(id=24,q="Menara Taming Sari",n="Menara Taming Sari",c="aussicht",lat=2.1897,lon=102.2473,m=20,r=1,
  s="Drehturm mit einer Gondel, die sich langsam 80 Meter hoch hebt. Rundumblick über Altstadt, Fluss und Meer.",
- t="Ticket ca. 20 bis 30 RM. Öffnung vorher prüfen, der Turm war zeitweise geschlossen.",wp=["en:Menara Taming Sari"],
+ t="Ticket ca. 20 bis 30 RM. Öffnung vorher prüfen, der Turm war zeitweise geschlossen.",wp=["en:Taming Sari Tower", "en:Menara Taming Sari"],
  l="""Der Menara Taming Sari ist ein Aussichtsturm, der sich dreht. Eine runde, verglaste Kabine fährt langsam am Turm hinauf, rund 80 Meter hoch, und dreht sich dabei einmal um sich selbst. Benannt ist er nach Taming Sari, dem legendären Dolch des Kriegers Hang Tuah, der seinem Träger Unverwundbarkeit verliehen haben soll.
 
 Von oben siehst du die roten Dächer der Altstadt, den St. Paul's Hill, den Fluss, die Hochhäuser der Neustadt und die Straße von Malakka mit den Schiffen. So verstehst du in wenigen Minuten den Grundriss der ganzen Stadt. Prüfe vorher, ob der Turm geöffnet ist.""")
@@ -270,14 +270,14 @@ add(id=28,q="Jonker 88 Melaka",n="Jonker 88 (Cendol)",c="essen",lat=2.1956,lon=1
 
 Wenn du Hunger hast, probier die Baba-Laksa, eine Nudelsuppe mit Kokos-Curry-Brühe im Stil der Peranakan. Das Café selbst ist ein schmales, langes Ladenhaus voller alter Fotos und Erinnerungsstücke. Bestellt und bezahlt wird vorne an der Theke, dann suchst du dir einen Platz.""")
 
-add(id=29,q="Nancy's Kitchen Melaka",n="Nancy's Kitchen (Nyonya-Küche)",c="essen",lat=2.1976,lon=102.2446,m=60,r=2,g=1,
+add(id=29,q="Nancy's Kitchen Melaka",n="Nancy's Kitchen (Nyonya-Küche)",c="essen",lat=2.19774,lon=102.23972,m=60,r=2,g=1,
  s="Familienrestaurant für Nyonya-Küche, die Mischung aus chinesischen und malaiischen Aromen. Bekannt für Chicken Candlenut.",
  t="Mittags und abends, Reservieren am Wochenende sinnvoll. Öffnungszeiten vorher prüfen.",wp=["en:Peranakan cuisine"],
  l="""Die Nyonya-Küche ist eine der großen Küchen Südostasiens. Sie entstand in den Haushalten der Peranakan-Familien, als chinesische Kochtechniken auf malaiische Gewürze trafen: Zitronengras, Galgant, Kurkuma, Tamarinde, Chili und die fermentierte Garnelenpaste Belacan. Die Nyonya-Frauen gaben ihre Rezepte von Generation zu Generation weiter, und eine gute Köchin genoss hohes Ansehen.
 
 Probier hier Ayam Buah Keluak, ein Hühnchen-Curry mit schwarzen, erdigen Nüssen, die erst wochenlang eingelegt werden müssen, damit sie nicht giftig sind. Oder Chicken Candlenut, Hühnchen in einer Soße mit Kerzennüssen, eine Spezialität des Hauses. Dazu Chap Chye, geschmortes Gemüse, und zum Nachtisch bunte Kuih, kleine Kuchen aus Reismehl und Kokos.""")
 
-add(id=30,q="Capitol Satay Celup Melaka",n="Capitol Satay Celup",c="essen",lat=2.1982,lon=102.2512,m=45,r=2,
+add(id=30,q="Capitol Satay Celup Melaka",n="Capitol Satay Celup",c="essen",lat=2.19528,lon=102.25230,m=45,r=2,
  s="Malakkas eigene Fondue-Variante: Spieße mit Fleisch, Fisch und Gemüse, die du selbst in einen Topf mit heißer Erdnusssoße tauchst.",
  t="Abends, oft Wartezeit. Bezahlt wird nach Anzahl der Spieße.",open="abends",wp=["en:Satay celup"],
  l="""Satay Celup ist eine Spezialität, die es so fast nur in Malakka gibt. In der Mitte des Tisches steht ein Topf mit brodelnder, würziger Erdnusssoße. Aus Kühlschränken holst du dir selbst Spieße: Fleischbällchen, Garnelen, Tintenfisch, Tofu, Pilze, Gemüse, Wachteleier. Dann tauchst du sie in die heiße Soße, celup heißt eintauchen, und isst sie direkt vom Spieß.
@@ -291,23 +291,23 @@ add(id=31,q="Melaka River Walk Street Art",n="Wandbilder am Flussufer",c="street
 
 Du findest große Wandbilder mit Szenen aus dem Alltag, Porträts, Tiere und farbenfrohe Muster. Manche erzählen von der Geschichte der Stadt, andere sind einfach verspielt. Dazwischen liegen kleine Cafés mit Terrassen am Wasser. Folge dem Weg flussaufwärts Richtung Kampung Morten: Je weiter du gehst, desto ruhiger wird es. Achte auch auf Warane am Ufer, die hier oft zu sehen sind.""")
 
-add(id=32,q="Little India Melaka Jalan Bendahara",n="Little India",c="viertel",lat=2.1988,lon=102.2508,m=25,r=1,g=1,
+add(id=32,q="Little India Melaka Jalan Bendahara",n="Little India",c="viertel",lat=2.19603,lon=102.25134,m=25,r=1,g=1,
  s="Kleines indisches Viertel an der Jalan Bendahara mit Stoffläden, Gewürzen und Banana-Leaf-Restaurants. Viel ruhiger als in Penang.",
  t="Mittags Banana-Leaf-Reis probieren, mit der rechten Hand essen.",wp=["en:Little India, Malacca"],
  l="""Malakkas Little India ist klein, aber lebendig. Entlang der Jalan Bendahara und der Jalan Temenggong reihen sich indische Läden: Saris und Stoffe in leuchtenden Farben, Goldschmuck, Gewürze, Räucherstäbchen und Blumenketten für die Tempel.
 
 Probier ein Banana-Leaf-Essen: Reis wird auf einem großen Bananenblatt serviert, dazu verschiedene Currys, Gemüse, Papadam und Joghurt. Gegessen wird traditionell mit der rechten Hand. Wenn du fertig bist, faltest du das Blatt zu dir hin, um zu zeigen, dass es geschmeckt hat. Zum Lichterfest Deepavali im Herbst ist das Viertel festlich geschmückt.""")
 
-add(id=33,q="Tengkera Mosque Melaka",n="Tengkera-Moschee",c="tempel",lat=2.2048,lon=102.2373,m=15,r=1,g=1,
+add(id=33,q="Tengkera Mosque Melaka",n="Tengkera-Moschee",c="tempel",lat=2.20404,lon=102.23197,m=15,r=1,g=1,
  s="Moschee von 1728 mit pagodenartigem Minarett. Hier liegt Sultan Hussein von Johor begraben, der Singapur an die Briten abtrat.",
- t="Grab ca. 10 Min. Bedeckte Kleidung.",wp=["en:Tengkera Mosque"],
+ t="Grab ca. 10 Min. Bedeckte Kleidung.",wp=["en:Tengkera Mosque", "en:Masjid Tengkera"],
  l="""Die Tengkera-Moschee gehört zu den ältesten Moscheen Malaysias. Sie wurde im frühen 18. Jahrhundert gebaut, zunächst aus Holz, im 19. Jahrhundert dann aus Stein. Wie bei den anderen alten Moscheen Malakkas steigt das Dach in Stufen an, und das Minarett erinnert an eine chinesische Pagode.
 
 Auf dem Friedhof liegt Sultan Hussein Shah von Johor. Er unterschrieb 1819 den Vertrag, mit dem Stamford Raffles den Briten Singapur sicherte. Später zog er nach Malakka, wo er 1835 starb. So ist dieser stille Ort mit der Gründung einer der heute reichsten Städte der Welt verbunden.""")
 
 add(id=34,q="Queen Victoria's Fountain Melaka",n="Victoria-Brunnen und Uhrturm",c="kolonial",lat=2.1946,lon=102.2489,m=5,r=2,
  s="Der Brunnen von 1901 und der chinesische Uhrturm von 1886 schmücken den Roten Platz vor Christ Church. Beliebtester Fotospot der Stadt.",
- t="Abends fahren hier die bunt beleuchteten Trishaws ab.",wp=["en:Queen Victoria's Fountain"],
+ t="Abends fahren hier die bunt beleuchteten Trishaws ab.",wp=["en:Queen Victoria's Fountain", "en:Queen Victoria's Fountain, Malacca"],
  l="""Auf dem Roten Platz stehen zwei Erinnerungen an die britische Zeit. Der Brunnen wurde 1901 zum diamantenen Thronjubiläum von Queen Victoria errichtet. Der Uhrturm daneben wurde 1886 von dem reichen Peranakan Tan Jiak Kim gestiftet, zu Ehren seines Vaters Tan Beng Swee. Die ursprüngliche Uhr kam aus England, wurde später durch eine japanische ersetzt, was bei manchen älteren Einwohnern wegen der Kriegszeit für Ärger sorgte.
 
 Hier warten auch die berühmten Trishaws von Malakka: Fahrradrikschas, die mit Plastikblumen, Lichterketten, Figuren aus Zeichentrickfilmen und lauter Musik geschmückt sind. Abends leuchten sie in allen Farben. Eine kurze Runde durch die Altstadt ist kitschig, aber ein Erlebnis.""")
