@@ -143,6 +143,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 /* Player */
 .player{position:fixed;z-index:45;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(var(--tabh) + 10px + env(safe-area-inset-bottom,0px));max-width:740px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .player{gap:6px;flex-wrap:wrap}.player button{min-width:44px;min-height:36px}
+.player .pv{flex:1 1 100%;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:-6px}
 .player .pt{flex:1 1 100%;min-width:0;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player button{border:0;background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);border-radius:10px;padding:6px 10px;font-weight:600;font-size:.85rem}
 .sheet-open .player{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
@@ -323,7 +324,7 @@ body.home header.top{display:none}
 
 <div class="sheet" id="sheet" hidden></div>
 <div class="sheet citysheet" id="citySheet" hidden></div>
-<div class="player" id="player" hidden><span class="pt" id="playerText">Vorlesen</span><button id="pBack" aria-label="15 Sekunden zurück">↺15</button><button id="pPause">Pause</button><button id="pFwd" aria-label="15 Sekunden vor">15↻</button><button id="pRate" aria-label="Vorlesetempo">1×</button><button id="pHelp" aria-label="Natürlichere Stimme" title="Natürlichere Stimme">?</button><button id="pStop" aria-label="Stopp">✕</button></div>
+<div class="player" id="player" hidden><span class="pv" id="pVoice"></span><span class="pt" id="playerText">Vorlesen</span><button id="pBack" aria-label="15 Sekunden zurück">↺15</button><button id="pPause">Pause</button><button id="pFwd" aria-label="15 Sekunden vor">15↻</button><button id="pRate" aria-label="Vorlesetempo">1×</button><button id="pHelp" aria-label="Natürlichere Stimme" title="Natürlichere Stimme">?</button><button id="pStop" aria-label="Stopp">✕</button></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -959,7 +960,11 @@ const chunkSec = t => t.length / 14 / SP.rate;
 const AU = { man:null, el:null, q:[], i:0, active:false };
 const thash = t => { let h=5381; for (let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))|0; return (h>>>0).toString(36); };
 const shortText = p => p.n+". "+p.s+(p.t?" Tipp: "+p.t:"");
-try { if (/^https?:/.test(location.protocol) && !window.claude) fetch("audio/manifest.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{ AU.man=m; }).catch(()=>{}); } catch(e){}
+function loadMan(){ try { if (/^https?:/.test(location.protocol) && !window.claude){ AU.manAt = Date.now(); fetch("audio/manifest.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{ if (m) AU.man=m; }).catch(()=>{}); } } catch(e){} }
+loadMan();
+// Aufnahmen können nachträglich dazukommen: beim Zurückkehren in die App und beim Öffnen eines Orts neu laden
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now()-(AU.manAt||0) > 60000) loadMan(); });
+const hasNat = p => !!(S.city.prep && AU.man && AU.man[akey(p,"-s")]);
 const akey = (p, suf) => (S.city.id==="gt" ? "" : S.city.id+"-") + p.id + suf;
 const audioOk = (key, text) => !!(S.city.prep && AU.man && AU.man[key] && AU.man[key].h===thash(text));
 function audioStop(){ AU.active=false; if (AU.el){ AU.el.onended=null; AU.el.onerror=null; AU.el.pause(); AU.el.removeAttribute("src"); try{ AU.el.load(); }catch(e){} } }
@@ -973,7 +978,7 @@ function audioNext(){
   if (!AU.active) return;
   if (AU.i >= AU.q.length){ AU.active=false; playerHide(); const f=SP.onDone; SP.onDone=null; if (f) f(); return; }
   const it = AU.q[AU.i], el = AU.el;
-  el.src = "audio/"+it.key+".mp3?h="+AU.man[it.key].h; el.playbackRate = SP.rate; try{ el.preservesPitch = true; el.webkitPreservesPitch = true; }catch(e){}
+  el.src = it.url || ("audio/"+it.key+".mp3?h="+AU.man[it.key].h); el.playbackRate = SP.rate; try{ el.preservesPitch = true; el.webkitPreservesPitch = true; }catch(e){}
   el.onended = () => { AU.i++; audioNext(); };
   el.onerror = () => { toast("Audiodatei nicht erreichbar, ich lese mit der Gerätestimme."); const rest = AU.q.slice(AU.i), od = SP.onDone; audioStop(); speak(rest.map(x=>({title:x.title, text:x.text})), SP.title); SP.onDone = od; };
   el.onplaying = () => { $("#playerText").textContent = `${it.title}${AU.q.length>1?` · ${AU.i+1}/${AU.q.length}`:""}`; };
@@ -1032,7 +1037,7 @@ function nextChunk(){
   $("#playerText").textContent = SP.ct ? `${SP.ct[SP.idx]} · ${SP.idx+1}/${SP.queue.length}` : `${SP.title} · ${SP.idx+1}/${SP.queue.length}`;
 }
 function stopSpeak(){ audioStop(); SP.stopped=true; if(SP.synth) SP.synth.cancel(); if(SP.tts) SP.tts.stop?.(); playerHide(); }
-function playerShow(){ $("#player").hidden=false; $("#pBack").hidden=$("#pFwd").hidden=!(SP.synth||AU.active); $("#playerText").textContent=SP.title; $("#pPause").textContent="Pause"; $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×"; }
+function playerShow(){ $("#player").hidden=false; $("#pVoice").textContent = AU.active ? "Natürliche Stimme · Shimmer" : "Gerätestimme"+(SP.voice?.name?" · "+voiceLabel(SP.voice):""); $("#pBack").hidden=$("#pFwd").hidden=!(SP.synth||AU.active); $("#playerText").textContent=SP.title; $("#pPause").textContent="Pause"; $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×"; }
 function playerHide(){ $("#player").hidden=true; }
 $("#pStop").onclick = stopSpeak;
 $("#pHelp").onclick = () => showVoiceHelp(false);
@@ -1051,7 +1056,7 @@ async function keepAwake(){ try{ wakeLock = await navigator.wakeLock?.request("s
 function longKey(p){ return "long-"+S.city.id+"-"+p.id; }
 function openDetail(id, inTour){
   const p = poiById(id); if(!p) return;
-  const sh=$("#sheet"); const wasOpen = !sh.hidden; S.detail = {id, inTour:!!inTour}; const key=S.city.id+":"+p.id;
+  const sh=$("#sheet"); const wasOpen = !sh.hidden; S.detail = {id, inTour:!!inTour}; if (Date.now()-(AU.manAt||0) > 120000) loadMan(); const key=S.city.id+":"+p.id;
   const T=S.tour; const idx = inTour && T ? T.stops.findIndex(x=>x.p.id===id) : -1;
   const long = p.l || store.get(longKey(p), null);
   const ref = S.start || {lat:S.city.center[0],lon:S.city.center[1]};
@@ -1068,9 +1073,12 @@ function openDetail(id, inTour){
     <div class="prose"><p>${esc(p.s)}</p></div>
     <div class="speak"><button class="btn primary" id="dSpeakShort">Vorlesen</button>${long?`<button class="btn" id="dSpeakLong">Führung anhören</button>`:""}
       <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[1,1.1,1.2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>
-      <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label>
-      <button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
-    <details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Tipp: Natürlichere Stimme</summary>${voiceHelpHTML()}</details>
+      ${hasNat(p) ? `<span class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme: <b style="color:var(--ink)">Natürlich (Shimmer)</b></span><button class="btn small ghost" id="dNatTry" type="button">Probe</button>` : ""}</div>
+    ${hasNat(p) ? `<details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Gerätestimme für Orte ohne Aufnahme</summary>
+      <p style="margin:6px 0">Dieser Ort ist mit einer natürlichen Stimme aufgenommen. Die Gerätestimme liest nur Texte ohne Aufnahme vor, zum Beispiel in automatisch erstellten Städten.</p>
+      <div class="row" style="gap:8px"><label class="row" style="gap:6px;font-size:.85rem">Gerätestimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe Gerätestimme</button></div>${voiceHelpHTML()}</details>`
+    : `<div class="row" style="gap:8px;margin:4px 0"><label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
+    <details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Tipp: Natürlichere Stimme</summary>${voiceHelpHTML()}</details>`}
     ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
     <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? renderLong(long) : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
     <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
@@ -1095,6 +1103,7 @@ function openDetail(id, inTour){
     if (SP.synth && !SP.paused && !$("#player").hidden){ SP.stopped=true; SP.synth.cancel(); setTimeout(()=>{ SP.stopped=false; nextChunk(); }, 60); } };
   fillVoiceSel();
   $("#dVoice").onchange = e => { const v = deVoices().find(x=>(x.voiceURI||x.name)===e.target.value); if (v){ SP.voice=v; store.set("voice", v.voiceURI||v.name); store.set("voiceBest", Math.max(...deVoices().map(voiceScore))); } };
+  $("#dNatTry")?.addEventListener("click", () => playAudio([{url:"audio/proben/shimmer.mp3", title:"Stimmprobe"}], "Stimmprobe"));
   $("#dVoiceTry").onclick = () => speak("Hallo, ich bin deine Stimme für die Führung durch "+S.city.name+".", "Stimmprobe");
   $("#dSpeakShort").onclick = () => { const t = shortText(p); if (audioOk(akey(p,"-s"), t)) playAudio([{key:akey(p,"-s"), title:p.n, text:t}], p.n); else speak(t, p.n); };
   $("#dSpeakLong")?.addEventListener("click", () => playLong(p, longText(), 0, false));
