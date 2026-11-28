@@ -9,9 +9,10 @@ const dist = (a, b) => { const R = 6371, t = Math.PI/180, dLa = (b.lat-a.lat)*t,
 for (const p of L) {
   const q = `[out:json][timeout:25];nwr(around:${p.r||800},${p.lat},${p.lon})[~"^(name|name:en|alt_name|old_name)$"~"${p.re}",i];out center 6;`;
   let hits = [];
-  for (let k = 0; k < 3; k++) { try { const r = await fetch("https://overpass-api.de/api/interpreter", {method: "POST", headers: UA, body: "data=" + encodeURIComponent(q)});
-      const j = await r.json(); hits = j.elements.map(e => { const c = e.center || e; return {name: e.tags.name, en: e.tags["name:en"], kind: Object.keys(e.tags).find(k => ["amenity","tourism","historic","building","leisure","man_made","highway","place"].includes(k)), v: e.tags.amenity||e.tags.tourism||e.tags.historic||e.tags.building||"", at: [+c.lat.toFixed(6), +c.lon.toFixed(6)], km: +dist(p, c).toFixed(3)}; }); break; }
-    catch (e) { await sleep(5000); } }
+  const EP = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+  for (let k = 0; k < 6; k++) { try { const r = await fetch(EP[k % EP.length], {method: "POST", headers: UA, body: "data=" + encodeURIComponent(q)});
+      const txt = await r.text(); let j; try { j = JSON.parse(txt); } catch(e){ console.log("FEHLER", p.id, EP[k % EP.length], r.status, txt.slice(0, 160).replace(/\s+/g," ")); throw e; } hits = j.elements.map(e => { const c = e.center || e; return {name: e.tags.name, en: e.tags["name:en"], kind: Object.keys(e.tags).find(k => ["amenity","tourism","historic","building","leisure","man_made","highway","place"].includes(k)), v: e.tags.amenity||e.tags.tourism||e.tags.historic||e.tags.building||"", at: [+c.lat.toFixed(6), +c.lon.toFixed(6)], km: +dist(p, c).toFixed(3)}; }); break; }
+    catch (e) { await sleep(3000); } }
   console.log(JSON.stringify({id: p.id, hits}));
   await sleep(1500);
 }
