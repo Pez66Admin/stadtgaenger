@@ -851,7 +851,7 @@ async function loadFromHash(){
 }
 
 /* ---------- Speech ---------- */
-const SP = { synth: window.speechSynthesis || null, queue: [], rate: store.get("rate", 1), voice: null, paused:false, tts:null, title:"" };
+const SP = { synth: window.speechSynthesis || null, queue: [], rate: (r => [1,1.1,1.2].reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a))(+store.get("rate", 1)||1), voice: null, paused:false, tts:null, title:"" };
 function pickVoice(){ if(!SP.synth) return; const vs = SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang));
   SP.voice = vs.find(v=>/premium|enhanced|anna|petra|helena/i.test(v.name)) || vs.find(v=>/de-DE/i.test(v.lang)) || vs[0] || null; }
 if (SP.synth){ pickVoice(); SP.synth.onvoiceschanged = pickVoice; }
@@ -895,7 +895,7 @@ $("#pBack").onclick = () => jump(-15);
 $("#pFwd").onclick = () => jump(15);
 $("#pPause").onclick = () => { if(!SP.synth){ SP.tts?.stop?.(); playerHide(); return; }
   if (SP.paused){ SP.synth.resume(); SP.paused=false; $("#pPause").textContent="Pause"; } else { SP.synth.pause(); SP.paused=true; $("#pPause").textContent="Weiter"; } };
-$("#pRate").onclick = () => { const r=[0.8,0.9,1,1.1,1.25,1.5,2]; SP.rate = r[(r.indexOf(SP.rate)+1)%r.length]; store.set("rate",SP.rate); $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×";
+$("#pRate").onclick = () => { const r=[1,1.1,1.2]; SP.rate = r[(r.indexOf(SP.rate)+1)%r.length]; store.set("rate",SP.rate); $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×";
   if (SP.synth && !SP.paused && !$("#player").hidden){ SP.stopped=true; SP.synth.cancel(); setTimeout(()=>{ SP.stopped=false; nextChunk(); }, 60); } };
 
 /* ---------- Detail ---------- */
@@ -920,7 +920,7 @@ function openDetail(id, inTour){
     <div class="label">Kurz gesagt</div>
     <div class="prose"><p>${esc(p.s)}</p></div>
     <div class="speak"><button class="btn primary" id="dSpeakShort">Vorlesen</button>${long?`<button class="btn" id="dSpeakLong">Führung anhören</button>`:""}
-      <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[0.8,0.9,1,1.1,1.25,1.5,2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label></div>
+      <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[1,1.1,1.2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label></div>
     ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
     <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? long.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join("") : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
     <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
