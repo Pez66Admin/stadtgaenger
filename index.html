@@ -1436,7 +1436,55 @@ HOOKS.loadHash = async (h) => {
 (() => {
   const n = [...document.querySelectorAll("#v-map .note")].pop();
   if (n) n.textContent = "Tipp auf einen Punkt für Infos. Unter Tour kannst du auf der Karte deinen Startpunkt wählen.";
-  const hint = document.querySelector("#locBox > p"); if (hint) hint.textContent = "Dein Browser hat den Standort nicht freigegeben. Erlaube ihn in den iPhone-Einstellungen unter Datenschutz → Ortungsdienste → Safari-Websites. Oder füge Koordinaten ein:";
+})();
+
+/* ---- 7. Standort-Hilfe passend zu Browser und Gerät ---- */
+function browserInfo(){
+  const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const android = /Android/.test(ua);
+  let b = "Safari";
+  if (/CriOS/.test(ua)) b="Chrome"; else if (/FxiOS/.test(ua)) b="Firefox"; else if (/EdgiOS|EdgA|Edg\//.test(ua)) b="Edge";
+  else if (/SamsungBrowser/.test(ua)) b="Samsung Internet"; else if (/OPR|OPiOS|Opera/.test(ua)) b="Opera";
+  else if (/DuckDuckGo/.test(ua)) b="DuckDuckGo"; else if (/Firefox/.test(ua)) b="Firefox"; else if (/Chrome/.test(ua)) b="Chrome";
+  else if (ios && !/Safari/.test(ua)) b="";
+  return {ios, android, b};
+}
+function locHelpHTML(code){
+  const {ios, android, b} = browserInfo();
+  const why = code===1 ? "Der Standort ist für diese Seite nicht erlaubt." : code===3 || code===2 ? "Dein Standort konnte gerade nicht ermittelt werden. Prüfe, ob die Ortungsdienste an sind, und versuch es nochmal." : "Der Standort ist nicht verfügbar.";
+  let steps = [];
+  if (ios){
+    const app = b || "deinen Browser";
+    steps.push(`iPhone-<b>Einstellungen → Datenschutz &amp; Sicherheit → Ortungsdienste</b>: oben einschalten.`);
+    if (b==="Safari") steps.push(`Dort weiter unten <b>Safari-Websites</b> → <b>„Beim Verwenden der App“</b>.`, `In Safari links in der Adressleiste auf <b>aA</b> (bzw. das Symbol) → <b>Website-Einstellungen → Standort → Erlauben</b>.`);
+    else steps.push(`iPhone-<b>Einstellungen → Apps → ${esc(app)} → Standort → „Beim Verwenden der App“</b> und <b>Genauer Standort</b> an. (Ältere iOS-Versionen: Einstellungen → ${esc(app)}.)`,
+      b==="Chrome" ? `In Chrome links neben der Adresse aufs Symbol tippen und <b>Standort</b> erlauben, falls es dort steht. Dann die Seite neu laden.` : `Danach die Seite in ${esc(app)} neu laden und die Frage nach dem Standort mit <b>Erlauben</b> beantworten.`);
+  } else if (android){
+    steps.push(`Android-<b>Einstellungen → Standort</b>: einschalten.`,
+      `In ${esc(b||"deinem Browser")} links neben der Adresse aufs <b>Schloss- bzw. Einstellungssymbol</b> tippen → <b>Berechtigungen → Standort → Zulassen</b>.`,
+      `Falls es dort nicht geht: <b>Einstellungen → Apps → ${esc(b||"Browser")} → Berechtigungen → Standort → Nur während der Nutzung</b>.`);
+  } else {
+    steps.push(`Links in der Adressleiste aufs <b>Schloss- bzw. Einstellungssymbol</b> klicken und <b>Standort</b> erlauben.`,
+      `Am Mac zusätzlich: <b>Systemeinstellungen → Datenschutz &amp; Sicherheit → Ortungsdienste</b> → ${esc(b||"Browser")} einschalten.`);
+  }
+  return `<span>${why}${b?` So erlaubst du ihn${ios?" auf dem iPhone":android?" auf Android":""} in <b>${esc(b)}</b>:`:" So erlaubst du ihn:"}</span>
+    <ol style="margin:6px 0 8px;padding-left:20px;font-size:.88rem">${steps.map(x=>`<li style="margin:3px 0">${x}</li>`).join("")}</ol>
+    <button class="btn small primary" id="locRetry" type="button">Erneut versuchen</button>
+    <span style="display:block;margin-top:10px">Oder füge deine Koordinaten ein:</span>`;
+}
+function webLocate(){
+  const btn = $("#btnLoc"), box = $("#locBox"), hint = document.querySelector("#locBox > p");
+  const reset = () => { btn.disabled=false; btn.textContent="Aktueller Standort"; const r=$("#locRetry"); if(r){ r.disabled=false; r.textContent="Erneut versuchen"; } };
+  const fail = (code) => { reset(); if (hint) hint.innerHTML = locHelpHTML(code); const tt=document.querySelector("#locBox > b"); if (tt) tt.textContent = "Standort freigeben"; box.hidden=false; $("#locMsg").textContent="";
+    const r=$("#locRetry"); if (r) r.onclick = webLocate; };
+  if (!navigator.geolocation) return fail(0);
+  btn.disabled=true; btn.textContent="Suche Standort …"; const r=$("#locRetry"); if(r){ r.disabled=true; r.textContent="Suche Standort …"; }
+  navigator.geolocation.getCurrentPosition(p => { reset(); box.hidden=true; locTried=true;
+      setCustomStart(p.coords.latitude, p.coords.longitude, "Mein Standort"); toast("Standort übernommen"); },
+    e => fail(e?.code||0), {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+}
+$("#btnLoc").onclick = webLocate;
+(() => {
 })();
 
 /* ---------- Boot ---------- */
