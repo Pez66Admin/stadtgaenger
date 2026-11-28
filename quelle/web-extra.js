@@ -324,6 +324,7 @@ function liveDraw(m){
   if (m.follow) m.map.setView(ll, Math.max(m.map.getZoom(), 17), {animate:true});
   liveBar(m);
 }
+window.livePos = () => LIVE.pos;
 function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i<0 ? null : {i, p:T.stops[i].p}; }
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
@@ -371,3 +372,176 @@ drawMap = function(m, opts){
   if (LIVE.pos) liveDraw(m); else liveBar(m);
 };
 }
+
+
+/* ---- 9. Pause: Essen, Trinken, Kaffee, Süßes in der Nähe oder auf dem Weg ---- */
+// Daten live aus OpenStreetMap (Overpass), dazu kuratierte Tipps fertiger Städte (city.food). Kein eigener Server nötig.
+const PK = [
+  {k:"street", n:"Streetfood", c:"#D9715A"}, {k:"lokal", n:"Restaurant & lokal", c:"#B5523B"}, {k:"fein", n:"Fein essen", c:"#7A3B69"},
+  {k:"cafe", n:"Café & Kaffee", c:"#8A5A3C"}, {k:"sweet", n:"Kuchen & Süßes", c:"#E58FB0"}, {k:"eis", n:"Eis", c:"#5BB3C9"},
+  {k:"snack", n:"Snack", c:"#E3B23C"}, {k:"bar", n:"Wein & Bar", c:"#6B4FA0"}];
+const PKN = Object.fromEntries(PK.map(x=>[x.k,x]));
+const PAUSE = {cats: new Set(store.get("pauseCats", PK.map(x=>x.k))), r: store.get("pauseR", 500), mode:"near", open: store.get("pauseOpen", false), cache:{}, map:null, items:[]};
+const LOCAL = /malay|chinese|indian|nyonya|peranakan|hokkien|cantonese|teochew|hainan|mamak|nasi|seafood|noodle|dim_sum|asian|thai|regional|local|curry|satay|laksa|kopitiam|hakka|south_indian|north_indian|banana_leaf/i;
+function pauseKinds(t){
+  const a = t.amenity, sh = t.shop, cu = (t.cuisine||"") + " " + (t.name||""), k = new Set();
+  if (a==="ice_cream" || sh==="ice_cream" || /ice_cream|gelato|eis|cendol|chendul|ais kacang|ice kacang/i.test(cu)) k.add("eis");
+  if (a==="cafe" || sh==="coffee" || sh==="tea" || /coffee|kopi|kaffee/i.test(cu)) k.add("cafe");
+  if (["bakery","pastry","confectionery","chocolate"].includes(sh) || /cake|dessert|kuih|tart|pastry|bakery|waffle|crepe|kuchen/i.test(cu)) k.add("sweet");
+  if (sh==="bakery") k.add("snack");
+  if (a==="fast_food"){ (LOCAL.test(cu) || /hawker|stall|warung|gerai/i.test(cu) || !t.brand) ? k.add("street") : null; k.add("snack"); }
+  if (a==="food_court" || a==="marketplace" || /hawker|food court|food centre|food center|night market|pasar malam/i.test(cu)) k.add("street");
+  if (a==="restaurant"){ if (t.stars || t["michelin"] || t.fine_dining==="yes" || /fine.?dining/i.test(cu)) k.add("fein"); else k.add("lokal"); }
+  if (["bar","pub","biergarten","nightclub"].includes(a) || sh==="wine" || /wine|wein|vino|cocktail|taproom|brew/i.test(cu)) k.add("bar");
+  return [...k];
+}
+// Öffnungszeiten aus OSM grob auswerten: true (offen), false (zu), null (unbekannt)
+function openNow(oh, d=new Date()){
+  if (!oh) return null; oh = oh.trim(); if (/^24\/7$/.test(oh)) return true;
+  const DAYS = ["Su","Mo","Tu","We","Th","Fr","Sa"], today = DAYS[d.getDay()], prev = DAYS[(d.getDay()+6)%7], now = d.getHours()*60+d.getMinutes();
+  const inDays = (spec, day) => { if (!spec) return true; return spec.split(",").some(part => { const [a,b] = part.trim().split("-");
+    if (!b) return a===day; const ia = DAYS.indexOf(a), ib = DAYS.indexOf(b), id = DAYS.indexOf(day); if (ia<0||ib<0) return false;
+    return ia<=ib ? (id>=ia && id<=ib) : (id>=ia || id<=ib); }); };
+  let res = null, understood = false;
+  for (const rule of oh.split(";")){
+    const m = rule.trim().match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?)+)?\s*(off|closed|(?:\d{1,2}:\d{2}-\d{1,2}:\d{2}\+?,?\s*)+)$/);
+    if (!m) continue; understood = true;
+    if (/off|closed/.test(m[2])){ if (inDays(m[1], today)) res = false; continue; }
+    for (const span of m[2].split(",")){ const t = span.trim().match(/(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})/); if (!t) continue;
+      const a = +t[1]*60 + +t[2]; let b = +t[3]*60 + +t[4]; if (b <= a) b += 1440;
+      if (inDays(m[1], today)){ if (now>=a && now<b) return true; if (res===null) res = false; }
+      if (b > 1440 && inDays(m[1], prev) && now < b-1440) return true; }
+  }
+  return understood ? (res===null ? false : res) : null;
+}
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+async function overpass(q){
+  let last;
+  for (const ep of OVERPASS){
+    const ctl = new AbortController(), tm = setTimeout(()=>ctl.abort(), 12000);
+    try { const r = await fetch(ep, {method:"POST", body:"data="+encodeURIComponent(q), headers:{"Content-Type":"application/x-www-form-urlencoded"}, signal:ctl.signal});
+      clearTimeout(tm); if (!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
+    catch(e){ clearTimeout(tm); last = e; }
+  }
+  throw last || new Error("overpass");
+}
+async function pauseFetch(c, R){
+  const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
+  if (PAUSE.cache[key]) return PAUSE.cache[key];
+  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 7*864e5){ PAUSE.cache[key] = st.items; return st.items; }
+  const a = `around:${R},${c.lat},${c.lon}`;
+  const q = `[out:json][timeout:20];(nwr(${a})[amenity~"^(restaurant|cafe|fast_food|food_court|ice_cream|bar|pub|biergarten)$"][name];nwr(${a})[shop~"^(bakery|pastry|confectionery|chocolate|ice_cream|wine|coffee|tea)$"][name];nwr(${a})[amenity=marketplace][name];);out center tags 400;`;
+  const j = await overpass(q);
+  const items = j.elements.map(e => { const t = e.tags||{}, p = e.center || e; const kinds = pauseKinds(t); if (!kinds.length) return null;
+    return {id:"o"+e.id, n:t["name:de"]||t["name:en"]||t.name, n2: t["name:en"] && t.name!==t["name:en"] ? t.name : "", lat:+p.lat, lon:+p.lon, kinds,
+      cu:(t.cuisine||"").replace(/_/g," ").replace(/;/g,", "), oh:t.opening_hours||"", web:t.website||t["contact:website"]||"", veg:t["diet:vegetarian"]==="yes"||t["diet:vegetarian"]==="only"}; }).filter(Boolean);
+  PAUSE.cache[key] = items; store.set("pc-"+key, {at:Date.now(), items}); return items;
+}
+function pauseCenter(){
+  const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};
+  if (lp && dist(lp, cc) < 15) return {c:lp, label:"bei dir", me:true};
+  if (S.detail && !$("#sheet").hidden){ const p = poiById(S.detail.id); if (p) return {c:p, label:"bei "+p.n}; }
+  const n = typeof nextStop==="function" && nextStop(); if (n) return {c:n.p, label:"bei "+n.p.n};
+  if (S.start) return {c:S.start, label:"bei "+(S.start.label||"deinem Start")};
+  return {c:cc, label:"in der Stadtmitte"};
+}
+// Abstand eines Punkts zur Strecke a-b in km
+function segDist(p, a, b){ const k = Math.cos(a.lat*Math.PI/180)*111.32, ax=a.lon*k, ay=a.lat*110.57, bx=b.lon*k, by=b.lat*110.57, px=p.lon*k, py=p.lat*110.57;
+  const dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy; let t = L2 ? ((px-ax)*dx+(py-ay)*dy)/L2 : 0; t=Math.max(0,Math.min(1,t)); return Math.hypot(px-(ax+t*dx), py-(ay+t*dy)); }
+function curatedFood(){
+  const own = (S.city.food||[]).map(f => ({...f, id:"t"+f.n, tip:true}));
+  const pois = S.city.prep ? S.city.pois.filter(p=>p.c==="essen").map(p => ({id:"p"+p.id, pid:p.id, n:p.n, lat:p.lat, lon:p.lon, kinds:p.fk||["street"], s:p.s, oh:"", tip:true})) : [];
+  return [...pois, ...own];
+}
+function pauseRender(){
+  const sh = $("#pauseSheet"); if (sh.hidden) return;
+  const ctr = PAUSE.ctr, nx = PAUSE.mode==="way" ? PAUSE.next : null;
+  const ref = PAUSE.ctr.c; const walk = km => Math.max(1, Math.round(km*DETOUR/WALK_KMH*60));
+  let list = PAUSE.items.filter(x => x.kinds.some(k => PAUSE.cats.has(k)));
+  list.forEach(x => { x.d = dist(ref, x); x.on = x.oh ? openNow(x.oh) : null; x.way = nx ? segDist(x, ref, nx.p) : null; });
+  if (nx) list = list.filter(x => x.way < 0.15 && dist(x, nx.p) < dist(ref, nx.p) + 0.15);
+  else list = list.filter(x => x.d*1000 <= PAUSE.r || (x.tip && x.d*1000 <= PAUSE.r*2));
+  if (PAUSE.open) list = list.filter(x => x.on !== false);
+  list.sort((a,b) => (b.tip?1:0)-(a.tip?1:0) || (b.on===true)-(a.on===true) || a.d-b.d);
+  const tipsShown = list.filter(x=>x.tip).length; list = [...list.filter(x=>x.tip), ...list.filter(x=>!x.tip).slice(0, 60)];
+  $("#pzCount").textContent = PAUSE.loading ? "Suche …" : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n : ctr.label}` : "";
+  const box = $("#pzList");
+  box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. ${tipsShown?"":"Bitte gleich nochmal versuchen."}</div>`
+    : list.length ? list.map(x => `<div class="pz" data-pz="${esc(x.id)}">
+      <i style="background:${PKN[x.kinds.find(k=>PAUSE.cats.has(k))||x.kinds[0]].c}"></i>
+      <div class="pzb"><b>${esc(x.n)}</b>${x.tip?' <span class="gemtag">Tipp</span>':""}
+        <small>${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
+        ${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}
+        <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':x.oh?"":" · Öffnungszeiten unbekannt"}</small>
+        ${x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}</div>
+      <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a>${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}</div></div>`).join("")
+    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. Mehr Arten wählen oder den Umkreis vergrößern.</div>`;
+  box.querySelectorAll("[data-pid]").forEach(b => b.onclick = () => { $("#pauseSheet").hidden = true; openDetail(+b.dataset.pid); });
+  box.querySelectorAll(".pz").forEach(el => el.querySelector("b").onclick = () => { const x = list.find(y=>y.id===el.dataset.pz); if (x && PAUSE.map){ PAUSE.map.map.setView([x.lat,x.lon], 18); PAUSE.mk[x.id]?.openTooltip(); $("#pzMap").scrollIntoView({behavior:"smooth", block:"center"}); } });
+  // Karte
+  requestAnimationFrame(() => {
+    if (!PAUSE.map) PAUSE.map = makeMap($("#pzMap"));
+    const m = PAUSE.map; m.map.invalidateSize(); m.layer.clearLayers(); PAUSE.mk = {};
+    const pts = [[ref.lat, ref.lon]];
+    if (!ctr.me) LEAF.circleMarker([ref.lat, ref.lon], {radius:7, color:"#1E2A30", weight:2, fillColor:"#fff", fillOpacity:1}).addTo(m.layer).bindTooltip(esc(ctr.label.replace(/^bei /,"")));
+    if (nx){ LEAF.polyline([[ref.lat,ref.lon],[nx.p.lat,nx.p.lon]], {color:"#0E6B66", weight:4, opacity:.6, dashArray:"6 8"}).addTo(m.layer); pts.push([nx.p.lat,nx.p.lon]); }
+    else LEAF.circle([ref.lat, ref.lon], {radius:PAUSE.r, color:"#0E6B66", weight:1, fillOpacity:.04}).addTo(m.layer);
+    list.forEach(x => { const col = PKN[x.kinds.find(k=>PAUSE.cats.has(k))||x.kinds[0]].c;
+      const mk = LEAF.marker([x.lat,x.lon], {icon: LEAF.divIcon({className:"", iconSize:[x.tip?20:14,x.tip?20:14], iconAnchor:[x.tip?10:7,x.tip?10:7], html:`<span class="pin" style="background:${col};width:100%;height:100%;${x.tip?"box-shadow:0 0 0 3px #F6D77A":""}"></span>`})}).addTo(m.layer);
+      mk.bindTooltip(esc(x.n), {direction:"right", offset:[8,0], className:"pinlabel"}); mk.on("click", () => { const el = document.querySelector(`[data-pz="${CSS.escape(x.id)}"]`); el?.scrollIntoView({behavior:"smooth", block:"center"}); el?.classList.add("hl"); setTimeout(()=>el?.classList.remove("hl"), 1500); });
+      PAUSE.mk[x.id] = mk; pts.push([x.lat,x.lon]); });
+    m.map.fitBounds(pts, {padding:[24,24], maxZoom:17});
+  });
+}
+async function pauseLoad(){
+  const ctr = PAUSE.ctr = pauseCenter(); PAUSE.next = (typeof nextStop==="function" && nextStop()) || null;
+  if (PAUSE.mode==="way" && !PAUSE.next) PAUSE.mode = "near";
+  const nx = PAUSE.mode==="way" ? PAUSE.next : null;
+  let c = ctr.c, R = PAUSE.r;
+  if (nx){ c = {lat:(ctr.c.lat+nx.p.lat)/2, lon:(ctr.c.lon+nx.p.lon)/2}; R = Math.min(3000, Math.round(dist(ctr.c, nx.p)*500 + 200)); }
+  PAUSE.items = curatedFood(); PAUSE.loading = true; PAUSE.err = false; pauseRender();
+  try { const osm = await pauseFetch(c, Math.max(R, 400));
+    // OSM-Treffer mit gleichem Namen wie ein Tipp: Tipp bekommt die OSM-Position und Öffnungszeiten
+    const tips = PAUSE.items, norm = s => (s||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+    const rest = osm.filter(o => { const t = tips.find(t => dist(t,o) < 0.4 && (norm(o.n).includes(norm(t.n).slice(0,10)) || norm(t.n).includes(norm(o.n).slice(0,10))));
+      if (t){ if (!t.pid){ t.lat=o.lat; t.lon=o.lon; } t.oh = t.oh || o.oh; return false; } return true; });
+    PAUSE.items = [...tips, ...rest];
+  } catch(e){ PAUSE.err = true; }
+  PAUSE.loading = false; pauseRender();
+}
+function openPause(opts={}){
+  if (!S.chosen) return;
+  let sh = $("#pauseSheet");
+  if (!sh){ sh = document.createElement("div"); sh.className = "sheet citysheet"; sh.id = "pauseSheet"; sh.hidden = true; document.body.appendChild(sh); }
+  if (opts.only){ PAUSE.cats = new Set(opts.only); }
+  if (opts.mode) PAUSE.mode = opts.mode;
+  const hasNext = !!(typeof nextStop==="function" && nextStop());
+  sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="pzClose">Zurück</button><span class="sp"></span><span class="label">Pause machen</span></div><div class="wrap">
+    <h2>Essen, Trinken, Pause</h2>
+    <div class="seg" id="pzMode" style="margin:4px 0 10px"><button data-m="near" aria-pressed="${PAUSE.mode==="near"}">In der Nähe</button>${hasNext?`<button data-m="way" aria-pressed="${PAUSE.mode==="way"}">Auf dem Weg zum nächsten Stopp</button>`:""}</div>
+    <div class="chips" id="pzCats" style="flex-wrap:wrap;overflow:visible;padding:0;margin:0">${PK.map(x=>`<button class="chip" type="button" data-k="${x.k}" style="--cc:${x.c}" aria-pressed="${PAUSE.cats.has(x.k)}"><i></i>${x.n}</button>`).join("")}</div>
+    <div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn small ghost" id="pzAll" type="button">Alle</button>
+      <span id="pzRbox" class="seg" ${PAUSE.mode==="way"?"hidden":""}>${[300,500,1000].map(r=>`<button data-r="${r}" aria-pressed="${PAUSE.r===r}">${r<1000?r+" m":"1 km"}</button>`).join("")}</span>
+      <label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="pzOpen" ${PAUSE.open?"checked":""}> <span>Nur jetzt geöffnet</span></label></div>
+    <p class="note" id="pzCount" style="margin:0 0 8px"></p>
+    <div class="mapbox" id="pzMap" style="height:min(36vh,280px)"></div>
+    <div id="pzList" style="margin-top:12px"></div>
+    <p class="note">Daten: OpenStreetMap-Mitwirkende. Öffnungszeiten sind nicht immer aktuell. „Tipp“ markiert von uns ausgewählte Orte.</p></div>`;
+  sh.hidden = false; sh.scrollTop = 0; PAUSE.map = null; document.body.classList.add("sheet-open");
+  if (typeof navPush==="function") navPush(false);
+  $("#pzClose").onclick = () => (typeof navBack==="function" ? navBack() : (sh.hidden = true));
+  $("#pzCats").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k;
+    PAUSE.cats.has(k) ? PAUSE.cats.delete(k) : PAUSE.cats.add(k); b.setAttribute("aria-pressed", PAUSE.cats.has(k)); store.set("pauseCats", [...PAUSE.cats]); pauseRender(); };
+  $("#pzAll").onclick = () => { PAUSE.cats = new Set(PK.map(x=>x.k)); store.set("pauseCats", [...PAUSE.cats]); $("#pzCats").querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed", true)); pauseRender(); };
+  $("#pzRbox").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; PAUSE.r = +b.dataset.r; store.set("pauseR", PAUSE.r);
+    $("#pzRbox").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pauseLoad(); };
+  $("#pzMode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; PAUSE.mode = b.dataset.m;
+    $("#pzMode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); $("#pzRbox").hidden = PAUSE.mode==="way"; pauseLoad(); };
+  $("#pzOpen").onchange = e => { PAUSE.open = e.target.checked; store.set("pauseOpen", PAUSE.open); pauseRender(); };
+  pauseLoad();
+}
+window.HOOKS.openPause = openPause;
+// Einstiege: Knopf neben „Zurück“ in der Stopp-Ansicht, auf der Tour-Seite, auf der Karte und auf der Stadt-Startseite
+document.addEventListener("click", e => { const b = e.target.closest("[data-pause]"); if (!b) return; e.preventDefault();
+  const only = b.dataset.pause ? b.dataset.pause.split(",") : null; openPause(only ? {only, mode:"near"} : {}); });
+$("#mapPause") && ($("#mapPause").hidden = false);
