@@ -20,6 +20,14 @@ css = '''<style>
 body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #v-map .mapbox{visibility:hidden}
 .mapbox .leaflet-container{position:absolute;inset:0}
 .mapbox .leaflet-container svg{display:inline;width:auto;height:auto}
+.me{position:relative;width:44px;height:44px}
+.me .dot{position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 4px rgba(0,0,0,.35);box-sizing:border-box}
+.me .cone{position:absolute;inset:0;transform-origin:50% 50%}
+.me .cone:before{content:"";position:absolute;left:12px;top:-4px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:26px solid rgba(26,115,232,.35)}
+.livebtn{width:36px;height:36px;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#555;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.livebtn.on{color:#1a73e8}
+.livebar{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:.9rem;line-height:1.25}
+.livebar small{color:var(--muted)}
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>'''

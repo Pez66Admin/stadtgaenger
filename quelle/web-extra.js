@@ -262,3 +262,72 @@ function webLocate(){
 $("#btnLoc").onclick = webLocate;
 (() => {
 })();
+
+/* ---- 8. Live-Standort auf der Karte: blauer Punkt, Mitlaufen, Richtung, nächster Stopp ---- */
+if (window.LEAF) {
+const LIVE = { pos:null, acc:0, head:null, watch:null, maps:new Set(), arrived:{} };
+const baseMake = makeMap, baseDraw = drawMap;
+function liveStart(){
+  if (LIVE.watch!=null || !navigator.geolocation) return;
+  LIVE.watch = navigator.geolocation.watchPosition(p => {
+    LIVE.pos = {lat:p.coords.latitude, lon:p.coords.longitude}; LIVE.acc = p.coords.accuracy||0;
+    if (p.coords.heading!=null && !isNaN(p.coords.heading) && (p.coords.speed||0) > 0.6) LIVE.head = p.coords.heading;
+    LIVE.maps.forEach(liveDraw); liveArrive();
+  }, e => { if (e.code===1){ LIVE.watch=null; LIVE.maps.forEach(m=>m.liveBtn&&m.liveBtn.classList.remove("on")); toast("Standort ist nicht freigegeben. Unter Tour → Aktueller Standort steht, wie es geht."); } },
+  {enableHighAccuracy:true, maximumAge:3000, timeout:20000});
+}
+function compassStart(){
+  if (LIVE.compass) return; LIVE.compass = true;
+  const on = e => { const h = e.webkitCompassHeading ?? (e.absolute && e.alpha!=null ? 360-e.alpha : null); if (h!=null){ LIVE.head = h; LIVE.maps.forEach(liveDraw); } };
+  const add = () => { addEventListener("deviceorientationabsolute", on); addEventListener("deviceorientation", on); };
+  try { if (window.DeviceOrientationEvent?.requestPermission) DeviceOrientationEvent.requestPermission().then(s=>{ if(s==="granted") add(); }).catch(()=>{}); else add(); } catch(e){}
+}
+const meIcon = h => LEAF.divIcon({className:"", iconSize:[44,44], iconAnchor:[22,22],
+  html:`<div class="me">${h!=null?`<div class="cone" style="transform:rotate(${Math.round(h)}deg)"></div>`:""}<div class="dot"></div></div>`});
+function liveDraw(m){
+  if (!document.body.contains(m.map.getContainer())){ LIVE.maps.delete(m); return; }
+  if (!LIVE.pos) return;
+  const ll=[LIVE.pos.lat, LIVE.pos.lon];
+  if (!m.meM){ m.meC = LEAF.circle(ll,{radius:LIVE.acc, color:"#1a73e8", weight:1, fillColor:"#1a73e8", fillOpacity:.12, interactive:false}).addTo(m.map);
+    m.meM = LEAF.marker(ll,{icon:meIcon(LIVE.head), zIndexOffset:1000, interactive:false}).addTo(m.map); }
+  else { m.meC.setLatLng(ll).setRadius(LIVE.acc); m.meM.setLatLng(ll); m.meM.setIcon(meIcon(LIVE.head)); }
+  if (m.follow) m.map.setView(ll, Math.max(m.map.getZoom(), 17), {animate:true});
+  liveBar(m);
+}
+function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i<0 ? null : {i, p:T.stops[i].p}; }
+function liveBar(m){
+  if (!m.bar) return; const n = m.tour ? nextStop() : null;
+  if (!n || !LIVE.pos){ m.bar.hidden = true; return; }
+  const km = dist(LIVE.pos, n.p)*DETOUR, min = Math.max(1, Math.round(km/WALK_KMH*60)), here = dist(LIVE.pos, n.p) < 0.05;
+  m.bar.hidden = false;
+  m.bar.innerHTML = here ? `<b>Du bist da: ${L_(n.i)} ${esc(n.p.n)}</b><button class="btn small primary" type="button">Infos</button>`
+    : `<span><b>${L_(n.i)}</b> ${esc(n.p.n)}<br><small>${fmtKm(km)} · ca. ${min} Min. zu Fuß</small></span><button class="btn small" type="button">Infos</button>`;
+  m.bar.querySelector("button").onclick = () => openDetail(n.p.id, true);
+}
+function liveArrive(){
+  const n = nextStop(); if (!n || !LIVE.pos) return; const k = S.city.id+":"+n.p.id;
+  if (dist(LIVE.pos, n.p) < 0.04 && !LIVE.arrived[k]){ LIVE.arrived[k]=1; try{ navigator.vibrate?.(200); }catch(e){}
+    if ($("#sheet").hidden){ toastUndo(`Du bist bei ${L_(n.i)}: ${n.p.n}`, () => openDetail(n.p.id, true)); const b=$("#toast button"); if (b) b.textContent="Öffnen"; } }
+}
+makeMap = function(el){
+  const m = baseMake(el); LIVE.maps.add(m);
+  const Ctl = LEAF.Control.extend({onAdd(){ const b = LEAF.DomUtil.create("button","livebtn"); b.type="button"; b.title="Mein Standort"; b.setAttribute("aria-label","Mein Standort");
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l7 19-7-4-7 4z" fill="currentColor"/></svg>`;
+    LEAF.DomEvent.disableClickPropagation(b);
+    b.onclick = () => { liveStart(); compassStart(); m.follow = !m.follow; b.classList.toggle("on", m.follow); if (m.follow && LIVE.pos) m.map.setView([LIVE.pos.lat,LIVE.pos.lon], Math.max(m.map.getZoom(),17)); else if (m.follow) toast("Suche deinen Standort …"); };
+    m.liveBtn = b; return b; }});
+  new Ctl({position:"topright"}).addTo(m.map);
+  m.map.on("dragstart", () => { m.follow=false; m.liveBtn?.classList.remove("on"); });
+  const bar = document.createElement("div"); bar.className="livebar"; bar.hidden=true; el.appendChild(bar); m.bar = bar;
+  try { navigator.permissions?.query({name:"geolocation"}).then(st => { if (st.state==="granted") liveStart(); }); } catch(e){}
+  if (S.start?.custom || locTried) liveStart();
+  return m;
+};
+drawMap = function(m, opts){
+  m.tour = opts.tour || null;
+  const keep = m.follow && LIVE.pos ? [m.map.getCenter(), m.map.getZoom()] : null;
+  baseDraw(m, opts);
+  if (keep) m.map.setView(keep[0], keep[1], {animate:false});
+  if (LIVE.pos) liveDraw(m); else liveBar(m);
+};
+}
