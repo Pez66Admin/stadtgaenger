@@ -16,7 +16,10 @@ function getPosition(timeout=8000){
 async function ensureLocation(){
   if (S.start?.custom || locTried) return;
   locTried = true;
-  try { const p = await getPosition(); setCustomStart(p.lat, p.lon, "Mein Standort"); } catch(e){}
+  try { const p = await getPosition(); S.here = p;
+    // Nur als Start setzen, wenn du in der gewählten Stadt bist; sonst merkt sich die App den Standort für die Städteübersicht
+    if (S.chosen && dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort");
+    if (S.view==="cities") renderCities(); } catch(e){}
 }
 // Vor dem Planen einmal den Standort holen (fragt beim ersten Mal nach Erlaubnis)
 document.addEventListener("click", async e => {
