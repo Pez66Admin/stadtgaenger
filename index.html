@@ -210,6 +210,10 @@ body.home header.top{display:none}
 .homehero.welcome.friend::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,rgba(8,30,38,.88),rgba(8,30,38,.35) 55%,rgba(8,30,38,0) 80%)}
 .homehero.welcome.friend .txt{position:absolute;left:0;right:0;bottom:0;padding-top:0;padding-bottom:26px;text-align:center}
 .homehero.welcome.friend h1{font-size:clamp(2.1rem,10vw,3.4rem)}
+.homehero.welcome.friend.light::after{background:linear-gradient(180deg,rgba(247,239,226,0) 40%,rgba(247,239,226,.92) 78%)}
+.friend.light .txt{color:#1F3B5A}.friend.light .fhi{background:rgba(31,59,90,.08);border-color:rgba(31,59,90,.3)}
+.friend.light .ft1{background:linear-gradient(90deg,#1F3B5A,#C8553D);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.friend.light .fsub::before,.friend.light .fsub::after{background:linear-gradient(90deg,transparent,#1F3B5A)}
 .friend .fhi{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
 .friend .ft1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(3.4rem,17vw,5.6rem);line-height:.95;margin-top:14px;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.35);background:linear-gradient(90deg,#FFF6E0,#F6D77A 45%,#FFB59A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .friend .ft2{font-family:var(--f-display);font-weight:700;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.95rem,4.6vw,1.3rem);margin:8px 0 0 .42em}
@@ -1569,7 +1573,7 @@ window.addEventListener("resize", () => { if($("#v-map").classList.contains("on"
 // Jeder Freund bekommt einen eigenen Link ?f=<code>. Die App merkt sich den Code und lädt friends/<code>.json (Name, Titel, Spruch, Foto).
 S.friend = null;
 function applyFriend(){ const F = S.friend, h = document.querySelector("#v-cities .homehero"); if (!F || !h) return;
-  h.classList.add("friend"); h.style.setProperty("--fphoto", `url("${F.photo}")`); if (F.pos) h.style.setProperty("--fpos", F.pos);
+  h.classList.add("friend"); h.classList.toggle("light", F.theme==="light"); h.style.setProperty("--fphoto", `url("${F.photo}")`); if (F.pos) h.style.setProperty("--fpos", F.pos);
   if (F.t1){ h.querySelector(".txt").innerHTML = `<span class="fhi">Hallo ${esc(F.name)}</span><div class="ft1">${esc(F.t1)}</div><div class="ft2">${esc(F.t2||"")}</div><div class="fsub">${esc(F.sub||"")}</div>`; }
   else { h.querySelector(".greet").textContent = "Hallo " + F.name; h.querySelector("h1").textContent = F.title; h.querySelector(".reg").textContent = F.sub || ""; }
   if (S.view==="home") renderHome(); }
@@ -2012,7 +2016,7 @@ async function overpass(q){
 async function pauseFetch(c, R){
   const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
   if (PAUSE.cache[key]) return PAUSE.cache[key];
-  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 7*864e5){ PAUSE.cache[key] = st.items; return st.items; }
+  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 864e5){ PAUSE.cache[key] = st.items; return st.items; }
   const a = `around:${R},${c.lat},${c.lon}`;
   const q = `[out:json][timeout:20];(nwr(${a})[amenity~"^(restaurant|cafe|fast_food|food_court|ice_cream|bar|pub|biergarten)$"][name];nwr(${a})[shop~"^(bakery|pastry|confectionery|chocolate|ice_cream|wine|coffee|tea)$"][name];nwr(${a})[amenity=marketplace][name];);out center tags 400;`;
   const j = await overpass(q);

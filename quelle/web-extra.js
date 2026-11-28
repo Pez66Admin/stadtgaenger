@@ -428,7 +428,7 @@ async function overpass(q){
 async function pauseFetch(c, R){
   const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
   if (PAUSE.cache[key]) return PAUSE.cache[key];
-  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 7*864e5){ PAUSE.cache[key] = st.items; return st.items; }
+  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 864e5){ PAUSE.cache[key] = st.items; return st.items; }
   const a = `around:${R},${c.lat},${c.lon}`;
   const q = `[out:json][timeout:20];(nwr(${a})[amenity~"^(restaurant|cafe|fast_food|food_court|ice_cream|bar|pub|biergarten)$"][name];nwr(${a})[shop~"^(bakery|pastry|confectionery|chocolate|ice_cream|wine|coffee|tea)$"][name];nwr(${a})[amenity=marketplace][name];);out center tags 400;`;
   const j = await overpass(q);
