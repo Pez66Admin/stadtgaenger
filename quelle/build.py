@@ -1,0 +1,65 @@
+import json, os, re
+src = open('stadtgaenger.html').read()
+extra = open('web-extra.js').read()
+out = 'web'
+os.makedirs(out, exist_ok=True)
+# Kopf aus dem Artifact entfernen (title/meta), Rest behalten
+body = src.replace('<title>Stadtgänger</title>\n','').replace('<meta name="claude:viewport-fit-sides" content="cover">\n','').replace('<meta name="apple-mobile-web-app-capable" content="yes">\n','')
+body = body.replace('const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
+assert '/* ---------- Boot ---------- */' in body
+body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
+body = body.replace('if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();',
+                    'if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();')
+css = '''<style>
+.pin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;color:#fff;font:700 13px/1 Inter,system-ui,sans-serif}
+.pin.big{border-width:3px}
+.leaflet-tooltip.pinlabel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font:600 11.5px Inter,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.leaflet-tooltip.pinlabel:before{display:none}
+.leaflet-container{font-family:Inter,system-ui,sans-serif;background:var(--surface2)}
+.mapbox .leaflet-container{position:absolute;inset:0}
+.mapbox .leaflet-container svg{display:inline;width:auto;height:auto}
+.banner{background-size:cover;background-position:center}
+.banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
+</style>'''
+head = '''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stadtgänger</title>
+<meta name="description" content="Dein Stadtführer: Sehenswürdigkeiten, Touren nach Zeit, Fußrouten und Führungen zum Anhören.">
+<meta name="theme-color" content="#0E6B66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stadtgänger">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.LEAF = window.L;</script>
+<style>:root{color-scheme:light dark}html,body{margin:0}body{background:var(--bg);font:15px Inter,system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+''' + css + '''
+</head>
+<body>
+'''
+open(f'{out}/index.html','w').write(head + body + '\n</body>\n</html>\n')
+json.dump({"name":"Stadtgänger","short_name":"Stadtgänger","lang":"de","start_url":"./","scope":"./","display":"standalone",
+ "background_color":"#F2F5F1","theme_color":"#0E6B66",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
+ open(f'{out}/manifest.webmanifest','w'), ensure_ascii=False, indent=1)
+from PIL import Image, ImageDraw
+def icon(n):
+    S=n*4; im=Image.new('RGB',(S,S),'#0E6B66'); d=ImageDraw.Draw(im)
+    # Pin
+    cx,cy,r=S/2,S*0.42,S*0.22
+    d.ellipse([cx-r,cy-r,cx+r,cy+r],fill='#D99A12')
+    d.polygon([(cx-r*0.82,cy+r*0.55),(cx+r*0.82,cy+r*0.55),(cx,cy+r*2.0)],fill='#D99A12')
+    d.ellipse([cx-r*0.42,cy-r*0.42,cx+r*0.42,cy+r*0.42],fill='#0E6B66')
+    # Weg
+    d.line([(S*0.18,S*0.86),(S*0.4,S*0.78),(S*0.6,S*0.84),(S*0.82,S*0.76)],fill='#F2F5F1',width=int(S*0.03),joint='curve')
+    return im.resize((n,n),Image.LANCZOS)
+for n in (180,192,512): icon(n).save(f'{out}/icon-{n}.png')
+open(f'{out}/README.md','w').write('# Stadtgänger\n\nPersönlicher Stadtführer als Web-App: Sehenswürdigkeiten finden, Tour nach verfügbarer Zeit planen, zu Fuß (oder mit Bus und Grab) navigieren und Führungen auf Deutsch anhören.\n\nKarte: © OpenStreetMap-Mitwirkende. Fotos und Texte: Wikipedia (CC BY-SA).\n')
+print('built', len(head+body))

@@ -1,0 +1,1204 @@
+<title>Stadtgänger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: app shell for the phone. Sticky city bar, one view at a time, tab bar pinned to the bottom, detail as a full sheet.
+   Palette from George Town shophouses: Peranakan teal, saffron shutters, pale lime-washed walls. */
+:root{
+  --bg:#F2F5F1; --surface:#FFFFFF; --surface2:#E7EDE8; --ink:#16302D; --muted:#5A6E6A; --line:#D3DDD7;
+  --teal:#0E6B66; --teal-ink:#FFFFFF; --saffron:#D99A12; --warn:#B4541F; --ok:#2E7D4F;
+  --c-tempel:#B0447A; --c-kolonial:#3B6BAE; --c-museum:#7657B3; --c-streetart:#D25F48; --c-essen:#C98A0C; --c-viertel:#138A66; --c-spaziergang:#2896B2; --c-aussicht:#5B8A28;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Inter", -apple-system, system-ui, sans-serif;
+  --r:14px; --tabh:64px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1716; --surface:#16211F; --surface2:#1E2B29; --ink:#E4EEEB; --muted:#93A7A2; --line:#2A3A37;
+  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --warn:#F08A52; --ok:#5CC28A;
+  --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1716; --surface:#16211F; --surface2:#1E2B29; --ink:#E4EEEB; --muted:#93A7A2; --line:#2A3A37;
+  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --warn:#F08A52; --ok:#5CC28A;
+  --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
+  color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.city{flex:1;min-width:0}
+.city h1{font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+.city small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:500;font-size:.9rem;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:600}
+.btn.ghost{background:transparent}
+.btn.small{padding:5px 11px;font-size:.82rem}
+.btn[disabled]{opacity:.5}
+main{padding-bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom,0px))}
+.view{display:none}.view.on{display:block}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;height:var(--tabh)}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;color:var(--muted);font-weight:500}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--teal)}
+.intro{color:var(--muted);font-size:.92rem;margin:14px 0 4px;max-width:62ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:500}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.chip[aria-pressed="false"]{opacity:.45;background:transparent}
+.chip.gem{--cc:var(--saffron)}.chip.gem[aria-pressed="false"]{opacity:1;background:var(--surface)}.chip.gem[aria-pressed="true"]{background:var(--saffron);color:#1b1300;border-color:var(--saffron)}
+.gemtag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--saffron);border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
+.list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.itemrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.itemrow .item{border-bottom:0}
+.itemrow.seen .item{opacity:.55}
+.seenbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted);flex:none}
+.seenbtn[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left;width:100%}
+.item .dot{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--cc);display:grid;place-items:center;font-weight:700;font-family:var(--f-display);font-size:.9rem}
+.item .tx{min-width:0}
+.item b{display:block;font-weight:600}
+.item p{margin:2px 0 0;color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:.76rem;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.stars{color:var(--saffron);letter-spacing:1px}
+.label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.mapbox{position:relative;background:var(--surface2);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.mapbox svg{display:block;width:100%;height:100%}
+.mapbox .hint{position:absolute;left:10px;bottom:8px;font-size:.72rem;color:var(--muted);background:color-mix(in srgb,var(--surface) 85%,transparent);padding:2px 8px;border-radius:6px;pointer-events:none}
+.mapbox .ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mapbox .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:600}
+#mapAll{height:calc(100vh - 260px);min-height:360px;margin-top:12px}
+#mapTour{height:300px;margin-top:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field>span{font-weight:600;font-size:.9rem}
+.field select,.field input[type=time],.field input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;width:100%}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.budget{font-family:var(--f-display);font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;font-size:.85rem}
+.seg button[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.summary div{background:var(--surface2);border-radius:12px;padding:10px}
+.summary b{display:block;font-family:var(--f-display);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.summary span{font-size:.75rem;color:var(--muted)}
+.stops{list-style:none;margin:16px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:40px 1fr;gap:0 12px}
+.stop .num{width:32px;height:32px;border-radius:50%;background:var(--cc,var(--teal));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;font-family:var(--f-display);margin-top:2px}
+.stop.done .num{background:var(--muted)}
+.stop .rail{grid-column:1;justify-self:center;width:2px;background:var(--line);min-height:100%}
+.stop .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stop .card b{font-weight:600}
+.stop .card .t{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.leg{grid-column:2;font-size:.82rem;color:var(--muted);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leg.ride{color:var(--warn);font-weight:500}
+.leg a{color:var(--teal);font-weight:600;text-decoration:none}
+.via{font-size:.8rem;color:var(--c-spaziergang)}
+.warnbox{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);padding:8px 12px;border-radius:0 10px 10px 0;font-size:.86rem;margin-top:10px}
+.note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.empty{padding:28px 0;text-align:center;color:var(--muted)}
+/* Detail sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.sheet .bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding-block:10px;border-bottom:1px solid var(--line)}
+.sheet .bar .sp{flex:1}
+.hero{padding-block:14px 6px}
+.banner{position:relative;margin-top:12px;height:132px;border-radius:18px;overflow:hidden;color:#fff;background:
+  radial-gradient(circle at 18% 120%,color-mix(in srgb,#fff 22%,transparent) 0 30%,transparent 31%),
+  repeating-linear-gradient(45deg,color-mix(in srgb,#fff 7%,transparent) 0 6px,transparent 6px 14px),
+  linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 50%,#000))}
+.banner .big{position:absolute;right:14px;bottom:-8px;opacity:.9}
+.banner .photo{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#16302D;border-color:transparent}
+.hlcard{position:relative;overflow:hidden}.hlcard .ic{position:absolute;right:-6px;top:-4px;opacity:.28}
+.hero .cat{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--cc);text-transform:uppercase;letter-spacing:.07em}
+.hero h2{font-size:2rem;font-weight:700;margin-top:6px;letter-spacing:-.015em}
+.hero .facts{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:8px}
+.prose{font-size:1.02rem;max-width:62ch}
+.prose p{margin:0 0 .9em}
+.tip{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:.9rem;margin-top:12px}
+.speak{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sec{margin-top:22px}
+.sec h3{font-size:1.15rem;margin-bottom:8px}
+.ask{display:flex;gap:8px;margin-top:8px}
+.ask input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px}
+.answer{white-space:pre-wrap;margin-top:10px;font-size:.95rem}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stepper{display:flex;gap:8px;margin-top:22px}
+.stepper .btn{flex:1}
+/* Player */
+.player{position:fixed;z-index:45;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(var(--tabh) + 10px + env(safe-area-inset-bottom,0px));max-width:740px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.player{gap:6px;flex-wrap:wrap}.player button{min-width:44px;min-height:36px}
+.player .pt{flex:1 1 100%;min-width:0;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player button{border:0;background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);border-radius:10px;padding:6px 10px;font-weight:600;font-size:.85rem}
+.sheet-open .player{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 70px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.85rem;max-width:90vw}
+.citysheet .wrap{padding-block:16px}
+.citysheet h2{font-size:1.5rem;margin-bottom:8px}
+.cityopt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.cityopt b{display:block}
+.cityopt span{font-size:.82rem;color:var(--muted)}
+.prog{height:4px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+textarea.share{width:100%;min-height:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:.82rem}
+/* Startseite */
+body.home header.top{display:none}
+.homehero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);min-height:330px}
+.homehero.t-morning{--sky1:#F6B48A;--sky2:#F9DFA8;--sun:#FFF3C4;--hill:#7FA08A;--hill2:#5E8771}
+.homehero.t-day{--sky1:#2E8FA8;--sky2:#9ED6D3;--sun:#FFF6D6;--hill:#4F8B72;--hill2:#3B6F5A}
+.homehero.t-evening{--sky1:#3A2E6B;--sky2:#E3765B;--sun:#FFC27A;--hill:#4B3F6B;--hill2:#382F55}
+.homehero.t-night{--sky1:#0B1630;--sky2:#24365E;--sun:#F3EBD0;--hill:#1E2C49;--hill2:#162238}
+.homehero svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+.homehero .txt{position:relative;z-index:2;padding-top:62px;padding-bottom:150px}
+.homehero .greet{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.homehero h1{font-size:clamp(2.6rem,12vw,4.2rem);font-weight:700;letter-spacing:-.03em;line-height:.95;margin-top:6px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.homehero .reg{font-size:.95rem;margin-top:6px;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.homehero .citybtn{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:18px;z-index:3;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.homebody{display:flex;flex-direction:column;gap:22px;padding-block:18px 10px}
+.resume{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--teal);color:var(--teal-ink);border:0;border-radius:18px;padding:16px 18px;text-align:left;width:100%}
+.resume small{opacity:.85;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.resume b{font-family:var(--f-display);font-size:1.25rem;grid-column:1}
+.resume .arrow{grid-row:1/3;grid-column:2;font-size:1.6rem}
+.resume .bar2{grid-column:1/3;height:4px;border-radius:4px;background:color-mix(in srgb,var(--teal-ink) 25%,transparent);overflow:hidden;margin-top:8px}
+.resume .bar2 i{display:block;height:100%;background:var(--teal-ink)}
+.quick h2,.homesec h2{font-size:1.25rem;margin-bottom:10px}
+.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quickgrid button{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.quickgrid b{font-family:var(--f-display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.quickgrid span{font-size:.72rem;color:var(--muted)}
+.gemcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;overflow:hidden}
+.gemcard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--saffron) 35%,transparent),transparent 70%)}
+.gemcard .label{color:var(--saffron)}
+.gemcard h3{font-size:1.35rem;margin:4px 0 6px}
+.gemcard p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.hl{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));scroll-snap-type:x mandatory}
+.hl::-webkit-scrollbar{display:none}
+.hlcard{flex:none;width:210px;scroll-snap-align:start;border:0;border-radius:16px;padding:14px;text-align:left;color:#fff;background:linear-gradient(160deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#000));min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.hlcard small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
+.hlcard b{font-family:var(--f-display);font-size:1.15rem;line-height:1.1}
+.hlcard span{font-size:.78rem;opacity:.9}
+.catgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.catgrid button{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-weight:500;font-size:.9rem}
+.catgrid i{width:12px;height:12px;border-radius:4px;background:var(--cc);flex:none}
+.catgrid em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.homefoot{display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion: no-preference){ .homehero .sunc{animation:sunrise 1.6s ease-out both} @keyframes sunrise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}} }
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="city"><small id="cityRegion">Penang, Malaysia</small><h1 id="cityName">George Town</h1></div>
+  <button class="btn small" id="btnCity" aria-label="Stadt wechseln">Stadt wechseln</button>
+</div></header>
+
+<main>
+  <section class="view on" id="v-home">
+    <div class="homehero" id="homeHero"><svg class="scene" id="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <button class="btn small citybtn" id="hCity">Stadt wechseln</button>
+      <div class="wrap txt"><div class="greet" id="hGreet">Guten Tag</div><h1 id="hName">George Town</h1><div class="reg" id="hReg"></div></div></div>
+    <div class="wrap homebody" id="homeBody"></div>
+  </section>
+  <section class="view" id="v-list"><div class="wrap">
+    <p class="intro" id="cityIntro"></p>
+    <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
+    <input class="search" id="q" type="search" placeholder="Suchen, z. B. Tempel, Laksa, Fort">
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="row" style="gap:6px"><span class="note" style="margin:0" id="seenCount"></span><button class="btn small" id="seenOnly" hidden>Gesehene zeigen</button><button class="btn small ghost" id="seenReset" hidden>Alle zurücksetzen</button></span><label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="hideSeen"> <span>Gesehene ausblenden</span></label></div>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="view" id="v-map"><div class="wrap">
+    <div class="row" style="margin-top:12px"><a class="btn primary" id="gmOpen" href="#" target="_blank" rel="noopener">Auf Google Maps öffnen</a><span class="note" style="margin:0" id="gmNote"></span></div>
+    <div class="mapbox" id="mapAll"></div>
+    <p class="note">Übersichtskarte: Sie zeigt, wo die Orte zueinander liegen und wie weit sie vom Start entfernt sind. Straßen kann die App hier nicht laden. Dafür öffnet „Auf Google Maps öffnen“ die echte Karte, und jede Etappe hat einen Navi-Link. Tipp auf einen Punkt für Infos.</p>
+  </div></section>
+
+  <section class="view" id="v-tour"><div class="wrap">
+    <div class="panel" id="planner">
+      <h2 style="font-size:1.3rem">Tour planen</h2>
+      <div class="field"><span>Wie viel Zeit hast du?</span>
+        <div class="budget" id="budgetOut">3 Std.</div>
+        <input type="range" id="budget" min="60" max="600" step="30" value="180" aria-label="Verfügbare Zeit">
+      </div>
+      <div class="field"><span>Start</span>
+        <select id="startSel"></select>
+        <div class="row" style="margin-top:4px"><button class="btn small primary" id="btnLoc">Aktueller Standort</button><button class="btn small ghost" id="btnPickMap">Auf der Karte wählen</button></div>
+        <div id="locBox" class="tip" hidden>
+          <b>Standort einfügen</b>
+          <p style="margin:4px 0 6px">Der Browser gibt den Standort hier nicht frei. Kopiere deine Koordinaten und füge sie hier ein:</p>
+          <ul style="margin:0 0 8px;padding-left:18px;font-size:.88rem">
+            <li><b>Google Maps:</b> Lange auf deinen blauen Punkt drücken. Oben im Suchfeld stehen die Koordinaten. Antippen und kopieren.</li>
+            <li><b>Apple Karten:</b> Auf den blauen Punkt tippen und die Karte nach oben schieben. Bei „Koordinaten“ lange drücken und „Kopieren“ wählen.</li>
+            <li>Oder oben unter Start den nächstgelegenen Ort wählen („Bei: …“).</li>
+          </ul>
+          <div class="ask"><input id="locIn" type="text" placeholder="Link oder Koordinaten einfügen" autocomplete="off"><button class="btn primary" id="locOk">Übernehmen</button></div>
+          <div id="locMsg" class="note"></div>
+        </div>
+      </div>
+      <div class="field"><span>Startzeit</span><input type="time" id="startTime" value="09:00"></div>
+      <div class="field"><span>Tempo</span>
+        <div class="row">
+          <div class="seg" id="pace"><button data-v="1.3" aria-pressed="false">Gemütlich</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="0.75" aria-pressed="false">Zügig</button></div>
+        </div>
+      </div>
+      <div class="field"><span>Fortbewegung</span>
+        <div class="row"><div class="seg" id="transport"><button data-v="walk">Nur zu Fuß</button><button data-v="mixed">Zu Fuß + Verkehrsmittel</button></div></div>
+      </div>
+      <div class="field" id="walkMaxField"><span>Laufen bis maximal</span>
+        <div class="row"><div class="seg" id="walkMax"><button data-v="1" aria-pressed="false">1 km</button><button data-v="1.8" aria-pressed="true">1,8 km</button><button data-v="3" aria-pressed="false">3 km</button></div></div>
+        <span class="note" style="margin:0;font-weight:400" id="transportNote"></span>
+      </div>
+      <div class="field"><span>Auswahl der Orte</span>
+        <div class="row"><div class="seg" id="focus"><button data-v="top" aria-pressed="false">Klassiker</button><button data-v="mix" aria-pressed="true">Gemischt</button><button data-v="gem" aria-pressed="false">Abseits</button></div></div>
+        <span class="note" style="margin:0;font-weight:400">„Abseits“ meidet die großen Attraktionen und bevorzugt Geheimtipps.</span>
+      </div>
+      <div class="field"><span>Navigation mit</span>
+        <div class="row"><div class="seg" id="navApp"><button data-v="google">Google Maps</button><button data-v="apple">Apple Karten</button></div></div>
+      </div>
+      <label class="row" style="margin-top:14px;gap:8px"><input type="checkbox" id="skipDone" checked> <span>Schon Besuchtes auslassen</span></label>
+      <label class="row" style="margin-top:8px;gap:8px"><input type="checkbox" id="ret"> <span>Zurück zum Startpunkt</span></label>
+      <p class="note">Die Tour berücksichtigt die Kategorien, die du unter Entdecken eingeschaltet hast.</p>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="btnPlan">Tour vorschlagen</button></div>
+    </div>
+    <div id="tourOut"></div>
+  </div></section>
+</main>
+
+<nav class="tabs" aria-label="Bereiche"><div class="in">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>Start</button>
+  <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Entdecken</button>
+  <button data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg>Karte</button>
+  <button data-v="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h6"/></svg>Tour</button>
+</div></nav>
+
+<div class="sheet" id="sheet" hidden></div>
+<div class="sheet citysheet" id="citySheet" hidden></div>
+<div class="player" id="player" hidden><span class="pt" id="playerText">Vorlesen</span><button id="pBack" aria-label="15 Sekunden zurück">↺15</button><button id="pPause">Pause</button><button id="pFwd" aria-label="15 Sekunden vor">15↻</button><button id="pRate" aria-label="Vorlesetempo">1×</button><button id="pStop" aria-label="Stopp">✕</button></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// Georgetown, Penang. Koordinaten aus Ortskenntnis, auf ca. 50 bis 100 m genau.
+const GT = {
+  id: "gt", name: "George Town", region: "Penang, Malaysia",
+  transport: [{n:"Trishaw",min:0.8,max:3,gm:"driving"},{n:"Grab",min:0.8,max:60,gm:"driving"},{n:"Rapid-Penang-Bus",min:3,max:40,gm:"transit"}],
+  center: [5.4175, 100.3380],
+  intro: "George Town wurde 1786 von Francis Light als britischer Handelsposten gegründet und ist seit 2008 UNESCO-Welterbe. In der Altstadt liegen Moscheen, chinesische Clanhäuser und Hindu-Tempel oft nur eine Straße voneinander entfernt.",
+  pois: [
+{id:1,q:"Khoo Kongsi",n:"Khoo Kongsi",c:"tempel",lat:5.4143,lon:100.3372,m:45,r:3,s:"Prächtigstes Clanhaus der Stadt. Der Tempel Leong San Tong von 1906 ist über und über mit Schnitzereien, Vergoldungen und Porzellanfiguren geschmückt.",t:"Eintritt ca. 10 RM, täglich etwa 9 bis 17 Uhr.",
+l:"Willkommen im Khoo Kongsi, dem wohl prachtvollsten Clanhaus Malaysias. Ein Kongsi ist ein Clanverband: Familien mit demselben Nachnamen aus demselben Dorf in China schlossen sich zusammen, um sich in der Fremde gegenseitig zu helfen. Die Khoos stammten aus dem Dorf Sin Kang in der Provinz Fujian und gründeten ihren Verband im Jahr 1835. Sie kümmerten sich um Neuankömmlinge, vergaben Kredite, schlichteten Streit und pflegten die Ahnenverehrung.\n\nDer Tempel vor dir heißt Leong San Tong, die Halle des Drachenbergs. Ein erster, noch größerer Bau brannte 1894 in der Nacht seiner Einweihung ab. Viele sahen darin ein Zeichen, dass das Gebäude zu prunkvoll war und den Kaiserpalast herausforderte. Der heutige Tempel wurde 1906 fertiggestellt und ist etwas bescheidener, was man ihm allerdings kaum ansieht.\n\nSchau dir das Dach an: Drachen, Phönixe und ganze Szenen aus Legenden, gefertigt aus zerbrochenem Porzellan. In der Haupthalle wird der Schutzgott Tua Sai Yeah verehrt, links und rechts liegen die Ahnenhalle und die Halle der Verdienste mit vergoldeten Namenstafeln von Clanmitgliedern, die es zu Rang und Würden brachten.\n\nGegenüber dem Tempel steht eine Bühne für chinesische Oper. Rund um den Platz reihen sich die Wohnhäuser der Clanmitglieder, die wie eine Festung nur über schmale Gassen zugänglich waren. Im Erdgeschoss gibt es ein kleines Museum zur Geschichte der Hokkien-Clans in Penang."},
+{id:2,q:"Kapitan Keling Mosque",n:"Kapitan-Keling-Moschee",c:"tempel",lat:5.4167,lon:100.3374,m:25,r:3,s:"Älteste und größte historische Moschee George Towns, gegründet um 1801 von indisch-muslimischen Händlern. Ihre Kuppeln im Mogulstil prägen die Straße.",t:"Schultern und Knie bedecken, Umhänge gibt es am Eingang. Außerhalb der Gebetszeiten offen.",
+l:"Du stehst vor der Kapitan-Keling-Moschee. Ihr Name erinnert an Cauder Mohuddeen, den Anführer der indisch-muslimischen Gemeinde, der von den Briten den Titel Kapitan erhielt. Keling war damals die Bezeichnung für Menschen aus Südindien. Um 1801 bekam die Gemeinde von der East India Company ein Grundstück, und Mohuddeen ließ hier eine erste, einfache Moschee bauen.\n\nDas heutige Aussehen stammt größtenteils aus dem frühen 20. Jahrhundert. Damals wurde die Moschee im indo-islamischen Stil umgebaut, mit Zwiebelkuppeln, Zinnen und Spitzbögen, wie man sie aus Nordindien kennt. Das Minarett diente früher dem Gebetsruf, bevor es Lautsprecher gab.\n\nDie Straße, an der die Moschee liegt, wird auch Straße der Harmonie genannt. Innerhalb weniger hundert Meter findest du hier die Moschee, den chinesischen Kuan-Yin-Tempel, den Hindu-Tempel Sri Mahamariamman und die anglikanische St.-George's-Kirche. Dieses enge Nebeneinander der Religionen ist eines der Merkmale, für die George Town zum Welterbe erklärt wurde.\n\nWenn die Moschee offen ist, darfst du den Gebetsraum respektvoll betreten. Achte darauf, die Schuhe auszuziehen und betende Menschen nicht zu fotografieren."},
+{id:3,q:"Goddess of Mercy Temple Penang",n:"Kuan-Yin-Tempel",c:"tempel",lat:5.4182,lon:100.3388,m:15,r:3,s:"Der Tempel der Göttin der Barmherzigkeit von 1800 gilt als ältester chinesischer Tempel Penangs. Hier riecht es immer nach Räucherstäbchen.",t:"Eintritt frei. Am 19. Tag des 2., 6. und 9. Mondmonats sehr voll.",
+l:"Dies ist der Kuan-Yin-Teng, der Tempel der Göttin der Barmherzigkeit. Er wurde um das Jahr 1800 von Hokkien- und Kantonesisch-sprechenden Einwanderern gemeinsam erbaut und ist damit der älteste chinesische Tempel Penangs. Lange war er nicht nur ein religiöser Ort, sondern auch Versammlungsplatz und eine Art Rathaus der chinesischen Gemeinde.\n\nKuan Yin ist eine der beliebtesten Gottheiten in ganz Ostasien. Sie gilt als Bodhisattva, also als Wesen, das auf die eigene Erlösung verzichtet, um anderen zu helfen. Menschen bitten sie um Gesundheit, Kinder und Schutz. Vor dem Tempel stehen große Öfen, in denen Opferpapier verbrannt wird, und auf dem Vorplatz brennen oft meterlange Räucherstäbchen.\n\nBeobachte die Gläubigen: Viele schütteln einen Becher mit Bambusstäbchen, bis eines herausfällt. Die Nummer auf dem Stäbchen verweist auf eine Weissagung. An den Festtagen der Göttin ist der Tempel bis spät in die Nacht voller Menschen, und auf der Straße wird Theater gespielt."},
+{id:4,q:"Sri Mahamariamman Temple Penang",n:"Sri-Mahamariamman-Tempel",c:"tempel",lat:5.4167,lon:100.3393,m:20,r:3,s:"Ältester Hindu-Tempel Penangs von 1833 am Rand von Little India. Der Torturm ist mit 38 bunten Götter- und Heldenfiguren besetzt.",t:"Schuhe ausziehen. Nicht immer geöffnet, Fotos innen oft nicht erlaubt.",
+l:"Vor dir steht der Sri-Mahamariamman-Tempel, der älteste Hindu-Tempel Penangs. Tamilische Einwanderer gründeten ihn 1833, als hier noch ein kleiner Schrein stand. Seine heutige Form erhielt er bei einer Renovierung 1933.\n\nDer Blick geht sofort nach oben zum Gopuram, dem Torturm. Er ist mit 38 Figuren von Göttinnen, Göttern und Wächtern geschmückt, in kräftigen Farben bemalt. Ein Gopuram markiert den Übergang von der weltlichen in die heilige Welt. Verehrt wird hier Mariamman, eine Muttergöttin, die vor Krankheiten wie Pocken schützen soll und in Südindien sehr verbreitet ist.\n\nDer Tempel ist Ausgangspunkt großer Prozessionen, etwa zum Fest Navarathri, wenn eine Statue der Göttin auf einem geschmückten Wagen durch die Straßen gezogen wird. Rund um den Tempel beginnt Little India, mit Bollywood-Musik, Blumenketten und dem Duft von Gewürzen."},
+{id:5,q:"St. George's Church Penang",n:"St. George's Church",c:"kolonial",lat:5.4211,lon:100.3388,m:15,r:2,s:"Die weiße Kirche von 1818 ist die älteste anglikanische Kirche Südostasiens. Im Garten steht ein Pavillon zu Ehren von Francis Light.",t:"Meist vormittags geöffnet, Eintritt frei.",
+l:"Die St.-George's-Kirche wurde 1818 fertiggestellt und ist die älteste anglikanische Kirche in Südostasien. Gebaut wurde sie von Sträflingen aus Indien, die die Briten als Arbeitskräfte nach Penang brachten. Die schlichten weißen Säulen im georgianischen Stil sollten an Kirchen in England und Madras erinnern.\n\nIm Garten steht ein kleiner Rundtempel mit Kuppel, ein Denkmal für Francis Light. Er war der Kapitän der East India Company, der 1786 die Insel für die Briten in Besitz nahm und George Town gründete. Benannt ist die Stadt nach dem britischen König George dem Dritten.\n\nIm Zweiten Weltkrieg wurde die Kirche beschädigt und später restauriert. Heute finden hier wieder Gottesdienste statt, und die Kirche ist ein beliebter Ort für Hochzeitsfotos."},
+{id:6,q:"Fort Cornwallis",n:"Fort Cornwallis",c:"kolonial",lat:5.4210,lon:100.3437,m:40,r:3,s:"Sternförmiges Fort am Ort, an dem Francis Light 1786 an Land ging. Mauern, Kanonen und eine kleine Ausstellung erzählen von den Anfängen der Stadt.",t:"Eintritt ca. 20 RM. Am Nachmittag ist es auf den Mauern sehr heiß.",
+l:"Willkommen in Fort Cornwallis. Genau hier soll Francis Light im Juli 1786 an Land gegangen sein. Der Legende nach ließ er Silbermünzen aus einer Kanone in den Dschungel schießen, damit seine Arbeiter das Gelände schneller roden. Das erste Fort war nur eine Palisade aus Palmstämmen.\n\nAnfang des 19. Jahrhunderts wurde es von indischen Sträflingen in Ziegel und Stein neu gebaut. Seinen Namen hat es von Charles Cornwallis, dem Generalgouverneur von Bengalen, der zuvor als General im amerikanischen Unabhängigkeitskrieg kapituliert hatte. In einem echten Gefecht kam das Fort nie zum Einsatz. Es diente eher der Verwaltung und als Symbol britischer Macht.\n\nAuf den Mauern steht die bronzene Kanone Seri Rambai, ein Geschenk der Niederländer an den Sultan von Johor aus dem 17. Jahrhundert. Sie hatte eine abenteuerliche Reise hinter sich, bevor sie hier landete. Viele Einheimische schreiben ihr magische Kräfte zu, früher legten Frauen Blumen in das Rohr, in der Hoffnung, schwanger zu werden.\n\nVon den Wällen siehst du auf die Meerenge und hinüber zum Festland. Innen gibt es einen alten Pulverturm, eine kleine Kapelle und Tafeln zur Stadtgeschichte."},
+{id:7,q:"Padang Kota Lama",n:"Esplanade und Padang",c:"spaziergang",lat:5.4222,lon:100.3420,m:15,r:2,sc:1,s:"Grüne Wiese und Uferpromenade zwischen Rathaus und Meer. Abends kommt eine kühle Brise auf, und Familien spazieren am Wasser.",t:"Schön zum Sonnenuntergang. Am Ufer gibt es Imbissstände."},
+{id:8,q:"Penang City Hall",n:"Rathaus und City Hall",c:"kolonial",lat:5.4213,lon:100.3412,m:10,r:2,s:"Die beiden weißen Prachtbauten am Padang stammen von 1880 und 1903. Sie zeigen den Stolz der britischen Kolonialverwaltung.",t:"Meist nur von außen zu sehen."},
+{id:9,q:"Queen Victoria Memorial Clock Tower",n:"Uhrturm Queen Victoria",c:"kolonial",lat:5.4196,lon:100.3440,m:5,r:1,s:"Der maurisch angehauchte Uhrturm wurde 1897 zum diamantenen Thronjubiläum von Queen Victoria gestiftet. Er ist 60 Fuß hoch, ein Fuß für jedes Regierungsjahr.",t:"Guter Fotostopp auf dem Weg zum Fort."},
+{id:10,q:"Cheong Fatt Tze Mansion",n:"Cheong Fatt Tze, Blaue Villa",c:"museum",lat:5.4216,lon:100.3353,m:60,r:3,s:"Die indigoblaue Villa eines chinesischen Tycoons wurde um 1904 nach den Regeln des Feng-Shui gebaut. Besuch nur mit Führung, die sehr lohnt.",t:"Führungen auf Englisch mehrmals täglich, ca. 25 RM. Vorher Zeiten prüfen.",
+l:"Das ist die Blaue Villa des Cheong Fatt Tze. Er war einer der reichsten Männer Asiens seiner Zeit, man nannte ihn auch den Rockefeller des Ostens. Er kam als armer Junge aus Südchina, arbeitete sich mit Handel, Plantagen, Banken und Schifffahrt hoch und war später sogar Berater des chinesischen Kaiserhofs.\n\nDie Villa ließ er Ende des 19. Jahrhunderts für seine Lieblingsfrau bauen, fertig war sie um 1904. Sie hat 38 Zimmer, fünf Innenhöfe und mehr als 200 Fenster. Alles ist nach Feng-Shui ausgerichtet: Der Hügel im Rücken schützt, das Wasser vor dem Haus bringt Wohlstand, und das Regenwasser fließt über die Dächer in den zentralen Innenhof, damit das Glück im Haus bleibt.\n\nDie Mischung ist bemerkenswert: chinesische Bauweise, schottische Gusseisensäulen, englische Bodenfliesen und Jugendstil-Glasfenster. Die kräftige blaue Farbe entstand durch Kalkfarbe mit Indigo, die damals aus Indien importiert wurde.\n\nNach dem Tod des Besitzers verfiel das Haus über Jahrzehnte. In den 1990er-Jahren wurde es von Privatleuten aufwendig restauriert und erhielt dafür einen UNESCO-Preis. Heute ist es ein Boutique-Hotel, das du nur mit Führung besichtigen kannst."},
+{id:11,q:"Pinang Peranakan Mansion",n:"Pinang Peranakan Mansion",c:"museum",lat:5.4178,lon:100.3407,m:45,r:3,s:"Grün gestrichene Villa voller Möbel, Schmuck und Porzellan der Peranakan, der Nachfahren chinesischer Händler und malaiischer Frauen.",t:"Eintritt ca. 25 RM, täglich etwa 9.30 bis 17 Uhr.",
+l:"Du bist in der Pinang Peranakan Mansion. Das Haus gehörte Chung Keng Quee, einem Kapitan der Hakka-Gemeinde, der im späten 19. Jahrhundert mit Zinnminen reich wurde. Heute zeigt es die Welt der Peranakan, auch Baba und Nyonya genannt.\n\nPeranakan sind die Nachfahren chinesischer Händler, die sich über Generationen mit der malaiischen Kultur vermischten. Die Männer heißen Baba, die Frauen Nyonya. Sie sprachen oft Malaiisch mit Hokkien-Wörtern, trugen malaiische Kleidung, pflegten aber chinesische Ahnenverehrung. Ihre Küche, die Nyonya-Küche, gehört zu den Schätzen Penangs.\n\nAchte auf die Details: Möbel mit Perlmutt-Einlagen, schottisches Gusseisen, Porzellan in kräftigem Rosa und Grün und Schmuck aus Gold und Diamanten. Im Obergeschoss findest du Brautgemächer, denn Hochzeiten dauerten bei den Peranakan bis zu zwölf Tage. Nebenan liegt der private Ahnentempel der Familie."},
+{id:12,q:"Chew Jetty",n:"Chew Jetty",c:"viertel",lat:5.4135,lon:100.3407,m:30,r:3,sc:1,s:"Das größte der Clan-Jetties: Holzhäuser auf Stelzen über dem Wasser, bewohnt von Familien des Chew-Clans. Am Ende des Stegs blickst du aufs Meer.",t:"Hier wohnen Menschen, bitte leise sein. Abends ruhiger und schöner.",
+l:"Du stehst auf der Chew Jetty, dem größten der Clan-Jetties von George Town. Ende des 19. Jahrhunderts kamen arme Einwanderer aus der chinesischen Provinz Fujian nach Penang. Sie arbeiteten am Hafen als Lastträger und Bootsleute und bauten ihre Häuser direkt über dem Wasser, nah an der Arbeit und ohne Grundsteuer.\n\nJeder Steg gehörte einem Clan, also Familien mit demselben Nachnamen. Hier wohnen die Chews, nebenan gibt es Stege der Lims, Tans, Lees und Yeohs. Viele Familien leben schon in der vierten oder fünften Generation hier.\n\nAm Anfang des Stegs steht ein kleiner Tempel für den Jadekaiser. An seinem Geburtstag im ersten Mondmonat wird hier ein großes Fest gefeiert. Die Holzplanken, die Hausaltäre vor den Türen und die Boote unter den Häusern geben dir eine Ahnung, wie das Hafenleben früher war. Bitte bedenke, dass es Wohnhäuser sind, und schau nicht durch offene Türen."},
+{id:13,q:"Armenian Street Penang",n:"Armenian Street",c:"viertel",lat:5.4153,lon:100.3378,m:30,r:3,sc:1,s:"Schönste Gasse der Altstadt mit Ladenhäusern, Cafés, Clanhäusern und den bekanntesten Wandbildern. Tagsüber lebhaft, morgens fast leer.",t:"Vor 9 Uhr kommen, um die Wandbilder ohne Warteschlange zu sehen.",
+l:"Willkommen in der Armenian Street, malaiisch Lebuh Armenian. Ihren Namen hat sie von armenischen Händlern, die hier im frühen 19. Jahrhundert lebten. Dieselbe Familie, die Sarkies-Brüder, gründete später das Eastern and Oriental Hotel und das Raffles in Singapur.\n\nDie Häuser links und rechts sind typische Ladenhäuser: unten ein Geschäft, oben die Wohnung, vorne ein überdachter Gehweg, der Five-Foot-Way, der vor Sonne und Monsunregen schützt. Im Haus Nummer 120 traf sich 1910 der chinesische Revolutionär Sun Yat-sen mit Unterstützern und plante den Aufstand, der im Jahr darauf das Kaiserreich stürzte.\n\nBerühmt wurde die Straße durch die Wandbilder des Künstlers Ernest Zacharevic, die er 2012 für das George Town Festival malte. Das bekannteste zeigt zwei Kinder auf einem echten, an die Wand montierten Fahrrad. Seitdem sind in der ganzen Altstadt Wandbilder und Eisenskulpturen mit Geschichten aus dem Alltag entstanden.\n\nIn den Seitengassen findest du Clanhäuser wie das Cheah Kongsi, kleine Werkstätten und Cafés in renovierten Ladenhäusern."},
+{id:14,q:"Children on a Bicycle mural",n:"Kinder auf dem Fahrrad",c:"streetart",lat:5.4149,lon:100.3384,m:10,r:3,s:"Das bekannteste Wandbild der Stadt von Ernest Zacharevic, 2012. Ein echtes Fahrrad ist an der Wand befestigt, die Kinder sind gemalt.",t:"Frühmorgens kaum Warteschlange."},
+{id:15,q:"Boy on a Bike mural Lebuh Ah Quee",n:"Junge auf dem Motorrad",c:"streetart",lat:5.4143,lon:100.3391,m:5,r:2,s:"Wandbild in der Lebuh Ah Quee mit einem echten alten Motorrad vor der Wand. Eines der Werke aus der Serie von 2012.",t:""},
+{id:16,q:"Sun Yat Sen Museum Penang",n:"Sun-Yat-sen-Museum",c:"museum",lat:5.4152,lon:100.3382,m:25,r:2,s:"Im Haus Armenian Street 120 plante Sun Yat-sen 1910 die chinesische Revolution. Das kleine Museum zeigt ein gut erhaltenes Ladenhaus.",t:"Eintritt ca. 5 RM."},
+{id:17,g:1,q:"Masjid Melayu Lebuh Acheh",n:"Acheen-Street-Moschee",c:"tempel",lat:5.4152,lon:100.3361,m:10,r:2,s:"Moschee von 1808 mit ägyptisch anmutendem Minarett. Von hier brachen früher Pilger nach Mekka auf, Penang hieß darum auch zweites Jeddah.",t:"Bedeckte Kleidung."},
+{id:18,g:1,q:"Cheah Kongsi",n:"Cheah Kongsi",c:"tempel",lat:5.4156,lon:100.3372,m:15,r:1,s:"Eines der ältesten Clanhäuser der Stadt, ruhiger und schlichter als Khoo Kongsi. Schöne Mischung aus chinesischer und kolonialer Architektur.",t:""},
+{id:19,q:"Little India George Town",n:"Little India",c:"viertel",lat:5.4172,lon:100.3398,m:30,r:3,sc:1,s:"Bunte Straßen rund um Lebuh Pasar und Queen Street mit Saris, Blumenketten, Gewürzen und Bollywood-Musik aus den Läden.",t:"Hier Masala Tea oder Teh Tarik probieren."},
+{id:20,q:"Chulia Street Night Hawker Stalls",n:"Chulia Street Hawker",c:"essen",lat:5.4176,lon:100.3363,m:45,r:3,s:"Ab dem frühen Abend stehen hier Garküchen am Straßenrand: Wantan Mee, Char Kway Teow, Satay. Klassisches Penang-Streetfood.",t:"Ab ca. 18 Uhr, Gerichte ca. 5 bis 10 RM.",open:"abends"},
+{id:21,q:"Kimberley Street Food Night Market",n:"Kimberley Street Food",c:"essen",lat:5.4163,lon:100.3352,m:45,r:3,s:"Abendlicher Streetfood-Markt mit Kway Chap, Duck Koay Teow Th'ng und süßen Desserts. Bei Einheimischen sehr beliebt.",t:"Ab ca. 18 Uhr.",open:"abends"},
+{id:22,g:1,q:"Chowrasta Market",n:"Chowrasta-Markt",c:"essen",lat:5.4196,lon:100.3324,m:25,r:2,s:"Lebendige Markthalle von 1890 mit Obst, Gewürzen und Penang-Süßigkeiten wie Muskatnuss-Bonbons und Tau Sar Pneah.",t:"Vormittags am lebendigsten."},
+{id:23,q:"Line Clear Nasi Kandar",n:"Line Clear Nasi Kandar",c:"essen",lat:5.4200,lon:100.3331,m:30,r:2,s:"Legendärer Nasi-Kandar-Stand in einer Gasse an der Jalan Penang. Reis mit vielen Currys, rund um die Uhr geöffnet.",t:"Scharf. Currys mischen lassen, das nennt man banjir."},
+{id:24,g:1,q:"Toh Soon Cafe",n:"Toh Soon Café",c:"essen",lat:5.4181,lon:100.3344,m:25,r:2,s:"Winziges Frühstückscafé in einer Gasse. Geröstetes Brot mit Kaya-Kokosmarmelade, weiche Eier und Kopi vom Holzkohlegrill.",t:"Morgens kommen, mittags oft ausverkauft.",open:"morgens"},
+{id:25,q:"China House Penang",n:"China House",c:"essen",lat:5.4157,lon:100.3397,m:30,r:2,s:"Drei miteinander verbundene Ladenhäuser zwischen Beach Street und Victoria Street mit Café, Galerie und berühmter Kuchentheke.",t:"Gut für eine Pause in der Mittagshitze."},
+{id:26,q:"Love Lane Penang",n:"Love Lane und Muntri Street",c:"spaziergang",lat:5.4186,lon:100.3366,m:15,r:2,sc:1,s:"Stimmungsvolle Gassen mit restaurierten Ladenhäusern, Bars und Backpacker-Hotels. Abends besonders schön beleuchtet.",t:""},
+{id:27,q:"Beach Street Penang",n:"Beach Street",c:"spaziergang",lat:5.4182,lon:100.3418,m:15,r:1,sc:1,s:"Früher lag hier das Ufer. Heute säumen alte Bankgebäude aus der Kolonialzeit die Straße, das frühere Finanzviertel Penangs.",t:""},
+{id:28,q:"Penang State Museum",n:"Penang State Museum",c:"museum",lat:5.4206,lon:100.3381,m:45,r:2,s:"Museum zur Geschichte und Kultur Penangs in einer ehemaligen Schule neben der St.-George's-Kirche. Gut als Einstieg.",t:"Öffnungszeiten vorher prüfen, zeitweise wegen Renovierung geschlossen."},
+{id:29,q:"Cathedral of the Assumption Penang",n:"Kathedrale Mariä Himmelfahrt",c:"kolonial",lat:5.4219,lon:100.3374,m:10,r:1,s:"Katholische Kathedrale, gegründet von Gemeindemitgliedern aus Siam und Kedah. Das heutige Gebäude stammt von 1860.",t:""},
+{id:30,q:"Eastern & Oriental Hotel Penang",n:"Eastern & Oriental Hotel",c:"kolonial",lat:5.4236,lon:100.3359,m:20,r:2,s:"Grandhotel von 1885 der armenischen Sarkies-Brüder. Rudyard Kipling und Somerset Maugham wohnten hier. Schöne Terrasse am Meer.",t:"Für Nichtgäste: Kaffee oder High Tea."},
+{id:31,q:"The Top Komtar",n:"The Top, Komtar",c:"aussicht",lat:5.4144,lon:100.3297,m:60,r:2,s:"Aussichtsplattform im 68. Stock des Komtar-Turms mit gläsernem Steg über dem Abgrund. Weiter Blick über Stadt, Meer und Festland.",t:"Eintritt teuer (ca. 70 RM und mehr). Bei klarer Sicht oder zum Sonnenuntergang."},
+{id:32,g:1,q:"Hin Bus Depot",n:"Hin Bus Depot",c:"streetart",lat:5.4140,lon:100.3302,m:30,r:2,s:"Ehemaliges Busdepot, heute Kunstraum mit Wandbildern, Ausstellungen und am Sonntag einem kleinen Kreativmarkt.",t:"Sonntags Markt, sonst wechselnde Öffnung."},
+{id:33,g:1,q:"Clan Jetties Weld Quay",n:"Clan Jetties Weld Quay",c:"spaziergang",lat:5.4125,lon:100.3413,m:20,r:1,sc:1,s:"Spaziergang entlang der Weld Quay an den kleineren Stegen der Lim-, Tan- und Lee-Clans vorbei. Ruhiger als die Chew Jetty.",t:""},
+{id:34,q:"Wat Chaiyamangalaram",n:"Wat Chaiyamangalaram",c:"tempel",lat:5.4313,lon:100.3148,m:25,r:2,s:"Thailändischer Tempel mit einem 33 Meter langen liegenden Buddha. Nahe der Burmah Road, etwas außerhalb der Altstadt.",t:"Kombiniere mit dem burmesischen Tempel gegenüber."},
+{id:35,q:"Dhammikarama Burmese Temple",n:"Dhammikarama-Tempel",c:"tempel",lat:5.4316,lon:100.3143,m:20,r:2,s:"Burmesischer Tempel von 1803 direkt gegenüber dem thailändischen Wat. Goldene Stupa, Elefantenfiguren und ruhige Gärten.",t:""},
+{id:36,q:"Gurney Drive Hawker Centre",n:"Gurney Drive Hawker Centre",c:"essen",lat:5.4367,lon:100.3098,m:45,r:2,s:"Großes Streetfood-Zentrum am Meer. Hier probierst du Asam Laksa, Rojak und Oyster Omelette an einem Abend.",t:"Abends, Grab vom Zentrum ca. 10 bis 15 Min.",open:"abends"},
+{id:37,q:"Kek Lok Si Temple",n:"Kek-Lok-Si-Tempel",c:"tempel",lat:5.3996,lon:100.2734,m:90,r:3,s:"Riesige buddhistische Tempelanlage am Hang von Air Itam, begonnen 1893. Mit siebenstöckiger Pagode und 30 Meter hoher Kuan-Yin-Statue.",t:"Grab ca. 25 Min. Abends zum Chinesischen Neujahr festlich beleuchtet.",
+l:"Willkommen im Kek Lok Si, dem Tempel des höchsten Glücks. Er gehört zu den größten buddhistischen Tempelanlagen Südostasiens. Der Bau begann 1893 unter dem Mönch Beow Lean, der aus der chinesischen Provinz Fujian kam. Finanziert wurde er von reichen chinesischen Kaufleuten in Penang und mit Unterstützung des chinesischen Kaiserhofs.\n\nDas Wahrzeichen ist die Pagode der zehntausend Buddhas. Sie vereint drei Baustile: Der Sockel ist chinesisch, der Mittelteil thailändisch und die Spitze burmesisch. Damit spiegelt sie die buddhistischen Traditionen der Region wider. Der Grundstein wurde 1915 vom thailändischen König Rama VI. gelegt.\n\nWeiter oben am Hang steht eine über 30 Meter hohe Bronzestatue der Göttin Kuan Yin, eingeweiht 2002. Du erreichst sie mit einer kleinen Schrägbahn. Im unteren Bereich gibt es einen Teich mit Schildkröten, die Gläubige als Symbol für ein langes Leben aussetzen.\n\nZum Chinesischen Neujahr wird die ganze Anlage mit tausenden Lampen beleuchtet. Unten in Air Itam lohnt sich eine Schale Asam Laksa, eine säuerlich-scharfe Fischnudelsuppe, für die Penang berühmt ist."},
+{id:38,q:"Penang Hill Lower Station",n:"Penang Hill",c:"aussicht",lat:5.4240,lon:100.2695,m:150,r:3,sc:1,s:"Mit der Standseilbahn auf den 833 Meter hohen Hausberg. Oben ist es kühler, mit Ausblick über George Town und Kolonialbungalows im Regenwald.",t:"Grab ca. 25 Min zur Talstation. Ticket für Ausländer ca. 30 RM, Wochenende voll.",
+l:"Du bist auf dem Penang Hill, malaiisch Bukit Bendera, dem Flaggenberg. Der Name erinnert an die Signalflaggen, mit denen die Briten früher die Ankunft von Schiffen meldeten. Weil es hier oben einige Grad kühler ist als unten in der Stadt, bauten sich Kolonialbeamte schon im frühen 19. Jahrhundert Bungalows auf den Berg. Getragen wurden sie dabei oft in Sänften.\n\nDie Standseilbahn fährt seit 1923. Die heutige Bahn stammt von 2011 und schafft die Strecke in wenigen Minuten. Auf dem Weg durchquert sie einen der steilsten Tunnel ihrer Art.\n\nOben hast du einen weiten Blick über George Town, die Penang-Brücke und bei klarer Sicht bis zum Festland. Es gibt einen kleinen Hindu-Tempel und eine Moschee nebeneinander, Cafés, und den Park The Habitat mit einem Baumkronenpfad durch den Regenwald, der über 130 Millionen Jahre alt sein soll.\n\nAm schönsten ist es am späten Nachmittag, wenn unten in der Stadt die Lichter angehen."},
+{id:39,q:"Penang Botanic Gardens",n:"Penang Botanic Gardens",c:"aussicht",lat:5.4385,lon:100.2905,m:60,r:2,sc:1,s:"Botanischer Garten von 1884 in einem Tal am Fuß des Penang Hill. Mit Wasserfall-Nähe, Orchideen und frechen Makaken.",t:"Morgens früh angenehm kühl. Grab ca. 20 Min.",open:"morgens"},
+{id:40,q:"Swettenham Pier Cruise Terminal",n:"Swettenham Pier",c:"spaziergang",lat:5.4180,lon:100.3452,m:10,r:1,sc:1,s:"Kreuzfahrtterminal mit Blick auf Hafen und Meerenge. Von hier erreichst du in wenigen Minuten das Fort und den Uhrturm.",t:""},
+{id:41,g:1,q:"Syed Alatas Mansion",n:"Syed-Alatas-Haus",c:"kolonial",lat:5.4147,lon:100.3365,m:10,r:1,s:"Villa eines acehnesischen Händlers aus dem 19. Jahrhundert, der Waffen und Opium handelte. Mischung aus indischen, malaiischen und europäischen Stilen.",t:""},
+{id:42,g:1,q:"Han Jiang Ancestral Temple",n:"Teochew-Tempel Han Jiang",c:"tempel",lat:5.4171,lon:100.3360,m:15,r:2,s:"Ahnentempel der Teochew-Gemeinde von 1870 an der Chulia Street. Ausgezeichnet für seine sorgfältige Restaurierung.",t:""},
+{id:43,g:1,q:"Old Protestant Cemetery Penang",n:"Alter Protestantischer Friedhof",c:"kolonial",lat:5.4227,lon:100.3349,m:20,r:2,s:"Stiller Friedhof von 1789 unter alten Frangipani-Bäumen. Hier liegt Stadtgründer Francis Light, neben Seeleuten, Missionaren und Opfern von Tropenkrankheiten.",t:"Morgens schattig und ruhig. Eintritt frei."},
+{id:44,g:1,q:"Hainan Temple Penang",n:"Hainan-Tempel",c:"tempel",lat:5.4193,lon:100.3368,m:15,r:2,s:"Kleiner Tempel der Hainan-Gemeinde in der Muntri Street, geweiht der Meeresgöttin Mazu. Die Drachensäulen am Eingang sind fein geschnitzt.",t:"Eintritt frei."},
+{id:45,g:1,q:"Hock Teik Cheng Sin Temple",n:"Hock-Teik-Cheng-Sin-Tempel",c:"tempel",lat:5.4149,lon:100.3386,m:15,r:1,s:"Versteckter Tempel einer früheren Geheimgesellschaft an der Armenian Street. Die Kanone-Square-Unruhen von 1867 nahmen hier ihren Lauf.",t:""},
+{id:46,g:1,q:"Kek Seng Cafe Penang",n:"Kek Seng Café",c:"essen",lat:5.4183,lon:100.3326,m:25,r:2,s:"Altes Kaffeehaus an der Penang Road, berühmt für hausgemachtes Durian-Eis und Ice Kacang. Fliesen, Ventilatoren und Marmortische wie vor 50 Jahren.",t:"Gut gegen die Mittagshitze."},
+{id:47,g:1,q:"Sia Boey Urban Archaeological Park",n:"Sia Boey",c:"spaziergang",lat:5.4148,lon:100.3297,m:20,r:1,sc:1,s:"Ehemaliger Markt am Prangin-Kanal, heute ein archäologischer Park mit freigelegten Fundamenten und grünem Kanalufer. Wenige Touristen.",t:""},
+{id:48,g:1,q:"Rope Walk Jalan Pintal Tali",n:"Rope Walk",c:"viertel",lat:5.4176,lon:100.3337,m:20,r:1,sc:1,s:"Die Jalan Pintal Tali war früher die Straße der Seilmacher. Heute gibt es hier Trödelläden, Werkstätten und kleine Cafés.",t:"Am Vormittag haben die meisten Läden offen."},
+{id:49,g:1,q:"Nattukotai Chettiar Temple Penang",n:"Nattukotai-Chettiar-Tempel",c:"tempel",lat:5.4330,lon:100.2970,m:20,r:2,s:"Hindu-Tempel der Chettiar-Gemeinde an der Jalan Waterfall. Ziel der großen Thaipusam-Prozession, sonst ruhig und kaum besucht.",t:"Grab ca. 15 Min. Schuhe ausziehen."},
+{id:50,g:1,q:"Yap Kongsi",n:"Yap Kongsi",c:"tempel",lat:5.4152,lon:100.3380,m:10,r:1,s:"Clanhaus des Yap-Clans an der Armenian Street, mit kräftig roter Fassade. Kleiner und ruhiger als die großen Kongsi.",t:""}
+  ]
+};
+
+const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";
+const CATS = {
+  tempel:{n:"Tempel & Religion"}, kolonial:{n:"Kolonial & Geschichte"}, museum:{n:"Museen & Villen"},
+  streetart:{n:"Street Art"}, essen:{n:"Essen & Märkte"}, viertel:{n:"Viertel & Gassen"},
+  spaziergang:{n:"Ufer & Spaziergänge"}, aussicht:{n:"Aussicht & Natur"}
+};
+const $ = s => document.querySelector(s);
+const ICONS = {
+  tempel:"M3 9h18L12 4z M5 9v2h14V9 M7 11v8 M17 11v8 M4 19h16 M10 19v-4h4v4",
+  kolonial:"M3 9l9-5 9 5z M5 9v9 M9 9v9 M15 9v9 M19 9v9 M3 20h18",
+  museum:"M4 5h16v14H4z M7 15l3-4 3 3 2-2 3 4 M15.5 8.5h.01",
+  streetart:"M4 20c3 0 4-2 4-4l8-8 3 3-8 8c-2 0-4 1-4 4z M14 6l4 4 M5 4h3 M5 7h5",
+  essen:"M3 11h18a9 9 0 01-18 0z M8 7c0-2 2-2 2-4 M13 7c0-2 2-2 2-4 M6 21h12",
+  viertel:"M3 20V9l4-3 4 3v11 M11 20V8l5-3 5 3v12 M5.5 12h3 M13.5 11h5 M13.5 15h5 M3 20h18",
+  spaziergang:"M2 15c3-2 5 2 8 0s5 2 8 0 4-1 4-1 M2 19c3-2 5 2 8 0s5 2 8 0 4-1 4-1 M12 4a2 2 0 110 .1 M12 7v4",
+  aussicht:"M2 19l7-10 4 6 3-4 6 8z M17 6a2 2 0 110 .1"
+};
+const icon = (c, size=22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[c]||ICONS.viertel}"/></svg>`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("rg-"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("rg-"+k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2600); }
+
+/* ---------- State ---------- */
+const S = {
+  city: GT, cats: new Set(store.get("cats", Object.keys(CATS))), q: "",
+  start: null, budget: 180, pace: 1, walkMax: 1.8, ret: false, startTime: null,
+  tour: null, done: store.get("done", {}), pickMode: false
+};
+let sample = null, db = null;
+if (window.claude && claude.use){
+  claude.use("sample").then(s => { sample = s; refreshAI(); }).catch(()=>{});
+  claude.use("db").then(d => { db = d; }).catch(()=>{});
+}
+function refreshAI(){ document.querySelectorAll("[data-ai]").forEach(el => el.hidden = !sample); }
+
+/* ---------- Geo ---------- */
+const R = 6371;
+function dist(a,b){ const t=Math.PI/180, dLa=(b.lat-a.lat)*t, dLo=(b.lon-a.lon)*t;
+  const h=Math.sin(dLa/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const DETOUR = 1.3, WALK_KMH = 4.2;
+const DEFAULT_TRANSPORT = [{n:"Taxi oder Ride-App",min:0.8,max:80,gm:"driving"},{n:"Öffentlicher Nahverkehr",min:2,max:80,gm:"transit"}];
+function cityTransport(){ const t = S.city.transport; return Array.isArray(t) && t.length ? t : DEFAULT_TRANSPORT; }
+function rideOpts(km){ const t = cityTransport().filter(o => !o.only && km >= (o.min??0) && km <= (o.max??999)); return t.length ? t : cityTransport().filter(o=>!o.only).slice(0,1); }
+function leg(a,b){
+  const km = dist(a,b)*DETOUR;
+  if (S.transport==="walk" || km <= S.walkMax) return {mode:"walk", km, min: Math.max(1, Math.round(km/WALK_KMH*60))};
+  const opts = rideOpts(km); const o = opts[0];
+  const min = Math.round((o?.gm==="transit" ? 12 + km/16*60 : o?.gm==="bicycling" ? 3 + km/13*60 : 8 + km/22*60));
+  return {mode:"ride", km, min, opt:o, label: opts.slice(0,2).map(x=>x.n).join(" oder ") || "Taxi"};
+}
+const fmtKm = km => km < 1 ? Math.round(km*100)*10+" m" : km.toFixed(1).replace(".",",")+" km";
+const fmtDur = m => m < 60 ? m+" Min." : Math.floor(m/60)+" Std."+(m%60 ? " "+(m%60)+" Min." : "");
+const fmtClock = m => { m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+const visitMin = p => Math.round(p.m * S.pace / 5) * 5 || 5;
+function poiById(id){ return S.city.pois.find(p => p.id === id); }
+
+/* ---------- List ---------- */
+function renderChips(){
+  const box = $("#chips"); box.innerHTML = "";
+  const present = new Set(S.city.pois.map(p=>p.c));
+  if (S.city.pois.some(p=>p.g)){ const g=document.createElement("button"); g.className="chip gem"; g.setAttribute("aria-pressed", !!S.gemOnly);
+    g.innerHTML = `<i></i>Nur Geheimtipps`; g.onclick = () => { S.gemOnly=!S.gemOnly; renderChips(); renderList(); renderMapAll(); }; box.appendChild(g); }
+  Object.entries(CATS).forEach(([k,v]) => {
+    if (!present.has(k)) return;
+    const b = document.createElement("button");
+    b.className="chip"; b.style.setProperty("--cc", `var(--c-${k})`);
+    b.setAttribute("aria-pressed", S.cats.has(k));
+    b.innerHTML = `<i></i>${esc(v.n)}`;
+    b.onclick = () => { S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k); store.set("cats",[...S.cats]); renderChips(); renderList(); renderMapAll(); };
+    box.appendChild(b);
+  });
+}
+function visiblePois(){
+  const q = S.q.trim().toLowerCase();
+  return S.city.pois.filter(p => S.cats.has(p.c) && (!S.gemOnly || p.g) && (!q || (p.n+" "+p.s+" "+CATS[p.c].n).toLowerCase().includes(q)));
+}
+function renderList(){
+  const box = $("#list"); const ps = visiblePois().slice().sort((a,b)=> b.r-a.r || a.n.localeCompare(b.n));
+  const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]};
+  box.innerHTML = ps.length ? "" : `<div class="empty">Keine Treffer. Schalte mehr Kategorien ein oder ändere die Suche.</div>`;
+  const seenN = S.city.pois.filter(p=>S.done[S.city.id+":"+p.id]).length;
+  $("#seenCount").textContent = seenN ? `${seenN} gesehen` : "Tipp auf den Kreis rechts: schon gesehen";
+  if (!seenN) S.seenOnly = false;
+  $("#seenOnly").hidden = !seenN; $("#seenOnly").textContent = S.seenOnly ? "Alle zeigen" : "Gesehene zeigen"; $("#seenOnly").classList.toggle("primary", !!S.seenOnly);
+  $("#seenReset").hidden = !S.seenOnly; delete $("#seenReset").dataset.sure; $("#seenReset").textContent="Alle zurücksetzen";
+  if (S.seenOnly) box.innerHTML = seenN ? `<p class="note">Tippe auf den grünen Haken, um einen Ort wieder als offen zu markieren.</p>` : "";
+  ps.filter(p => { const sn = !!S.done[S.city.id+":"+p.id]; return S.seenOnly ? sn : !(S.hideSeen && sn); }).forEach(p => {
+    const seen = !!S.done[S.city.id+":"+p.id];
+    const row = document.createElement("div"); row.className = "itemrow" + (seen ? " seen" : "");
+    const b = document.createElement("button"); b.className="item"; b.style.setProperty("--cc",`var(--c-${p.c})`);
+    const d = dist(ref,p)*DETOUR;
+    b.innerHTML = `<span class="dot">${icon(p.c,20)}</span><span class="tx"><b>${esc(p.n)}${S.done[S.city.id+":"+p.id]?' ✓':''}${p.g?'<span class="gemtag">Geheimtipp</span>':''}</b><p>${esc(p.s)}</p></span>
+      <span class="meta"><span class="stars">${"●".repeat(p.r)}${"○".repeat(3-p.r)}</span><br>${fmtKm(d)}<br>${p.m} Min.</span>`;
+    b.onclick = () => openDetail(p.id);
+    const sb = document.createElement("button"); sb.className="seenbtn"; sb.setAttribute("aria-pressed", seen); sb.setAttribute("aria-label", (seen?"Nicht mehr als gesehen markieren: ":"Als gesehen markieren: ")+p.n);
+    sb.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    sb.onclick = () => toggleSeen(p, !seen);
+    row.appendChild(b); row.appendChild(sb); box.appendChild(row);
+  });
+  window.HOOKS?.listRendered?.(box);
+}
+
+function toggleSeen(p, on){
+  const key=S.city.id+":"+p.id; if (on) S.done[key]=1; else delete S.done[key]; store.set("done", S.done);
+  if (S.tour){ const inTour = S.tour.stops.some(x=>x.p.id===p.id); if (!inTour || !on) S.seenDirty = true; renderTour(); }
+  renderList(); toast(on ? `${p.n}: gesehen` : `${p.n}: wieder offen`);
+}
+
+/* ---------- Map (SVG, pan + zoom) ---------- */
+function projector(center){ const k=Math.cos(center[0]*Math.PI/180);
+  return p => ({x:(p.lon-center[1])*k*1e4, y:-(p.lat-center[0])*1e4}); }
+function makeMap(el){
+  el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"></svg><div class="ctl"><button data-z="in" aria-label="Hineinzoomen">+</button><button data-z="out" aria-label="Herauszoomen">−</button><button data-z="fit" aria-label="Alles zeigen">⤢</button></div><div class="hint"></div>`;
+  const svg = el.querySelector("svg"); const m = {el, svg, vb:null, fitVb:null, onTap:null, onBg:null};
+  const setVb = () => svg.setAttribute("viewBox", m.vb.join(" "));
+  const ratio = () => el.clientHeight / Math.max(1, el.clientWidth);
+  m.fit = pts => {
+    if (!pts.length) pts=[{x:0,y:0}];
+    let x0=Math.min(...pts.map(p=>p.x)), x1=Math.max(...pts.map(p=>p.x)), y0=Math.min(...pts.map(p=>p.y)), y1=Math.max(...pts.map(p=>p.y));
+    let w=Math.max(x1-x0,40), h=Math.max(y1-y0,40); const pad=Math.max(w,h)*.12+12;
+    x0-=pad; y0-=pad; w+=2*pad; h+=2*pad; const r=ratio();
+    if (h/w < r){ const nh=w*r; y0-=(nh-h)/2; h=nh; } else { const nw=h/r; x0-=(nw-w)/2; w=nw; }
+    m.vb=[x0,y0,w,h]; m.fitVb=[...m.vb]; setVb();
+  };
+  m.zoom = (f, cx, cy) => { const [x,y,w,h]=m.vb; cx??=x+w/2; cy??=y+h/2; m.vb=[cx-(cx-x)*f, cy-(cy-y)*f, w*f, h*f]; setVb(); m.redraw?.(); };
+  el.querySelector(".ctl").onclick = e => { const z=e.target.dataset.z; if(!z) return; if(z==="in") m.zoom(.7); else if(z==="out") m.zoom(1.4); else { m.vb=[...m.fitVb]; setVb(); m.redraw?.(); } };
+  const ptrs = new Map(); let moved=false, startD=0;
+  const toSvg = (cx,cy) => { const r=svg.getBoundingClientRect(); return [m.vb[0]+(cx-r.left)/r.width*m.vb[2], m.vb[1]+(cy-r.top)/r.height*m.vb[3]]; };
+  svg.addEventListener("pointerdown", e => { try{svg.setPointerCapture(e.pointerId);}catch(_){} ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(ptrs.size===1){ moved=false; m._down={x:e.clientX,y:e.clientY}; } if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; startD=Math.hypot(a.x-b.x,a.y-b.y); } });
+  svg.addEventListener("pointermove", e => {
+    if(!ptrs.has(e.pointerId)) return; const prev=ptrs.get(e.pointerId); const cur={x:e.clientX,y:e.clientY};
+    ptrs.set(e.pointerId,cur);
+    if (ptrs.size===1){
+      if (!moved && Math.hypot(cur.x-m._down.x, cur.y-m._down.y)>6) moved=true;
+      if (moved){ const r=svg.getBoundingClientRect(); m.vb[0]-=(cur.x-prev.x)/r.width*m.vb[2]; m.vb[1]-=(cur.y-prev.y)/r.height*m.vb[3]; setVb(); }
+    } else if (ptrs.size===2){ moved=true; const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if (startD>0 && d>0){ const [cx,cy]=toSvg((a.x+b.x)/2,(a.y+b.y)/2); m.zoom(startD/d,cx,cy); startD=d; } }
+  });
+  const up = e => { const wasTap = !moved && ptrs.size===1; ptrs.delete(e.pointerId); if(ptrs.size<2) startD=0;
+    if (wasTap && e.type==="pointerup"){ const t=e.target.closest("[data-id]"); if(t && m.onTap) m.onTap(+t.dataset.id); else if(m.onBg){ const [x,y]=toSvg(e.clientX,e.clientY); m.onBg(x,y); } } };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  svg.addEventListener("wheel", e => { e.preventDefault(); const [cx,cy]=toSvg(e.clientX,e.clientY); m.zoom(e.deltaY>0?1.15:.87,cx,cy); }, {passive:false});
+  return m;
+}
+function drawMap(m, {pois, tour, highlight}){
+  const P = projector(S.city.center);
+  const s = () => m.vb ? m.vb[2]/ Math.max(1,m.el.clientWidth) : 1; // svg units per px
+  m.redraw = () => {
+    const u = s(); let h = "";
+    // Entfernungsringe um den Start (1 km ≈ 89.8 Einheiten)
+    const c0 = P(S.start || {lat:S.city.center[0], lon:S.city.center[1]}); const KM = 1e4/111.32;
+    [[0.5,"500 m"],[1,"1 km"],[2,"2 km"],[5,"5 km"]].forEach(([r,lab]) => { const R=r*KM; if (m.vb && R/u < 40) return;
+      h+=`<circle cx="${c0.x}" cy="${c0.y}" r="${R}" fill="none" stroke="var(--line)" stroke-width="${1.5*u}" stroke-dasharray="${5*u} ${4*u}"/>`;
+      h+=`<text x="${c0.x}" y="${c0.y-R-4*u}" text-anchor="middle" font-size="${10*u}" fill="var(--muted)" font-family="Inter,system-ui">${lab}${r===0.5?" · ca. 8 Min.":r===1?" · ca. 15 Min.":r===2?" · ca. 30 Min.":""}</text>`; });
+    if (tour){ const pts=[tour.start,...tour.stops.map(x=>x.p)]; if(tour.ret) pts.push(tour.start);
+      for(let i=1;i<pts.length;i++){ const a=P(pts[i-1]), b=P(pts[i]); const lg=leg(pts[i-1],pts[i]);
+        h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${lg.mode==="ride"?"var(--warn)":"var(--teal)"}" stroke-width="${3.5*u}" stroke-linecap="round" ${lg.mode==="ride"?`stroke-dasharray="${8*u} ${6*u}"`:""} opacity=".85"/>`; }
+      (tour.vias||[]).forEach(v => { const a=P(v); h+=`<circle cx="${a.x}" cy="${a.y}" r="${4*u}" fill="var(--c-spaziergang)"/>`; });
+    }
+    const inTour = new Map((tour?.stops||[]).map((x,i)=>[x.p.id,i+1]));
+    pois.forEach(p => { if(inTour.has(p.id)) return; const a=P(p);
+      h+=`<g data-id="${p.id}"><circle cx="${a.x}" cy="${a.y}" r="${14*u}" fill="transparent"/><circle cx="${a.x}" cy="${a.y}" r="${(p.r===3?7:5.5)*u}" fill="var(--c-${p.c})" stroke="var(--surface)" stroke-width="${1.5*u}" ${tour?'opacity=".45"':''}/></g>`; });
+    if (tour){ tour.stops.forEach((x,i) => { const a=P(x.p); const done=S.done[S.city.id+":"+x.p.id];
+      h+=`<g data-id="${x.p.id}"><circle cx="${a.x}" cy="${a.y}" r="${12*u}" fill="${done?"var(--muted)":`var(--c-${x.p.c})`}" stroke="var(--surface)" stroke-width="${2*u}"/><text x="${a.x}" y="${a.y+4.2*u}" text-anchor="middle" font-size="${12*u}" font-weight="700" fill="#fff" font-family="Inter,system-ui">${L(i)}</text></g>`; }); }
+    // Namen an die Punkte schreiben, ohne Überlappung
+    const boxes=[]; const fits=(x,y,w,hh)=>{ if(boxes.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+hh>b[1])) return false; boxes.push([x,y,w,hh]); return true; };
+    const labelled = tour ? tour.stops.map(x=>x.p) : pois.slice().sort((a,b)=>b.r-a.r);
+    labelled.forEach(p => { const a=P(p); const fs=11*u; const w=p.n.length*fs*0.56, hh=fs*1.2; const off=(tour?15:9)*u;
+      if (!fits(a.x+off, a.y-hh/2, w, hh)) return;
+      h+=`<text x="${a.x+off}" y="${a.y+fs*0.35}" font-size="${fs}" font-weight="600" fill="var(--ink)" stroke="var(--surface2)" stroke-width="${3*u}" paint-order="stroke" font-family="Inter,system-ui" pointer-events="none">${esc(p.n)}</text>`; });
+    if (S.start){ const a=P(S.start); h+=`<circle cx="${a.x}" cy="${a.y}" r="${9*u}" fill="var(--ink)" stroke="var(--surface)" stroke-width="${2.5*u}"/><circle cx="${a.x}" cy="${a.y}" r="${3*u}" fill="var(--surface)"/>`; }
+    if (highlight){ const a=P(highlight); h+=`<circle cx="${a.x}" cy="${a.y}" r="${18*u}" fill="none" stroke="var(--saffron)" stroke-width="${3*u}"/>`; }
+    m.svg.innerHTML = h;
+    m.el.querySelector(".hint").textContent = "Ringe: Entfernung vom Start · Norden oben";
+  };
+  const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]};
+  const nearP = pois.filter(p => dist(ref,p) < 2.5);
+  const pts = (tour ? [tour.start,...tour.stops.map(x=>x.p)] : (nearP.length >= 5 ? nearP : pois)).map(P);
+  if (S.start && !tour) pts.push(P(S.start));
+  m.fit(pts); m.redraw();
+}
+let mapAll = null, mapTour = null;
+function renderMapAll(){
+  if (!$("#v-map").classList.contains("on")) return;
+  const gm=$("#gmOpen"), c=S.start || {lat:S.city.center[0], lon:S.city.center[1]};
+  if (S.tour && S.tour.stops.length){ gm.href = googleTour(S.tour); gm.textContent="Tour auf Google Maps öffnen"; $("#gmNote").textContent = S.tour.stops.length>10 ? "Die ersten 10 Stopps" : ""; }
+  else { gm.href = `https://www.google.com/maps/@?api=1&map_action=map&center=${c.lat},${c.lon}&zoom=16`; gm.textContent="Auf Google Maps öffnen"; $("#gmNote").textContent=""; }
+  mapAll ??= makeMap($("#mapAll"));
+  mapAll.onTap = id => openDetail(id);
+  mapAll.onBg = (x,y) => { if(!S.pickMode) return; setStartFromXY(x,y); };
+  drawMap(mapAll, {pois: visiblePois(), tour: S.pickMode ? null : S.tour});
+}
+function setStartFromXY(x,y){
+  const c=S.city.center, k=Math.cos(c[0]*Math.PI/180);
+  setCustomStart(c[0] - y/1e4, c[1] + x/(k*1e4), "Gewählter Punkt");
+  S.pickMode=false; toast("Startpunkt gesetzt"); show("tour");
+}
+
+/* ---------- Current location ---------- */
+function nearestPoi(pt){ let best=null; for(const p of S.city.pois){ const d=dist(pt,p); if(!best||d<best.d) best={p,d}; } return best; }
+function setCustomStart(lat, lon, kind){
+  const nb = nearestPoi({lat,lon});
+  const near = nb && nb.d < 1.5 && !kind.includes(nb.p.n) ? ` (nahe ${nb.p.n})` : "";
+  S.start = {lat, lon, label: kind + near, custom:true};
+  store.set("myStart", {lat, lon, kind, at: Date.now()});
+  fillStartSel(); renderList(); if (mapAll && $("#v-map").classList.contains("on")) renderMapAll();
+  const far = dist({lat,lon},{lat:S.city.center[0],lon:S.city.center[1]});
+  if (far > 40) toast(`Achtung: Der Punkt liegt ${Math.round(far)} km von ${S.city.name} entfernt.`);
+  return far;
+}
+function parseCoords(str){
+  if (!str) return null; let t = String(str).trim(); try{ t = decodeURIComponent(t); }catch(e){}
+  let m;
+  const ok = (a,b) => { a=+a; b=+b; return isFinite(a)&&isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180&&!(a===0&&b===0) ? {lat:a, lon:b} : null; };
+  const num = x => +String(x).replace(",", ".");
+  // Grad mit Minuten/Sekunden: 5° 25′ 2,1″ N, 100° 20′ 18″ O
+  if ((m = t.match(/(\d+)\s*°\s*(\d+)\s*['′]\s*(?:(\d+(?:[.,]\d+)?)\s*["″]\s*)?([NS])[\s,;]*(\d+)\s*°\s*(\d+)\s*['′]\s*(?:(\d+(?:[.,]\d+)?)\s*["″]\s*)?([EOW])/i))){
+    const dms=(d,mi,se)=>num(d)+num(mi)/60+(se?num(se):0)/3600; return ok((m[4].toUpperCase()==="S"?-1:1)*dms(m[1],m[2],m[3]), (m[8].toUpperCase()==="W"?-1:1)*dms(m[5],m[6],m[7])); }
+  // Dezimalgrad, auch deutsch: 5,41722° N, 100,33889° O
+  if ((m = t.match(/(\d+(?:[.,]\d+)?)\s*°\s*([NS])[\s,;]*(\d+(?:[.,]\d+)?)\s*°\s*([EOW])/i))) return ok((m[2].toUpperCase()==="S"?-1:1)*num(m[1]), (m[4].toUpperCase()==="W"?-1:1)*num(m[3]));
+  if ((m = t.match(/[?&](?:ll|q|sll|daddr|saddr|coordinate|query|destination|center)=\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i))) return ok(m[1], m[2]);
+  if ((m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/))) return ok(m[1], m[2]);
+  if ((m = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/))) return ok(m[1], m[2]);
+  if ((m = t.match(/(-?\d{1,2}\.\d{3,})\s*[,;\s]\s*(-?\d{1,3}\.\d{3,})/))) return ok(m[1], m[2]);
+  if ((m = t.match(/(-?\d{1,2},\d{3,})\s*[;\s]\s*(-?\d{1,3},\d{3,})/)) || (m = t.match(/(-?\d{1,2},\d{3,}),\s+(-?\d{1,3},\d{3,})/))) return ok(num(m[1]), num(m[2]));
+  return null;
+}
+function showLocBox(msg){ const b=$("#locBox"); b.hidden=false; $("#locMsg").textContent = msg||""; }
+function useCurrentLocation(){
+  const btn=$("#btnLoc");
+  if (!navigator.geolocation){ showLocBox(); return; }
+  btn.disabled=true; btn.textContent="Suche Standort …";
+  let done=false;
+  const fail = () => { if(done) return; done=true; btn.disabled=false; btn.textContent="Aktueller Standort"; showLocBox(); };
+  const timer = setTimeout(fail, 9000);
+  try{
+    navigator.geolocation.getCurrentPosition(pos => { if(done) return; done=true; clearTimeout(timer); btn.disabled=false; btn.textContent="Aktueller Standort";
+      $("#locBox").hidden=true; setCustomStart(pos.coords.latitude, pos.coords.longitude, "Mein Standort"); toast("Standort übernommen"); },
+      () => { clearTimeout(timer); fail(); }, {enableHighAccuracy:true, timeout:8000, maximumAge:120000});
+  }catch(e){ clearTimeout(timer); fail(); }
+}
+function applyPasted(){
+  const raw=$("#locIn").value; const c=parseCoords(raw);
+  if (!c){ const shown = raw.trim() ? ` Eingefügt wurde: „${raw.trim().slice(0,70)}${raw.trim().length>70?"…":""}“.` : " Das Feld war leer.";
+    $("#locMsg").textContent = (/goo\.gl|maps\.app\.goo|maps\.apple\/|maps\.apple\.com\/p\//i.test(raw) ? "Das ist ein Kurzlink ohne Koordinaten, den die App nicht auflösen kann. Kopiere bitte die Koordinaten selbst, wie oben beschrieben." : "Darin habe ich keine Koordinaten gefunden. Kopiere bitte die Koordinaten, wie oben beschrieben.") + shown; return; }
+  const far = setCustomStart(c.lat, c.lon, "Mein Standort");
+  $("#locMsg").textContent = ""; $("#locIn").value=""; $("#locBox").hidden=true;
+  if (far <= 40) toast("Standort übernommen: " + S.start.label);
+}
+function startFromHash(h){
+  // #start-541722-10033889 (x 1e5) oder vom iPhone-Kurzbefehl #start-5d41722-100d33889 (d = Komma, m = minus)
+  const m = h.match(/^start-(m?\d+(?:d\d+)?)-(m?\d+(?:d\d+)?)$/i); if(!m) return false;
+  const v = x => { const neg = /^m/i.test(x); x = x.replace(/^m/i,""); const n = /d/i.test(x) ? +x.replace(/d/i,".") : +x/1e5; return (neg?-1:1)*n; };
+  setCustomStart(v(m[1]), v(m[2]), "Mein Standort"); show("tour"); toast("Standort übernommen"); return true;
+}
+
+/* ---------- Planner ---------- */
+function renderTransportNote(){ const el=$("#transportNote"); if(!el) return;
+  el.textContent = "Längere Strecken plant die App mit den Verkehrsmitteln vor Ort" + (S.city.transport ? ": " + cityTransport().map(o=>o.n).join(", ") + "." : " (Taxi, Ride-App oder Nahverkehr)."); }
+function fillStartSel(){
+  const sel=$("#startSel"); const ps=S.city.pois.slice().sort((a,b)=>a.n.localeCompare(b.n));
+  sel.innerHTML = `<option value="c">Stadtmitte (${esc(S.city.name)})</option>` + (S.start && S.start.custom ? `<option value="x" selected>${esc(S.start.label)}</option>`:"") +
+    ps.map(p=>`<option value="${p.id}" ${S.start && S.start.id===p.id?"selected":""}>Bei: ${esc(p.n)}</option>`).join("");
+  if(!S.start) sel.value="c";
+}
+function readStart(){
+  const v=$("#startSel").value;
+  if (v==="c") S.start={lat:S.city.center[0], lon:S.city.center[1], label:"Stadtmitte"};
+  else if (v!=="x"){ const p=poiById(+v); S.start={lat:p.lat, lon:p.lon, label:p.n, id:p.id}; }
+}
+function tourTime(start, order, ret){
+  let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } if(ret && order.length) t+=leg(prev,start).min; return t;
+}
+const timeOf = s => { const [h,m]=(s||"09:00").split(":").map(Number); return h*60+m; };
+function plan(){
+  S.seenDirty = false;
+  readStart();
+  const start=S.start, B=S.budget, ret=S.ret, t0=timeOf($("#startTime").value);
+  const fav = S.cats;
+  let cands = S.city.pois.filter(p => fav.has(p.c));
+  const end = t0 + B;
+  cands = cands.filter(p => !(p.open==="abends" && end < 18*60) && !(p.open==="morgens" && t0 > 11*60));
+  if ($("#skipDone").checked) cands = cands.filter(p => !S.done[S.city.id+":"+p.id]);
+  const F = S.focus || "mix";
+  if (F==="gem") cands = cands.filter(p => p.g || p.r < 3);
+  if (F==="top") cands = cands.filter(p => !p.g && p.r >= 2);
+  const val = p => F==="top" ? ({3:30,2:6,1:1})[p.r] + (p.l?2:0)
+    : F==="gem" ? (p.g ? 14 + p.r*3 : ({2:4,1:2})[p.r]||0) + (p.sc?2:0)
+    : ({3:24,2:7,1:2})[p.r] + (p.sc?2:0) + (p.l?2:0) + (p.g?4:0);
+  let order = [];
+  if (start.id){ const sp=poiById(start.id); if (sp && cands.includes(sp)) order=[sp]; }
+  const insertBest = (pool = cands) => {
+    let best=null;
+    const base = tourTime(start, order, ret);
+    for (const p of pool){ if (order.includes(p)) continue;
+      for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)]; const t=tourTime(start,o,ret);
+        if (t > B) continue; const add=t-base; const score = val(p)/Math.max(add,15);
+        if(!best || score>best.score) best={score,o}; } }
+    if (best){ order=best.o; return true; } return false;
+  };
+  const twoOpt = () => { let improved=true, n=0; while(improved && n++<50){ improved=false;
+    for(let i=0;i<order.length-1;i++) for(let j=i+1;j<order.length;j++){ const o=[...order.slice(0,i),...order.slice(i,j+1).reverse(),...order.slice(j+1)];
+      if (tourTime(start,o,ret) < tourTime(start,order,ret)-0.5){ order=o; improved=true; } } } };
+  const core = cands.filter(p => F==="gem" ? p.g : p.r===3);
+  // Ganzer Tag mit Verkehrsmitteln: ein lohnendes Ausflugsziel außerhalb mitnehmen
+  if (S.transport!=="walk" && B >= 360){
+    const far = core.filter(p => !order.includes(p) && leg(start,p).mode==="ride")
+      .map(p => ({p, t: tourTime(start,[...order,p],ret)})).filter(x => x.t <= B*0.45).sort((a,b)=>a.t-b.t)[0];
+    if (far) order.push(far.p);
+  }
+  while (insertBest(core)) {}
+  while (insertBest()) {}
+  twoOpt(); while (insertBest()) {} twoOpt();
+  // time windows: keep evening food late in the order where possible
+  const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
+  for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
+  let back=null; if (ret && order.length){ back=leg(prev,start); t+=back.min; if(back.mode==="walk") walkKm+=back.km; }
+  // scenic pass-throughs
+  const vias=[]; const pts=[start,...order];
+  for (let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; const lg=leg(a,b); if(lg.mode!=="walk") continue;
+    const sc = S.city.pois.filter(p=>p.sc && !order.includes(p) && p!==a && p!==b).map(p=>({p, extra: dist(a,p)+dist(p,b)-dist(a,b)})).filter(x=>x.extra < Math.max(.2, dist(a,b)*.3)).sort((x,y)=>x.extra-y.extra)[0];
+    if (sc){ stops[i-1].via = sc.p; vias.push(sc.p); } }
+  S.tour = {cityId:S.city.id, start:{lat:start.lat,lon:start.lon,label:start.label,id:start.id}, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias};
+  store.set("tour-"+S.city.id, serializeTour());
+  renderTour();
+}
+function rebuildFromOrder(start, ids, ret, t0){
+  S.ret=ret; const order=ids.map(poiById).filter(Boolean);
+  const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
+  for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
+  let back=null; if(ret && order.length){ back=leg(prev,start); t+=back.min; }
+  S.start = start;
+  S.tour = {cityId:S.city.id, start, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias:[]};
+}
+function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0}; }
+
+// Navigation: Ziel ohne Start, dann nimmt die Karten-App den aktuellen GPS-Standort.
+// mode: "walk" oder ein Etappen-Objekt (mit opt.gm = driving | transit | bicycling)
+const navLink = (b, m) => { const lg = typeof m==="object" ? m : {mode:m}; const gm = lg.mode==="walk" ? "walking" : (lg.opt?.gm || "driving");
+  return store.get("nav","google")==="apple"
+    ? `https://maps.apple.com/?daddr=${encodeURIComponent(placeQ(b))}&sll=${b.lat},${b.lon}&dirflg=${gm==="walking"?"w":gm==="transit"?"r":"d"}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQ(b))}&travelmode=${gm}`; };
+// Ziel als Name + Stadt, damit Google bzw. Apple den genauen Ort selbst findet. Koordinaten nur, wenn es kein benannter Ort ist.
+function placeQ(b){ const p = b.n ? b : (b.id ? poiById(b.id) : null);
+  if (!p) return `${(+b.lat).toFixed(6)},${(+b.lon).toFixed(6)}`;
+  const q = p.q || p.n; return q.toLowerCase().includes(S.city.name.toLowerCase()) ? q : `${q}, ${S.city.name}`; }
+const appleNav = (a,b,m) => navLink(b,m);
+// Restliche Tour ab Stopp i als eine Google-Route: Start ist der eigene Standort, danach alle folgenden Stopps.
+// Buchstaben wie in Google Maps: A = Start bzw. dein Standort, B = 1. Stopp, C = 2. Stopp ...
+const L = i => String.fromCharCode(66 + i);
+function googleRest(T, i){
+  const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); if (T.ret) pts.push(T.start);
+  if (!pts.length) return null;
+  const d = pts[pts.length-1], w = pts.slice(0,-1).slice(0,9);
+  const ride = T.stops.slice(Math.max(0,i)).some(x=>x.leg.mode==="ride");
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQ(d))}${ride?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
+}
+function googleTour(T){
+  const pts=[T.start,...T.stops.map(x=>x.p)]; if(T.ret) pts.push(T.start);
+  const o=pts[0], d=pts[pts.length-1]; const w=pts.slice(1,-1).slice(0,9);
+  const origin = (o.id || o.n) ? "&origin="+encodeURIComponent(placeQ(o)) : (o.custom ? "&origin="+encodeURIComponent(placeQ(o)) : ""); // Stadtmitte: Google nimmt den eigenen Standort
+  return `https://www.google.com/maps/dir/?api=1${origin}&destination=${encodeURIComponent(placeQ(d))}${T.stops.some(x=>x.leg.mode==="ride")?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
+}
+function renderTour(){
+  queueMicrotask(() => { if (document.querySelector("#v-home.on")) renderHome(); });
+  const out=$("#tourOut"); const T=S.tour;
+  if (!T){ out.innerHTML=""; return; }
+  if (!T.stops.length){ out.innerHTML=`<div class="panel"><b>Keine Tour gefunden.</b><p class="note">Gib mehr Zeit an oder schalte mehr Kategorien ein.</p></div>`; return; }
+  const visited = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length;
+  let warn = [];
+  const hot = T.stops.some(x => x.arr>=12*60 && x.arr<=15*60 && ["viertel","spaziergang","streetart","aussicht"].includes(x.p.c));
+  if (hot) warn.push("Zwischen 12 und 15 Uhr ist es in Penang sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.");
+  T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
+    if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
+  const ride = T.stops.some(x=>x.leg.mode==="ride");
+  let h = `<div class="panel">
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
+    <div class="summary"><div><b>${T.stops.length}</b><span>Stopps</span></div><div><b>${fmtDur(T.total)}</b><span>${fmtClock(T.t0)} bis ${fmtClock(T.t0+T.total)}</span></div><div><b>${fmtKm(T.walkKm)}</b><span>zu Fuß${ride?", plus Fahrten":""}</span></div></div>
+    <div class="prog"><i style="width:${visited/T.stops.length*100}%"></i></div>
+    ${warn.map(w=>`<div class="warnbox">${esc(w)}</div>`).join("")}
+    ${S.seenDirty ? `<div class="warnbox" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)">Du hast Orte als gesehen markiert. <button class="btn small primary" id="btnSeenReplan" style="margin-left:6px">Tour anpassen</button></div>` : ""}
+    <div class="mapbox" id="mapTour"></div>
+    <div class="links"><button class="btn primary" id="btnGo">${visited===0?"Tour starten":visited===T.stops.length?"Tour ansehen":"Weiter mit Stopp "+(T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id])+1)}</button>${(()=>{ const i=T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i>0 ? `<a class="btn" href="${esc(googleRest(T,i))}" target="_blank" rel="noopener">Restliche Route in Google Maps</a>` : `<a class="btn" href="${esc(googleTour(T))}" target="_blank" rel="noopener">Route in Google Maps</a>`; })()}<button class="btn" id="btnShare">Teilen</button></div>
+    <div class="links"><button class="btn small" id="btnReplan">Ab hier neu planen</button><button class="btn small" id="btnRestart">Neu starten</button><button class="btn small" id="btnEnd">Tour beenden</button></div>
+    <p class="note">Die Laufzeiten sind geschätzt (Luftlinie plus 30 %, 4,2 km/h). Für die genaue Wegführung nimm den Navi-Link der Etappe.</p>
+    <ol class="stops">`;
+  h += `<li class="stop"><span class="num" style="background:var(--ink)">A</span><div class="card"><b>${esc(T.start.label||"Start")}</b><div class="t">${fmtClock(T.t0)}</div></div></li>`;
+  let prev=T.start;
+  T.stops.forEach((x,i) => {
+    const lg=x.leg; const done=S.done[S.city.id+":"+x.p.id];
+    if (lg.km >= 0.03) h += `<li class="stop"><span class="rail"></span><div class="leg ${lg.mode}">${lg.mode==="walk"?`Zu Fuß ${lg.min} Min. · ${fmtKm(lg.km)}`:`${esc(lg.label)}, ca. ${lg.min} Min. · ${fmtKm(lg.km)}`}
+      ${x.via?`<span class="via">über ${esc(x.via.n)}</span>`:""}<a href="${esc(appleNav(prev,x.p,lg))}" target="_blank" rel="noopener">Navi</a></div></li>
+      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort</div></button></li>`;
+    prev=x.p;
+  });
+  if (T.ret && T.back) h += `<li class="stop"><span class="rail"></span><div class="leg ${T.back.mode}">${T.back.mode==="walk"?"Zu Fuß":esc(T.back.label)} ${T.back.min} Min. zurück · <a href="${esc(appleNav(prev,T.start,T.back))}" target="_blank" rel="noopener">Navi</a></div></li><li class="stop"><span class="num" style="background:var(--ink)">${L(T.stops.length)}</span><div class="card"><b>Zurück am Start</b><div class="t">ca. ${fmtClock(T.t0+T.total)}</div></div></li>`;
+  h += `</ol></div><div id="sharePanel"></div>`;
+  out.innerHTML = h;
+  out.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open, true));
+  $("#btnGo").onclick = () => { const next = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]) || T.stops[0]; openDetail(next.p.id, true); };
+  $("#btnShare").onclick = shareTour;
+  $("#btnReplan").onclick = () => replanFrom(null);
+  $("#btnSeenReplan")?.addEventListener("click", () => { S.seenDirty=false; $("#skipDone").checked=true; store.set("skipDone",true); replanFrom(null); });
+  $("#btnRestart").onclick = restartTour;
+  $("#btnEnd").onclick = e => { const b=e.currentTarget; if(b.dataset.sure){ endTour(); return; } b.dataset.sure=1; b.textContent="Wirklich beenden?"; b.classList.add("primary"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent="Tour beenden"; b.classList.remove("primary"); } }, 4000); };
+  mapTour = makeMap($("#mapTour")); mapTour.onTap = id => openDetail(id, true);
+  requestAnimationFrame(()=>drawMap(mapTour,{pois:[],tour:T}));
+}
+
+/* ---------- Tour beenden / neu starten / neu planen ---------- */
+function endTour(){
+  stopSpeak(); closeDetail(); S.tour=null; store.set("tour-"+S.city.id, null);
+  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  renderTour(); show("tour"); toast("Tour beendet. Besuchte Orte bleiben markiert.");
+}
+function restartTour(){
+  const T=S.tour; if(!T) return;
+  T.stops.forEach(x => delete S.done[S.city.id+":"+x.p.id]); store.set("done",S.done);
+  renderList(); renderTour(); openDetail(T.stops[0].p.id, true); toast("Tour startet wieder bei Stopp 1");
+}
+function replanFrom(poi){
+  const T=S.tour; if(!T) return;
+  let here = poi;
+  if (!here){ const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]); here = vis.length ? vis[vis.length-1].p : null; }
+  if (here) setCustomStart(here.lat, here.lon, "Ab "+here.n);
+  const now=new Date(); const nowMin=Math.ceil((now.getHours()*60+now.getMinutes())/5)*5;
+  const endPlanned = T.t0 + T.total; let left = endPlanned - nowMin;
+  if (left < 60 || left > 600) left = S.budget; left = Math.round(left/30)*30;
+  S.budget = Math.max(60, Math.min(600, left)); $("#budget").value=S.budget; $("#budgetOut").textContent=fmtDur(S.budget);
+  $("#startTime").value = fmtClock(nowMin); $("#skipDone").checked = true;
+  stopSpeak(); closeDetail(); plan(); show("tour");
+  setTimeout(()=>$("#tourOut").scrollIntoView({behavior:"smooth"}), 50);
+  toast("Neu geplant ab "+(here?here.n:S.start.label)+", ohne schon Besuchtes");
+}
+
+/* ---------- Share ---------- */
+function rid(){ const a="abcdefghijkmnpqrstuvwxyz23456789"; let s=""; for(let i=0;i<10;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+async function shareTour(){
+  const T=S.tour; let hash;
+  if (S.city.id==="gt"){
+    const st = T.start.id ? "i"+T.start.id : "p"+Math.round(T.start.lat*1e5)+"x"+Math.round(T.start.lon*1e5);
+    hash = `tour-gt-${st}-${T.ret?"r":"o"}${T.t0}-${T.stops.map(x=>x.p.id).join("-")}`;
+  } else {
+    if (window.HOOKS?.shareHash){ hash = window.HOOKS.shareHash(T); }
+    else if (!db){ hash=null; }
+    else { const id=rid(); try{ await db.doc("tours/"+id).set({v:1, city:{name:S.city.name, region:S.city.region, transport:S.city.transport||null, center:S.city.center, intro:S.city.intro||""}, pois:T.stops.map(x=>x.p), start:T.start, ret:T.ret, t0:T.t0, at:Date.now()}); hash="tour-"+id; }catch(e){ hash=null; } }
+  }
+  if (hash){ S.ownHash = hash; location.hash = hash; }
+  const link = hash ? (APP_URL ? APP_URL+"#"+hash : "") : "";
+  const lines = [`Meine Tour durch ${S.city.name} (${fmtDur(T.total)}):`, ...T.stops.map((x,i)=>`${i+1}. ${x.p.n}`), "", "Route: "+googleTour(T)];
+  if (link) lines.push("In der App öffnen: "+link);
+  const text = lines.join("\n");
+  const p = $("#sharePanel");
+  p.innerHTML = `<div class="panel"><h3>Tour teilen</h3><p class="note" style="margin-top:4px">${link?"Der App-Link öffnet genau diese Tour.":"Den Text mit Route kannst du per WhatsApp oder Mail schicken."}${hash && !APP_URL?" Über Teilen oben im Artifact kopierst du den Link mit der Tour.":""}</p>
+    <textarea class="share" id="shareText" readonly></textarea><div class="row" style="margin-top:8px"><button class="btn primary" id="btnCopy">Text kopieren</button></div></div>`;
+  $("#shareText").value = text;
+  $("#btnCopy").onclick = () => { navigator.clipboard?.writeText(text).then(()=>toast("Kopiert"), ()=>{ $("#shareText").select(); toast("Text markiert, jetzt kopieren"); }) ?? $("#shareText").select(); };
+  p.scrollIntoView({behavior:"smooth", block:"start"});
+}
+async function loadFromHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && h === S.ownHash) return;
+  if (startFromHash(h)) return;
+  let m = h.match(/^tour-gt-(i\d+|p\d+x\d+)-([ro])(\d+)-([\d-]+)$/);
+  if (m){
+    setCity(GT, true);
+    let start;
+    if (m[1][0]==="i"){ const p=poiById(+m[1].slice(1)); start={lat:p.lat,lon:p.lon,label:p.n,id:p.id}; }
+    else { const [a,b]=m[1].slice(1).split("x"); start={lat:+a/1e5, lon:+b/1e5, label:"Startpunkt"}; }
+    rebuildFromOrder(start, m[4].split("-").map(Number), m[2]==="r", +m[3]);
+    $("#startTime").value = fmtClock(+m[3]); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen"); return;
+  }
+  if (window.HOOKS?.loadHash && await window.HOOKS.loadHash(h)) return;
+  m = h.match(/^tour-([a-z0-9]{10})$/);
+  if (m){
+    const d = db || await (window.claude?.use ? claude.use("db").catch(()=>null) : null); db = d;
+    if (!d){ toast("Diese Tour kann hier nicht geladen werden."); return; }
+    try{ const snap = await d.doc("tours/"+m[1]).get(); if(!snap.exists){ toast("Tour nicht gefunden"); return; }
+      const x = snap.data(); const city = {id:"x-"+m[1], name:x.city.name, region:x.city.region, transport:x.city.transport||null, center:x.city.center, intro:x.city.intro, pois:x.pois};
+      setCity(city, true); rebuildFromOrder(x.start, x.pois.map(p=>p.id), x.ret, x.t0); $("#startTime").value=fmtClock(x.t0); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen");
+    }catch(e){ toast("Tour konnte nicht geladen werden."); }
+  }
+}
+
+/* ---------- Speech ---------- */
+const SP = { synth: window.speechSynthesis || null, queue: [], rate: store.get("rate", 1), voice: null, paused:false, tts:null, title:"" };
+function pickVoice(){ if(!SP.synth) return; const vs = SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang));
+  SP.voice = vs.find(v=>/premium|enhanced|anna|petra|helena/i.test(v.name)) || vs.find(v=>/de-DE/i.test(v.lang)) || vs[0] || null; }
+if (SP.synth){ pickVoice(); SP.synth.onvoiceschanged = pickVoice; }
+function chunks(text){ const parts = text.replace(/\s+/g," ").match(/[^.!?]+[.!?]+["»«]?\s*|[^.!?]+$/g) || [text]; const out=[]; let cur="";
+  for (const p of parts){ if(cur.length>=60 || (cur && (cur+p).length>230)){ out.push(cur); cur=p; } else cur+=p; } if(cur.trim()) out.push(cur); return out; }
+// Geschätzte Sprechdauer eines Abschnitts in Sekunden (ca. 14 Zeichen pro Sekunde bei Tempo 1)
+const chunkSec = t => t.length / 14 / SP.rate;
+function jump(sec){
+  if (!SP.synth || $("#player").hidden) return;
+  const elapsed = SP.chunkStart ? (Date.now()-SP.chunkStart)/1000 : 0;
+  let i = SP.idx;
+  if (sec < 0){ let need = -sec - elapsed; while (need > 0 && i > 0){ i--; need -= chunkSec(SP.queue[i]); } }
+  else { let need = sec - (chunkSec(SP.queue[i]) - elapsed); i++; while (need > 0 && i < SP.queue.length-1){ need -= chunkSec(SP.queue[i]); i++; } if (i >= SP.queue.length){ stopSpeak(); return; } }
+  SP.stopped=true; SP.synth.cancel(); SP.idx=i; SP.paused=false; $("#pPause").textContent="Pause";
+  setTimeout(()=>{ SP.stopped=false; nextChunk(); }, 60);
+}
+function speak(text, title){
+  stopSpeak(); SP.title = title||"Vorlesen";
+  if (SP.synth){
+    SP.queue = chunks(text); SP.idx=0; SP.paused=false; playerShow(); nextChunk();
+  } else {
+    (async () => { SP.tts ??= window.claude?.use ? await claude.use("tts").catch(()=>null) : null;
+      if (!SP.tts){ toast("Sprachausgabe wird hier nicht unterstützt."); return; }
+      playerShow(); try{ await SP.tts.speak(chunks(text).map(t=>({text:t, language:"de"})), {rate:Math.min(1.5,Math.max(0.7,SP.rate))}); }catch(e){} playerHide(); })();
+  }
+}
+function nextChunk(){
+  if (SP.idx >= SP.queue.length){ playerHide(); return; }
+  const u = new SpeechSynthesisUtterance(SP.queue[SP.idx]); u.lang="de-DE"; if(SP.voice) u.voice=SP.voice; u.rate=SP.rate;
+  u.onend = () => { if (SP.stopped) return; SP.idx++; nextChunk(); };
+  u.onerror = () => { if (SP.stopped) return; SP.idx++; nextChunk(); };
+  u.onstart = () => { SP.chunkStart = Date.now(); };
+  SP.chunkStart = Date.now(); SP.stopped=false; SP.synth.speak(u);
+  $("#playerText").textContent = `${SP.title} · ${SP.idx+1}/${SP.queue.length}`;
+}
+function stopSpeak(){ SP.stopped=true; if(SP.synth) SP.synth.cancel(); if(SP.tts) SP.tts.stop?.(); playerHide(); }
+function playerShow(){ $("#player").hidden=false; $("#pBack").hidden=$("#pFwd").hidden=!SP.synth; $("#playerText").textContent=SP.title; $("#pPause").textContent="Pause"; $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×"; }
+function playerHide(){ $("#player").hidden=true; }
+$("#pStop").onclick = stopSpeak;
+$("#pBack").onclick = () => jump(-15);
+$("#pFwd").onclick = () => jump(15);
+$("#pPause").onclick = () => { if(!SP.synth){ SP.tts?.stop?.(); playerHide(); return; }
+  if (SP.paused){ SP.synth.resume(); SP.paused=false; $("#pPause").textContent="Pause"; } else { SP.synth.pause(); SP.paused=true; $("#pPause").textContent="Weiter"; } };
+$("#pRate").onclick = () => { const r=[0.8,0.9,1,1.1,1.25,1.5,2]; SP.rate = r[(r.indexOf(SP.rate)+1)%r.length]; store.set("rate",SP.rate); $("#pRate").textContent=SP.rate.toString().replace(".",",")+"×";
+  if (SP.synth && !SP.paused && !$("#player").hidden){ SP.stopped=true; SP.synth.cancel(); setTimeout(()=>{ SP.stopped=false; nextChunk(); }, 60); } };
+
+/* ---------- Detail ---------- */
+let wakeLock=null;
+async function keepAwake(){ try{ wakeLock = await navigator.wakeLock?.request("screen"); }catch(e){} }
+function longKey(p){ return "long-"+S.city.id+"-"+p.id; }
+function openDetail(id, inTour){
+  const p = poiById(id); if(!p) return;
+  const sh=$("#sheet"); const key=S.city.id+":"+p.id;
+  const T=S.tour; const idx = inTour && T ? T.stops.findIndex(x=>x.p.id===id) : -1;
+  const long = p.l || store.get(longKey(p), null);
+  const ref = S.start || {lat:S.city.center[0],lon:S.city.center[1]};
+  sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="dClose">Zurück</button><span class="sp"></span>${idx>=0?`<span class="label">Stopp ${L(idx)} · ${idx+1} von ${T.stops.length}</span>`:""}</div>
+  <div class="wrap">
+    <div class="banner" style="--cc:var(--c-${p.c})"><span class="big">${icon(p.c,96)}</span><a class="btn small photo" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(placeQ(p))}" target="_blank" rel="noopener">Fotos ansehen</a></div>
+    <div class="hero" style="--cc:var(--c-${p.c})"><span class="cat">● ${esc(CATS[p.c].n)}${p.g?'<span class="gemtag">Geheimtipp</span>':''}</span><h2>${esc(p.n)}</h2>
+      <div class="facts"><span class="stars">${"●".repeat(p.r)}${"○".repeat(3-p.r)}</span><span>ca. ${p.m} Min. vor Ort</span><span>${fmtKm(dist(ref,p)*DETOUR)} vom Start</span></div></div>
+    ${idx>=0 ? `<div class="tip" style="margin:4px 0 14px"><b>Navigation</b>
+      <div class="links" style="margin-top:8px"><a class="btn primary small" href="${esc(googleRest(T,idx))}" target="_blank" rel="noopener">${idx<T.stops.length-1||T.ret?"Hierher + restliche Tour (Google Maps)":"Hierher (Google Maps)"}</a>
+      <a class="btn small" href="${esc(navLink(p, T.stops[idx].leg))}" target="_blank" rel="noopener">Nur zu diesem Stopp</a></div>
+      <p class="note" style="margin:6px 0 0">Google Maps führt dich dann von Stopp zu Stopp weiter. Bis zu 10 Stopps passen in eine Route.${idx>0?` Google zählt diese Route neu ab A (dein Standort): Dieser Stopp ist dort B, die folgenden C, D und so weiter.`:""}</p></div>` : ""}
+    <div class="label">Kurz gesagt</div>
+    <div class="prose"><p>${esc(p.s)}</p></div>
+    <div class="speak"><button class="btn primary" id="dSpeakShort">Vorlesen</button>${long?`<button class="btn" id="dSpeakLong">Führung anhören</button>`:""}
+      <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[0.8,0.9,1,1.1,1.25,1.5,2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label></div>
+    ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
+    <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? long.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join("") : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
+    <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
+      <div class="ask"><input id="dQ" type="text" enterkeyhint="send" placeholder="Deine Frage zu ${esc(p.n)}"><button class="btn" id="dMic" ${dict?"":"hidden"} aria-label="Frage sprechen">Mikro</button><button class="btn primary" id="dAsk">Fragen</button></div>
+      <p class="note" id="dMicHint" ${dict?"hidden":""} style="margin-top:6px">Sprechen statt tippen: Ins Feld tippen und auf der iPhone-Tastatur das Mikrofon unten rechts drücken.</p>
+      <label class="row" style="margin-top:8px;gap:8px;font-size:.88rem"><input type="checkbox" id="dAuto" ${store.get("autoSpeak",true)?"checked":""}> <span>Antworten automatisch vorlesen</span></label>
+      <div class="answer" id="dAns"></div></div>
+    <div class="links"><a class="btn primary" href="${esc(navLink(p,"walk"))}" target="_blank" rel="noopener">Navi zu Fuß</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQ(p))}" target="_blank" rel="noopener">In Google Maps ansehen</a><a class="btn" href="https://de.wikipedia.org/w/index.php?search=${encodeURIComponent(p.n+" "+S.city.name)}" target="_blank" rel="noopener">Wikipedia</a></div>
+    <label class="row" style="margin-top:18px;gap:8px"><input type="checkbox" id="dDone" ${S.done[key]?"checked":""}> <span>Schon gesehen</span></label>
+    ${idx>=0?`<div class="stepper"><button class="btn" id="dPrev" ${idx===0?"disabled":""}>Vorheriger Stopp</button><button class="btn primary" id="dNext">${idx===T.stops.length-1?"Tour abschließen":"Nächster Stopp"}</button></div>
+      <div class="links"><button class="btn small" id="dReplan">Ab hier neu planen</button><button class="btn small" id="dEnd">Tour beenden</button></div>
+      ${idx<T.stops.length-1?`<p class="note">Weiter zu ${esc(T.stops[idx+1].p.n)}: ${T.stops[idx+1].leg.mode==="walk"?"zu Fuß "+T.stops[idx+1].leg.min+" Min.":esc(T.stops[idx+1].leg.label)+" ca. "+T.stops[idx+1].leg.min+" Min."} <a href="${esc(appleNav(p,T.stops[idx+1].p,T.stops[idx+1].leg))}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Navi</a></p>`:""}`:""}
+    <p class="note">Angaben zu Preisen und Öffnungszeiten sind Richtwerte und können sich geändert haben.</p>
+  </div>`;
+  sh.hidden=false; sh.scrollTop=0; document.body.classList.add("sheet-open");
+  if (idx>=0) keepAwake();
+  window.HOOKS?.detailOpened?.(p);
+  const longText = () => p.l || store.get(longKey(p), "");
+  $("#dClose").onclick = closeDetail;
+  $("#dRate").onchange = e => { SP.rate=+e.target.value; store.set("rate",SP.rate); $("#pRate").textContent=String(SP.rate).replace(".",",")+"×";
+    if (SP.synth && !SP.paused && !$("#player").hidden){ SP.stopped=true; SP.synth.cancel(); setTimeout(()=>{ SP.stopped=false; nextChunk(); }, 60); } };
+  $("#dSpeakShort").onclick = () => speak(p.n+". "+p.s+(p.t?" Tipp: "+p.t:""), p.n);
+  $("#dSpeakLong")?.addEventListener("click", () => speak(longText(), p.n+" · Führung"));
+  $("#dDone").onchange = e => toggleSeen(p, e.target.checked);
+  $("#dGen")?.addEventListener("click", () => genLong(p));
+  $("#dAsk")?.addEventListener("click", () => askGuide(p));
+  $("#dAuto")?.addEventListener("change", e => store.set("autoSpeak", e.target.checked));
+  $("#dMic")?.addEventListener("click", () => micAsk(p));
+  $("#dQ")?.addEventListener("keydown", e => { if(e.key==="Enter") askGuide(p); });
+  if (idx>=0){
+    $("#dPrev").onclick = () => { stopSpeak(); openDetail(T.stops[idx-1].p.id, true); };
+    $("#dReplan").onclick = () => replanFrom(p);
+    $("#dEnd").onclick = e => { const b=e.currentTarget; if(b.dataset.sure){ endTour(); return; } b.dataset.sure=1; b.textContent="Wirklich beenden?"; b.classList.add("primary"); };
+    $("#dNext").onclick = () => { S.done[key]=1; store.set("done",S.done); renderList(); renderTour(); stopSpeak();
+      if (idx===T.stops.length-1){ closeDetail(); toast("Tour geschafft!"); } else openDetail(T.stops[idx+1].p.id, true); };
+  }
+}
+function closeDetail(){ $("#sheet").hidden=true; document.body.classList.remove("sheet-open"); try{ wakeLock?.release(); }catch(e){} }
+const aiErr = e => ({not_granted:"Claude wurde für diese Seite nicht erlaubt.", rate_limited:"Gerade zu viele Anfragen. Bitte gleich nochmal versuchen.", cancelled:""}[e?.code] ?? "Das hat nicht geklappt. Bitte nochmal versuchen.");
+async function genLong(p){
+  const box=$("#dLong"); box.innerHTML=`<p class="note">Claude schreibt die Führung …</p>`;
+  const prompt = `Du bist ein erfahrener, warmherziger Stadtführer. Schreibe auf Deutsch eine gesprochene Führung von etwa 300 bis 400 Wörtern für den Ort "${p.n}" in ${S.city.name} (${S.city.region}). Kurzbeschreibung: ${p.s}
+Sprich die Zuhörerin direkt an (du), erzähle Geschichte, Hintergründe, Anekdoten und worauf man vor Ort achten soll. Nur gesicherte Fakten; wenn du unsicher bist, lass es weg. Keine Überschriften, kein Markdown, keine Aufzählungen. 3 bis 5 Absätze, getrennt durch eine Leerzeile.`;
+  try{
+    const {text} = await sample(prompt, {onText:({text}) => { box.innerHTML = text.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join(""); }});
+    store.set(longKey(p), text.trim());
+    const sp=document.querySelector(".speak"); if(!$("#dSpeakLong")){ const b=document.createElement("button"); b.className="btn"; b.id="dSpeakLong"; b.textContent="Führung anhören"; b.onclick=()=>speak(text, p.n+" · Führung"); sp.appendChild(b); }
+  }catch(e){ box.innerHTML = (e.text? e.text.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join("") : "") + `<p class="note">${esc(aiErr(e))}</p>`; }
+}
+async function askGuide(p){
+  const q=$("#dQ").value.trim(); if(!q) return; const out=$("#dAns"); out.textContent="Claude denkt nach …";
+  const auto = $("#dAuto")?.checked;
+  if (auto && SP.synth){ try{ stopSpeak(); const u=new SpeechSynthesisUtterance(" "); u.volume=0; SP.synth.speak(u); }catch(e){} } // iOS: Sprachausgabe im Tipp freischalten
+  try{
+    const {text} = await sample(`Du bist ein Stadtführer in ${S.city.name} (${S.city.region}). Die Person steht gerade bei "${p.n}" (${p.s}). Beantworte ihre Frage auf Deutsch, kurz und praktisch, in höchstens 120 Wörtern, ohne Markdown. Wenn du etwas nicht sicher weißt, sag das. Frage: ${q}`, {modelTier:"quick", cache:false, onText:({text})=>{ out.textContent=text; }});
+    out.textContent=text; const b=document.createElement("button"); b.className="btn small"; b.textContent="Antwort vorlesen"; b.style.marginTop="8px"; b.onclick=()=>speak(text,"Antwort"); out.appendChild(document.createElement("br")); out.appendChild(b);
+    if (auto) speak(text, "Antwort");
+  }catch(e){ out.textContent = aiErr(e); }
+}
+
+/* ---------- Dictation (nur wo die Plattform sie anbietet) ---------- */
+let dict = null, dictOn = false, micPoi = null;
+if (window.claude && claude.use) claude.use("dictation").then(d => { dict = d; if (d){ d.onPartial(({text}) => { const i=$("#dQ"); if(i) i.placeholder = text || "Ich höre zu …"; });
+  d.onFinal(({text}) => { const i=$("#dQ"); if(i) i.value = (i.value ? i.value+" " : "") + text; });
+  d.onState(({state}) => { const b=$("#dMic"); if(!b) return; dictOn = state==="listening" || state==="starting"; b.textContent = dictOn ? "Stopp" : "Mikro";
+    if (state==="idle" && micPoi && $("#dQ")?.value.trim()){ const p=micPoi; micPoi=null; askGuide(p); } });
+  document.querySelectorAll("#dMic").forEach(b=>b.hidden=false); document.querySelectorAll("#dMicHint").forEach(b=>b.hidden=true); } }).catch(()=>{});
+function micAsk(p){
+  if (!dict) return;
+  if (dictOn){ dict.stop().catch(()=>{}); return; }
+  stopSpeak(); $("#dQ").value=""; micPoi = p;
+  dict.start({language:"de"}).catch(e => { micPoi=null; const b=$("#dMic"); if(b) b.textContent="Mikro";
+    if (e?.code==="not_granted"||e?.code==="unavailable"){ b.hidden=true; $("#dMicHint").hidden=false; } });
+}
+
+/* ---------- Startseite ---------- */
+function seeded(str){ let h=2166136261; for(const ch of str){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); } return () => { h^=h<<13; h^=h>>>17; h^=h<<5; return ((h>>>0)%10000)/10000; }; }
+function drawScene(){
+  const rnd = seeded(S.city.name); const hr = new Date().getHours();
+  const tod = hr<5||hr>=20 ? "night" : hr<9 ? "morning" : hr<17 ? "day" : "evening";
+  $("#homeHero").className = "homehero t-"+tod;
+  const pal = ["#2F8F86","#E3B23C","#D9715A","#8CC5B5","#F2E6C9","#6FA3C7","#C9577A","#F0C9A0","#4E7FA6"];
+  let h = `<circle class="sunc" cx="${290+rnd()*60}" cy="${tod==="day"?38:62}" r="${tod==="night"?13:20}" fill="var(--sun)" opacity=".95"/>`;
+  if (tod==="night") for(let i=0;i<26;i++) h+=`<circle cx="${rnd()*400}" cy="${rnd()*90}" r="${.5+rnd()*.9}" fill="#fff" opacity="${.4+rnd()*.5}"/>`;
+  h += `<path d="M0 120 C60 70 110 85 160 98 C210 70 250 58 300 82 C340 66 380 76 400 88 V200 H0Z" fill="var(--hill)" opacity=".75"/>`;
+  h += `<path d="M0 138 C70 112 140 120 200 126 C260 110 330 116 400 124 V200 H0Z" fill="var(--hill2)" opacity=".8"/>`;
+  // Reihe von Ladenhäusern
+  let x = -6; const lit = tod==="night"||tod==="evening";
+  while (x < 406){
+    const w = 34 + Math.floor(rnd()*22), top = 112 + Math.floor(rnd()*22), col = pal[Math.floor(rnd()*pal.length)];
+    h += `<rect x="${x}" y="${top}" width="${w}" height="${200-top}" fill="${col}"/>`;
+    h += `<path d="M${x-3} ${top} L${x+w/2} ${top-8-rnd()*6} L${x+w+3} ${top}Z" fill="#8A3B2A" opacity=".9"/>`;
+    h += `<rect x="${x}" y="${top}" width="${w}" height="3" fill="#fff" opacity=".55"/>`;
+    const n = w > 46 ? 3 : 2, ww = (w-8)/n - 4;
+    for (let i=0;i<n;i++){ const wx = x+6+i*(ww+4);
+      h += `<rect x="${wx}" y="${top+10}" width="${ww}" height="22" rx="${ww/2>5?5:2}" fill="${lit && rnd()>.35 ? "#FFD98A" : "#1E3A3A"}" opacity=".9"/>`;
+      h += `<rect x="${wx-2}" y="${top+10}" width="2" height="22" fill="#fff" opacity=".7"/><rect x="${wx+ww}" y="${top+10}" width="2" height="22" fill="#fff" opacity=".7"/>`; }
+    h += `<rect x="${x}" y="${top+38}" width="${w}" height="3" fill="#000" opacity=".18"/>`;
+    for (let i=0;i<n;i++){ const ax = x+4+i*((w-8)/n), aw=(w-8)/n-3;
+      h += `<path d="M${ax} 200 V${top+56} Q${ax+aw/2} ${top+44} ${ax+aw} ${top+56} V200Z" fill="#163030" opacity=".55"/>`; }
+    x += w;
+  }
+  h += `<rect x="0" y="194" width="400" height="6" fill="#163030" opacity=".5"/>`;
+  $("#scene").innerHTML = h;
+  const greet = tod==="morning" ? "Guten Morgen" : tod==="day" ? "Guten Tag" : tod==="evening" ? "Guten Abend" : "Gute Nacht";
+  const wd = new Date().toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"});
+  $("#hGreet").textContent = `${greet} · ${wd}`;
+  $("#hName").textContent = S.city.name; $("#hReg").textContent = S.city.region || "";
+}
+function gemOfDay(){
+  const gems = S.city.pois.filter(p=>p.g); const pool = gems.length ? gems : S.city.pois.filter(p=>p.r<3);
+  if (!pool.length) return null; const d = new Date(); const k = d.getFullYear()*400 + d.getMonth()*32 + d.getDate();
+  return pool[k % pool.length];
+}
+function renderHome(){
+  if (!$("#homeBody")) return;
+  drawScene();
+  const T = S.tour, body = $("#homeBody"); let h = "";
+  if (T && T.stops.length){
+    const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length; const next = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]);
+    h += `<button class="resume" id="hResume"><small>${vis? "Deine Tour läuft" : "Deine geplante Tour"}</small><span class="arrow">→</span>
+      <b>${next ? (vis? "Weiter mit "+esc(next.p.n) : "Starten bei "+esc(next.p.n)) : "Tour geschafft, ansehen"}</b>
+      <span class="bar2"><i style="width:${vis/T.stops.length*100}%"></i></span></button>`;
+  }
+  h += `<div class="quick"><h2>Wie viel Zeit hast du?</h2><div class="quickgrid">
+    ${[[60,"1","Stunde"],[120,"2","Stunden"],[180,"3","Stunden"],[300,"5","Halber Tag"]].map(([m,a,b])=>`<button data-min="${m}"><b>${a}</b><span>${b}</span></button>`).join("")}
+  </div><p class="note" style="margin-top:8px">Ein Tipp, und die App plant eine Tour ab ${esc(S.start?.label || "der Stadtmitte")}.</p></div>`;
+  const g = gemOfDay();
+  if (g) h += `<div class="gemcard"><span class="label">Geheimtipp des Tages</span><h3>${esc(g.n)}</h3><p>${esc(g.s)}</p>
+    <div class="row"><button class="btn primary small" data-open="${g.id}">Ansehen</button><a class="btn small" href="${esc(navLink(g,"walk"))}" target="_blank" rel="noopener">Hinlaufen</a></div></div>`;
+  const hl = S.city.pois.filter(p=>p.r===3).sort((a,b)=>(b.l?1:0)-(a.l?1:0)).slice(0,8);
+  if (hl.length) h += `<div class="homesec"><h2>Nicht verpassen</h2><div class="hl">${hl.map(p=>`<button class="hlcard" data-open="${p.id}" style="--cc:var(--c-${p.c})"><span class="ic">${icon(p.c,84)}</span><small>${esc(CATS[p.c].n)}</small><b>${esc(p.n)}</b><span>${p.m} Min.${p.l?" · mit Führung":""}</span></button>`).join("")}</div></div>`;
+  const counts = {}; S.city.pois.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);
+  h += `<div class="homesec"><h2>Entdecken</h2><div class="catgrid">${Object.keys(CATS).filter(k=>counts[k]).map(k=>`<button data-cat="${k}" style="--cc:var(--c-${k})"><i></i>${esc(CATS[k].n)}<em>${counts[k]}</em></button>`).join("")}</div></div>`;
+  h += `<div class="homefoot"><button class="btn" id="hHere">Stadt nach meinem Standort</button><button class="btn" id="hMap">Alle Orte auf der Karte</button></div>
+    <p class="note">${esc(S.city.intro||"")}</p>`;
+  body.innerHTML = h;
+  $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
+  body.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { S.budget=+b.dataset.min; $("#budget").value=S.budget; $("#budgetOut").textContent=fmtDur(S.budget);
+    const now=new Date(); $("#startTime").value=fmtClock(Math.ceil((now.getHours()*60+now.getMinutes())/5)*5); show("tour"); plan(); setTimeout(()=>$("#tourOut").scrollIntoView({behavior:"smooth"}),60); });
+  body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
+  body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf die Chips, um weitere Kategorien zu zeigen"); });
+  $("#hHere").onclick = () => { openCitySheet(); setTimeout(()=>$("#cLoc")?.click(), 50); };
+  $("#hMap").onclick = () => show("map");
+}
+
+/* ---------- City switch ---------- */
+function setCity(city, keepHash){
+  S.city = city; S.tour=null; S.start=null;
+  $("#cityName").textContent = city.name; $("#cityRegion").textContent = city.region || "";
+  $("#cityIntro").textContent = city.intro || "";
+  renderChips(); renderList(); fillStartSel(); renderTransportNote(); renderTour();
+  if (mapAll) renderMapAll();
+  renderHome();
+  if (!keepHash){ store.set("lastCity", city.id==="gt" ? "gt" : city.name);
+    const saved = store.get("tour-"+city.id, null);
+    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
+}
+function openCitySheet(){
+  const sh=$("#citySheet"); const cached = store.get("cities", []);
+  sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="cClose">Zurück</button></div><div class="wrap">
+    <h2>Stadt wählen</h2>
+    <div class="panel" style="margin-top:8px"><b>Stadt nach meinem Standort</b>
+      <p class="note" style="margin-top:4px">Die App erkennt die Stadt und setzt deinen Standort gleich als Startpunkt.</p>
+      <div class="row" style="margin-top:8px"><button class="btn primary small" id="cLoc">Aktueller Standort</button></div>
+      <div id="cLocBox" hidden style="margin-top:10px">
+        <p class="note" style="margin:0 0 8px">Der Browser gibt den Standort hier nicht frei. In Apple Karten auf den blauen Punkt tippen, dann „Teilen“ und „Kopieren“ und hier einfügen. Google-Maps-Links und Koordinaten gehen auch.</p>
+        <div class="ask"><input id="cLocIn" type="text" placeholder="Link oder Koordinaten einfügen" autocomplete="off"><button class="btn primary" id="cLocOk">Los</button></div>
+      </div>
+      <div id="cLocMsg" class="note"></div>
+    </div>
+    <button class="cityopt" data-c="gt"><b>George Town, Penang</b><span>Eingebaut · ${GT.pois.length} Orte mit deutschen Texten</span></button>
+    ${cached.map(n=>`<button class="cityopt" data-n="${esc(n)}"><b>${esc(n)}</b><span>Gespeichert</span></button>`).join("")}
+    <div class="sec" ${(sample||window.HOOKS?.genCity)?"":"hidden"}><h3>Andere Stadt</h3><p class="note" style="margin-top:0">${window.HOOKS?.genCity && !sample ? "Die App sucht Sehenswürdigkeiten in OpenStreetMap und Wikipedia. Das dauert einige Sekunden." : "Claude stellt die wichtigsten Sehenswürdigkeiten zusammen. Das dauert etwa eine Minute. Die Positionen sind ungefähr."}</p>
+      <div class="ask"><input id="cQ" type="text" placeholder="z. B. Melaka, Lissabon, Kyoto"><button class="btn primary" id="cGo">Suchen</button></div><div id="cOut" class="note"></div></div>
+    <p class="note" data-noai ${(sample||window.HOOKS?.genCity)?"hidden":""}>Weitere Städte kann Claude zusammenstellen, wenn du die Seite in deinem Claude-Konto öffnest.</p>
+  </div>`;
+  sh.hidden=false;
+  $("#cClose").onclick = () => sh.hidden=true;
+  sh.querySelector('[data-c="gt"]').onclick = () => { setCity(GT); sh.hidden=true; show("home"); };
+  sh.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { const c=store.get("city-"+b.dataset.n,null); if(c){ setCity(c); sh.hidden=true; show("home"); } });
+  $("#cGo")?.addEventListener("click", () => genCity());
+  $("#cLoc").onclick = () => { const b=$("#cLoc");
+    if (!navigator.geolocation){ $("#cLocBox").hidden=false; return; }
+    b.disabled=true; b.textContent="Suche Standort …"; let done=false;
+    const fail = () => { if(done) return; done=true; b.disabled=false; b.textContent="Aktueller Standort"; $("#cLocBox").hidden=false; };
+    const tm=setTimeout(fail, 9000);
+    try{ navigator.geolocation.getCurrentPosition(pos => { if(done) return; done=true; clearTimeout(tm); b.disabled=false; b.textContent="Aktueller Standort"; cityFromHere({lat:pos.coords.latitude, lon:pos.coords.longitude}); }, () => { clearTimeout(tm); fail(); }, {enableHighAccuracy:false, timeout:8000, maximumAge:300000}); }catch(e){ clearTimeout(tm); fail(); } };
+  const cOk = () => { const raw=$("#cLocIn").value; const c=parseCoords(raw);
+    if (!c){ $("#cLocMsg").textContent = /goo\.gl|maps\.app/i.test(raw) ? "Kurzlinks von Google kann die App nicht lesen. Kopiere bitte die Koordinaten." : "Darin habe ich keine Koordinaten gefunden."; return; }
+    cityFromHere(c); };
+  $("#cLocOk").onclick = cOk;
+  $("#cLocIn").addEventListener("keydown", e => { if(e.key==="Enter") cOk(); });
+  $("#cLocIn").addEventListener("paste", () => setTimeout(cOk, 30));
+  $("#cQ")?.addEventListener("keydown", e => { if(e.key==="Enter") genCity(); });
+}
+function cityFromHere(here){
+  const msg=$("#cLocMsg"); msg.textContent="";
+  const near = c => dist(here,{lat:c.center[0],lon:c.center[1]}) < 25;
+  let city = near(GT) ? GT : null;
+  if (!city) for (const n of store.get("cities",[])){ const c=store.get("city-"+n,null); if(c && near(c)){ city=c; break; } }
+  if (city){ setCity(city); setCustomStart(here.lat, here.lon, "Mein Standort"); $("#citySheet").hidden=true; show("tour"); toast(`${city.name} geladen, Start ist dein Standort`); return; }
+  if (!sample && !window.HOOKS?.genCity){ msg.textContent = "Für diesen Ort habe ich noch keine Daten. Neue Städte stellt Claude zusammen, wenn du die Seite in deinem Claude-Konto öffnest."; return; }
+  genCity(null, here);
+}
+async function genCity(nameArg, here){
+  if (!sample && window.HOOKS?.genCity) return window.HOOKS.genCity(nameArg || (here ? "" : $("#cQ").value.trim()), here);
+  const name = here ? "" : (nameArg || $("#cQ").value.trim()); if(!name && !here) return;
+  const out = here ? $("#cLocMsg") : $("#cOut"); out.textContent = here ? "Claude erkennt die Stadt und sucht Sehenswürdigkeiten. Das dauert etwa eine Minute …" : "Claude sucht Sehenswürdigkeiten …"; const goBtn=$("#cGo"); if(goBtn) goBtn.disabled=true;
+  const target = here ? `die Stadt, in der die Koordinaten ${here.lat.toFixed(5)}, ${here.lon.toFixed(5)} liegen (bestimme die Stadt selbst; liegt der Punkt außerhalb, nimm die nächste sehenswerte Stadt oder den Ort selbst)` : `die Stadt "${name}"`;
+  const prompt = `Du bist ein Reiseführer-Redakteur. Stelle für ${target} die 30 lohnendsten Sehenswürdigkeiten und Erlebnisse für Fußgänger zusammen, mit Schwerpunkt auf der Innenstadt, plus wenige lohnende Ziele weiter außerhalb.
+Antworte nur mit JSON in genau dieser Form:
+{"name":"Stadtname auf Deutsch","region":"Region, Land","center":[lat,lon],"intro":"2 Sätze auf Deutsch über die Stadt","transport":[{"n":"Name","min":1,"max":20,"gm":"transit"}],"pois":[{"n":"Name","q":"Name genau wie bei Google Maps (meist Landessprache oder Englisch)","c":"Kategorie","lat":0,"lon":0,"m":30,"r":2,"sc":0,"g":0,"s":"2 Sätze auf Deutsch","t":"praktischer Tipp auf Deutsch oder leer","open":""}]}
+transport: 2 bis 5 Verkehrsmittel, die man dort für Strecken zwischen Sehenswürdigkeiten wirklich nutzt, nach Empfehlung sortiert, mit deutschem Namen wie vor Ort üblich, z. B. "U-Bahn", "Straßenbahn", "Tuk-Tuk", "Grab", "Bolt", "Uber", "Gojek", "Fähre", "Vaporetto", "Leihrad (Name)". min und max = sinnvoller Entfernungsbereich in km. gm = "transit" für Bahn, Bus, Fähre; "driving" für Taxi, Ride-Apps, Tuk-Tuk; "bicycling" für Leihräder.
+Regeln: c ist genau einer von ${Object.keys(CATS).join(", ")}. m = typische Besuchsdauer in Minuten. r = 3 (Highlight), 2 (sehenswert) oder 1 (nett). sc = 1 für schöne Straßen, Ufer, Parks zum Durchlaufen, sonst 0. g = 1 für Geheimtipps abseits der Touristenströme: Nimm 8 bis 10 solche Orte auf (ruhige Viertel, kleine Tempel oder Kirchen, Lokale der Einheimischen, Märkte, versteckte Gassen, kleine Museen), die bei Einheimischen beliebt sind, aber in Reiseführern kaum vorkommen; sonst 0. open = "abends" für Nachtmärkte, "morgens" für Frühmärkte, sonst "". Koordinaten so genau wie möglich in Dezimalgrad. Nur Orte, die es sicher gibt.`;
+  try{
+    const d = await sample.json(prompt, {modelTier:"default"});
+    if (!d || !Array.isArray(d.pois) || !d.pois.length) throw {code:"bad"};
+    const pois = d.pois.filter(p=>isFinite(p.lat)&&isFinite(p.lon)&&p.n).map((p,i)=>({id:i+1, n:String(p.n), q:p.q?String(p.q).slice(0,120):"", c: CATS[p.c]?p.c:"viertel", lat:+p.lat, lon:+p.lon, m:Math.max(5,Math.min(240,+p.m||30)), r:[1,2,3].includes(+p.r)?+p.r:2, sc:p.sc?1:0, g:p.g?1:0, s:String(p.s||""), t:String(p.t||""), open:["abends","morgens"].includes(p.open)?p.open:""}));
+    const transport = Array.isArray(d.transport) ? d.transport.filter(o=>o && o.n).slice(0,6).map(o=>({n:String(o.n).slice(0,40), min:Math.max(0,+o.min||1), max:Math.max(1,+o.max||30), gm:["transit","driving","bicycling"].includes(o.gm)?o.gm:"driving"})) : null;
+    const center = Array.isArray(d.center)&&isFinite(d.center[0]) ? [+d.center[0],+d.center[1]] : [pois[0].lat,pois[0].lon];
+    const city = {id:"c-"+(d.name||name||"Mein Ort").toLowerCase().replace(/[^a-z0-9]+/g,"-"), name:String(d.name||name||"Mein Ort"), region:String(d.region||""), transport, center, intro:String(d.intro||"")+" Positionen sind ungefähr, von Claude zusammengestellt.", pois};
+    adoptCity(city, here);
+  }catch(e){ out.textContent = e.code==="bad" ? "Claude hat keine brauchbare Liste geliefert. Bitte nochmal versuchen." : aiErr(e); }
+  finally{ const b=$("#cGo"); if(b) b.disabled=false; }
+}
+
+function adoptCity(city, here){
+  store.set("city-"+city.name, city); const list=store.get("cities",[]).filter(n=>n!==city.name); list.unshift(city.name); store.set("cities", list.slice(0,12));
+  S.cats = new Set(Object.keys(CATS)); setCity(city); $("#citySheet").hidden=true;
+  if (!here) show("home"); if (here){ setCustomStart(here.lat, here.lon, "Mein Standort"); show("tour"); toast(`${city.name}: Start ist dein Standort`); }
+}
+
+/* ---------- Navigation ---------- */
+function show(v){
+  document.body.classList.toggle("home", v==="home");
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
+  if (v==="map") requestAnimationFrame(renderMapAll);
+  if (v==="home") renderHome();
+  if (v==="tour" && S.tour) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { S.pickMode=false; show(b.dataset.v); });
+$("#btnCity").onclick = openCitySheet;
+$("#skipDone").checked = store.get("skipDone", true);
+$("#skipDone").onchange = e => store.set("skipDone", e.target.checked);
+$("#seenOnly").onclick = () => { S.seenOnly = !S.seenOnly; renderList(); };
+$("#seenReset").onclick = e => { const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Wirklich alle?"; b.classList.add("primary"); return; }
+  S.city.pois.forEach(p => delete S.done[S.city.id+":"+p.id]); store.set("done",S.done); S.seenOnly=false; if(S.tour){ S.seenDirty=true; renderTour(); } renderList(); toast("Alle wieder offen"); };
+S.hideSeen = store.get("hideSeen", false); $("#hideSeen").checked = S.hideSeen;
+$("#hideSeen").onchange = e => { S.hideSeen = e.target.checked; store.set("hideSeen", S.hideSeen); renderList(); };
+$("#hCity").onclick = openCitySheet;
+document.body.classList.add("home");
+$("#q").oninput = e => { S.q=e.target.value; renderList(); };
+$("#budget").oninput = e => { S.budget=+e.target.value; $("#budgetOut").textContent = fmtDur(S.budget); };
+$("#btnPlan").onclick = () => { plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
+$("#ret").onchange = e => S.ret = e.target.checked;
+$("#startSel").onchange = () => readStart();
+$("#btnLoc").onclick = useCurrentLocation;
+$("#locOk").onclick = applyPasted;
+$("#locIn").addEventListener("keydown", e => { if(e.key==="Enter") applyPasted(); });
+$("#locIn").addEventListener("paste", () => setTimeout(applyPasted, 30));
+$("#btnPickMap").onclick = () => { S.pickMode=true; show("map"); toast("Tippe auf die Karte, um den Start zu setzen"); };
+S.focus="mix";
+(function(){ const cur=store.get("nav","google"); const box=$("#navApp");
+  box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===cur));
+  box.addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; store.set("nav", b.dataset.v);
+    box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); if(S.tour) renderTour(); toast(b.dataset.v==="apple"?"Navigation mit Apple Karten":"Navigation mit Google Maps"); }); })();
+S.transport = store.get("transport","mixed");
+(function(){ const box=$("#transport"); const sync=()=>{ box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===S.transport)); $("#walkMaxField").hidden = S.transport==="walk"; };
+  sync(); box.addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; S.transport=b.dataset.v; store.set("transport",S.transport); sync(); }); })();
+["pace","walkMax","focus"].forEach(id => $("#"+id).addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return;
+  $("#"+id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); S[id]= id==="focus" ? b.dataset.v : +b.dataset.v; }));
+window.addEventListener("hashchange", loadFromHash);
+window.addEventListener("resize", () => { if($("#v-map").classList.contains("on")) renderMapAll(); });
+
+/* ---------- Boot ---------- */
+(function boot(){
+  const now=new Date(); const mins=Math.ceil((now.getHours()*60+now.getMinutes())/15)*15; $("#startTime").value = fmtClock(mins);
+  $("#budgetOut").textContent = fmtDur(S.budget);
+  const last = store.get("lastCity","gt"); const c = last!=="gt" ? store.get("city-"+last,null) : null;
+  setCity(c || GT);
+  if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();
+})();
+</script>
