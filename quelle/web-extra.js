@@ -80,23 +80,49 @@ async function wikiPage(lang, title){
   const pg = Object.values(d.query?.pages||{})[0]; if (!pg || pg.missing!==undefined) return null;
   return {lang, title:pg.title, url:pg.fullurl, img:pg.thumbnail?.source||null, text:pg.extract||"", de:pg.langlinks?.[0]?.["*"]||null};
 }
+// Wörter, an denen man erkennt, dass ein Artikel wirklich zu diesem Ort gehört
+const STOP = new Set(["the","and","der","die","das","und","von","mit","street","strasse","straße","road","jalan","lebuh","lorong","temple","tempel","mosque","moschee","church","kirche","museum","house","haus","park","market","markt","city","town","stadt","alte","alter","old","new"]);
+const tokens = t => (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(w => w.length>=4 && !STOP.has(w));
+function fitsPlace(p, title){
+  const city = new Set(tokens(S.city.name+" "+(S.city.region||""))); const want = new Set([...tokens(p.n), ...tokens(p.q)].filter(w=>!city.has(w)));
+  const got = tokens(title).filter(w=>!city.has(w));
+  if (!got.length) return false;                       // nur Stadt- oder Regionsname: nie nehmen
+  return got.some(w => want.has(w) || [...want].some(x => x.length>=5 && (x.startsWith(w.slice(0,5)) || w.startsWith(x.slice(0,5)))));
+}
+async function wikidataInfo(qid){
+  const d = await getJSON("https://www.wikidata.org/w/api.php?"+geo({action:"wbgetentities", format:"json", origin:"*", ids:qid, props:"claims|sitelinks"}));
+  const e = d.entities?.[qid]; if (!e) return null;
+  const img = e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+  const sl = e.sitelinks||{}; const wp = sl.dewiki ? "de:"+sl.dewiki.title : sl.enwiki ? "en:"+sl.enwiki.title : "";
+  return {img: img ? "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(img)+"?width=640" : null, wp};
+}
 async function wikiInfo(p){
-  const key = "wiki-"+S.city.id+"-"+p.id; if (WIKI[key]) return WIKI[key];
+  const key = "wiki2-"+S.city.id+"-"+p.id; if (WIKI[key]) return WIKI[key];
   const cached = store.get(key, undefined); if (cached !== undefined){ WIKI[key] = Promise.resolve(cached); return WIKI[key]; }
   WIKI[key] = (async () => {
-    let page = null;
+    let page = null, wdImg = null;
     try {
-      if (p.wp){ const [lang, ...t] = p.wp.split(":"); page = await wikiPage(lang, t.join(":")); }
+      // 1. Fest hinterlegte Artikel (George Town) oder Wikidata/Wikipedia-Verknüpfung aus OpenStreetMap
+      const pins = [].concat(p.wp || []);
+      if (p.wd){ try { const w = await wikidataInfo(p.wd); if (w){ wdImg = w.img; if (w.wp) pins.unshift(w.wp); } } catch(e){} }
+      for (const pin of pins){ const [lang, ...t] = pin.split(":"); page = await wikiPage(lang, t.join(":")); if (page) break; }
+      // 2. Suche: Treffer muss sehr nah liegen (unter 300 m) UND zum Namen passen
       if (!page){
-        // Suche auf Englisch (Google-Name) und Deutsch, Treffer muss in der Nähe liegen
         for (const [lang, q] of [["de", p.n], ["en", p.q||p.n]]){
-          const d = await getJSON(`https://${lang}.wikipedia.org/w/api.php?`+geo({action:"query", format:"json", origin:"*", generator:"search", gsrsearch:q+" "+S.city.name, gsrlimit:6, prop:"coordinates", colimit:"max"}));
+          const d = await getJSON(`https://${lang}.wikipedia.org/w/api.php?`+geo({action:"query", format:"json", origin:"*", generator:"search", gsrsearch:q+" "+S.city.name, gsrlimit:8, prop:"coordinates", colimit:"max"}));
           const pages = Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
-          const hit = pages.find(x => x.coordinates && dist(p, {lat:x.coordinates[0].lat, lon:x.coordinates[0].lon}) < 1.2);
+          const hit = pages.find(x => x.coordinates && dist(p, {lat:x.coordinates[0].lat, lon:x.coordinates[0].lon}) < 0.3 && fitsPlace(p, x.title));
           if (hit){ page = await wikiPage(lang, hit.title); break; }
         }
       }
+      // 3. Umkreissuche um die Koordinaten (150 m), wieder nur mit passendem Namen
+      if (!page){
+        const d = await getJSON("https://en.wikipedia.org/w/api.php?"+geo({action:"query", format:"json", origin:"*", list:"geosearch", gscoord:p.lat+"|"+p.lon, gsradius:150, gslimit:10}));
+        const hit = (d.query?.geosearch||[]).find(x => fitsPlace(p, x.title));
+        if (hit) page = await wikiPage("en", hit.title);
+      }
       if (page && page.lang!=="de" && page.de){ const de = await wikiPage("de", page.de); if (de){ de.img = de.img || page.img; page = de; } }
+      if (wdImg){ page = page || {lang:"", title:"", url:"https://www.wikidata.org/wiki/"+p.wd, text:""}; page.img = wdImg; }
     } catch(e){ return null; }
     store.set(key, page); return page;
   })();
@@ -107,7 +133,7 @@ HOOKS.detailOpened = async (p) => {
   const info = await wikiInfo(p); if (!info) return;
   const ban = document.querySelector("#sheet .banner");
   if (ban && info.img){ ban.style.backgroundImage = `linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45)), url("${info.img.replace(/"/g,"%22")}")`; ban.style.backgroundSize="cover"; ban.style.backgroundPosition="center"; ban.style.height="200px"; ban.querySelector(".big").hidden = true;
-    const cr = document.createElement("a"); cr.href = info.url; cr.target="_blank"; cr.rel="noopener"; cr.className="credit"; cr.textContent = "Foto: Wikipedia"; ban.appendChild(cr); }
+    const cr = document.createElement("a"); cr.href = info.url; cr.target="_blank"; cr.rel="noopener"; cr.className="credit"; cr.textContent = "Foto: Wikimedia"; ban.appendChild(cr); }
   const box = document.querySelector("#dLong");
   if (box && !p.l && !store.get(longKey(p), null) && info.text){
     const de = info.lang === "de";
@@ -173,12 +199,12 @@ HOOKS.genCity = async (name, here) => {
       seen.add(nm.toLowerCase());
       const [cat, typ, min] = osmCategory(t);
       let score = (t.wikipedia?3:0) + (t.wikidata?2:0) + (["attraction","museum"].includes(t.tourism)?2:0) + (t.historic?1:0) + (t.heritage?1:0);
-      items.push({n:nm, q:t.name, c:cat, lat, lon, m:min, score, typ, wp: t.wikipedia || (t["wikipedia:de"]?"de:"+t["wikipedia:de"]:""), sc:(cat==="aussicht")?1:0});
+      items.push({n:nm, q:t.name, c:cat, lat, lon, m:min, score, typ, wd: t.wikidata||"", wp: t.wikipedia || (t["wikipedia:de"]?"de:"+t["wikipedia:de"]:""), sc:(cat==="aussicht")?1:0});
     }
     if (!items.length) throw new Error("Für diesen Ort habe ich in OpenStreetMap keine Sehenswürdigkeiten gefunden.");
     items.sort((a,b)=> b.score-a.score || dist({lat:center[0],lon:center[1]},a)-dist({lat:center[0],lon:center[1]},b));
     items = items.slice(0, 45);
-    const pois = items.map((x,i) => ({id:i+1, n:x.n, q:x.q, c:x.c, lat:x.lat, lon:x.lon, m:x.m, r: x.score>=6?3 : x.score>=3?2 : 1, g: (x.score>=2 && x.score<5 && !x.wp && x.c!=="kolonial")?1:0, sc:x.sc, wp:x.wp, s: x.typ+". "+TYPE_PENDING, t:"", open: x.c==="essen"?"":""}));
+    const pois = items.map((x,i) => ({id:i+1, n:x.n, q:x.q, c:x.c, lat:x.lat, lon:x.lon, m:x.m, r: x.score>=6?3 : x.score>=3?2 : 1, g: (x.score>=2 && x.score<5 && !x.wp && x.c!=="kolonial")?1:0, sc:x.sc, wp:x.wp, wd:x.wd, s: x.typ+". "+TYPE_PENDING, t:"", open: x.c==="essen"?"":""}));
     const cityName = (place.address?.city || place.address?.town || place.name || name);
     const country = place.address?.country || ""; const state = place.address?.state || "";
     let intro = "";

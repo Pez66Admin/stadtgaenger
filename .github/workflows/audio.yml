@@ -1,0 +1,37 @@
+name: Audiodateien erzeugen
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Stimme (z. B. coral, nova, sage, shimmer, ash, onyx)"
+        default: "coral"
+      limit:
+        description: "Höchstens so viele Dateien (0 = alle, 3 = Probe)"
+        default: "0"
+permissions:
+  contents: write
+concurrency: audio
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ffmpeg installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Audiodateien erzeugen
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+          LIMIT: ${{ inputs.limit }}
+        run: node tools/gen-audio.mjs
+      - name: Speichern
+        run: |
+          git config user.name "Audio-Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || git commit -m "Audiodateien aktualisiert"
+          git push
