@@ -858,9 +858,14 @@ async function loadFromHash(){
 
 /* ---------- Speech ---------- */
 const SP = { synth: window.speechSynthesis || null, queue: [], rate: (r => [1,1.1,1.2].reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a))(+store.get("rate", 1)||1), voice: null, paused:false, tts:null, title:"" };
-const voiceScore = v => (/premium/i.test(v.name)?100:0) + (/enhanced|erweitert|verbessert/i.test(v.name)?60:0) + (/natural|neural|online/i.test(v.name)?50:0) + (/google/i.test(v.name)?20:0)
+const vid = v => (v.name||"")+" "+(v.voiceURI||"");
+const voiceQual = v => /premium/i.test(vid(v)) ? "Premium" : /enhanced|erweitert|verbessert/i.test(vid(v)) ? "Erweitert" : /compact|kompakt/i.test(vid(v)) ? "Kompakt" : /siri/i.test(vid(v)) ? "Siri" : "";
+const voiceLabel = v => { const base = (v.name||"Stimme").replace(/\s*\(Deutsch.*\)\s*$/i,"").replace(/\s*\((Premium|Enhanced|Erweitert|Verbessert|Kompakt|Compact)\)\s*$/i,""); const q = voiceQual(v); return base + (q ? ` (${q})` : "") + (v.lang && v.lang!=="de-DE" ? ` · ${v.lang}` : ""); };
+const voiceScore = v => (/premium/i.test(vid(v))?100:0) + (/enhanced|erweitert|verbessert/i.test(vid(v))?60:0) + (/natural|neural|online/i.test(v.name)?50:0) + (/google/i.test(v.name)?20:0) - (/compact/i.test(vid(v))?5:0)
   + (/anna|helena|petra|markus|yannick|martin|viktor|katja|conrad|amala|seraphina/i.test(v.name)?10:0) + (/de-DE/i.test(v.lang)?5:0) - (/compact|eloquence|grandma|grandpa|oma|opa|rocko|shelley|flo|reed|sandy|eddy/i.test(v.name)?40:0);
-function deVoices(){ if(!SP.synth) return []; return SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a) || a.name.localeCompare(b.name)); }
+function deVoices(){ if(!SP.synth) return []; const seen = new Set();
+  return SP.synth.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang)).filter(v => { const k = v.voiceURI||v.name+v.lang; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a,b)=>voiceScore(b)-voiceScore(a) || a.name.localeCompare(b.name)); }
 function pickVoice(){ if(!SP.synth) return; const vs = deVoices(); const want = store.get("voice", ""); const wantBest = store.get("voiceBest", -999);
   const mine = want && vs.find(v=>v.voiceURI===want || v.name===want);
   // Eigene Wahl behalten, außer seitdem ist eine bessere Stimme dazugekommen (z. B. frisch geladene Premium-Stimme)
@@ -885,10 +890,12 @@ function maybeVoiceHint(){
   d.style.cssText = "position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:560px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.9rem;max-height:70vh;overflow:auto";
   d.querySelector("button").onclick = () => d.remove(); document.body.appendChild(d);
 }
-function fillVoiceSel(){ const sel=$("#dVoice"); if(!sel) return; const vs=deVoices();
-  sel.innerHTML = vs.length ? vs.map(v=>`<option value="${esc(v.voiceURI||v.name)}" ${SP.voice && (v.voiceURI||v.name)===(SP.voice.voiceURI||SP.voice.name)?"selected":""}>${esc(v.name.replace(/\s*\(Deutsch.*\)\s*$/i,""))}${v.lang!=="de-DE"?" ("+esc(v.lang)+")":""}</option>`).join("") : `<option>Standard</option>`;
+function fillVoiceSel(){ const sel=$("#dVoice"); if(!sel) return; const vs=deVoices(); const cnt={}; const labs = vs.map(v=>{ const l=voiceLabel(v); cnt[l]=(cnt[l]||0)+1; return cnt[l]>1 ? `${l} ${cnt[l]}` : l; });
+  sel.innerHTML = vs.length ? vs.map((v,i)=>`<option value="${esc(v.voiceURI||v.name)}" ${SP.voice && (v.voiceURI||v.name)===(SP.voice.voiceURI||SP.voice.name)?"selected":""}>${esc(labs[i])}</option>`).join("") : `<option>Standard</option>`;
   sel.disabled = vs.length<2; }
-if (SP.synth){ pickVoice(); SP.synth.onvoiceschanged = pickVoice; }
+if (SP.synth){ pickVoice(); try{ SP.synth.addEventListener?.("voiceschanged", pickVoice); }catch(e){} SP.synth.onvoiceschanged = pickVoice;
+  // iOS meldet Stimmen manchmal verzögert und ohne Ereignis: ein paar Mal nachsehen
+  [300, 1000, 2500, 5000].forEach(t => setTimeout(() => { if (deVoices().length !== (SP._nv||0)){ SP._nv = deVoices().length; pickVoice(); } }, t)); }
 function chunks(text){ const parts = text.replace(/\s+/g," ").match(/[^.!?]+[.!?]+["»«]?\s*|[^.!?]+$/g) || [text]; const out=[]; let cur="";
   for (const p of parts){ if(cur.length>=60 || (cur && (cur+p).length>230)){ out.push(cur); cur=p; } else cur+=p; } if(cur.trim()) out.push(cur); return out; }
 // Geschätzte Sprechdauer eines Abschnitts in Sekunden (ca. 14 Zeichen pro Sekunde bei Tempo 1)
