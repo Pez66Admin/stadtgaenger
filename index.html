@@ -2754,6 +2754,36 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) seen
 setTimeout(() => seenSync(true), 2500);
 { const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenSync(true); }; }
 
+/* ---------- 13. Kleine Karten groß machen (Vollbild-Knopf) ---------- */
+{
+  const st = document.createElement("style");
+  st.textContent = `.fsbtn{position:absolute;left:10px;top:84px;z-index:1001;width:36px;height:36px;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.fsbtn svg{width:18px;height:18px}
+.mapbox.mfull{position:fixed!important;inset:0!important;height:auto!important;width:auto!important;z-index:95!important;border-radius:0!important;border:0!important;margin:0!important;visibility:visible!important}
+.mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:auto;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mapbox.mfull .leaflet-top{top:env(safe-area-inset-top,0px)}
+body.mapfull{overflow:hidden}
+body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
+  document.head.appendChild(st);
+  const ICO_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
+  const setFull = (box, on) => {
+    box.classList.toggle("mfull", on); document.body.classList.toggle("mapfull", !!document.querySelector(".mapbox.mfull"));
+    const b = box.querySelector(":scope > .fsbtn"); if (b){ b.innerHTML = on ? "✕ Karte verkleinern" : ICO_BIG; b.setAttribute("aria-label", on ? "Karte verkleinern" : "Karte groß anzeigen"); }
+    [0, 80, 300].forEach(t => setTimeout(() => window.dispatchEvent(new Event("resize")), t));
+  };
+  const addBtns = () => document.querySelectorAll(".mapbox:not(#mapAll)").forEach(box => {
+    if (box.querySelector(":scope > .fsbtn")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "fsbtn"; b.innerHTML = ICO_BIG; b.setAttribute("aria-label", "Karte groß anzeigen");
+    ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
+    b.addEventListener("click", e => { e.preventDefault(); setFull(box, !box.classList.contains("mfull")); });
+    box.appendChild(b);
+  });
+  new MutationObserver(() => addBtns()).observe(document.body, {childList:true, subtree:true});
+  addBtns();
+  // Beim Wechsel der Ansicht oder Schließen eines Blatts die große Karte wieder klein machen
+  const baseShow = show; show = function(...a){ document.querySelectorAll(".mapbox.mfull").forEach(x => setFull(x, false)); return baseShow.apply(this, a); };
+}
+
 /* ---------- Boot ---------- */
 (function boot(){
   const now=new Date(); const mins=Math.ceil((now.getHours()*60+now.getMinutes())/15)*15; $("#startTime").value = fmtClock(mins);
