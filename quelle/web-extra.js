@@ -863,6 +863,7 @@ setTimeout(() => seenSync(true), 2500);
 {
   const st = document.createElement("style");
   st.textContent = `.fsbtn{position:absolute;left:10px;right:auto;bottom:auto;top:84px;transform:none;width:max-content;max-width:120px;white-space:nowrap;z-index:1001;height:36px;padding:0 12px;gap:6px;font:700 14px Inter,system-ui,sans-serif;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mapbox:not(.mfull) > .fsbtn{display:none!important}
 .mapbox .fsbtn svg{width:18px!important;height:18px!important;min-width:18px;flex:none;display:block}
 .mapbox.mfull{position:fixed!important;inset:0!important;height:auto!important;width:auto!important;z-index:95!important;border-radius:0!important;border:0!important;margin:0!important;visibility:visible!important}
 .mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
