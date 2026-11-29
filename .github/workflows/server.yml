@@ -1,0 +1,55 @@
+name: Server bereitstellen
+# Baut den Cloudflare Worker aus worker/ und trägt seine Adresse in api.json ein.
+# Braucht die Secrets CLOUDFLARE_API_TOKEN und CLOUDFLARE_ACCOUNT_ID, optional GOOGLE_MAPS_KEY und OPENAI_API_KEY.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: server
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GKEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+      OKEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Secrets prüfen
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::CLOUDFLARE_API_TOKEN oder CLOUDFLARE_ACCOUNT_ID fehlt"; exit 1; fi
+          echo "Google-Schlüssel: $([ -n "$GKEY" ] && echo ja || echo fehlt noch)"; echo "OpenAI-Schlüssel: $([ -n "$OKEY" ] && echo ja || echo fehlt)"
+      - name: Wrangler installieren
+        run: npm i -g wrangler@4
+      - name: KV-Speicher anlegen oder finden
+        working-directory: worker
+        run: |
+          FIND='let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const n=a.find(x=>/stadtgaenger-kv$/i.test(x.title));console.log(n?n.id:"")})'
+          ID=$(wrangler kv namespace list | node -e "$FIND")
+          if [ -z "$ID" ]; then wrangler kv namespace create stadtgaenger-kv --update-config=false; ID=$(wrangler kv namespace list | node -e "$FIND"); fi
+          [ -z "$ID" ] && { echo "::error::KV-Speicher konnte nicht angelegt werden"; exit 1; }
+          sed -i "s/__KV_ID__/$ID/" wrangler.toml && grep -A2 kv_namespaces wrangler.toml
+      - name: Bereitstellen
+        working-directory: worker
+        run: |
+          wrangler deploy 2>&1 | tee deploy.log
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          [ -z "$URL" ] && { echo "::error::Keine workers.dev-Adresse. Bitte im Cloudflare-Dashboard einmal Workers & Pages öffnen."; exit 1; }
+          echo "URL=$URL" >> $GITHUB_ENV
+      - name: Schlüssel hinterlegen
+        working-directory: worker
+        run: |
+          [ -n "$GKEY" ] && printf "%s" "$GKEY" | wrangler secret put GOOGLE_MAPS_KEY || true
+          [ -n "$OKEY" ] && printf "%s" "$OKEY" | wrangler secret put OPENAI_API_KEY || true
+      - name: Test
+        run: sleep 5; curl -s "$URL/health" | tee health.json; echo; grep -q '"ok":true' health.json
+      - name: Adresse in api.json eintragen
+        run: |
+          node -e 'require("fs").writeFileSync("api.json", JSON.stringify({url: process.env.URL})+"\n")'
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add api.json; git diff --cached --quiet && exit 0
+          git commit -m "Server-Adresse aktualisiert"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

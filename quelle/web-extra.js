@@ -756,3 +756,74 @@ function lmApply(){
   $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
   if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = `${n} Lokale${S.listMap?" auf der Karte":""}`; }
 }
+
+/* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
+const API = {url:undefined};
+async function apiUrl(){
+  if (API.url !== undefined) return API.url;
+  try { const r = await fetch("api.json", {cache:"no-cache"}); API.url = r.ok ? ((await r.json()).url || null) : null; } catch(e){ API.url = null; }
+  return API.url;
+}
+async function apiGet(path, opt){ const u = await apiUrl(); if (!u) return null;
+  try { const r = await fetch(u + path, opt); const j = await r.json(); return j.error ? {error:j.error} : j; } catch(e){ return {error:"net"}; } }
+// Google-Bewertungen zuerst über den Server, sonst wie bisher (Browser-Schlüssel) oder nur OpenStreetMap
+{ const baseNearby = gNearby;
+  gNearby = async function(c, R, groups){
+    if (await apiUrl()){
+      const out = []; let any = false;
+      for (const g of groups){
+        const key = `api|${g}|${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
+        if (!PAUSE.gcache[key]){ const j = await apiGet(`/places?lat=${c.lat.toFixed(5)}&lon=${c.lon.toFixed(5)}&r=${Math.round(R)}&g=${g}`);
+          if (!j || j.error){ PAUSE.gcache[key] = null; continue; }
+          const dow = (new Date().getDay()+6)%7;
+          PAUSE.gcache[key] = j.items.map(p => ({gid:p.gid, n:p.n, lat:p.lat, lon:p.lon, r:p.r, rn:p.rn, pr: GPRICE[p.priceLevel] ?? null, url:p.url, web:p.web, on:p.on,
+            ohTxt: p.week?.[dow] || "", kinds: gKinds({primaryType:p.primaryType, types:p.types, priceLevel:p.priceLevel})})); }
+        if (PAUSE.gcache[key]){ any = true; out.push(...PAUSE.gcache[key]); }
+      }
+      if (any) return out;
+    }
+    return baseNearby(c, R, groups);
+  };
+}
+// Live-Events für heute bis übermorgen, einmal pro Stadt und Tag geladen (der Server speichert 12 Stunden zwischen)
+const LIVE_EV = {key:"", state:""};
+async function loadLiveEvents(){
+  if (!S.city || !(await apiUrl())) return;
+  const day = isoDay(new Date()), key = S.city.id + "|" + day; if (LIVE_EV.key === key) return;
+  LIVE_EV.key = key; LIVE_EV.state = "Suche gerade im Netz nach Veranstaltungen …";
+  const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
+  const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3`);
+  if (LIVE_EV.key !== key) return;
+  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : ""; S.city.liveEvents = []; }
+  else { S.city.liveEvents = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
+    LIVE_EV.state = j.events.length ? "„Live gefunden“ kommt aus einer Websuche, bitte Zeiten über die Quelle prüfen." : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
+  if (S.view === "home") renderHome();
+}
+window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
+{ const baseRH = renderHome; renderHome = function(){ baseRH(); loadLiveEvents(); }; }
+// Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
+const SEEN = {t: store.get("doneT", {}), snap: JSON.stringify(S.done||{}), busy:false};
+function seenGroup(){ return S.friend?.group || null; }
+async function seenSync(push){
+  const g = seenGroup(); if (!g || !(await apiUrl()) || SEEN.busy) return; SEEN.busy = true;
+  try {
+    const items = {}; if (push) for (const [k, t] of Object.entries(SEEN.t)) items[k] = {v: S.done[k] ? 1 : 0, t};
+    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})} : undefined);
+    if (j && j.items){ let changed = false;
+      for (const [k, v] of Object.entries(j.items)){ if ((SEEN.t[k]||0) >= v.t) continue; SEEN.t[k] = v.t;
+        if (v.v && !S.done[k]){ S.done[k] = 1; changed = true; } else if (!v.v && S.done[k]){ delete S.done[k]; changed = true; } }
+      store.set("doneT", SEEN.t);
+      if (changed){ SEEN.snap = JSON.stringify(S.done); baseStoreSet("done", S.done); renderList(); if (S.tour) renderTour(); if (S.view==="home") renderHome(); }
+    }
+  } finally { SEEN.busy = false; }
+}
+const baseStoreSet = store.set.bind(store);
+store.set = function(k, v){ baseStoreSet(k, v);
+  if (k !== "done") return;
+  const old = JSON.parse(SEEN.snap || "{}"), now = Date.now(); let diff = false;
+  for (const key of new Set([...Object.keys(old), ...Object.keys(v||{})])) if (!!old[key] !== !!v[key]){ SEEN.t[key] = now; diff = true; }
+  SEEN.snap = JSON.stringify(v||{}); if (diff){ baseStoreSet("doneT", SEEN.t); clearTimeout(SEEN.tm); SEEN.tm = setTimeout(() => seenSync(true), 800); }
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) seenSync(false); });
+setTimeout(() => seenSync(true), 2500);
+{ const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenSync(true); }; }

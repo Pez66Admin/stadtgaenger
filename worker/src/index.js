@@ -1,0 +1,96 @@
+// Stadtgänger-Server (Cloudflare Worker)
+// /health                         Lebenszeichen und Zähler
+// /places?lat&lon&r&g=food|cafe|bar   Google-Bewertungen in der Nähe (Schlüssel bleibt geheim, 1 Tag Zwischenspeicher, Monatsgrenze)
+// /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
+// /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
+const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub"]};
+const MASK = ["id","displayName","location","rating","userRatingCount","priceLevel","googleMapsUri","primaryType","types","regularOpeningHours.weekdayDescriptions","currentOpeningHours.openNow","businessStatus","websiteUri"].map(f=>"places."+f).join(",");
+
+function cors(req, env){
+  const o = req.headers.get("Origin") || "", ok = (env.ALLOWED||"").split(",").map(s=>s.trim()).includes(o);
+  return {"Access-Control-Allow-Origin": ok ? o : "https://pez66admin.github.io", "Access-Control-Allow-Methods":"GET,POST,OPTIONS", "Access-Control-Allow-Headers":"Content-Type", "Vary":"Origin"};
+}
+const json = (data, req, env, status=200, extra={}) => new Response(JSON.stringify(data), {status, headers:{"Content-Type":"application/json; charset=utf-8", ...cors(req, env), ...extra}});
+const month = () => new Date().toISOString().slice(0,7);
+async function count(env, kind, limit){
+  const k = `cnt:${month()}:${kind}`, n = +(await env.KV.get(k) || 0);
+  if (n >= limit) return false;
+  await env.KV.put(k, String(n+1), {expirationTtl: 60*60*24*40}); return true;
+}
+async function cached(env, key, ttl, fn){
+  const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
+  const val = await fn(); if (val && !val.error) await env.KV.put(key, JSON.stringify(val), {expirationTtl: ttl}); return val;
+}
+
+async function places(url, env){
+  const lat = +url.searchParams.get("lat"), lon = +url.searchParams.get("lon"), g = url.searchParams.get("g");
+  const r = Math.min(3000, Math.max(100, +url.searchParams.get("r") || 500));
+  if (!isFinite(lat) || !isFinite(lon) || !GTYPES[g]) return {error:"bad request"};
+  if (!env.GOOGLE_MAPS_KEY) return {error:"no key"};
+  const key = `pl:${g}:${lat.toFixed(3)},${lon.toFixed(3)}:${Math.round(r/100)*100}`;
+  return cached(env, key, 60*60*24, async () => {
+    if (!(await count(env, "places", +env.LIMIT_PLACES || 900))) return {error:"limit"};
+    const res = await fetch("https://places.googleapis.com/v1/places:searchNearby", {method:"POST",
+      headers:{"Content-Type":"application/json", "X-Goog-Api-Key":env.GOOGLE_MAPS_KEY, "X-Goog-FieldMask":MASK},
+      body: JSON.stringify({includedTypes:GTYPES[g], maxResultCount:20, rankPreference:"POPULARITY", languageCode:"de",
+        locationRestriction:{circle:{center:{latitude:lat, longitude:lon}, radius:r}}})});
+    if (!res.ok) return {error:"google "+res.status, detail:(await res.text()).slice(0,300)};
+    const j = await res.json();
+    const items = (j.places||[]).filter(p => !p.businessStatus || p.businessStatus==="OPERATIONAL").map(p => ({
+      gid:p.id, n:p.displayName?.text||"", lat:p.location?.latitude, lon:p.location?.longitude, r:p.rating||null, rn:p.userRatingCount||0,
+      priceLevel:p.priceLevel||null, url:p.googleMapsUri||"", web:p.websiteUri||"", primaryType:p.primaryType||"", types:p.types||[],
+      on: p.currentOpeningHours?.openNow ?? null, week: p.regularOpeningHours?.weekdayDescriptions || []}));
+    return {at:Date.now(), items};
+  });
+}
+
+async function events(url, env){
+  const city = (url.searchParams.get("city")||"").slice(0,80).trim(), from = url.searchParams.get("from")||"", days = Math.min(3, Math.max(1, +url.searchParams.get("days")||1));
+  if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
+  if (!env.OPENAI_API_KEY) return {error:"no key"};
+  const key = `ev:${city.toLowerCase()}:${from}:${days}`;
+  return cached(env, key, 60*60*12, async () => {
+    if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
+    const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
+    const prompt = `Search the web for public events, festivals, markets, concerts, exhibitions and cultural performances in ${city} on these dates: ${dates.join(", ")}.
+Only include events that really take place on one of these dates (check the year!) and that a tourist can attend. Skip private, online-only and business events.
+Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence","url":"source link","lat":number or null,"lon":number or null}]}. At most 10 events. If you find nothing reliable, return {"events":[]}.`;
+    const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({model: env.EVENTS_MODEL || "gpt-4.1-mini", tools:[{type:"web_search_preview"}], input: prompt})});
+    if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
+    const j = await res.json();
+    const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
+    let list = []; try { const m = text.match(/\{[\s\S]*\}/); list = JSON.parse(m ? m[0] : text).events || []; } catch(e){ return {error:"parse", detail:text.slice(0,300)}; }
+    list = list.filter(e => e && e.title && dates.includes(e.date)).slice(0, 10).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
+      place:String(e.place||"").slice(0,120), desc:String(e.desc||"").slice(0,300), url:/^https?:\/\//.test(e.url||"") ? e.url : "", lat:typeof e.lat==="number"?e.lat:null, lon:typeof e.lon==="number"?e.lon:null}));
+    return {at:Date.now(), events:list};
+  });
+}
+
+async function seen(req, url, env){
+  const g = decodeURIComponent(url.pathname.split("/")[2]||"");
+  if (!/^[a-z0-9-]{6,40}$/.test(g)) return {error:"bad group"};
+  const key = "seen:"+g, cur = await env.KV.get(key, "json") || {};
+  if (req.method !== "POST") return {items:cur};
+  let body; try { body = await req.json(); } catch(e){ return {error:"bad json"}; }
+  const inc = body?.items || {}; let n = 0;
+  for (const [k, v] of Object.entries(inc)){ if (n++ > 500 || !/^[a-z0-9-]{1,20}:\d{1,4}$/.test(k) || typeof v?.t!=="number") continue;
+    if (!cur[k] || cur[k].t < v.t) cur[k] = {v: v.v ? 1 : 0, t: v.t}; }
+  await env.KV.put(key, JSON.stringify(cur)); return {items:cur};
+}
+
+export default {
+  async fetch(req, env){
+    if (req.method === "OPTIONS") return new Response(null, {headers:cors(req, env)});
+    const url = new URL(req.url), p = url.pathname;
+    try {
+      if (p === "/health") return json({ok:true, places:!!env.GOOGLE_MAPS_KEY, events:!!env.OPENAI_API_KEY, month:month(),
+        used:{places:+(await env.KV.get(`cnt:${month()}:places`)||0), events:+(await env.KV.get(`cnt:${month()}:events`)||0)},
+        limits:{places:+env.LIMIT_PLACES, events:+env.LIMIT_EVENTS}}, req, env);
+      if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
+      if (p === "/events") { const r = await events(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
+      if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
+      return json({error:"not found"}, req, env, 404);
+    } catch(e){ return json({error:"server", detail:String(e).slice(0,200)}, req, env, 500); }
+  }
+};

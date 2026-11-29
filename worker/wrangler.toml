@@ -1,0 +1,14 @@
+name = "stadtgaenger"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Wird von der GitHub Action beim Deploy eingetragen (KV-Speicher für Zähler, Zwischenspeicher und Gesehen-Listen)
+[[kv_namespaces]]
+binding = "KV"
+id = "__KV_ID__"
+
+[vars]
+ALLOWED = "https://pez66admin.github.io,http://localhost:8765"
+LIMIT_PLACES = "900"   # Google Nearby Search pro Monat (Gratis: 1.000)
+LIMIT_EVENTS = "150"   # Live-Event-Suchen pro Monat (je ca. 1 bis 3 Cent)
