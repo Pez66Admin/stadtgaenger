@@ -19,7 +19,6 @@ css = '''<style>
 .mapbox{isolation:isolate;z-index:0}
 body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #v-map .mapbox{visibility:hidden}
 .mapbox .leaflet-container{position:absolute;inset:0}
-.mapbox .leaflet-container svg{display:inline;width:auto;height:auto}
 .me{position:relative;width:44px;height:44px}
 .me .dot{position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 4px rgba(0,0,0,.35);box-sizing:border-box}
 .me .cone{position:absolute;inset:0;transform-origin:50% 50%}
