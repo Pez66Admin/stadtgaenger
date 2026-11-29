@@ -49,13 +49,14 @@ async function events(url, env){
   const alt = (url.searchParams.get("alt")||"").slice(0,120).split(",").map(s=>s.trim()).filter(Boolean).slice(0,4);
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
-  const key = `ev2:${city.toLowerCase()}:${from}:${days}`;
+  const key = `ev3:${city.toLowerCase()}:${from}:${days}`;
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
   if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
   const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
   const names = [city, ...alt].join(" / ");
   const prompt = `You are a local events scout for tourists. Search the web thoroughly (several searches, English and local language) for things a visitor can attend in ${names} on ${dates.join(", ")}.
 Include: festivals, concerts, live music, exhibitions running on those dates, markets and night markets (also weekly ones that take place on those weekdays), cultural shows, temple or religious celebrations, food events, sports events open to spectators, mall or hotel events with public access.
+Choose what a curious German couple on a city trip would enjoy. Leave out niche hobby or club meetings (card games, trainings, workshops for members), political or official ceremonies, conferences, school events and permanent attractions without a special event.
 Use sources like official tourism sites, Facebook event pages, Eventbrite, local news, venue websites and "what's on" lists. Check that the year and date really match; exhibitions or festivals that span the dates count.
 Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence for tourists","url":"best source link","lat":number or null,"lon":number or null}]}.
 List each event once per date it takes place, at most 12 entries in total, most interesting first. If you truly find nothing, return {"events":[]}.`;

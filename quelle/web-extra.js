@@ -797,7 +797,9 @@ async function loadLiveEvents(){
   const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`);
   if (LIVE_EV.key !== key) return;
   if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.key = ""; }
-  else { S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
+  else { const fixed = (S.city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
+    j.events = j.events.filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
+    S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
     const n0 = j.events.filter(e => e.date===day).length;
     LIVE_EV.state = j.events.length ? `${n0} ${n0===1?"Veranstaltung":"Veranstaltungen"} für heute live im Netz gefunden${j.events.length>n0?`, ${j.events.length-n0} für die nächsten Tage`:""}. Zeiten bitte über „Quelle“ prüfen.` : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
   if (S.view === "home") renderHome();
