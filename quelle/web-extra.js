@@ -793,7 +793,8 @@ async function loadLiveEvents(){
   if (LIVE_EV.key === key){ if (!S.city.liveEvents && LIVE_EV.list){ S.city.liveEvents = LIVE_EV.list; if (S.view === "home") renderHome(); } return; }
   LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (kann bis zu 30 Sekunden dauern)";
   const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
-  const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3`);
+  const alt = (S.city.alias||[]).filter(a => a && a!==S.city.name).slice(0,3).join(","), cc = / Malaysia$/.test(S.city.region||"") ? "MY" : (S.city.cc||"");
+  const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`);
   if (LIVE_EV.key !== key) return;
   if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.key = ""; }
   else { S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));

@@ -46,25 +46,32 @@ async function places(url, env){
 
 async function events(url, env){
   const city = (url.searchParams.get("city")||"").slice(0,80).trim(), from = url.searchParams.get("from")||"", days = Math.min(3, Math.max(1, +url.searchParams.get("days")||1));
+  const alt = (url.searchParams.get("alt")||"").slice(0,120).split(",").map(s=>s.trim()).filter(Boolean).slice(0,4);
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
-  const key = `ev:${city.toLowerCase()}:${from}:${days}`;
-  return cached(env, key, 60*60*12, async () => {
-    if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
-    const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
-    const prompt = `Search the web for public events, festivals, markets, concerts, exhibitions and cultural performances in ${city} on these dates: ${dates.join(", ")}.
-Only include events that really take place on one of these dates (check the year!) and that a tourist can attend. Skip private, online-only and business events.
-Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence","url":"source link","lat":number or null,"lon":number or null}]}. At most 10 events. If you find nothing reliable, return {"events":[]}.`;
-    const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
-      body: JSON.stringify({model: env.EVENTS_MODEL || "gpt-4.1-mini", tools:[{type:"web_search_preview"}], input: prompt})});
-    if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
-    const j = await res.json();
-    const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
-    let list = []; try { const m = text.match(/\{[\s\S]*\}/); list = JSON.parse(m ? m[0] : text).events || []; } catch(e){ return {error:"parse", detail:text.slice(0,300)}; }
-    list = list.filter(e => e && e.title && dates.includes(e.date)).slice(0, 10).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
-      place:String(e.place||"").slice(0,120), desc:String(e.desc||"").slice(0,300), url:/^https?:\/\//.test(e.url||"") ? e.url : "", lat:typeof e.lat==="number"?e.lat:null, lon:typeof e.lon==="number"?e.lon:null}));
-    return {at:Date.now(), events:list};
-  });
+  const key = `ev2:${city.toLowerCase()}:${from}:${days}`;
+  const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
+  if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
+  const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
+  const names = [city, ...alt].join(" / ");
+  const prompt = `You are a local events scout for tourists. Search the web thoroughly (several searches, English and local language) for things a visitor can attend in ${names} on ${dates.join(", ")}.
+Include: festivals, concerts, live music, exhibitions running on those dates, markets and night markets (also weekly ones that take place on those weekdays), cultural shows, temple or religious celebrations, food events, sports events open to spectators, mall or hotel events with public access.
+Use sources like official tourism sites, Facebook event pages, Eventbrite, local news, venue websites and "what's on" lists. Check that the year and date really match; exhibitions or festivals that span the dates count.
+Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence for tourists","url":"best source link","lat":number or null,"lon":number or null}]}.
+List each event once per date it takes place, at most 12 entries in total, most interesting first. If you truly find nothing, return {"events":[]}.`;
+  const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
+    body: JSON.stringify({model: env.EVENTS_MODEL || "gpt-4.1", input: prompt,
+      tools:[{type:"web_search_preview", search_context_size:"medium", user_location:{type:"approximate", city: city.split(",")[0], ...(/^[A-Z]{2}$/.test(url.searchParams.get("cc")||"") ? {country:url.searchParams.get("cc")} : {})}}]})});
+  if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
+  const j = await res.json();
+  const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
+  let list = []; try { const m = text.match(/\{[\s\S]*\}/); list = JSON.parse(m ? m[0] : text).events || []; } catch(e){ return {error:"parse", detail:text.slice(0,300)}; }
+  list = list.filter(e => e && e.title && dates.includes(e.date)).slice(0, 12).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
+    place:String(e.place||"").slice(0,120), desc:String(e.desc||"").slice(0,300), url:/^https?:\/\//.test(e.url||"") ? e.url : "", lat:typeof e.lat==="number"?e.lat:null, lon:typeof e.lon==="number"?e.lon:null}));
+  const val = {at:Date.now(), events:list};
+  // Leere Ergebnisse nur 2 Stunden merken, damit später neu gesucht wird
+  await env.KV.put(key, JSON.stringify(val), {expirationTtl: list.length ? 60*60*12 : 60*60*2});
+  return val;
 }
 
 async function seen(req, url, env){
