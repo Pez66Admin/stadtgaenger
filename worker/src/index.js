@@ -57,6 +57,37 @@ async function places(url, env){
   });
 }
 
+// /find?q&lat&lon  Ort per Name oder Adresse suchen (z. B. Hotel als Tour-Ziel), 7 Tage Zwischenspeicher, zählt zur Places-Grenze
+async function find(url, env){
+  const q = (url.searchParams.get("q")||"").trim().slice(0,120), lat = +url.searchParams.get("lat"), lon = +url.searchParams.get("lon");
+  if (q.length < 2 || !isFinite(lat) || !isFinite(lon)) return {error:"bad request"};
+  if (!env.GOOGLE_MAPS_KEY) return {error:"no key"};
+  const key = `fd:${q.toLowerCase()}:${lat.toFixed(1)},${lon.toFixed(1)}`;
+  return cached(env, key, 60*60*24*7, async () => {
+    if (!(await count(env, "places", +env.LIMIT_PLACES || 900))) return {error:"limit"};
+    const res = await fetch("https://places.googleapis.com/v1/places:searchText", {method:"POST",
+      headers:{"Content-Type":"application/json", "X-Goog-Api-Key":env.GOOGLE_MAPS_KEY, "X-Goog-FieldMask":"places.displayName,places.location,places.formattedAddress"},
+      body: JSON.stringify({textQuery:q, pageSize:6, languageCode:"de", locationBias:{circle:{center:{latitude:lat, longitude:lon}, radius:20000}}})});
+    if (!res.ok) return {error:"google "+res.status};
+    const j = await res.json();
+    return {items:(j.places||[]).map(p => ({n:p.displayName?.text||"", a:p.formattedAddress||"", lat:p.location?.latitude, lon:p.location?.longitude}))};
+  });
+}
+// /resolve?u=  Kurzlink aus Google Maps (maps.app.goo.gl) auflösen, damit die App die Koordinaten lesen kann
+async function resolveLink(url){
+  let u = url.searchParams.get("u")||""; 
+  for (let i = 0; i < 4; i++){
+    let h; try { h = new URL(u).hostname; } catch(e){ return {error:"bad url"}; }
+    if (!/(^|\.)(goo\.gl|google\.[a-z.]+|g\.co)$/.test(h)) return {error:"host"};
+    if (/@-?\d|[?&](q|query|ll|center|destination)=-?\d|!3d-?\d/.test(u)) break;
+    const r = await fetch(u, {redirect:"manual", headers:{"User-Agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)"}});
+    const loc = r.headers.get("location"); if (!loc) break; u = new URL(loc, u).toString();
+  }
+  const m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || u.match(/[?&](?:q|query|ll|center|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i);
+  const name = (u.match(/\/place\/([^/@]+)/)||[])[1];
+  return m ? {lat:+m[1], lon:+m[2], n: name ? decodeURIComponent(name.replace(/\+/g," ")) : ""} : {error:"no coords", url:u.slice(0,300)};
+}
+
 // Robust: Zitatmarken entfernen, erstes vollständiges JSON-Objekt suchen, sonst einzelne Einträge retten
 function parseEvents(text){
   const t = String(text||"").replace(/【[^】]*】/g, "").replace(/\(\[[^\]]*\]\([^)]*\)\)/g, "").replace(/```(?:json)?/g, "");
@@ -121,6 +152,8 @@ export default {
       if (p === "/health") return json({ok:true, places:!!env.GOOGLE_MAPS_KEY, events:!!env.OPENAI_API_KEY, month:month(),
         used:{places:+(await env.KV.get(`cnt:${month()}:places`)||0), events:+(await env.KV.get(`cnt:${month()}:events`)||0)},
         limits:{places:+env.LIMIT_PLACES, events:+env.LIMIT_EVENTS}}, req, env);
+      if (p === "/find") { const r = await find(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
+      if (p === "/resolve") { const r = await resolveLink(url); return json(r, req, env, r.error ? 400 : 200); }
       if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p === "/events") { const r = await events(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error ? 400 : 200); }

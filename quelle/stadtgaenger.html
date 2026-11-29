@@ -399,7 +399,12 @@ header.top .wrap{position:relative;z-index:1}
       <label class="row" style="margin-top:14px;gap:8px"><input type="checkbox" id="skipDone" checked> <span>Schon Besuchtes auslassen</span></label>
       <div class="field" style="margin-top:12px"><span>Ende der Tour</span>
         <select id="endSel"></select>
-        <div id="endBox" class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap" hidden><input id="endIn" type="text" placeholder="Google-Maps-Link oder Koordinaten, z. B. vom Hotel" style="flex:1 1 200px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)"><button class="btn small" type="button" id="endUse">Übernehmen</button></div>
+        <div id="endBox" style="margin-top:6px" hidden>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><input id="endIn" type="search" enterkeyhint="search" placeholder="Name oder Adresse, z. B. Hotelname" style="flex:1 1 180px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)"><button class="btn small primary" type="button" id="endUse">Suchen</button></div>
+          <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn small" type="button" id="endHere">📍 Mein Standort jetzt</button></div>
+          <div id="endRes" style="margin-top:6px"></div>
+          <p class="note" style="margin:4px 0 0">Das Ziel gilt nur für heute und wird danach vergessen. Ein Google-Maps-Link oder Koordinaten gehen auch.</p>
+        </div>
         <span class="note" style="margin:0;font-weight:400" id="endNote">Die Zeit bis zum Ziel ist im Zeitbudget enthalten.</span>
       </div>
       <p class="note">Die Tour berücksichtigt die Kategorien, die du unter Entdecken eingeschaltet hast.</p>
@@ -903,12 +908,14 @@ function endFromSel(v){
   if (v.startsWith("p")){ const p = poiById(+v.slice(1)); return p ? {lat:p.lat, lon:p.lon, label:p.n, id:p.id} : false; }
   if (v.startsWith("f")){ const f = (S.city.food||[])[+v.slice(1)]; return f ? {lat:f.lat, lon:f.lon, label:f.n, n:f.n} : false; }
   return false; }
+// Eigenes Ziel gilt nur vorübergehend (heute): nach 16 Stunden wird es vergessen
+function tmpEnd(){ const e = store.get("end-"+S.city.id, null); return e && e.at && Date.now()-e.at < 16*3600e3 ? e : null; }
 function fillEndSel(){
-  const sel = $("#endSel"); if (!sel) return; const R = S.ret, cust = store.get("end-"+S.city.id, null);
+  const sel = $("#endSel"); if (!sel) return; const R = S.ret, cust = tmpEnd();
   const ps = S.city.pois.filter(p=>!p.evt).slice().sort((a,b)=>a.n.localeCompare(b.n)), fs = (S.city.food||[]).map((f,i)=>({f,i})).filter(x=>!x.f.area);
   let cur = R===true ? "s" : !R ? "o" : R.id ? "p"+R.id : (cust && R.lat===cust.lat && R.lon===cust.lon) ? "x" : (fs.find(x=>x.f.n===R.n) ? "f"+fs.find(x=>x.f.n===R.n).i : "o");
   sel.innerHTML = `<option value="o">Offen: endet beim letzten Ort</option><option value="s">Zurück zum Startpunkt</option>` +
-    (cust ? `<option value="x">${esc(cust.label)}</option>` : "") + `<option value="link">Eigenes Ziel, z. B. Hotel (Link einfügen) …</option>` +
+    (cust ? `<option value="x">${esc(cust.label)}</option>` : "") + `<option value="link">Eigenes Ziel suchen, z. B. Hotel oder Parkplatz …</option>` +
     `<optgroup label="Sehenswürdigkeiten">${ps.map(p=>`<option value="p${p.id}">Bei: ${esc(p.n)}</option>`).join("")}</optgroup>` +
     (fs.length ? `<optgroup label="Essen & Trinken">${fs.map(x=>`<option value="f${x.i}">${esc(x.f.n)}</option>`).join("")}</optgroup>` : "");
   sel.value = cur; $("#endBox").hidden = true;
@@ -1729,11 +1736,33 @@ $("#tcNone").onclick = () => { S.tourCats = new Set(); store.set("tourCats",[]);
 $("#btnPlan").onclick = () => { plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
 $("#endSel").onchange = e => { const v = e.target.value; $("#endBox").hidden = v !== "link";
   if (v === "link"){ $("#endIn").focus(); return; }
-  S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (store.get("end-"+S.city.id, null) || false) : endFromSel(v); };
-$("#endUse").onclick = () => { const c = parseCoords($("#endIn").value);
-  if (!c){ toast("Kein Ort erkannt. Bitte einen Google-Maps-Link mit Koordinaten oder z. B. 2.1945, 102.2489 einfügen."); return; }
-  const nb = nearestPoi(c), label = "Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : "");
-  const e = {lat:c.lat, lon:c.lon, label}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; toast("Ziel übernommen"); };
+  S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (tmpEnd() || false) : endFromSel(v); };
+function setTmpEnd(c, name){
+  const nb = nearestPoi(c), label = name || ("Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : ""));
+  const e = {lat:c.lat, lon:c.lon, label, at:Date.now()}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; $("#endRes").innerHTML = ""; $("#endIn").value = ""; toast("Ziel: " + label); }
+async function endSearch(){
+  const q = $("#endIn").value.trim(), box = $("#endRes"); if (!q) return;
+  let c = parseCoords(q); if (c) return setTmpEnd(c);
+  if (/^https?:\/\//i.test(q)){ box.innerHTML = '<p class="note">Link wird gelesen …</p>';
+    const r = window.apiGet ? await apiGet("/resolve?u=" + encodeURIComponent(q)) : null;
+    if (r && r.lat != null) return setTmpEnd({lat:r.lat, lon:r.lon}, r.n || null);
+    box.innerHTML = '<p class="note">Aus diesem Link konnte ich keinen Ort lesen. Gib einfach den Namen oder die Adresse ein.</p>'; return; }
+  box.innerHTML = '<p class="note">Suche …</p>';
+  const ctr = {lat:S.city.center[0], lon:S.city.center[1]}; let items = [];
+  try { const r = window.apiGet ? await apiGet(`/find?q=${encodeURIComponent(q)}&lat=${ctr.lat.toFixed(4)}&lon=${ctr.lon.toFixed(4)}`) : null; if (r && r.items) items = r.items; } catch(e){}
+  if (!items.length){ try { const d = 0.25, r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({format:"jsonv2", q, limit:"6", "accept-language":"de", viewbox:`${ctr.lon-d},${ctr.lat+d},${ctr.lon+d},${ctr.lat-d}`, bounded:"1"})).then(x=>x.json());
+    items = r.map(x => ({n:x.name || x.display_name.split(",")[0], a:x.display_name, lat:+x.lat, lon:+x.lon})); } catch(e){} }
+  items = items.filter(x => x.lat != null && dist(ctr, x) < 40);
+  if (!items.length){ box.innerHTML = '<p class="note">Nichts gefunden. Versuch es mit einem anderen Namen oder der Straße.</p>'; return; }
+  box.innerHTML = items.map((x,i) => `<button type="button" class="endpick" data-i="${i}" style="display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"><b>${esc(x.n)}</b><br><small style="color:var(--muted)">${esc(x.a||"")}</small></button>`).join("");
+  box.querySelectorAll(".endpick").forEach(b => b.onclick = () => { const x = items[+b.dataset.i]; setTmpEnd({lat:x.lat, lon:x.lon}, x.n); });
+}
+$("#endUse").onclick = endSearch;
+$("#endIn").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); endSearch(); } });
+$("#endHere").onclick = () => { const lp = window.livePos?.() || S.here;
+  if (lp) return setTmpEnd({lat:lp.lat, lon:lp.lon}, "Hier (Standort " + new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + ")");
+  if (!navigator.geolocation){ toast("Standort nicht verfügbar"); return; }
+  navigator.geolocation.getCurrentPosition(p => setTmpEnd({lat:p.coords.latitude, lon:p.coords.longitude}, "Hier (Standort " + new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + ")"), () => toast("Standort nicht freigegeben"), {enableHighAccuracy:true, timeout:10000}); };
 $("#startSel").onchange = () => readStart();
 $("#btnLoc").onclick = useCurrentLocation;
 $("#locOk").onclick = applyPasted;

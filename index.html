@@ -439,7 +439,12 @@ header.top .wrap{position:relative;z-index:1}
       <label class="row" style="margin-top:14px;gap:8px"><input type="checkbox" id="skipDone" checked> <span>Schon Besuchtes auslassen</span></label>
       <div class="field" style="margin-top:12px"><span>Ende der Tour</span>
         <select id="endSel"></select>
-        <div id="endBox" class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap" hidden><input id="endIn" type="text" placeholder="Google-Maps-Link oder Koordinaten, z. B. vom Hotel" style="flex:1 1 200px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)"><button class="btn small" type="button" id="endUse">Übernehmen</button></div>
+        <div id="endBox" style="margin-top:6px" hidden>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><input id="endIn" type="search" enterkeyhint="search" placeholder="Name oder Adresse, z. B. Hotelname" style="flex:1 1 180px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)"><button class="btn small primary" type="button" id="endUse">Suchen</button></div>
+          <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn small" type="button" id="endHere">📍 Mein Standort jetzt</button></div>
+          <div id="endRes" style="margin-top:6px"></div>
+          <p class="note" style="margin:4px 0 0">Das Ziel gilt nur für heute und wird danach vergessen. Ein Google-Maps-Link oder Koordinaten gehen auch.</p>
+        </div>
         <span class="note" style="margin:0;font-weight:400" id="endNote">Die Zeit bis zum Ziel ist im Zeitbudget enthalten.</span>
       </div>
       <p class="note">Die Tour berücksichtigt die Kategorien, die du unter Entdecken eingeschaltet hast.</p>
@@ -943,12 +948,14 @@ function endFromSel(v){
   if (v.startsWith("p")){ const p = poiById(+v.slice(1)); return p ? {lat:p.lat, lon:p.lon, label:p.n, id:p.id} : false; }
   if (v.startsWith("f")){ const f = (S.city.food||[])[+v.slice(1)]; return f ? {lat:f.lat, lon:f.lon, label:f.n, n:f.n} : false; }
   return false; }
+// Eigenes Ziel gilt nur vorübergehend (heute): nach 16 Stunden wird es vergessen
+function tmpEnd(){ const e = store.get("end-"+S.city.id, null); return e && e.at && Date.now()-e.at < 16*3600e3 ? e : null; }
 function fillEndSel(){
-  const sel = $("#endSel"); if (!sel) return; const R = S.ret, cust = store.get("end-"+S.city.id, null);
+  const sel = $("#endSel"); if (!sel) return; const R = S.ret, cust = tmpEnd();
   const ps = S.city.pois.filter(p=>!p.evt).slice().sort((a,b)=>a.n.localeCompare(b.n)), fs = (S.city.food||[]).map((f,i)=>({f,i})).filter(x=>!x.f.area);
   let cur = R===true ? "s" : !R ? "o" : R.id ? "p"+R.id : (cust && R.lat===cust.lat && R.lon===cust.lon) ? "x" : (fs.find(x=>x.f.n===R.n) ? "f"+fs.find(x=>x.f.n===R.n).i : "o");
   sel.innerHTML = `<option value="o">Offen: endet beim letzten Ort</option><option value="s">Zurück zum Startpunkt</option>` +
-    (cust ? `<option value="x">${esc(cust.label)}</option>` : "") + `<option value="link">Eigenes Ziel, z. B. Hotel (Link einfügen) …</option>` +
+    (cust ? `<option value="x">${esc(cust.label)}</option>` : "") + `<option value="link">Eigenes Ziel suchen, z. B. Hotel oder Parkplatz …</option>` +
     `<optgroup label="Sehenswürdigkeiten">${ps.map(p=>`<option value="p${p.id}">Bei: ${esc(p.n)}</option>`).join("")}</optgroup>` +
     (fs.length ? `<optgroup label="Essen & Trinken">${fs.map(x=>`<option value="f${x.i}">${esc(x.f.n)}</option>`).join("")}</optgroup>` : "");
   sel.value = cur; $("#endBox").hidden = true;
@@ -1769,11 +1776,33 @@ $("#tcNone").onclick = () => { S.tourCats = new Set(); store.set("tourCats",[]);
 $("#btnPlan").onclick = () => { plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
 $("#endSel").onchange = e => { const v = e.target.value; $("#endBox").hidden = v !== "link";
   if (v === "link"){ $("#endIn").focus(); return; }
-  S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (store.get("end-"+S.city.id, null) || false) : endFromSel(v); };
-$("#endUse").onclick = () => { const c = parseCoords($("#endIn").value);
-  if (!c){ toast("Kein Ort erkannt. Bitte einen Google-Maps-Link mit Koordinaten oder z. B. 2.1945, 102.2489 einfügen."); return; }
-  const nb = nearestPoi(c), label = "Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : "");
-  const e = {lat:c.lat, lon:c.lon, label}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; toast("Ziel übernommen"); };
+  S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (tmpEnd() || false) : endFromSel(v); };
+function setTmpEnd(c, name){
+  const nb = nearestPoi(c), label = name || ("Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : ""));
+  const e = {lat:c.lat, lon:c.lon, label, at:Date.now()}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; $("#endRes").innerHTML = ""; $("#endIn").value = ""; toast("Ziel: " + label); }
+async function endSearch(){
+  const q = $("#endIn").value.trim(), box = $("#endRes"); if (!q) return;
+  let c = parseCoords(q); if (c) return setTmpEnd(c);
+  if (/^https?:\/\//i.test(q)){ box.innerHTML = '<p class="note">Link wird gelesen …</p>';
+    const r = window.apiGet ? await apiGet("/resolve?u=" + encodeURIComponent(q)) : null;
+    if (r && r.lat != null) return setTmpEnd({lat:r.lat, lon:r.lon}, r.n || null);
+    box.innerHTML = '<p class="note">Aus diesem Link konnte ich keinen Ort lesen. Gib einfach den Namen oder die Adresse ein.</p>'; return; }
+  box.innerHTML = '<p class="note">Suche …</p>';
+  const ctr = {lat:S.city.center[0], lon:S.city.center[1]}; let items = [];
+  try { const r = window.apiGet ? await apiGet(`/find?q=${encodeURIComponent(q)}&lat=${ctr.lat.toFixed(4)}&lon=${ctr.lon.toFixed(4)}`) : null; if (r && r.items) items = r.items; } catch(e){}
+  if (!items.length){ try { const d = 0.25, r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({format:"jsonv2", q, limit:"6", "accept-language":"de", viewbox:`${ctr.lon-d},${ctr.lat+d},${ctr.lon+d},${ctr.lat-d}`, bounded:"1"})).then(x=>x.json());
+    items = r.map(x => ({n:x.name || x.display_name.split(",")[0], a:x.display_name, lat:+x.lat, lon:+x.lon})); } catch(e){} }
+  items = items.filter(x => x.lat != null && dist(ctr, x) < 40);
+  if (!items.length){ box.innerHTML = '<p class="note">Nichts gefunden. Versuch es mit einem anderen Namen oder der Straße.</p>'; return; }
+  box.innerHTML = items.map((x,i) => `<button type="button" class="endpick" data-i="${i}" style="display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"><b>${esc(x.n)}</b><br><small style="color:var(--muted)">${esc(x.a||"")}</small></button>`).join("");
+  box.querySelectorAll(".endpick").forEach(b => b.onclick = () => { const x = items[+b.dataset.i]; setTmpEnd({lat:x.lat, lon:x.lon}, x.n); });
+}
+$("#endUse").onclick = endSearch;
+$("#endIn").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); endSearch(); } });
+$("#endHere").onclick = () => { const lp = window.livePos?.() || S.here;
+  if (lp) return setTmpEnd({lat:lp.lat, lon:lp.lon}, "Hier (Standort " + new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + ")");
+  if (!navigator.geolocation){ toast("Standort nicht verfügbar"); return; }
+  navigator.geolocation.getCurrentPosition(p => setTmpEnd({lat:p.coords.latitude, lon:p.coords.longitude}, "Hier (Standort " + new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + ")"), () => toast("Standort nicht freigegeben"), {enableHighAccuracy:true, timeout:10000}); };
 $("#startSel").onchange = () => readStart();
 $("#btnLoc").onclick = useCurrentLocation;
 $("#locOk").onclick = applyPasted;
@@ -2465,7 +2494,7 @@ function pauseRender(){
   box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. Bitte gleich nochmal versuchen.</div>`
     : list.length ? list.map(x => { const open = PAUSE.sel===x.id; return `<div class="pz${open?" open":""}" data-pz="${esc(x.id)}">
       <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
-      <div class="pzb"><b>${esc(x.n)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
+      <div class="pzb"><b>${esc(x.n)}</b>${favBtn(x)}<span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
         <small>${nx ? (x.um < 0.03 ? "kein Umweg" : `Umweg ca. ${walk(x.um)} Min.`) : `${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß`}${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':(x.oh||x.g?.ohTxt)?"":" · Öffnungszeiten unbekannt"}</small>
         ${open ? `${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}${x.g?.ohTxt?`<small class="pzoh">Heute: ${esc(x.g.ohTxt.replace(/^[^:]+:\s*/,""))}</small>`:x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}
@@ -2628,7 +2657,7 @@ function listFoodRender(){
     (LF.err && !l.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar.</div>` : !l.length && !LF.loading ? `<div class="empty">Nichts gefunden.</div>` : "") +
     l.map(x => `<div class="pz">
       <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
-      <div class="pzb"><b>${esc(x.n)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
+      <div class="pzb"><b>${esc(x.n)}</b>${favBtn(x)}<span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}</small>
         <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min.${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':""}</small></div>
       <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a><a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google":"Bewertungen"}</a></div></div>`).join("") +
@@ -2719,7 +2748,7 @@ async function loadLiveEvents(){
   if (LIVE_EV.key !== key) return;
   if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.key = ""; }
   else { const fixed = (S.city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
-    j.events = j.events.filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
+    j.events = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
     S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
     const n0 = j.events.filter(e => e.date===day).length;
     LIVE_EV.state = j.events.length ? `${n0} ${n0===1?"Veranstaltung":"Veranstaltungen"} für heute live im Netz gefunden${j.events.length>n0?`, ${j.events.length-n0} für die nächsten Tage`:""}. Zeiten bitte über „Quelle“ prüfen.` : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
@@ -2783,6 +2812,90 @@ body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
   // Beim Wechsel der Ansicht oder Schließen eines Blatts die große Karte wieder klein machen
   const baseShow = show; show = function(...a){ document.querySelectorAll(".mapbox.mfull").forEach(x => setFull(x, false)); return baseShow.apply(this, a); };
 }
+
+
+/* ---------- 14. Lieblingsorte (Herz), pro Gerät gespeichert, per Link teilbar ---------- */
+const FAVSRC = {};
+const favs = () => store.get("favs", {});
+const favKeyP = p => `${S.city.id}|p${p.id}`;
+const favKeyF = x => `${S.city.id}|${x.g?.gid ? "g"+x.g.gid : x.id}`;
+const isFav = k => !!favs()[k];
+function favSet(k, v){ const F = favs(); if (v) F[k] = v; else delete F[k]; store.set("favs", F); }
+function favBtn(x){ const k = favKeyF(x); FAVSRC[k] = x; const on = isFav(k);
+  return `<button type="button" class="favbtn${on?" on":""}" data-fav="${esc(k)}" aria-label="${on?"Aus Lieblingsorten entfernen":"Als Lieblingsort merken"}">${on?"♥":"♡"}</button>`; }
+function favToggle(k){
+  if (isFav(k)){ favSet(k, null); toast("Aus deinen Lieblingsorten entfernt"); }
+  else if (k.split("|")[1].startsWith("p")){ const p = poiById(+k.split("|")[1].slice(1)); if (!p) return; favSet(k, {c:S.city.id, t:"p", id:p.id, n:p.n, lat:p.lat, lon:p.lon, at:Date.now()}); toast("♥ Als Lieblingsort gemerkt"); }
+  else { const x = FAVSRC[k]; if (!x) return; const kind = x.kinds?.[0] || "lokal";
+    favSet(k, {c:S.city.id, t:"f", n:x.n, lat:x.lat, lon:x.lon, kind, url:x.g?.url || "", pid:x.pid || null, at:Date.now()}); toast("♥ Als Lieblingsort gemerkt"); }
+  document.querySelectorAll(`[data-fav="${CSS.escape(k)}"]`).forEach(b => { const on = isFav(k); b.classList.toggle("on", on); b.textContent = on ? "♥" : "♡"; });
+  if (S.view === "home") renderHome();
+  if (S.view === "map" && typeof renderMapAll === "function") renderMapAll();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-fav]"); if (!b) return; e.preventDefault(); e.stopPropagation(); favToggle(b.dataset.fav); }, true);
+{ const st = document.createElement("style");
+  st.textContent = `.favbtn{background:none;border:0;padding:0 4px;margin-left:4px;font-size:1.15rem;line-height:1;color:#C8102E;cursor:pointer;vertical-align:-1px}
+.bar .favbtn{font-size:1.5rem;padding:4px 8px}
+.favlist .fv{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.favlist .fv .fi{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex:none}
+.favlist .fv .fb{flex:1;min-width:0}.favlist .fv .fb b{display:block}.favlist .fv .fb small{color:var(--muted)}
+.favpin{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#C8102E;font-size:15px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)}`;
+  document.head.appendChild(st); }
+// Herz in der Detailseite eines Orts
+{ const base = openDetail; openDetail = function(id, inTour){ const r = base.apply(this, arguments); const p = poiById(id), bar = $("#sheet .bar");
+    if (p && bar && !bar.querySelector(".favbtn")){ const k = favKeyP(p), on = isFav(k);
+      bar.querySelector(".sp")?.insertAdjacentHTML("afterend", `<button type="button" class="favbtn${on?" on":""}" data-fav="${esc(k)}" aria-label="Lieblingsort">${on?"♥":"♡"}</button>`); }
+    return r; }; }
+// Liste auf der Stadt-Startseite
+const cityFavs = () => Object.entries(favs()).filter(([k,v]) => v.c === S.city.id).map(([k,v]) => ({k, ...v})).sort((a,b) => (b.at||0)-(a.at||0));
+function favIcon(v){ return v.t==="p" ? {bg:`var(--c-${poiById(v.id)?.c||"kolonial"})`, i:"★"} : {bg:PKN[v.kind]?.c || "#888", i:PICON[v.kind] || "🍽️"}; }
+{ const base = renderHome; renderHome = function(){ base.apply(this, arguments); const body = $("#homeBody"); if (!body || !S.city) return;
+    const L = cityFavs(), ref = window.livePos?.() || S.start || {lat:S.city.center[0], lon:S.city.center[1]};
+    const html = `<div class="homesec favsec"><div class="gsech"><h2 style="margin:0">♥ Deine Lieblingsorte</h2>${L.length?`<button class="btn small" type="button" id="favShare">Teilen</button>`:""}</div>
+      ${L.length ? `<div class="favlist">${L.map(v => { const ic = favIcon(v); return `<div class="fv"><span class="fi" style="background:${ic.bg}">${ic.i}</span>
+        <div class="fb"><b>${esc(v.n)}</b><small>${v.t==="p"?"Sehenswürdigkeit":esc(PKN[v.kind]?.n||"Lokal")} · ${fmtKm(dist(ref,v)*DETOUR)}</small></div>
+        ${v.t==="p" ? `<button class="btn small" type="button" data-open="${v.id}">Ansehen</button>` : `<a class="btn small" href="${esc(v.url || gmSearch(v))}" target="_blank" rel="noopener">Google</a>`}
+        <a class="btn small primary" href="${esc(navLink(v,"walk"))}" target="_blank" rel="noopener">Hin</a>
+        <button type="button" class="favbtn on" data-fav="${esc(v.k)}" aria-label="Entfernen">♥</button></div>`; }).join("")}</div>
+        <p class="note">Lieblingsorte erscheinen mit Herz auf der Karte und lassen sich unter „Tour planen“ als Ziel wählen.</p>`
+      : `<p class="note" style="margin-top:6px">Tippe bei einem Ort oder Lokal auf ♡, dann erscheint er hier, auf der Karte und als mögliches Tour-Ziel.</p>`}</div>`;
+    const anchor = body.querySelector(".aboutsec") || body.querySelector(".homesec");
+    if (anchor) anchor.insertAdjacentHTML("beforebegin", html); else body.insertAdjacentHTML("beforeend", html);
+    body.querySelectorAll(".favsec [data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
+    $("#favShare")?.addEventListener("click", favShare);
+  }; }
+// Herz-Markierungen auf der großen Karte
+{ const base = renderMapAll; renderMapAll = function(){ base.apply(this, arguments);
+    if (!mapAll?.map || !window.LEAF) return; mapAll.favL ??= LEAF.layerGroup().addTo(mapAll.map); mapAll.favL.clearLayers();
+    cityFavs().forEach(v => LEAF.marker([v.lat, v.lon], {zIndexOffset:900, icon:LEAF.divIcon({className:"", iconSize:[22,22], iconAnchor:[-4,26], html:'<span class="favpin">♥</span>'})})
+      .addTo(mapAll.favL).bindTooltip(esc(v.n), {className:"pinlabel"}).on("click", () => { if (v.t==="p") openDetail(v.id); else window.open(navLink(v,"walk"), "_blank"); }));
+  }; }
+// Lieblingsorte als Tour-Ziel
+{ const baseF = fillEndSel, baseE = endFromSel;
+  fillEndSel = function(){ baseF.apply(this, arguments); const sel = $("#endSel"); if (!sel) return; const L = cityFavs(); if (!L.length) return;
+    const g = document.createElement("optgroup"); g.label = "♥ Lieblingsorte"; L.forEach(v => { const o = document.createElement("option"); o.value = "v" + v.k; o.textContent = v.n; g.appendChild(o); });
+    sel.insertBefore(g, sel.querySelector("optgroup"));
+    const R = S.ret; if (R && typeof R==="object" && R.fav) sel.value = "v" + R.fav; };
+  endFromSel = function(v){ if (v && v.startsWith("v")){ const k = v.slice(1), f = favs()[k]; return f ? {lat:f.lat, lon:f.lon, label:f.n, id: f.t==="p" ? f.id : undefined, fav:k} : false; } return baseE.apply(this, arguments); }; }
+// Teilen per Link: der Empfänger kann die Orte in seine eigene Liste übernehmen
+async function favShare(){
+  const L = cityFavs().map(v => { const o = {...v}; delete o.k; delete o.at; return [v.k, o]; });
+  const url = APP_URL + "#fav-" + b64e(JSON.stringify({c:S.city.id, n:S.city.name, f:L}));
+  const text = `Meine Lieblingsorte in ${S.city.name}`;
+  try { if (navigator.share){ await navigator.share({title:text, url}); return; } } catch(e){ if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Link kopiert"); } catch(e){ prompt("Link zum Teilen:", url); }
+}
+function favImport(){
+  const m = location.hash.match(/^#fav-(.+)$/); if (!m) return;
+  let d; try { d = JSON.parse(b64d(m[1])); } catch(e){ return; }
+  history.replaceState(null, "", location.pathname + location.search);
+  const c = prepById(d.c); if (c && S.city?.id !== c.id) setCity(c); S.chosen = true; show("home");
+  const F = favs(), neu = d.f.filter(([k]) => !F[k]);
+  setTimeout(() => { toastUndo(`${d.f.length} Lieblingsorte in ${d.n} erhalten${neu.length<d.f.length?`, ${d.f.length-neu.length} hast du schon`:""}.`, () => {
+      const G = favs(); neu.forEach(([k,v]) => G[k] = {...v, at:Date.now()}); store.set("favs", G); renderHome(); toast(`${neu.length} übernommen`); });
+    const b = $("#toast button"); if (b) b.textContent = neu.length ? "Übernehmen" : "OK"; }, 400);
+}
+setTimeout(favImport, 0);
 
 /* ---------- Boot ---------- */
 (function boot(){
