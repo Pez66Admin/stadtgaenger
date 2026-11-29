@@ -5,6 +5,12 @@ const UA_NOTE = "Stadtgänger (private Reise-App)";
 const geo = (o) => Object.entries(o).map(([k,v]) => k+"="+encodeURIComponent(v)).join("&");
 async function getJSON(url, opt){ const r = await fetch(url, opt); if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }
 
+// Namensschild nur kurz zeigen (Antippen), damit die Karte frei bleibt
+let peekT = null, peekMk = null;
+function peekTip(mk){ if (peekMk && peekMk !== mk) try { peekMk.closeTooltip(); } catch(e){}
+  peekMk = mk; try { mk.openTooltip(); } catch(e){} clearTimeout(peekT); peekT = setTimeout(() => { try { mk.closeTooltip(); } catch(e){} }, 4000); }
+// Die Karte kann sich beim Antippen neu zeichnen: Schild danach am neuen Marker zeigen
+function peekId(m, id){ setTimeout(() => { const mk = m.mk?.[id]; if (mk) peekTip(mk); }, 60); }
 /* ---- 1. GPS automatisch ---- */
 let locTried = false;
 function getPosition(timeout=8000){
@@ -49,21 +55,21 @@ makeMap = function(el){
 const pinIcon = (color, text, big) => LEAF.divIcon({className:"", iconSize:[big?30:16,big?30:16], iconAnchor:[big?15:8,big?15:8],
   html:`<span class="pin${big?" big":""}" style="background:${color}">${text||""}</span>`});
 drawMap = function(m, {pois, tour, highlight}){
-  m.map.invalidateSize(); m.layer.clearLayers();
+  m.map.invalidateSize(); m.layer.clearLayers(); m.mk = {};
   const ll = p => [p.lat, p.lon]; const pts = [];
   const inTour = new Set((tour?.stops||[]).map(x=>x.p.id));
   pois.forEach(p => { if (inTour.has(p.id)) return;
     const mk = LEAF.marker(ll(p), {icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
-    mk.bindTooltip(esc(p.n), {direction:"right", offset:[8,0], permanent: !tour && p.r===3, className:"pinlabel"});
-    mk.on("click", () => m.onTap?.(p.id)); });
+    mk.bindTooltip(esc(p.n), {direction:"right", offset:[8,0], className:"pinlabel"});
+    m.mk[p.id] = mk; mk.on("click", () => { m.onTap?.(p.id); peekId(m, p.id); }); });
   if (tour){
     const seq = [tour.start, ...tour.stops.map(x=>x.p)]; const E = endOf(tour.start, tour.ret); if (E) seq.push(E);
     for (let i=1;i<seq.length;i++){ const lg = leg(seq[i-1], seq[i]);
       LEAF.polyline([ll(seq[i-1]), ll(seq[i])], {color: lg.mode==="ride" ? getComputedStyle(document.documentElement).getPropertyValue("--warn") : getComputedStyle(document.documentElement).getPropertyValue("--teal"), weight:5, opacity:.85, dashArray: lg.mode==="ride" ? "10 8" : null}).addTo(m.layer); }
     tour.stops.forEach((x,i) => { const done = S.done[S.city.id+":"+x.p.id];
       const mk = LEAF.marker(ll(x.p), {icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
-      mk.bindTooltip(esc(x.p.n), {direction:"right", offset:[14,0], permanent:true, className:"pinlabel"});
-      mk.on("click", () => m.onTap?.(x.p.id)); pts.push(ll(x.p)); });
+      mk.bindTooltip(esc(x.p.n), {direction:"right", offset:[14,0], className:"pinlabel"});
+      m.mk[x.p.id] = mk; mk.on("click", () => { m.onTap?.(x.p.id); peekId(m, x.p.id); }); pts.push(ll(x.p)); });
     pts.push(ll(tour.start));
   }
   if (S.start){ LEAF.marker(ll(S.start), {icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
