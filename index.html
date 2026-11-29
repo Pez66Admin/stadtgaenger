@@ -2787,7 +2787,7 @@ setTimeout(() => seenSync(true), 2500);
 /* ---------- 13. Kleine Karten groß machen (Vollbild-Knopf) ---------- */
 {
   const st = document.createElement("style");
-  st.textContent = `.fsbtn{position:absolute;left:10px;top:84px;z-index:1001;width:36px;height:36px;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  st.textContent = `.fsbtn{position:absolute;left:10px;top:84px;z-index:1001;height:36px;padding:0 12px;gap:6px;font:700 14px Inter,system-ui,sans-serif;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .fsbtn svg{width:18px;height:18px}
 .mapbox.mfull{position:fixed!important;inset:0!important;height:auto!important;width:auto!important;z-index:95!important;border-radius:0!important;border:0!important;margin:0!important;visibility:visible!important}
 .mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:auto;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -2795,7 +2795,7 @@ setTimeout(() => seenSync(true), 2500);
 body.mapfull{overflow:hidden}
 body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
   document.head.appendChild(st);
-  const ICO_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
+  const ICO_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Groß`;
   const setFull = (box, on) => {
     box.classList.toggle("mfull", on); document.body.classList.toggle("mapfull", !!document.querySelector(".mapbox.mfull"));
     const b = box.querySelector(":scope > .fsbtn"); if (b){ b.innerHTML = on ? "✕ Karte verkleinern" : ICO_BIG; b.setAttribute("aria-label", on ? "Karte verkleinern" : "Karte groß anzeigen"); }
@@ -2905,6 +2905,10 @@ setTimeout(favImport, 0);
   const baseShow = show; show = function(v){ const r = baseShow.apply(this, arguments); if (S.view === "cities") citiesLoc(); return r; };
   setTimeout(() => { if (S.view === "cities") citiesLoc(); }, 300);
 }
+
+{ const t = $("#lmToggle"); if (t && !$("#lmBig")){ const b = document.createElement("button"); b.id = "lmBig"; b.type = "button"; b.className = t.className; b.textContent = "Karte groß";
+    const w = document.createElement("span"); w.className = "row"; w.style.gap = "6px"; t.insertAdjacentElement("beforebegin", w); w.append(b, t);
+    b.onclick = () => { if (!S.listMap){ S.listMap = true; store.set("listMap", true); renderListMap(); } setTimeout(() => $("#mapList .fsbtn")?.click(), 60); }; } }
 
 /* ---------- Boot ---------- */
 (function boot(){
