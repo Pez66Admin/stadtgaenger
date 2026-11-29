@@ -2290,6 +2290,7 @@ function gKinds(pl){
   if (/cafe|coffee|tea_house/.test(t)) k.add("cafe");
   if (/bakery|dessert|cake|confection|chocolate|donut/.test(t)) { k.add("sweet"); if (/bakery/.test(t)) k.add("snack"); }
   if (/bar|pub|wine|brewery|cocktail|lounge/.test(t)) k.add("bar");
+  else if (ty.some(x => /cocktail_bar|^pub$|wine_bar|lounge_bar|brewpub|beer_garden/.test(x)) || (ty.includes("bar") && /\b(bar|pub)\b/i.test(pl.n||pl.displayName||""))) k.add("bar");
   if (/fast_food|food_court|sandwich|snack/.test(t)) { k.add("street"); k.add("snack"); }
   if (!k.size && (/restaurant|meal|food/.test(t) || ty.includes("restaurant"))) k.add(pr>=3 ? "fein" : "lokal");
   return [...k];
@@ -2505,7 +2506,7 @@ function listFoodVisible(){
   let l = LF.items.filter(x => x.kinds.some(k => LF.cats.has(k)) && (!q || (x.n+" "+(x.cu||"")).toLowerCase().includes(q)));
   if (LF.hasG && PAUSE.min) l = l.filter(goodEnough);
   l.forEach(x => { x.d = dist(ref, x); x.on = x.g && x.g.on !== null ? x.g.on : x.oh ? openNow(x.oh) : null; });
-  return l.sort((a,b) => a.d-b.d).slice(0, 30);
+  return l.sort((a,b) => a.d-b.d).slice(0, 60);
 }
 function listFoodChips(){
   let box = $("#fchips");
@@ -2594,7 +2595,7 @@ async function apiGet(path, opt){ const u = await apiUrl(); if (!u) return null;
           if (!j || j.error){ PAUSE.gcache[key] = null; continue; }
           const dow = (new Date().getDay()+6)%7;
           PAUSE.gcache[key] = j.items.map(p => ({gid:p.gid, n:p.n, lat:p.lat, lon:p.lon, r:p.r, rn:p.rn, pr: GPRICE[p.priceLevel] ?? null, url:p.url, web:p.web, on:p.on,
-            ohTxt: p.week?.[dow] || "", kinds: gKinds({primaryType:p.primaryType, types:p.types, priceLevel:p.priceLevel})})); }
+            ohTxt: p.week?.[dow] || "", kinds: gKinds({n:p.n, primaryType:p.primaryType, types:p.types, priceLevel:p.priceLevel})})); }
         if (PAUSE.gcache[key]){ any = true; out.push(...PAUSE.gcache[key]); }
       }
       if (any) return out;
