@@ -45,7 +45,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 .btn[disabled]{opacity:.5}
 main{padding-bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom,0px))}
 .view{display:none}.view.on{display:block}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:42;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;height:var(--tabh)}
 nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;color:var(--muted);font-weight:500}
 nav.tabs button svg{width:24px;height:24px}
@@ -147,7 +147,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .player .pv{flex:1 1 100%;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:-6px}
 .player .pt{flex:1 1 100%;min-width:0;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player button{border:0;background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);border-radius:10px;padding:6px 10px;font-weight:600;font-size:.85rem}
-.sheet-open .player{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 70px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.85rem;max-width:90vw}
 .citysheet .wrap{padding-block:16px}
 .citysheet h2{font-size:1.5rem;margin-bottom:8px}
