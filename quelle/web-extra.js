@@ -555,7 +555,7 @@ function pauseRender(){
   box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. Bitte gleich nochmal versuchen.</div>`
     : list.length ? list.map(x => { const open = PAUSE.sel===x.id; return `<div class="pz${open?" open":""}" data-pz="${esc(x.id)}">
       <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
-      <div class="pzb"><b>${esc(x.n)}</b>${favBtn(x)}<span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
+      <div class="pzb"><b>${esc(x.n)}${favBtn(x)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
         <small>${nx ? (x.um < 0.03 ? "kein Umweg" : `Umweg ca. ${walk(x.um)} Min.`) : `${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß`}${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':(x.oh||x.g?.ohTxt)?"":" · Öffnungszeiten unbekannt"}</small>
         ${open ? `${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}${x.g?.ohTxt?`<small class="pzoh">Heute: ${esc(x.g.ohTxt.replace(/^[^:]+:\s*/,""))}</small>`:x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}
@@ -718,7 +718,7 @@ function listFoodRender(){
     (LF.err && !l.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar.</div>` : !l.length && !LF.loading ? `<div class="empty">Nichts gefunden.</div>` : "") +
     l.map(x => `<div class="pz">
       <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
-      <div class="pzb"><b>${esc(x.n)}</b>${favBtn(x)}<span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
+      <div class="pzb"><b>${esc(x.n)}${favBtn(x)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}</small>
         <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min.${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':""}</small></div>
       <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a><a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google":"Bewertungen"}</a></div></div>`).join("") +
@@ -868,6 +868,12 @@ body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
     b.addEventListener("click", e => { e.preventDefault(); setFull(box, !box.classList.contains("mfull")); });
     box.appendChild(b);
+    // Zusätzlich ein gut sichtbarer Knopf über der Karte (Pause und Tour)
+    if ((box.id === "pzMap" || box.id === "mapTour") && !box.previousElementSibling?.classList?.contains("bigrow")){
+      const r = document.createElement("div"); r.className = "bigrow"; r.style.cssText = "display:flex;justify-content:flex-end;margin:4px 0 6px";
+      r.innerHTML = `<button type="button" class="btn small">⤢ Karte groß</button>`; r.firstChild.onclick = () => setFull(box, true);
+      box.insertAdjacentElement("beforebegin", r);
+    }
   });
   new MutationObserver(() => addBtns()).observe(document.body, {childList:true, subtree:true});
   addBtns();
