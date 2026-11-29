@@ -222,6 +222,8 @@ header.top .wrap{position:relative;z-index:1}
 .evt{flex:none;width:62px;font-size:.78rem;font-weight:600;color:var(--teal);line-height:1.3}
 .evb{flex:1;min-width:0}.evb small{display:block;color:var(--muted);font-size:.8rem}.evb p{margin:4px 0 8px;font-size:.88rem}
 .evtag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surface2);color:var(--muted);vertical-align:2px}
+.evgrp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.evstate{font-size:.82rem;margin:6px 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
 .evtag.live{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--ink)}
 .evtag.warn{background:color-mix(in srgb,var(--saffron) 22%,transparent);color:var(--ink)}
 .pzq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -1682,18 +1684,21 @@ function eventsHTML(){
     const list = cityEvents(off).filter(e => off===0 || !e.w.daily);
     if (!list.length && off) continue;
     h += `<details class="evday" ${off===0?"open":""}><summary><b>${lab}</b> <span class="note">${wd(off)}${off&&list.length?` · ${list.length} ${list.length===1?"Termin":"Termine"}`:""}</span></summary>`;
-    h += list.length ? list.map(e => { const p = evPoi(e), inT = p && m?.ids.includes(p.id); return `<div class="ev">
+    const rowF = e => { const p = evPoi(e), inT = p && m?.ids.includes(p.id); return `<div class="ev">
       <div class="evt">${e.t ? esc(e.t.replace(/(\d+):00/g,"$1").replace(/^0(\d)/,"$1").replace(/-0(\d)/,"-$1").replace("-"," – ")+" Uhr") : "ganztags"}</div>
       <div class="evb"><b>${esc(e.n)}</b>${e.w.daily?' <span class="evtag">täglich</span>':e.w.days?' <span class="evtag">jede Woche</span>':''}${e.live?' <span class="evtag live">live gefunden</span>':!e.ok?' <span class="evtag warn">bitte prüfen</span>':''}
         <small>${esc(p?.n && p.n!==e.n ? p.n : e.place || "")}</small><p>${esc(e.s)}</p>
-        <div class="row" style="gap:6px;flex-wrap:wrap">${off===0 && p ? `<button class="btn small ${inT?"":"primary"}" type="button" data-evadd="${cityEvents(0).indexOf(e)}">${inT?"✓ In der Tour":"In Tour aufnehmen"}</button>` : ""}${p && !p.evt ? `<button class="btn small" type="button" data-open="${p.id}">Ort ansehen</button>` : ""}${e.url ? `<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div></div></div>`; }).join("")
-      : `<p class="note">Heute keine besonderen Termine eingetragen.</p>`;
+        <div class="row" style="gap:6px;flex-wrap:wrap">${off===0 && p ? `<button class="btn small ${inT?"":"primary"}" type="button" data-evadd="${cityEvents(0).indexOf(e)}">${inT?"✓ In der Tour":"In Tour aufnehmen"}</button>` : ""}${p && !p.evt ? `<button class="btn small" type="button" data-open="${p.id}">Ort ansehen</button>` : ""}${e.url ? `<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div></div></div>`; };
+    const live = list.filter(e => e.live), fix = list.filter(e => !e.live), st = off===0 ? (window.HOOKS?.liveEvState?.() || "") : "";
+    if (off===0 && st) h += `<p class="evstate">${esc(st)}</p>`;
+    if (live.length) h += `<div class="evgrp">🔎 Live im Netz gefunden</div>` + live.map(rowF).join("");
+    if (live.length && fix.length) h += `<div class="evgrp">Regelmäßig und Feste</div>`;
+    h += fix.length ? fix.map(rowF).join("") : live.length ? ""       : `<p class="note">Heute keine besonderen Termine eingetragen.</p>`;
     h += `</details>`;
   }
   const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
   h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a><a class="btn small" href="${q("events this weekend")}" target="_blank" rel="noopener">Dieses Wochenende</a></div>`;
-  const L = window.HOOKS?.liveEvState?.();
-  return h + `<p class="note">${L ? L + " " : ""}Eingetragen sind außerdem regelmäßige Termine und Feste, Stand 11/2026.</p></div>`;
+  return h + `<p class="note">Die Live-Suche öffnet Google in einem neuen Tab. Zurück zur App kommst du über die Tab-Übersicht. Regelmäßige Termine und Feste: Stand 11/2026.</p></div>`;
 }
 
 /* ---------- Persönliche Startseite für Freunde ---------- */

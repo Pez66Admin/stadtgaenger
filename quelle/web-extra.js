@@ -789,14 +789,16 @@ async function apiGet(path, opt){ const u = await apiUrl(); if (!u) return null;
 const LIVE_EV = {key:"", state:""};
 async function loadLiveEvents(){
   if (!S.city || !(await apiUrl())) return;
-  const day = isoDay(new Date()), key = S.city.id + "|" + day; if (LIVE_EV.key === key) return;
-  LIVE_EV.key = key; LIVE_EV.state = "Suche gerade im Netz nach Veranstaltungen …";
+  const day = isoDay(new Date()), key = S.city.id + "|" + day;
+  if (LIVE_EV.key === key){ if (!S.city.liveEvents && LIVE_EV.list){ S.city.liveEvents = LIVE_EV.list; if (S.view === "home") renderHome(); } return; }
+  LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (kann bis zu 30 Sekunden dauern)";
   const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
   const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3`);
   if (LIVE_EV.key !== key) return;
-  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : ""; S.city.liveEvents = []; }
-  else { S.city.liveEvents = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
-    LIVE_EV.state = j.events.length ? "„Live gefunden“ kommt aus einer Websuche, bitte Zeiten über die Quelle prüfen." : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
+  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.key = ""; }
+  else { S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
+    const n0 = j.events.filter(e => e.date===day).length;
+    LIVE_EV.state = j.events.length ? `${n0} ${n0===1?"Veranstaltung":"Veranstaltungen"} für heute live im Netz gefunden${j.events.length>n0?`, ${j.events.length-n0} für die nächsten Tage`:""}. Zeiten bitte über „Quelle“ prüfen.` : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
   if (S.view === "home") renderHome();
 }
 window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
