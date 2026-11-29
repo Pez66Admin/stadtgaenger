@@ -2644,9 +2644,12 @@ const LF = {cats: new Set(PK.map(x => x.k)), items:[], key:"", loading:false};  
 async function listFoodLoad(){
   if (!LF.cats.size || !S.city) { LF.items = []; return; }
   const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};
-  const c = lp && dist(lp, cc) < 15 ? lp : (S.start || cc), R = 800;
+  // Mittelpunkt: von Hand gewählt („Hier suchen“), sonst dein Standort in der Stadt, sonst Startpunkt oder Stadtmitte
+  const c = (LF.at && LF.at.city === S.city.id && Date.now() - LF.at.t < 1800e3) ? LF.at : lp && dist(lp, cc) < 15 ? lp : (S.start || cc), R = 800;
   const groups = [...new Set([...LF.cats].map(groupOf))].sort();
-  const key = `${S.city.id}|${c.lat.toFixed(3)},${c.lon.toFixed(3)}|${groups}`; if (key === LF.key) return;
+  const key = `${S.city.id}|${groups}`;
+  // Erst neu laden, wenn du dich mehr als 250 m bewegt hast (spart Abfragen)
+  if (key === LF.key && LF.ref && dist(c, LF.ref) < 0.25) return;
   LF.key = key; LF.loading = true; LF.ref = c; listFoodRender();
   const tips = curatedFood(); tips.forEach(t => t.mich = michelinOf(t.n));
   const [o, g] = await Promise.allSettled([pauseFetch(c, R), gNearby(c, R, groups)]);
@@ -2938,6 +2941,19 @@ setTimeout(favImport, 0);
 { const t = $("#lmToggle"); if (t && !$("#lmBig")){ const b = document.createElement("button"); b.id = "lmBig"; b.type = "button"; b.className = t.className; b.textContent = "Karte groß";
     const w = document.createElement("span"); w.className = "row"; w.style.gap = "6px"; t.insertAdjacentElement("beforebegin", w); w.append(b, t);
     b.onclick = () => { if (!S.listMap){ S.listMap = true; store.set("listMap", true); renderListMap(); } setTimeout(() => $("#mapList .fsbtn")?.click(), 60); }; } }
+
+
+/* ---------- 16. Essen & Trinken: um deinen Standort laden und „Hier suchen“ auf der Karte ---------- */
+setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
+{ const base = renderListMap; renderListMap = function(){ base.apply(this, arguments);
+    const m = mapList; if (!m?.map || m.hereHooked) return; m.hereHooked = true;
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "herebtn"; btn.textContent = "🔍 Lokale hier suchen"; btn.hidden = true;
+    btn.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:1001;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#0E6B66;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap";
+    ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => btn.addEventListener(ev, e => e.stopPropagation()));
+    m.map.getContainer().parentElement.appendChild(btn);
+    m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
+    btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); toast("Suche Lokale in diesem Bereich"); };
+  }; }
 
 /* ---------- Boot ---------- */
 (function boot(){
