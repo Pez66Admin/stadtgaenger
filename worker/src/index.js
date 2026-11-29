@@ -3,7 +3,7 @@
 // /places?lat&lon&r&g=food|cafe|bar   Google-Bewertungen in der Nähe (Schlüssel bleibt geheim, 1 Tag Zwischenspeicher, Monatsgrenze)
 // /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
 // /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
-const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub"]};
+const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub","night_club"]};
 const MASK = ["id","displayName","location","rating","userRatingCount","priceLevel","googleMapsUri","primaryType","types","regularOpeningHours.weekdayDescriptions","currentOpeningHours.openNow","businessStatus","websiteUri"].map(f=>"places."+f).join(",");
 
 function cors(req, env){

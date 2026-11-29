@@ -474,7 +474,7 @@ async function gLib(){
     GOO.lib = await google.maps.importLibrary("places"); return GOO.lib;
   } catch(e){ GOO.fail = true; console.warn("Google Places nicht verfügbar", e); return null; }
 }
-const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub"]};
+const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub","night_club"]};
 const groupOf = k => ["cafe","sweet","eis"].includes(k) ? "cafe" : k==="bar" ? "bar" : "food";
 const GPRICE = {FREE:0, INEXPENSIVE:1, MODERATE:2, EXPENSIVE:3, VERY_EXPENSIVE:4, PRICE_LEVEL_INEXPENSIVE:1, PRICE_LEVEL_MODERATE:2, PRICE_LEVEL_EXPENSIVE:3, PRICE_LEVEL_VERY_EXPENSIVE:4};
 function gKinds(pl){
@@ -522,6 +522,12 @@ function curatedFood(){
 }
 const stars = x => x.g?.r ? `<span class="pzr">★ ${x.g.r.toFixed(1).replace(".",",")}</span> <span class="pzrn">(${x.g.rn.toLocaleString("de-DE")})</span>` : "";
 const euro = n => n ? "€".repeat(n) : "";
+// Nur Orte mit bekannt schwacher Bewertung ausblenden. Ohne Google-Treffer (kleine Bars, Garküchen) bleiben sie sichtbar.
+function goodEnough(x){
+  if (x.tip || x.mich || !x.g || !x.g.r) return true;
+  const strict = x.kinds.every(k => k==="lokal" || k==="fein");
+  return strict ? (x.g.r >= 4.2 || x.g.rn < 10) : (x.g.r >= 4.0 || x.g.rn < 5);
+}
 function pauseRender(){
   const sh = $("#pauseSheet"); if (!sh || sh.hidden) return;
   const ctr = PAUSE.ctr, nx = PAUSE.mode==="way" ? PAUSE.next : null, hasG = PAUSE.hasG;
@@ -534,7 +540,7 @@ function pauseRender(){
   else list = list.filter(x => x.d*1000 <= PAUSE.r || ((x.tip || x.mich) && x.d*1000 <= PAUSE.r*2));
   if (PAUSE.open) list = list.filter(x => x.on !== false);
   let hidden = 0;
-  if (hasG && PAUSE.good){ const n0 = list.length; list = list.filter(x => x.tip || x.mich || (x.g && x.g.r >= 4.2 && x.g.rn >= 30)); hidden = n0 - list.length; }
+  if (hasG && PAUSE.good){ const n0 = list.length; list = list.filter(goodEnough); hidden = n0 - list.length; }
   if (hasG && PAUSE.price){ list = list.filter(x => { const p = x.g?.pr; return p==null || (PAUSE.price===3 ? p>=3 : p===PAUSE.price); }); }
   const score = x => (x.g?.r || 0) * Math.log10(10 + (x.g?.rn||0)) + (x.mich==="star"?6:x.mich?3:0) + (x.tip?2:0);
   list.sort(PAUSE.sort==="best" ? (a,b) => score(b)-score(a) : nx ? (a,b) => a.um-b.um : (a,b) => a.d-b.d);
@@ -549,13 +555,13 @@ function pauseRender(){
         <small>${stars(x)}${x.g?.pr?` · ${euro(x.g.pr)}`:""}${x.g?" · ":""}${x.kinds.map(k=>PKN[k].n).join(" · ")}${x.cu?" · "+esc(x.cu):""}${x.veg?" · vegetarisch":""}</small>
         <small>${nx ? (x.um < 0.03 ? "kein Umweg" : `Umweg ca. ${walk(x.um)} Min.`) : `${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min. zu Fuß`}${x.on===true?' · <span class="ok">jetzt geöffnet</span>':x.on===false?' · <span class="no">jetzt geschlossen</span>':(x.oh||x.g?.ohTxt)?"":" · Öffnungszeiten unbekannt"}</small>
         ${open ? `${x.s?`<small class="pzs">${esc(x.s)}</small>`:""}${x.g?.ohTxt?`<small class="pzoh">Heute: ${esc(x.g.ohTxt.replace(/^[^:]+:\s*/,""))}</small>`:x.oh?`<small class="pzoh">${esc(x.oh)}</small>`:""}
-          ${x.tip && x.chk?`<small class="pzoh">Tipp geprüft ${esc(x.chk)}${!x.pid && !x.osm && !x.g?", Lage ungefähr":""}</small>`:""}${x.mich?`<small class="pzoh">Laut Michelin-Guide ${esc(S.city.michelin.year||"")}, bitte vorher prüfen.</small>`:""}
+          ${x.tip && x.chk?`<small class="pzoh">Tipp geprüft ${esc(x.chk)}${x.area?", ganzes Viertel":!x.pid && !x.osm && !x.g?", Lage ungefähr":""}</small>`:""}${x.mich?`<small class="pzoh">Laut Michelin-Guide ${esc(S.city.michelin.year||"")}, bitte vorher prüfen.</small>`:""}
           <div class="links" style="margin-top:6px"><a class="btn small primary" data-go="${esc(x.id)}" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a>
           <a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"In Google Maps":"Bewertungen ansehen"}</a>
           ${(x.web||x.g?.web)?`<a class="btn small" href="${esc(x.web||x.g.web)}" target="_blank" rel="noopener">Website</a>`:""}${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}
           ${T?`<button class="btn small" data-cont="${esc(x.id)}" type="button">Danach: Tour ab hier fortsetzen</button>`:""}</div>`
         : `<small class="pzmore">Tippen für Details und Weg</small>`}</div></div>`; }).join("")
-    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. ${hidden?"„Nur gut bewertete“ ausschalten, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
+    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. ${hidden?"„Schwach bewertete ausblenden“ ausschalten, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
   box.querySelectorAll("[data-pid]").forEach(b => b.onclick = e => { e.stopPropagation(); $("#pauseSheet").hidden = true; openDetail(+b.dataset.pid); });
   box.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===a.dataset.go); if (x){ store.set("pauseAt", {city:S.city.id, n:x.n, lat:x.lat, lon:x.lon, at:Date.now()}); if (S.tour && typeof renderTour==="function") renderTour(); } });
   box.querySelectorAll("[data-cont]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===b.dataset.cont); if (!x) return;
@@ -624,7 +630,7 @@ function openPause(opts={}){
     <div class="row" style="gap:8px;margin:6px 0;flex-wrap:wrap">
       <span id="pzRbox" class="seg" ${PAUSE.mode==="way"?"hidden":""}>${[300,500,1000].map(r=>`<button data-r="${r}" aria-pressed="${PAUSE.r===r}">${r<1000?r+" m":"1 km"}</button>`).join("")}</span>
       <label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="pzOpen" ${PAUSE.open?"checked":""}> <span>Nur jetzt geöffnet</span></label>
-      <label class="row" id="pzGoodBox" style="gap:6px;font-size:.88rem" hidden><input type="checkbox" id="pzGood" ${PAUSE.good?"checked":""}> <span>Nur gut bewertete (ab 4,2 ★)</span></label></div>
+      <label class="row" id="pzGoodBox" style="gap:6px;font-size:.88rem" hidden><input type="checkbox" id="pzGood" ${PAUSE.good?"checked":""}> <span>Schwach bewertete ausblenden</span></label></div>
     <details class="pzfine"><summary>Feiner wählen</summary>
       <div class="chips" id="pzCats" style="flex-wrap:wrap;overflow:visible;padding:0;margin:8px 0 0">${PK.map(x=>`<button class="chip" type="button" data-k="${x.k}" style="--cc:${x.c}" aria-pressed="${PAUSE.cats.has(x.k)}"><i></i>${PICON[x.k]} ${x.n}</button>`).join("")}</div>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><span class="seg" id="pzPrice" hidden>${[[0,"Jeder Preis"],[1,"€"],[2,"€€"],[3,"€€€+"]].map(([v,n])=>`<button data-p="${v}" aria-pressed="${PAUSE.price===v}">${n}</button>`).join("")}</span>
@@ -687,7 +693,7 @@ function listFoodVisible(){
   if (!LF.cats.size) return [];
   const q = (S.q||"").trim().toLowerCase(), ref = LF.ref || {lat:S.city.center[0], lon:S.city.center[1]};
   let l = LF.items.filter(x => x.kinds.some(k => LF.cats.has(k)) && (!q || (x.n+" "+(x.cu||"")).toLowerCase().includes(q)));
-  if (LF.hasG && PAUSE.good) l = l.filter(x => x.tip || x.mich || (x.g && x.g.r >= 4.2 && x.g.rn >= 30));
+  if (LF.hasG && PAUSE.good) l = l.filter(goodEnough);
   l.forEach(x => { x.d = dist(ref, x); x.on = x.g && x.g.on !== null ? x.g.on : x.oh ? openNow(x.oh) : null; });
   return l.sort((a,b) => a.d-b.d).slice(0, 30);
 }
