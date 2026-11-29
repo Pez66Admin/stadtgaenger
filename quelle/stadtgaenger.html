@@ -945,9 +945,12 @@ function planCore(){
   const F = S.focus || "mix";
   if (F==="gem") cands = cands.filter(p => p.g || p.r < 3);
   if (F==="top") cands = cands.filter(p => !p.g && p.r >= 2);
-  const val = p => F==="top" ? ({3:30,2:6,1:1})[p.r] + (p.l?2:0)
+  const val0 = p => F==="top" ? ({3:30,2:6,1:1})[p.r] + (p.l?2:0)
     : F==="gem" ? (p.g ? 14 + p.r*3 : ({2:4,1:2})[p.r]||0) + (p.sc?2:0)
     : ({3:24,2:7,1:2})[p.r] + (p.sc?2:0) + (p.l?2:0) + (p.g?4:0);
+  // „Anderer Vorschlag“: schon gezeigte Orte abwerten und etwas Zufall dazu, damit eine spürbar andere Tour entsteht
+  const VAR = S.variant || 0, seenV = S.shownIds || new Set(), jit = {};
+  const val = p => VAR ? val0(p) * (seenV.has(p.id) ? 0.3 : 1) * (jit[p.id] ??= 0.6 + Math.random()*0.8) : val0(p);
   let order = [];
   if (start.id){ const sp=poiById(start.id); if (sp && cands.includes(sp)) order=[sp]; }
   const insertBest = (pool = cands) => {
@@ -1044,7 +1047,7 @@ function renderTour(){
     if (x.arr < w[0]) warn.push(`${x.p.n}: Der Termin beginnt erst um ${fmtClock(w[0])}. Plane dort etwas Wartezeit ein oder starte später.`);
     else if (x.arr > w[1]) warn.push(`${x.p.n}: Der Termin ist um ${fmtClock(w[1]%1440)} vorbei. Starte früher oder nimm weniger Orte mit.`); }); }
   const ride = T.stops.some(x=>x.leg.mode==="ride");
-  let h = `<div class="row" style="margin:0 0 10px"><button class="btn small" id="btnSettings" type="button">← Einstellungen ändern</button></div><div class="panel">
+  let h = `<div class="row" style="margin:0 0 10px"><button class="btn small" id="btnSettings" type="button">← Einstellungen ändern</button>${visited===0?`<button class="btn small" id="btnOther" type="button" style="margin-left:6px">🔀 Anderer Vorschlag</button>`:""}</div><div class="panel">
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
     <div class="summary"><div><b>${T.stops.length}</b><span>Stopps</span></div><div><b>${fmtDur(T.total)}</b><span>${fmtClock(T.t0)} bis ${fmtClock(T.t0+T.total)}</span></div><div><b>${fmtKm(T.walkKm)}</b><span>zu Fuß${ride?", plus Fahrten":""}</span></div></div>
     <div class="prog"><i style="width:${visited/T.stops.length*100}%"></i></div>
@@ -1679,6 +1682,10 @@ function setTourPage(pg){
 }
 document.addEventListener("click", e => {
   if (e.target.closest("#btnSettings")){ setTourPage("plan"); window.scrollTo(0,0); navPush(); }
+  if (e.target.closest("#btnOther")){ S.shownIds ??= new Set(); (S.tour?.stops||[]).forEach(x => S.shownIds.add(x.p.id)); S.variant = (S.variant||0) + 1;
+    const before = (S.tour?.stops||[]).map(x=>x.p.id).join(","); let n = 0;
+    do { planCore(); n++; } while (n < 4 && (S.tour?.stops||[]).map(x=>x.p.id).join(",") === before);
+    setTourPage("tour"); window.scrollTo(0,0); navPush(); toast(n < 4 || (S.tour?.stops||[]).map(x=>x.p.id).join(",") !== before ? "Neuer Vorschlag mit denselben Einstellungen" : "Mit diesen Einstellungen gibt es kaum andere Möglichkeiten"); }
   else if (e.target.closest("#btnToTour")){ setTourPage("tour"); window.scrollTo(0,0); navPush(); }
 });
 // Navigation: Solange keine Stadt gewählt ist, führen alle Tabs zur Städteübersicht.
@@ -1734,7 +1741,7 @@ $("#lmToggle").onclick = () => { S.listMap = !S.listMap; store.set("listMap", S.
 $("#budget").oninput = e => { S.budget=+e.target.value; $("#budgetOut").textContent = fmtDur(S.budget); };
 $("#tcAll").onclick = () => { S.tourCats = new Set(Object.keys(CATS)); store.set("tourCats",[...S.tourCats]); renderTourCats(); };
 $("#tcNone").onclick = () => { S.tourCats = new Set(); store.set("tourCats",[]); renderTourCats(); };
-$("#btnPlan").onclick = () => { plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
+$("#btnPlan").onclick = () => { S.variant = 0; S.shownIds = new Set(); plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
 $("#endSel").onchange = e => { const v = e.target.value; $("#endBox").hidden = v !== "link";
   if (v === "link"){ $("#endIn").focus(); return; }
   S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (tmpEnd() || false) : endFromSel(v); };
