@@ -1956,8 +1956,19 @@ async function getJSON(url, opt){ const r = await fetch(url, opt); if (!r.ok) th
 let peekT = null, peekMk = null;
 function peekTip(mk){ if (peekMk && peekMk !== mk) try { peekMk.closeTooltip(); } catch(e){}
   peekMk = mk; try { mk.openTooltip(); } catch(e){} clearTimeout(peekT); peekT = setTimeout(() => { try { mk.closeTooltip(); } catch(e){} }, 4000); }
-// Die Karte kann sich beim Antippen neu zeichnen: Schild danach am neuen Marker zeigen
-function peekId(m, id){ setTimeout(() => { const mk = m.mk?.[id]; if (mk) peekTip(mk); }, 60); }
+// Erster Tipp auf einen Punkt zeigt den Namen (4 Sekunden). Tipp auf das Schild oder zweiter Tipp auf den Punkt öffnet die Infoseite.
+// Ohne Hover-Schild, weil iOS sonst den ersten Tipp als „Darüberfahren“ verschluckt.
+let pinTip = null, pinTipId = null, pinTipT = null;
+function closePinTip(){ clearTimeout(pinTipT); if (pinTip){ try { pinTip.remove(); } catch(e){} } pinTip = null; pinTipId = null; }
+function tapPin(m, mk, p, off){
+  if (pinTipId === p.id && pinTip){ closePinTip(); m.onTap?.(p.id); return; }
+  closePinTip(); pinTipId = p.id;
+  pinTip = LEAF.tooltip({direction:"right", offset:[off,0], className:"pinlabel pintap", interactive:true, permanent:true})
+    .setLatLng(mk.getLatLng()).setContent(esc(p.n) + " ›").addTo(m.map);
+  const el = pinTip.getElement(); if (el){ el.style.cursor = "pointer"; el.style.pointerEvents = "auto";
+    LEAF.DomEvent.on(el, "click", ev => { LEAF.DomEvent.stop(ev); closePinTip(); m.onTap?.(p.id); }); }
+  pinTipT = setTimeout(closePinTip, 4000);
+}
 /* ---- 1. GPS automatisch ---- */
 let locTried = false;
 function getPosition(timeout=8000){
@@ -2007,16 +2018,14 @@ drawMap = function(m, {pois, tour, highlight}){
   const inTour = new Set((tour?.stops||[]).map(x=>x.p.id));
   pois.forEach(p => { if (inTour.has(p.id)) return;
     const mk = LEAF.marker(ll(p), {icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
-    mk.bindTooltip(esc(p.n), {direction:"right", offset:[8,0], className:"pinlabel"});
-    m.mk[p.id] = mk; mk.on("click", () => { m.onTap?.(p.id); peekId(m, p.id); }); });
+    m.mk[p.id] = mk; mk.on("click", () => tapPin(m, mk, p, 8)); });
   if (tour){
     const seq = [tour.start, ...tour.stops.map(x=>x.p)]; const E = endOf(tour.start, tour.ret); if (E) seq.push(E);
     for (let i=1;i<seq.length;i++){ const lg = leg(seq[i-1], seq[i]);
       LEAF.polyline([ll(seq[i-1]), ll(seq[i])], {color: lg.mode==="ride" ? getComputedStyle(document.documentElement).getPropertyValue("--warn") : getComputedStyle(document.documentElement).getPropertyValue("--teal"), weight:5, opacity:.85, dashArray: lg.mode==="ride" ? "10 8" : null}).addTo(m.layer); }
     tour.stops.forEach((x,i) => { const done = S.done[S.city.id+":"+x.p.id];
       const mk = LEAF.marker(ll(x.p), {icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
-      mk.bindTooltip(esc(x.p.n), {direction:"right", offset:[14,0], className:"pinlabel"});
-      m.mk[x.p.id] = mk; mk.on("click", () => { m.onTap?.(x.p.id); peekId(m, x.p.id); }); pts.push(ll(x.p)); });
+      m.mk[x.p.id] = mk; mk.on("click", () => tapPin(m, mk, x.p, 14)); pts.push(ll(x.p)); });
     pts.push(ll(tour.start));
   }
   if (S.start){ LEAF.marker(ll(S.start), {icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
