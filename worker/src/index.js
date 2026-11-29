@@ -4,6 +4,7 @@
 // /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
 // /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
 const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub","night_club","cocktail_bar","lounge_bar","bar_and_grill","sports_bar","brewpub","beer_garden","irish_pub"]};
+const TEXTQ = {food:"restaurant", cafe:"cafe", bar:"bar"};
 const MASK = ["id","displayName","location","rating","userRatingCount","priceLevel","googleMapsUri","primaryType","types","regularOpeningHours.weekdayDescriptions","currentOpeningHours.openNow","businessStatus","websiteUri"].map(f=>"places."+f).join(",");
 
 function cors(req, env){
@@ -27,18 +28,19 @@ async function places(url, env){
   const r = Math.min(3000, Math.max(100, +url.searchParams.get("r") || 500));
   if (!isFinite(lat) || !isFinite(lon) || !GTYPES[g]) return {error:"bad request"};
   if (!env.GOOGLE_MAPS_KEY) return {error:"no key"};
-  // Bars: Google liefert pro Abfrage höchstens 20 Orte. Darum drei Abfragen (beliebteste, nächste, Textsuche „bar“),
-  // dafür auf ein Raster von ca. 330 m gerundet, damit beim Gehen dieselben Daten wiederverwendet werden.
-  const multi = g === "bar", step = 0.003;
-  const cLat = multi ? Math.round(lat/step)*step : lat, cLon = multi ? Math.round(lon/step)*step : lon;
-  const rr = multi ? Math.min(3000, Math.max(800, r) + 250) : r;
-  const key = multi ? `pl2:${g}:${cLat.toFixed(3)},${cLon.toFixed(3)}:${Math.round(rr/100)*100}` : `pl:${g}:${lat.toFixed(3)},${lon.toFixed(3)}:${Math.round(r/100)*100}`;
+  // Google liefert pro Abfrage höchstens 20 Orte. Darum für jede Gruppe (Essen, Café, Bar) drei Abfragen:
+  // beliebteste, nächste und Textsuche. Mittelpunkt auf ein Raster von ca. 550 m gerundet und 1 Tag gespeichert,
+  // damit beim Gehen dieselben Daten wiederverwendet werden. Gilt für jede Stadt.
+  const multi = true, step = 0.005;
+  const cLat = Math.round(lat/step)*step, cLon = Math.round(lon/step)*step;
+  const rr = Math.min(3000, Math.max(800, r) + 400);
+  const key = `pl3:${g}:${cLat.toFixed(3)},${cLon.toFixed(3)}:${Math.round(rr/100)*100}`;
   return cached(env, key, 60*60*24, async () => {
     const H = {"Content-Type":"application/json", "X-Goog-Api-Key":env.GOOGLE_MAPS_KEY, "X-Goog-FieldMask":MASK};
     const circle = {circle:{center:{latitude:cLat, longitude:cLon}, radius:rr}}, d = rr/111000;
     const calls = [["searchNearby", {includedTypes:GTYPES[g], maxResultCount:20, rankPreference:"POPULARITY", languageCode:"de", locationRestriction:circle}]];
     if (multi) calls.push(["searchNearby", {includedTypes:GTYPES[g], maxResultCount:20, rankPreference:"DISTANCE", languageCode:"de", locationRestriction:circle}],
-      ["searchText", {textQuery:"bar", pageSize:20, languageCode:"de", locationRestriction:{rectangle:{low:{latitude:cLat-d, longitude:cLon-d}, high:{latitude:cLat+d, longitude:cLon+d}}}}]);
+      ["searchText", {textQuery:TEXTQ[g], pageSize:20, languageCode:"de", locationRestriction:{rectangle:{low:{latitude:cLat-d, longitude:cLon-d}, high:{latitude:cLat+d, longitude:cLon+d}}}}]);
     const all = [], seen = new Set(); let err = null;
     for (const [ep, body] of calls){
       if (!(await count(env, "places", +env.LIMIT_PLACES || 900))) { err = err || {error:"limit"}; break; }
