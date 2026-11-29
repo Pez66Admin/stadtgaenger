@@ -847,10 +847,10 @@ setTimeout(() => seenSync(true), 2500);
 /* ---------- 13. Kleine Karten groß machen (Vollbild-Knopf) ---------- */
 {
   const st = document.createElement("style");
-  st.textContent = `.fsbtn{position:absolute;left:10px;top:84px;z-index:1001;height:36px;padding:0 12px;gap:6px;font:700 14px Inter,system-ui,sans-serif;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  st.textContent = `.fsbtn{position:absolute;left:10px;right:auto;bottom:auto;top:84px;transform:none;width:max-content;max-width:120px;white-space:nowrap;z-index:1001;height:36px;padding:0 12px;gap:6px;font:700 14px Inter,system-ui,sans-serif;border-radius:10px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#333;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .fsbtn svg{width:18px;height:18px}
 .mapbox.mfull{position:fixed!important;inset:0!important;height:auto!important;width:auto!important;z-index:95!important;border-radius:0!important;border:0!important;margin:0!important;visibility:visible!important}
-.mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:auto;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .mapbox.mfull .leaflet-top{top:env(safe-area-inset-top,0px)}
 body.mapfull{overflow:hidden}
 body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
@@ -859,7 +859,8 @@ body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
   const setFull = (box, on) => {
     box.classList.toggle("mfull", on); document.body.classList.toggle("mapfull", !!document.querySelector(".mapbox.mfull"));
     const b = box.querySelector(":scope > .fsbtn"); if (b){ b.innerHTML = on ? "✕ Karte verkleinern" : ICO_BIG; b.setAttribute("aria-label", on ? "Karte verkleinern" : "Karte groß anzeigen"); }
-    [0, 80, 300].forEach(t => setTimeout(() => window.dispatchEvent(new Event("resize")), t));
+    const lm = [typeof mapList!=="undefined" && mapList, typeof mapTour!=="undefined" && mapTour, PAUSE.map].find(m => m && m.map && m.map.getContainer && box.contains(m.map.getContainer()));
+    [0, 80, 300, 700].forEach(t => setTimeout(() => { window.dispatchEvent(new Event("resize")); try { lm?.map.invalidateSize({pan:false}); } catch(e){} }, t));
   };
   const addBtns = () => document.querySelectorAll(".mapbox:not(#mapAll)").forEach(box => {
     if (box.querySelector(":scope > .fsbtn")) return;
