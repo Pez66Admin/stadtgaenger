@@ -44,13 +44,24 @@ async function places(url, env){
   });
 }
 
+// Robust: Zitatmarken entfernen, erstes vollständiges JSON-Objekt suchen, sonst einzelne Einträge retten
+function parseEvents(text){
+  const t = String(text||"").replace(/【[^】]*】/g, "").replace(/\(\[[^\]]*\]\([^)]*\)\)/g, "").replace(/```(?:json)?/g, "");
+  const start = t.indexOf("{");
+  if (start >= 0){ let depth = 0, inStr = false, esc = false;
+    for (let i = start; i < t.length; i++){ const c = t[i];
+      if (inStr){ if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true; else if (c === "{") depth++; else if (c === "}" && --depth === 0){ try { return JSON.parse(t.slice(start, i+1)).events || []; } catch(e){ break; } } } }
+  const out = []; for (const m of t.matchAll(/\{[^{}]*"title"[^{}]*\}/g)){ try { out.push(JSON.parse(m[0])); } catch(e){} }
+  return out.length ? out : (/"events"\s*:\s*\[\s*\]/.test(t) ? [] : null);
+}
 async function events(url, env){
   const city = (url.searchParams.get("city")||"").slice(0,80).trim(), from = url.searchParams.get("from")||"", days = Math.min(3, Math.max(1, +url.searchParams.get("days")||1));
   const alt = (url.searchParams.get("alt")||"").slice(0,120).split(",").map(s=>s.trim()).filter(Boolean).slice(0,4);
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
   const mq = url.searchParams.get("model"), model = ["gpt-4.1","gpt-4.1-mini","o4-mini","gpt-5-mini","gpt-5"].includes(mq) ? mq : (env.EVENTS_MODEL || "gpt-4.1"), tool = url.searchParams.get("tool")==="web_search" ? "web_search" : "web_search_preview";
-  const key = `ev4:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
+  const key = `ev5:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
   if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
   const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
@@ -59,7 +70,7 @@ async function events(url, env){
 Include: festivals, concerts, live music, exhibitions running on those dates, markets and night markets (also weekly ones that take place on those weekdays), cultural shows, temple or religious celebrations, food events, sports events open to spectators, mall or hotel events with public access.
 Choose what a curious German couple on a city trip would enjoy. Leave out niche hobby or club meetings (card games, trainings, workshops for members), political or official ceremonies, conferences, school events and permanent attractions without a special event.
 Use sources like official tourism sites, Facebook event pages, Eventbrite, local news, venue websites and "what's on" lists. Check that the year and date really match; exhibitions or festivals that span the dates count.
-Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence for tourists","url":"best source link","lat":number or null,"lon":number or null}]}.
+Answer ONLY with plain JSON, no citations, no markdown: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence for tourists","url":"best source link","lat":number or null,"lon":number or null}]}.
 List each event once per date it takes place, at most 12 entries in total, most interesting first. If you truly find nothing, return {"events":[]}.`;
   const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
     body: JSON.stringify({model, input: prompt,
@@ -67,7 +78,7 @@ List each event once per date it takes place, at most 12 entries in total, most 
   if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
   const j = await res.json();
   const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
-  let list = []; try { const m = text.match(/\{[\s\S]*\}/); list = JSON.parse(m ? m[0] : text).events || []; } catch(e){ return {error:"parse", detail:text.slice(0,300)}; }
+  const list0 = parseEvents(text); if (!list0) return {error:"parse", detail:text.slice(0,300)}; let list = list0;
   const NICHE = /magic: the gathering|pok[eé]mon tcg|yu-gi-oh|board ?game|workshop|webinar|seminar|conference|konferenz|training|brisk walk|meeting|agm|briefing|tournament registration/i;
   list = list.filter(e => e && e.title && dates.includes(e.date) && !NICHE.test(e.title + " " + (e.place||""))).slice(0, 12).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
     place:String(e.place||"").slice(0,120), desc:String(e.desc||"").slice(0,300), url:/^https?:\/\//.test(e.url||"") ? e.url : "", lat:typeof e.lat==="number"?e.lat:null, lon:typeof e.lon==="number"?e.lon:null}));
