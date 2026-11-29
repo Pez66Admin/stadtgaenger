@@ -1689,7 +1689,9 @@ function eventsHTML(){
       : `<p class="note">Heute keine besonderen Termine eingetragen.</p>`;
     h += `</details>`;
   }
-  return h + `<p class="note">Regelmäßige Termine und Feste, Stand 11/2026. Neue Einzeltermine kommen dazu, wenn du vor einer Reise danach fragst.</p></div>`;
+  const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
+  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a><a class="btn small" href="${q("events this weekend")}" target="_blank" rel="noopener">Dieses Wochenende</a></div>`;
+  return h + `<p class="note">Eingetragen sind regelmäßige Termine und Feste, Stand 11/2026. Aktuelle Einzeltermine findest du über die Live-Suche.</p></div>`;
 }
 
 /* ---------- Persönliche Startseite für Freunde ---------- */
