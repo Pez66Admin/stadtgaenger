@@ -49,7 +49,8 @@ async function events(url, env){
   const alt = (url.searchParams.get("alt")||"").slice(0,120).split(",").map(s=>s.trim()).filter(Boolean).slice(0,4);
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
-  const key = `ev3:${city.toLowerCase()}:${from}:${days}`;
+  const mq = url.searchParams.get("model"), model = ["gpt-4.1","gpt-4.1-mini","o4-mini","gpt-5-mini","gpt-5"].includes(mq) ? mq : (env.EVENTS_MODEL || "gpt-4.1"), tool = url.searchParams.get("tool")==="web_search" ? "web_search" : "web_search_preview";
+  const key = `ev3:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
   if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
   const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
@@ -61,8 +62,8 @@ Use sources like official tourism sites, Facebook event pages, Eventbrite, local
 Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or empty","title":"German title","place":"venue, street","desc":"one German sentence for tourists","url":"best source link","lat":number or null,"lon":number or null}]}.
 List each event once per date it takes place, at most 12 entries in total, most interesting first. If you truly find nothing, return {"events":[]}.`;
   const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
-    body: JSON.stringify({model: env.EVENTS_MODEL || "gpt-4.1", input: prompt,
-      tools:[{type:"web_search_preview", search_context_size:"medium", user_location:{type:"approximate", city: city.split(",")[0], ...(/^[A-Z]{2}$/.test(url.searchParams.get("cc")||"") ? {country:url.searchParams.get("cc")} : {})}}]})});
+    body: JSON.stringify({model, input: prompt,
+      tools:[{type:tool, search_context_size:"medium", user_location:{type:"approximate", city: city.split(",")[0], ...(/^[A-Z]{2}$/.test(url.searchParams.get("cc")||"") ? {country:url.searchParams.get("cc")} : {})}}]})});
   if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
   const j = await res.json();
   const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
