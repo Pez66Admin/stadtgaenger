@@ -430,7 +430,11 @@ header.top .wrap{position:relative;z-index:1}
         <div class="row"><div class="seg" id="navApp"><button data-v="google">Google Maps</button><button data-v="apple">Apple Karten</button></div></div>
       </div>
       <label class="row" style="margin-top:14px;gap:8px"><input type="checkbox" id="skipDone" checked> <span>Schon Besuchtes auslassen</span></label>
-      <label class="row" style="margin-top:8px;gap:8px"><input type="checkbox" id="ret"> <span>Zurück zum Startpunkt</span></label>
+      <div class="field" style="margin-top:12px"><span>Ende der Tour</span>
+        <select id="endSel"></select>
+        <div id="endBox" class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap" hidden><input id="endIn" type="text" placeholder="Google-Maps-Link oder Koordinaten, z. B. vom Hotel" style="flex:1 1 200px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)"><button class="btn small" type="button" id="endUse">Übernehmen</button></div>
+        <span class="note" style="margin:0;font-weight:400" id="endNote">Die Zeit bis zum Ziel ist im Zeitbudget enthalten.</span>
+      </div>
       <p class="note">Die Tour berücksichtigt die Kategorien, die du unter Entdecken eingeschaltet hast.</p>
       <div class="row" style="margin-top:12px"><button class="btn primary" id="btnPlan">Tour vorschlagen</button></div>
     </div>
@@ -727,7 +731,7 @@ function drawMap(m, {pois, tour, highlight}){
     [[0.5,"500 m"],[1,"1 km"],[2,"2 km"],[5,"5 km"]].forEach(([r,lab]) => { const R=r*KM; if (m.vb && R/u < 40) return;
       h+=`<circle cx="${c0.x}" cy="${c0.y}" r="${R}" fill="none" stroke="var(--line)" stroke-width="${1.5*u}" stroke-dasharray="${5*u} ${4*u}"/>`;
       h+=`<text x="${c0.x}" y="${c0.y-R-4*u}" text-anchor="middle" font-size="${10*u}" fill="var(--muted)" font-family="Inter,system-ui">${lab}${r===0.5?" · ca. 8 Min.":r===1?" · ca. 15 Min.":r===2?" · ca. 30 Min.":""}</text>`; });
-    if (tour){ const pts=[tour.start,...tour.stops.map(x=>x.p)]; if(tour.ret) pts.push(tour.start);
+    if (tour){ const pts=[tour.start,...tour.stops.map(x=>x.p)]; const E=endOf(tour.start,tour.ret); if(E) pts.push(E);
       for(let i=1;i<pts.length;i++){ const a=P(pts[i-1]), b=P(pts[i]); const lg=leg(pts[i-1],pts[i]);
         h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${lg.mode==="ride"?"var(--warn)":"var(--teal)"}" stroke-width="${3.5*u}" stroke-linecap="round" ${lg.mode==="ride"?`stroke-dasharray="${8*u} ${6*u}"`:""} opacity=".85"/>`; }
       (tour.vias||[]).forEach(v => { const a=P(v); h+=`<circle cx="${a.x}" cy="${a.y}" r="${4*u}" fill="var(--c-spaziergang)"/>`; });
@@ -847,14 +851,31 @@ function fillStartSel(){
   sel.innerHTML = `<option value="c">Stadtmitte (${esc(S.city.name)})</option>` + (S.start && S.start.custom ? `<option value="x" selected>${esc(S.start.label)}</option>`:"") +
     ps.map(p=>`<option value="${p.id}" ${S.start && S.start.id===p.id?"selected":""}>Bei: ${esc(p.n)}</option>`).join("");
   if(!S.start) sel.value="c";
+  fillEndSel();
+}
+function endFromSel(v){
+  if (v.startsWith("p")){ const p = poiById(+v.slice(1)); return p ? {lat:p.lat, lon:p.lon, label:p.n, id:p.id} : false; }
+  if (v.startsWith("f")){ const f = (S.city.food||[])[+v.slice(1)]; return f ? {lat:f.lat, lon:f.lon, label:f.n, n:f.n} : false; }
+  return false; }
+function fillEndSel(){
+  const sel = $("#endSel"); if (!sel) return; const R = S.ret, cust = store.get("end-"+S.city.id, null);
+  const ps = S.city.pois.filter(p=>!p.evt).slice().sort((a,b)=>a.n.localeCompare(b.n)), fs = (S.city.food||[]).map((f,i)=>({f,i})).filter(x=>!x.f.area);
+  let cur = R===true ? "s" : !R ? "o" : R.id ? "p"+R.id : (cust && R.lat===cust.lat && R.lon===cust.lon) ? "x" : (fs.find(x=>x.f.n===R.n) ? "f"+fs.find(x=>x.f.n===R.n).i : "o");
+  sel.innerHTML = `<option value="o">Offen: endet beim letzten Ort</option><option value="s">Zurück zum Startpunkt</option>` +
+    (cust ? `<option value="x">${esc(cust.label)}</option>` : "") + `<option value="link">Eigenes Ziel, z. B. Hotel (Link einfügen) …</option>` +
+    `<optgroup label="Sehenswürdigkeiten">${ps.map(p=>`<option value="p${p.id}">Bei: ${esc(p.n)}</option>`).join("")}</optgroup>` +
+    (fs.length ? `<optgroup label="Essen & Trinken">${fs.map(x=>`<option value="f${x.i}">${esc(x.f.n)}</option>`).join("")}</optgroup>` : "");
+  sel.value = cur; $("#endBox").hidden = true;
 }
 function readStart(){
   const v=$("#startSel").value;
   if (v==="c") S.start={lat:S.city.center[0], lon:S.city.center[1], label:"Stadtmitte"};
   else if (v!=="x"){ const p=poiById(+v); S.start={lat:p.lat, lon:p.lon, label:p.n, id:p.id}; }
 }
+// ret: false = offen, true = zurück zum Start, {lat,lon,label} = festes Ziel
+function endOf(start, ret){ return ret && typeof ret==="object" && ret.lat!=null ? ret : ret ? start : null; }
 function tourTime(start, order, ret){
-  let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } if(ret && order.length) t+=leg(prev,start).min; return t;
+  let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } const E=endOf(start,ret); if(E && order.length) t+=leg(prev,E).min; return t;
 }
 const timeOf = s => { const [h,m]=(s||"09:00").split(":").map(Number); return h*60+m; };
 function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) window.scrollTo(0,0); navPush(); }
@@ -867,6 +888,7 @@ function planCore(){
   const end = t0 + B;
   cands = cands.filter(p => !(p.open==="abends" && end < 18*60) && !(p.open==="morgens" && t0 > 11*60));
   if ($("#skipDone").checked) cands = cands.filter(p => !S.done[S.city.id+":"+p.id]);
+  if (ret && ret.id) cands = cands.filter(p => p.id !== ret.id);
   const F = S.focus || "mix";
   if (F==="gem") cands = cands.filter(p => p.g || p.r < 3);
   if (F==="top") cands = cands.filter(p => !p.g && p.r >= 2);
@@ -906,7 +928,7 @@ function planCore(){
   // time windows: keep evening food late in the order where possible
   const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
   for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
-  let back=null; if (ret && order.length){ back=leg(prev,start); t+=back.min; if(back.mode==="walk") walkKm+=back.km; }
+  let back=null; const E=endOf(start,ret); if (E && order.length){ back=leg(prev,E); t+=back.min; if(back.mode==="walk") walkKm+=back.km; }
   // scenic pass-throughs
   const vias=[]; const pts=[start,...order];
   for (let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; const lg=leg(a,b); if(lg.mode!=="walk") continue;
@@ -920,7 +942,7 @@ function rebuildFromOrder(start, ids, ret, t0){
   S.ret=ret; const order=ids.map(poiById).filter(Boolean);
   const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
   for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
-  let back=null; if(ret && order.length){ back=leg(prev,start); t+=back.min; }
+  let back=null; const E=endOf(start,ret); if(E && order.length){ back=leg(prev,E); t+=back.min; }
   S.start = start;
   S.tour = {cityId:S.city.id, start, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias:[]};
 }
@@ -941,14 +963,14 @@ const appleNav = (a,b,m) => navLink(b,m);
 // Buchstaben wie in Google Maps: A = Start bzw. dein Standort, B = 1. Stopp, C = 2. Stopp ...
 const L = i => String.fromCharCode(66 + i);
 function googleRest(T, i){
-  const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); if (T.ret) pts.push(T.start);
+  const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); const E=endOf(T.start,T.ret); if (E) pts.push(E);
   if (!pts.length) return null;
   const d = pts[pts.length-1], w = pts.slice(0,-1).slice(0,9);
   const ride = T.stops.slice(Math.max(0,i)).some(x=>x.leg.mode==="ride");
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQ(d))}${ride?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
 }
 function googleTour(T){
-  const pts=[T.start,...T.stops.map(x=>x.p)]; if(T.ret) pts.push(T.start);
+  const pts=[T.start,...T.stops.map(x=>x.p)]; const E=endOf(T.start,T.ret); if(E) pts.push(E);
   const o=pts[0], d=pts[pts.length-1]; const w=pts.slice(1,-1).slice(0,9);
   const origin = (o.id || o.n) ? "&origin="+encodeURIComponent(placeQ(o)) : (o.custom ? "&origin="+encodeURIComponent(placeQ(o)) : ""); // Stadtmitte: Google nimmt den eigenen Standort
   return `https://www.google.com/maps/dir/?api=1${origin}&destination=${encodeURIComponent(placeQ(d))}${T.stops.some(x=>x.leg.mode==="ride")?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
@@ -990,7 +1012,8 @@ function renderTour(){
       <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort</div></button></li>`;
     prev=x.p;
   });
-  if (T.ret && T.back) h += `<li class="stop"><span class="rail"></span><div class="leg ${T.back.mode}">${T.back.mode==="walk"?"Zu Fuß":esc(T.back.label)} ${T.back.min} Min. zurück · <a href="${esc(appleNav(prev,T.start,T.back))}" target="_blank" rel="noopener">Navi</a></div></li><li class="stop"><span class="num" style="background:var(--ink)">${L(T.stops.length)}</span><div class="card"><b>Zurück am Start</b><div class="t">ca. ${fmtClock(T.t0+T.total)}</div></div></li>`;
+  const TE = endOf(T.start, T.ret), toStart = TE === T.start;
+  if (TE && T.back) h += `<li class="stop"><span class="rail"></span><div class="leg ${T.back.mode}">${T.back.mode==="walk"?"Zu Fuß":esc(T.back.label)} ${T.back.min} Min. ${toStart?"zurück":"zum Ziel"} · <a href="${esc(appleNav(prev,TE,T.back))}" target="_blank" rel="noopener">Navi</a></div></li><li class="stop"><span class="num" style="background:var(--ink)">🏁</span><div class="card"><b>${toStart?"Zurück am Start":"Ziel: "+esc(TE.label||TE.n||"")}</b><div class="t">ca. ${fmtClock(T.t0+T.total)}</div></div></li>`;
   h += `</ol></div><div id="sharePanel"></div>`;
   out.innerHTML = h;
   out.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open, true));
@@ -1641,7 +1664,13 @@ $("#budget").oninput = e => { S.budget=+e.target.value; $("#budgetOut").textCont
 $("#tcAll").onclick = () => { S.tourCats = new Set(Object.keys(CATS)); store.set("tourCats",[...S.tourCats]); renderTourCats(); };
 $("#tcNone").onclick = () => { S.tourCats = new Set(); store.set("tourCats",[]); renderTourCats(); };
 $("#btnPlan").onclick = () => { plan(); $("#tourOut").scrollIntoView({behavior:"smooth"}); };
-$("#ret").onchange = e => S.ret = e.target.checked;
+$("#endSel").onchange = e => { const v = e.target.value; $("#endBox").hidden = v !== "link";
+  if (v === "link"){ $("#endIn").focus(); return; }
+  S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (store.get("end-"+S.city.id, null) || false) : endFromSel(v); };
+$("#endUse").onclick = () => { const c = parseCoords($("#endIn").value);
+  if (!c){ toast("Kein Ort erkannt. Bitte einen Google-Maps-Link mit Koordinaten oder z. B. 2.1945, 102.2489 einfügen."); return; }
+  const nb = nearestPoi(c), label = "Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : "");
+  const e = {lat:c.lat, lon:c.lon, label}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; toast("Ziel übernommen"); };
 $("#startSel").onchange = () => readStart();
 $("#btnLoc").onclick = useCurrentLocation;
 $("#locOk").onclick = applyPasted;
@@ -1835,7 +1864,7 @@ drawMap = function(m, {pois, tour, highlight}){
     mk.bindTooltip(esc(p.n), {direction:"right", offset:[8,0], permanent: !tour && p.r===3, className:"pinlabel"});
     mk.on("click", () => m.onTap?.(p.id)); });
   if (tour){
-    const seq = [tour.start, ...tour.stops.map(x=>x.p)]; if (tour.ret) seq.push(tour.start);
+    const seq = [tour.start, ...tour.stops.map(x=>x.p)]; const E = endOf(tour.start, tour.ret); if (E) seq.push(E);
     for (let i=1;i<seq.length;i++){ const lg = leg(seq[i-1], seq[i]);
       LEAF.polyline([ll(seq[i-1]), ll(seq[i])], {color: lg.mode==="ride" ? getComputedStyle(document.documentElement).getPropertyValue("--warn") : getComputedStyle(document.documentElement).getPropertyValue("--teal"), weight:5, opacity:.85, dashArray: lg.mode==="ride" ? "10 8" : null}).addTo(m.layer); }
     tour.stops.forEach((x,i) => { const done = S.done[S.city.id+":"+x.p.id];
@@ -2001,7 +2030,7 @@ const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").repla
 const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
 HOOKS.shareHash = (T) => "tw-" + b64e(JSON.stringify({c:{n:S.city.name, r:S.city.region, ce:S.city.center, tr:S.city.transport||null},
   p:T.stops.map(x=>[x.p.n, +x.p.lat.toFixed(5), +x.p.lon.toFixed(5), x.p.c, x.p.m, x.p.q||"", x.p.wp||"", x.p.s||""]),
-  s:[+T.start.lat.toFixed(5), +T.start.lon.toFixed(5), T.start.label||"Start"], ret:T.ret?1:0, t0:T.t0}));
+  s:[+T.start.lat.toFixed(5), +T.start.lon.toFixed(5), T.start.label||"Start"], ret: T.ret && typeof T.ret==="object" ? {lat:+T.ret.lat.toFixed(5), lon:+T.ret.lon.toFixed(5), label:T.ret.label||"Ziel"} : (T.ret?1:0), t0:T.t0}));
 HOOKS.loadHash = async (h) => {
   if (!h.startsWith("tw-")) return false;
   try {
@@ -2010,7 +2039,7 @@ HOOKS.loadHash = async (h) => {
     const city = {id:"s-"+b64e(x.c.n).slice(0,12), name:x.c.n, region:x.c.r, center:x.c.ce, transport:x.c.tr, intro:"Geteilte Tour.", pois};
     setCity(city, true);
     const start = {lat:x.s[0], lon:x.s[1], label:x.s[2], custom:true}; S.start = start;
-    rebuildFromOrder(start, pois.map(p=>p.id), !!x.ret, x.t0); $("#startTime").value = fmtClock(x.t0); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen");
+    rebuildFromOrder(start, pois.map(p=>p.id), x.ret && typeof x.ret==="object" ? x.ret : !!x.ret, x.t0); $("#startTime").value = fmtClock(x.t0); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen");
   } catch(e){ toast("Dieser Tour-Link ist beschädigt."); }
   return true;
 };
