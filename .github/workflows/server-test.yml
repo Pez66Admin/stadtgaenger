@@ -1,0 +1,18 @@
+name: Server testen
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "Pfad, z. B. /health"
+        default: "/health"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abfrage
+        env:
+          P: ${{ inputs.path }}
+        run: |
+          URL=$(node -e 'console.log(require("./api.json").url)')
+          curl -s -m 120 -H "Origin: https://pez66admin.github.io" -D - "$URL$P"
