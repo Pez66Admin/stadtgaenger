@@ -676,7 +676,7 @@ function toastUndo(msg, undo){ const t=$("#toast"); t.textContent=msg+" "; const
 
 /* ---------- State ---------- */
 const S = {
-  city: GT, cats: new Set(store.get("cats", Object.keys(CATS))), q: "",
+  city: GT, cats: new Set(Object.keys(CATS)), q: "",  // Beim Öffnen der App immer alle Kategorien zeigen
   start: null, budget: 180, pace: 1, walkMax: 1.8, ret: false, startTime: null,
   tour: null, done: store.get("done", {}), pickMode: false
 };
@@ -2640,7 +2640,7 @@ $("#mapPause") && ($("#mapPause").hidden = false);
 
 
 /* ---- 10. Essen & Trinken auf „Entdecken“: eigene Filter, Liste und Symbole auf der Karte ---- */
-const LF = {cats: new Set(store.get("listFood", [])), items:[], key:"", loading:false};
+const LF = {cats: new Set(PK.map(x => x.k)), items:[], key:"", loading:false};  // beim Öffnen alle Arten an
 async function listFoodLoad(){
   if (!LF.cats.size || !S.city) { LF.items = []; return; }
   const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};

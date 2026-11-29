@@ -694,7 +694,7 @@ $("#mapPause") && ($("#mapPause").hidden = false);
 
 
 /* ---- 10. Essen & Trinken auf „Entdecken“: eigene Filter, Liste und Symbole auf der Karte ---- */
-const LF = {cats: new Set(store.get("listFood", [])), items:[], key:"", loading:false};
+const LF = {cats: new Set(PK.map(x => x.k)), items:[], key:"", loading:false};  // beim Öffnen alle Arten an
 async function listFoodLoad(){
   if (!LF.cats.size || !S.city) { LF.items = []; return; }
   const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};

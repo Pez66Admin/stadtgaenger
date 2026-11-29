@@ -637,7 +637,7 @@ function toastUndo(msg, undo){ const t=$("#toast"); t.textContent=msg+" "; const
 
 /* ---------- State ---------- */
 const S = {
-  city: GT, cats: new Set(store.get("cats", Object.keys(CATS))), q: "",
+  city: GT, cats: new Set(Object.keys(CATS)), q: "",  // Beim Öffnen der App immer alle Kategorien zeigen
   start: null, budget: 180, pace: 1, walkMax: 1.8, ret: false, startTime: null,
   tour: null, done: store.get("done", {}), pickMode: false
 };
