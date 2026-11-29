@@ -50,7 +50,7 @@ async function events(url, env){
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
   const mq = url.searchParams.get("model"), model = ["gpt-4.1","gpt-4.1-mini","o4-mini","gpt-5-mini","gpt-5"].includes(mq) ? mq : (env.EVENTS_MODEL || "gpt-4.1"), tool = url.searchParams.get("tool")==="web_search" ? "web_search" : "web_search_preview";
-  const key = `ev3:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
+  const key = `ev4:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
   if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
   const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
@@ -63,12 +63,13 @@ Answer ONLY with JSON: {"events":[{"date":"YYYY-MM-DD","time":"HH:MM-HH:MM or em
 List each event once per date it takes place, at most 12 entries in total, most interesting first. If you truly find nothing, return {"events":[]}.`;
   const res = await fetch("https://api.openai.com/v1/responses", {method:"POST", headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY, "Content-Type":"application/json"},
     body: JSON.stringify({model, input: prompt,
-      tools:[{type:tool, search_context_size:"medium", user_location:{type:"approximate", city: city.split(",")[0], ...(/^[A-Z]{2}$/.test(url.searchParams.get("cc")||"") ? {country:url.searchParams.get("cc")} : {})}}]})});
+      tools:[{type:tool, search_context_size:"high", user_location:{type:"approximate", city: city.split(",")[0], ...(/^[A-Z]{2}$/.test(url.searchParams.get("cc")||"") ? {country:url.searchParams.get("cc")} : {})}}]})});
   if (!res.ok) return {error:"openai "+res.status, detail:(await res.text()).slice(0,300)};
   const j = await res.json();
   const text = j.output_text || (j.output||[]).flatMap(o => o.content||[]).filter(c => c.type==="output_text").map(c => c.text).join("\n");
   let list = []; try { const m = text.match(/\{[\s\S]*\}/); list = JSON.parse(m ? m[0] : text).events || []; } catch(e){ return {error:"parse", detail:text.slice(0,300)}; }
-  list = list.filter(e => e && e.title && dates.includes(e.date)).slice(0, 12).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
+  const NICHE = /magic: the gathering|pok[eé]mon tcg|yu-gi-oh|board ?game|workshop|webinar|seminar|conference|konferenz|training|brisk walk|meeting|agm|briefing|tournament registration/i;
+  list = list.filter(e => e && e.title && dates.includes(e.date) && !NICHE.test(e.title + " " + (e.place||""))).slice(0, 12).map(e => ({date:e.date, time:String(e.time||"").slice(0,20), title:String(e.title).slice(0,120),
     place:String(e.place||"").slice(0,120), desc:String(e.desc||"").slice(0,300), url:/^https?:\/\//.test(e.url||"") ? e.url : "", lat:typeof e.lat==="number"?e.lat:null, lon:typeof e.lon==="number"?e.lon:null}));
   const val = {at:Date.now(), events:list};
   // Leere Ergebnisse nur 2 Stunden merken, damit später neu gesucht wird
