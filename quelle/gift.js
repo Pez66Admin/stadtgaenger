@@ -23,9 +23,17 @@ window.GIFT = window.GIFT || {active:false, after:[]};
     var gf = d && d.gift;
     if (!preview) store.set("gifthas-" + who, !!gf);
     if (!gf || (!preview && gf.ab && new Date() < new Date(gf.ab + "T00:00:00"))) return giftAbort();
+    if (preview) giftPreviewFriend(d);
     giftShow(d, gf === true ? {} : gf);
   }).catch(function(){ if (!done){ done = true; clearTimeout(tm); giftAbort(); } });
 })();
+
+// Vorschau: hinter dem Paket die Startseite dieses Freundes zeigen (nur bis zum Neuladen, nichts wird gespeichert)
+function giftPreviewFriend(d){
+  window.GIFT.pf = d;
+  var base = applyFriend; applyFriend = function(){ if (window.GIFT.pf) S.friend = window.GIFT.pf; return base.apply(this, arguments); };
+  try { document.getElementById("fwish")?.remove(); S.friend = d; applyFriend(); } catch(e){}
+}
 
 function giftCSS(){ return `
 html.gift-on,html.gift-on body{overflow:hidden!important;overscroll-behavior:none}
