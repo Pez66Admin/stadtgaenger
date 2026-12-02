@@ -564,7 +564,7 @@ function pauseRender(){
   const score = x => (x.g?.r || 0) * Math.log10(10 + (x.g?.rn||0)) + (x.mich==="star"?6:x.mich?3:0) + (x.tip?2:0);
   list.sort(PAUSE.sort==="best" ? (a,b) => score(b)-score(a) : nx ? (a,b) => a.um-b.um : (a,b) => a.d-b.d);
   list = list.slice(0, 60);
-  $("#pzCount").textContent = PAUSE.loading ? "Suche …" : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n+", sortiert nach Umweg" : ctr.label+", sortiert nach "+(PAUSE.sort==="best"?"Bewertung":"Entfernung")}${hidden?` · ${hidden} schwächer bewertete ausgeblendet`:""}` : "";
+  $("#pzCount").innerHTML = PAUSE.loading ? '<span class="spin"></span> Suche …' : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n+", sortiert nach Umweg" : ctr.label+", sortiert nach "+(PAUSE.sort==="best"?"Bewertung":"Entfernung")}${hidden?` · ${hidden} schwächer bewertete ausgeblendet`:""}` : "";
   const box = $("#pzList"), T = S.tour && S.tour.stops.length;
   const kindOf = x => x.kinds.find(k=>PAUSE.cats.has(k)) || x.kinds[0];
   box.innerHTML = PAUSE.err && !PAUSE.items.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar. Bitte gleich nochmal versuchen.</div>`
@@ -580,7 +580,7 @@ function pauseRender(){
           ${(x.web||x.g?.web)?`<a class="btn small" href="${esc(x.web||x.g.web)}" target="_blank" rel="noopener">Website</a>`:""}${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}
           ${T?`<button class="btn small" data-cont="${esc(x.id)}" type="button">Danach: Tour ab hier fortsetzen</button>`:""}</div>`
         : `<small class="pzmore">Tippen für Details und Weg</small>`}</div></div>`; }).join("")
-    : PAUSE.loading ? "" : `<div class="empty">Nichts gefunden. ${hidden?"Bewertung auf „alle zeigen“ stellen, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
+    : PAUSE.loading ? `<div class="empty searching"><span class="spin"></span> Suche Lokale in der Nähe …</div>` : `<div class="empty">Nichts gefunden. ${hidden?"Bewertung auf „alle zeigen“ stellen, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
   box.querySelectorAll("[data-pid]").forEach(b => b.onclick = e => { e.stopPropagation(); $("#pauseSheet").hidden = true; openDetail(+b.dataset.pid); });
   box.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===a.dataset.go); if (x){ store.set("pauseAt", {city:S.city.id, n:x.n, lat:x.lat, lon:x.lon, at:Date.now()}); if (S.tour && typeof renderTour==="function") renderTour(); } });
   box.querySelectorAll("[data-cont]").forEach(b => b.onclick = e => { e.stopPropagation(); const x = list.find(y=>y.id===b.dataset.cont); if (!x) return;
@@ -627,12 +627,13 @@ async function pauseLoad(){
   let c = ctr.c, R = PAUSE.r;
   if (nx){ c = {lat:(ctr.c.lat+nx.p.lat)/2, lon:(ctr.c.lon+nx.p.lon)/2}; R = Math.min(3000, Math.round(dist(ctr.c, nx.p)*500 + 200)); }
   PAUSE.items = curatedFood(); PAUSE.items.forEach(t => t.mich = michelinOf(t.n)); PAUSE.loading = true; PAUSE.err = false; PAUSE.sel = null; pauseRender();
-  const groups = [...new Set([...PAUSE.cats].map(groupOf))];
+  const groups = [...new Set([...PAUSE.cats].map(groupOf))]; const bz = busyStart(groups);
   const [osmR, gR] = await Promise.allSettled([pauseFetch(c, Math.max(R, 400)), gNearby(c, Math.max(R, 400), groups)]);
   const osm = osmR.status==="fulfilled" ? osmR.value : []; const goo = gR.status==="fulfilled" ? gR.value : null;
   PAUSE.hasG = !!goo; if (osmR.status!=="fulfilled" && !goo) PAUSE.err = true;
   const all = foodMerge(PAUSE.items, osm, goo);
   PAUSE.items = all; PAUSE.loading = false; pauseRender();
+  busyEnd(bz, PAUSE.err && !all.length ? "err" : ($("#pzList")?.querySelectorAll(".pz").length || 0));
 }
 function openPause(opts={}){
   if (!S.chosen) return;
@@ -704,12 +705,13 @@ async function listFoodLoad(){
   const key = `${S.city.id}|${groups}`;
   // Erst neu laden, wenn du dich mehr als 250 m bewegt hast (spart Abfragen)
   if (key === LF.key && LF.ref && dist(c, LF.ref) < 0.25) return;
-  LF.key = key; LF.loading = true; LF.ref = c; listFoodRender();
+  LF.key = key; LF.loading = true; LF.ref = c; listFoodRender(); const bz = busyStart(groups);
   const tips = curatedFood(); tips.forEach(t => t.mich = michelinOf(t.n));
   const [o, g] = await Promise.allSettled([pauseFetch(c, R), gNearby(c, R, groups)]);
   const goo = g.status==="fulfilled" ? g.value : null; LF.hasG = !!goo;
   LF.items = foodMerge(tips, o.status==="fulfilled" ? o.value : [], goo).filter(x => dist(c, x) <= 1.2);
-  LF.err = o.status!=="fulfilled" && !goo; LF.loading = false; listFoodRender(); renderListMap();
+  LF.err = o.status!=="fulfilled" && !goo; LF.loading = false;
+  busyEnd(bz, LF.err && !LF.items.length ? "err" : listFoodVisible().length); listFoodRender(); renderListMap();
 }
 function listFoodVisible(){
   if (!LF.cats.size) return [];
@@ -732,8 +734,8 @@ function listFoodRender(){
   if (!LF.cats.size){ box.innerHTML = ""; return; }
   const l = listFoodVisible(), walk = km => Math.max(1, Math.round(km*DETOUR/WALK_KMH*60));
   const kindOf = x => x.kinds.find(k=>LF.cats.has(k)) || x.kinds[0];
-  box.innerHTML = `<h3 class="fhead">Essen & Trinken in der Nähe <span class="note">${LF.loading?"Suche …":l.length+" Orte"}</span></h3>` + (LF.hasG ? `<div style="margin:0 0 8px">${minSel("lfMin")}</div>` : "") +
-    (LF.err && !l.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar.</div>` : !l.length && !LF.loading ? `<div class="empty">Nichts gefunden.</div>` : "") +
+  box.innerHTML = `<h3 class="fhead">Essen & Trinken in der Nähe <span class="note">${LF.loading?'<span class="spin"></span> Suche …':l.length+" Orte"}</span></h3>` + (LF.hasG ? `<div style="margin:0 0 8px">${minSel("lfMin")}</div>` : "") +
+    (LF.err && !l.length ? `<div class="empty">Die Kartendaten sind gerade nicht erreichbar.</div>` : !l.length && !LF.loading ? `<div class="empty">Nichts gefunden.</div>` : !l.length ? `<div class="empty searching"><span class="spin"></span> Suche Lokale in der Nähe …</div>` : "") +
     l.map(x => `<div class="pz">
       <span class="pzi" style="background:${PKN[kindOf(x)].c}">${PICON[kindOf(x)]}</span>
       <div class="pzb"><b>${esc(x.n)}${favBtn(x)}</b><span class="pztags">${x.mich?`<span class="mich">${x.mich==="star"?"✿ ":""}${MICH[x.mich]}</span>`:""}${x.tip?'<span class="gemtag">Tipp</span>':""}</span>
@@ -746,7 +748,7 @@ function listFoodRender(){
 { const baseRL = renderList, baseRLM = renderListMap, baseRC = renderChips;
   renderChips = function(){ baseRC(); listFoodChips(); };
   renderList = function(){ baseRL(); listFoodRender(); listFoodLoad(); };
-  renderListMap = function(){ baseRLM(); if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
+  renderListMap = function(){ baseRLM(); if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
     const m = mapList; m.food ??= LEAF.layerGroup().addTo(m.map); m.food.clearLayers();
     const l = listFoodVisible(); if (!l.length) return;
     const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${l.length} Lokale auf der Karte` : `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
@@ -783,7 +785,7 @@ function lmApply(){
   $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = `${n} Lokale${S.listMap?" auf der Karte":""}`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
@@ -1007,5 +1009,39 @@ setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && !LF.l
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => btn.addEventListener(ev, e => e.stopPropagation()));
     m.map.getContainer().parentElement.appendChild(btn);
     m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
-    btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); toast("Suche Lokale in diesem Bereich"); };
+    btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); };
   }; }
+
+/* ---------- 17. Dezente Suchanzeige für Essen & Trinken (kleine Pille über der Tab-Leiste) ---------- */
+{ const st = document.createElement("style"); st.textContent = `
+.spin{display:inline-block;width:.85em;height:.85em;vertical-align:-.1em;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy{position:fixed;left:50%;bottom:calc(var(--tabh) + 14px + env(safe-area-inset-bottom,0px));z-index:45;transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;
+  display:flex;align-items:center;gap:8px;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 11px;font-size:.8rem;font-weight:500;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.busy.on{opacity:1;transform:translate(-50%,0)}
+.busy .spin{color:var(--teal);opacity:1}
+.busy .ic{color:var(--teal);font-weight:700}
+.busy.err .ic{color:var(--warn)}
+.empty.searching{color:var(--muted)}
+.empty.searching .spin{color:var(--teal);margin-right:4px}
+@media (prefers-reduced-motion: reduce){.spin{animation-duration:2.4s}}`; document.head.appendChild(st); }
+const BUSY = {n:0};
+const busyEl = () => { let b = $("#busy"); if (!b){ b = document.createElement("div"); b.id = "busy"; b.className = "busy"; b.setAttribute("role","status"); b.setAttribute("aria-live","polite"); document.body.appendChild(b); } return b; };
+function busyWhat(groups){ const n = {food:"Restaurants", cafe:"Cafés", bar:"Bars"}, l = ["food","cafe","bar"].filter(g => groups.includes(g)).map(g => n[g]);
+  return !l.length ? "Lokale" : l.length===1 ? l[0] : l.slice(0,-1).join(", ")+" & "+l[l.length-1]; }
+// Zeigt die Pille erst nach kurzer Zeit, damit sie bei Antworten aus dem Zwischenspeicher nicht aufblitzt
+function busyStart(groups){
+  const id = ++BUSY.n; clearTimeout(BUSY.t);
+  BUSY.t = setTimeout(() => { if (BUSY.n !== id) return; BUSY.shown = id; const b = busyEl(); b.className = "busy on";
+    b.innerHTML = `<span class="spin"></span><span>Suche ${esc(busyWhat(groups))} in der Nähe …</span>`; }, 350);
+  return id;
+}
+function busyEnd(id, res){
+  if (BUSY.n !== id) return; clearTimeout(BUSY.t);
+  if (BUSY.shown !== id && res !== "err" && res !== 0) return;  // ging schnell und hat Treffer: nichts anzeigen
+  const b = busyEl(), err = res === "err";
+  b.className = "busy on" + (err ? " err" : "");
+  b.innerHTML = err ? `<span class="ic">!</span><span>Kartendaten gerade nicht erreichbar</span>`
+    : res ? `<span class="ic">✓</span><span>${res} ${res===1?"Lokal":"Lokale"} gefunden</span>` : `<span class="ic">·</span><span>Keine Lokale in der Nähe gefunden</span>`;
+  BUSY.t = setTimeout(() => { if (BUSY.n === id) b.className = "busy" + (err ? " err" : ""); }, err ? 4000 : 2200);
+}
