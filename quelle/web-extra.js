@@ -985,8 +985,9 @@ function favImport(){
 setTimeout(favImport, 0);
 
 /* ---------- 15. Standort für die Städteübersicht (Sortierung nach Entfernung) ---------- */
+window.GIFT = window.GIFT || {active:false, after:[]};
 { let tried = false;
-  const citiesLoc = () => { if (tried || window.livePos?.()) return; tried = true;
+  const citiesLoc = () => { if (tried || window.livePos?.()) return; if (window.GIFT?.active){ window.GIFT.after.push(citiesLoc); return; } tried = true;
     getPosition(10000).then(p => { S.here = p; if (S.view === "cities") renderCities(); }).catch(() => {}); };
   const baseShow = show; show = function(v){ const r = baseShow.apply(this, arguments); if (S.view === "cities") citiesLoc(); return r; };
   setTimeout(() => { if (S.view === "cities") citiesLoc(); }, 300);

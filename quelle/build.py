@@ -1,6 +1,6 @@
 import json, os, re
 src = open('stadtgaenger.html').read()
-extra = open('web-extra.js').read()
+extra = open('web-extra.js').read() + '\n' + open('gift.js').read()
 out = 'web'
 os.makedirs(out, exist_ok=True)
 # Kopf aus dem Artifact entfernen (title/meta), Rest behalten
