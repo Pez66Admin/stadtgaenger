@@ -335,7 +335,7 @@ header.top .wrap{position:relative;z-index:1}
     <div class="wrap homebody" id="homeBody"></div>
   </section>
   <section class="view" id="v-list"><div class="wrap">
-    <p class="intro" id="cityIntro"></p>
+    <p class="intro" id="cityIntro" hidden></p>
     <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
     <input class="search" id="q" type="search" placeholder="Suchen, z. B. Tempel, Laksa, Fort">
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Karte ausblenden</button></div>
@@ -1576,7 +1576,7 @@ function renderHome(){
   body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
   body.querySelectorAll("[data-about]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); playAbout(b.dataset.about); });
   body.querySelectorAll("[data-evadd]").forEach(b => b.onclick = () => addEventToTour(+b.dataset.evadd));
-  body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf die Chips, um weitere Kategorien zu zeigen"); });
+  body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf „Filter“, um weitere Kategorien zu zeigen"); });
   $("#hHere").onclick = () => { openCitySheet(); setTimeout(()=>$("#cLoc")?.click(), 50); };
   $("#hMap").onclick = () => show("map");
 }
