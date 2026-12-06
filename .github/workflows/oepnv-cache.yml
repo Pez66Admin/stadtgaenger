@@ -1,0 +1,23 @@
+name: ÖPNV-Kacheln erzeugen
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/oepnv-cache.mjs"]
+permissions:
+  contents: write
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/oepnv-cache.mjs
+      - name: Kacheln einchecken
+        run: |
+          git config user.name "OePNV-Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add oe
+          git diff --cached --quiet || git commit -m "ÖPNV-Kacheln aktualisiert"
+          B="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin "$B" && git push origin "HEAD:$B" && break; sleep 5; done

@@ -100,12 +100,18 @@ function oeMergeLines(rels, keepBus){
   }
   return Object.values(L).filter(l => Object.keys(l.ways).length).map(l => ({k:l.k, ref:l.ref, col:l.col, name:l.name, from:l.from, to:l.to, ids:l.ids, g:Object.values(l.ways).flat()}));
 }
+let oeIx = null;
+function oeStaticIndex(){ if (typeof fetch !== "function" || !/^https?:/.test(globalThis.location?.protocol || "")) return Promise.resolve(new Set());
+  return oeIx ??= fetch("oe/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {keys:[]}).then(j => new Set(j.keys || [])).catch(() => new Set()); }
 async function oeLoadCell(la, lo){
   const key = oeCellKey(la+1e-6, lo+1e-6, OE_CELL);
   if (OE.cells[key] || OE.loading.has(key)) return;
   const st = store.get("oe-"+key, null);
   if (st && Date.now() - st.at < 14*864e5){ OE.cells[key] = st; return; }
   OE.loading.add(key);
+  // Fertige Städte: Kachel liegt als Datei auf der Website (Workflow „ÖPNV-Kacheln erzeugen“), dann kein Overpass nötig
+  try { const ix = await oeStaticIndex();
+    if (ix.has(key)){ const r = await fetch(`oe/${key.replace(",", "_")}.json`); if (r.ok){ const c = await r.json(); if (c?.stops){ OE.cells[key] = c; OE.err = false; OE.loading.delete(key); return; } } } } catch(e){}
   const bb = `${la.toFixed(3)},${lo.toFixed(3)},${(la+OE_CELL).toFixed(3)},${(lo+OE_CELL).toFixed(3)}`;
   const q = `[out:json][timeout:60][bbox:${bb}];
 (nwr[railway~"^(station|halt|tram_stop)$"];node[highway=bus_stop];nwr[amenity~"^(ferry_terminal|bus_station)$"];node[public_transport~"^(platform|stop_position)$"][ferry=yes];nwr[aerialway=station];);
