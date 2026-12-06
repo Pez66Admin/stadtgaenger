@@ -4370,22 +4370,28 @@ function arOpen(k){
 }
 function arClose(){ const fs = $("#arSheet"); if (fs) fs.hidden = true; }
 
-/* ---- Tour planen: „Wo?“ ---- */
+/* ---- Tour planen: „Wo?“ als Zeile mit Filter-Blatt, wie „Was kommt in die Tour?“ ---- */
 function woRender(){
   const A = AREAS(); let f = $("#woField");
   if (!A.length){ if (f) f.hidden = true; S.tourArea.clear(); return; }
   const what = $("#tsWhatBtn")?.closest(".field"); if (!what) return;
   if (!f){ f = document.createElement("div"); f.className = "field"; f.id = "woField";
-    f.innerHTML = `<span>Wo?</span><div class="wochips" id="woChips"></div><p class="note" id="woNote" style="margin:6px 0 0"></p>`;
-    f.addEventListener("click", e => { const b = e.target.closest("[data-wo]"); if (!b) return; const k = b.dataset.wo;
-      if (k==="*") S.tourArea.clear(); else S.tourArea.has(k) ? S.tourArea.delete(k) : S.tourArea.add(k); woRender(); }); }
+    f.innerHTML = `<span>Wo?</span><button class="tsum" type="button" id="tsWoBtn"><span class="tx"></span><span class="go">Filter</span></button>`;
+    const sh = tSheet("tsWo", "Wo soll die Tour sein?"), body = sh.querySelector(".tbody");
+    body.innerHTML = `<div class="wochips" id="woChips" style="margin-top:6px"></div><p class="note" id="woNote" style="margin:10px 0 0"></p>`;
+    body.addEventListener("click", e => { const b = e.target.closest("[data-wo]"); if (!b) return; e.stopPropagation(); const k = b.dataset.wo;
+      if (k==="*") S.tourArea.clear(); else S.tourArea.has(k) ? S.tourArea.delete(k) : S.tourArea.add(k); woRender(); });
+    f.querySelector("#tsWoBtn").onclick = () => tOpen("tsWo");
+    document.addEventListener("keydown", e => { if (e.key==="Escape") sh.hidden = true; }); }
   if (f.nextElementSibling !== what) what.before(f);
   f.hidden = false;
   [...S.tourArea].forEach(k => { if (!areaByK(k)) S.tourArea.delete(k); });
   $("#woChips").innerHTML = `<button type="button" data-wo="*" aria-pressed="${!S.tourArea.size}">Ganze Stadt</button>` +
     A.map(a => `<button type="button" data-wo="${a.k}" style="--ac:${a.c}" aria-pressed="${S.tourArea.has(a.k)}"><i></i>${esc(a.n)}</button>`).join("");
-  const n = S.tourArea.size ? S.city.pois.filter(p => inAreas(p, S.tourArea)).length : 0;
-  $("#woNote").textContent = S.tourArea.size ? `Die Tour bleibt in ${S.tourArea.size===1 ? "diesem Viertel" : "diesen Vierteln"} (${n} Orte). Mehrere Viertel lassen sich kombinieren.` : "Tipp auf ein oder mehrere Viertel, damit die Tour nur dort bleibt.";
+  const as = [...S.tourArea].map(areaByK).filter(Boolean), n = as.length ? S.city.pois.filter(p => inAreas(p, S.tourArea)).length : 0;
+  $("#woNote").textContent = as.length ? `Die Tour bleibt in ${as.length===1 ? "diesem Viertel" : "diesen Vierteln"} (${n} Orte). Mehrere Viertel lassen sich kombinieren.` : "Tipp auf ein oder mehrere Viertel, damit die Tour nur dort bleibt.";
+  $("#tsWoBtn .tx").innerHTML = as.length ? `<span class="dots">${as.map(a => `<i style="--cc:${a.c}"></i>`).join("")}</span><b>${esc(as.map(a => a.n).join(", "))}</b> · ${n} Orte`
+    : `<b>Ganze Stadt</b> · ${A.length} Viertel zur Auswahl`;
 }
 { const baseRTC = renderTourCats; renderTourCats = function(){ baseRTC(); woRender(); }; }
 { const basePC = planCore;
