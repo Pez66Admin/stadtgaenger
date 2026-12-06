@@ -1886,7 +1886,7 @@ function eventsHTML(){
   }
   const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
   h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a><a class="btn small" href="${q("events this weekend")}" target="_blank" rel="noopener">Dieses Wochenende</a></div>`;
-  return h + `<p class="note">Die Live-Suche öffnet Google in einem neuen Tab. Zurück zur App kommst du über die Tab-Übersicht. Regelmäßige Termine und Feste: Stand 11/2026.</p></details>`;
+  return h + `</details>`;
 }
 
 /* ---------- Persönliche Startseite für Freunde ---------- */
