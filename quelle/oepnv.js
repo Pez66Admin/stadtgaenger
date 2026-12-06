@@ -100,23 +100,35 @@ function oeMergeLines(rels, keepBus){
   }
   return Object.values(L).filter(l => Object.keys(l.ways).length).map(l => ({k:l.k, ref:l.ref, col:l.col, name:l.name, from:l.from, to:l.to, ids:l.ids, g:Object.values(l.ways).flat()}));
 }
+let oeIx = null;
+function oeStaticIndex(){ if (typeof fetch !== "function" || !/^https?:/.test(globalThis.location?.protocol || "")) return Promise.resolve(new Set());
+  return oeIx ??= fetch("oe/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {keys:[]}).then(j => new Set(j.keys || [])).catch(() => new Set()); }
 async function oeLoadCell(la, lo){
   const key = oeCellKey(la+1e-6, lo+1e-6, OE_CELL);
   if (OE.cells[key] || OE.loading.has(key)) return;
   const st = store.get("oe-"+key, null);
   if (st && Date.now() - st.at < 14*864e5){ OE.cells[key] = st; return; }
   OE.loading.add(key);
+  // Fertige Städte: Kachel liegt als Datei auf der Website (Workflow „ÖPNV-Kacheln erzeugen“), dann kein Overpass nötig
+  try { const ix = await oeStaticIndex();
+    if (ix.has(key)){ const r = await fetch(`oe/${key.replace(",", "_")}.json`); if (r.ok){ const c = await r.json(); if (c?.stops){ OE.cells[key] = c; OE.err = false; OE.loading.delete(key); return; } } } } catch(e){}
   const bb = `${la.toFixed(3)},${lo.toFixed(3)},${(la+OE_CELL).toFixed(3)},${(lo+OE_CELL).toFixed(3)}`;
-  const q = `[out:json][timeout:30][bbox:${bb}];
+  const q = `[out:json][timeout:60][bbox:${bb}];
 (nwr[railway~"^(station|halt|tram_stop)$"];node[highway=bus_stop];nwr[amenity~"^(ferry_terminal|bus_station)$"];node[public_transport~"^(platform|stop_position)$"][ferry=yes];nwr[aerialway=station];);
 out center tags;
-(rel[route~"^(subway|light_rail|monorail|tram|ferry|funicular|aerialway)$"];rel[route=train][ref~"^S ?[0-9]"];rel[route=train][service~"^(commuter|urban)$"];);
+(rel[route~"^(subway|light_rail|monorail|tram|ferry|funicular|aerialway)$"];rel[route=train][ref~"^S ?[0-9]"];rel[route=train][service~"^(commuter|urban)$"];)->.r;
+.r out body;
+way(r.r)(${bb});
 out geom(${bb});`;
+  // Linien-Wege nur einmal laden und danach den Linien zuordnen. Früher kam jede Strecke pro Linie und Richtung einzeln
+  // (Münchner Zentrum: 2,7 MB, oft zu langsam für das Handy). Bei Fehler einmal kurz warten und nochmal versuchen.
   try {
-    const j = await overpass(q, 35000);
-    const stops = [], rels = [];
+    let j; try { j = await overpass(q, 45000); } catch(e){ await new Promise(r => setTimeout(r, 2500)); j = await overpass(q, 45000); }
+    const stops = [], rels = [], wg = {};
+    for (const e of j.elements||[]) if (e.type==="way" && e.geometry) wg[e.id] = e.geometry;
     for (const e of j.elements||[]){
-      if (e.type==="relation" && e.tags?.route){ rels.push(e); continue; }
+      if (e.type==="way" && e.geometry) continue;
+      if (e.type==="relation" && e.tags?.route){ (e.members||[]).forEach(m => { if (m.type==="way" && wg[m.ref]) m.geometry = wg[m.ref]; }); rels.push(e); continue; }
       const t = e.tags||{}, p = e.center || e; if (p.lat==null) continue;
       const T = oeType(t); if (!T.size) continue;
       stops.push({n:oeNameOf(t), lat:+p.lat, lon:+p.lon, T, rail: (t.railway==="station"||t.railway==="halt") ? 1 : 0});
