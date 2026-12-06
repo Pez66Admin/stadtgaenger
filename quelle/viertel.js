@@ -277,7 +277,7 @@ function arSumRender(){
 { const baseFR = fbarRender; fbarRender = function(){ baseFR(); arSumRender(); }; }
 // Im Filter-Blatt: Gruppe „Viertel“ über den Arten
 { const baseFS = fSheetRender;
-  fSheetRender = function(){ baseFS(); const fs = $("#fSheet"); if (!fs || fs.hidden || !AREAS().length) return;
+  fSheetRender = function(){ baseFS(); const fs = $("#fSheet"); if (!fs || fs.hidden || !AREAS().length || (typeof FSO!=="undefined" && FSO.only==="f")) return;
     const top = fs.querySelector(".top"); if (!top) return;
     const box = document.createElement("div");
     box.innerHTML = `<div class="gh">📍 Viertel <span>${S.area.size ? S.area.size + " gewählt" : "ganze Stadt"}</span></div><div class="wochips">` +

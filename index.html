@@ -3604,7 +3604,7 @@ function giftShow(F, gf){
 const FSHORT = {tempel:"Religiöse Orte", kolonial:"Geschichte", museum:"Museen", streetart:"Kunst", essen:"Märkte", viertel:"Viertel", spaziergang:"Spazier­gänge", aussicht:"Aussicht",
   street:"Streetfood", lokal:"Restaurant", fein:"Fein essen", cafe:"Café", sweet:"Süßes", eis:"Eis", snack:"Snack", bar:"Wein & Bar"};
 const fSightKeys = () => { const p = new Set((S.city?.pois||[]).map(x=>x.c)); return Object.keys(CATS).filter(k => p.has(k)); };
-const fShows = () => ({sights: S.lmode!=="food", food: S.lmode!=="sights"});
+let fShows = () => ({sights: S.lmode!=="food", food: S.lmode!=="sights"});
 
 function fApplySights(){ store.set("cats",[...S.cats]); renderChips(); renderList(); renderMapAll(); }
 function fApplyFood(){ store.set("listFood", [...LF.cats]); renderChips(); listFoodRender(); renderListMap(); listFoodLoad(); }
@@ -4420,7 +4420,7 @@ function arSumRender(){
 { const baseFR = fbarRender; fbarRender = function(){ baseFR(); arSumRender(); }; }
 // Im Filter-Blatt: Gruppe „Viertel“ über den Arten
 { const baseFS = fSheetRender;
-  fSheetRender = function(){ baseFS(); const fs = $("#fSheet"); if (!fs || fs.hidden || !AREAS().length) return;
+  fSheetRender = function(){ baseFS(); const fs = $("#fSheet"); if (!fs || fs.hidden || !AREAS().length || (typeof FSO!=="undefined" && FSO.only==="f")) return;
     const top = fs.querySelector(".top"); if (!top) return;
     const box = document.createElement("div");
     box.innerHTML = `<div class="gh">📍 Viertel <span>${S.area.size ? S.area.size + " gewählt" : "ganze Stadt"}</span></div><div class="wochips">` +
@@ -4549,6 +4549,59 @@ if (window.LEAF){
   const baseRMA = renderMapAll; renderMapAll = function(){ const r = baseRMA.apply(this, arguments); mlRow(); if (MLP.on) setTimeout(mlPause, 0); return r; };
   const baseSC = setCity; setCity = function(){ MLP.seq++; mapAll?.pzL?.clearLayers(); return baseSC.apply(this, arguments); };
 }
+
+/* ---------- 21. Entdecken: Schalter für Sehenswürdigkeiten, Essen & Trinken und ÖPNV, Filter je Bereich ----------
+   Ersetzt den Umschalter „Sehenswürdigkeiten | Essen & Trinken | Beides“ und den gemeinsamen Filter-Knopf.
+   Ein Tipp auf den Namen blendet ein oder aus, ⚙ öffnet nur den Filter dieses Bereichs. */
+{ const st = document.createElement("style"); st.textContent = `
+#lmode,#fOpen{display:none!important}
+#mapList .oectl{display:none}
+.mlrow.dis{margin-top:12px}
+.mlrow.dis{gap:6px}
+.mlrow.dis .mltg button.sw{padding:7px 8px;gap:5px;font-size:.86rem}
+.mlrow.dis .mltg button.sw::after{width:26px;height:16px}
+.mlrow.dis .mltg button.fi{padding:6px 9px}
+.mlrow.dis .mltg button.sw[aria-pressed="true"]::after{box-shadow:inset 10px 0 0 2px var(--teal),inset 0 0 0 2px var(--teal)}
+.mlrow.dis .mltg button.sw::after{box-shadow:inset -10px 0 0 2px var(--line),inset 0 0 0 2px var(--line)}
+.mlrow.dis + #fbar .fbar{display:none}
+#dsRow .gembtn{padding:7px 12px;font-size:.86rem;gap:6px;min-height:0}
+#dsRow .gembtn[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:#1b1300}`; document.head.appendChild(st); }
+const FSO = {only: null};
+function dsRow(){
+  const bar = $("#fbar"); if (!bar || !S.city) return; let row = $("#dsRow");
+  if (!row){ row = document.createElement("div"); row.className = "mlrow dis"; row.id = "dsRow";
+    row.innerHTML = [["s","🏛️","Sehenswert","Sehenswürdigkeiten"],["f","🍜","Essen","Essen & Trinken"],["oe","🚇","ÖPNV","ÖPNV"]].map(([k,i,n,full]) =>
+      `<span class="mltg" data-dsw="${k}"><button class="sw" type="button" data-ds="${k}" aria-label="${full} zeigen">${i} ${n}</button><button class="fi" type="button" data-dsf="${k}" aria-label="Filter ${full}">⚙</button></span>`).join("");
+    row.onclick = e => { const t = e.target.closest("[data-ds],[data-dsf]"); if (!t) return;
+      const k = t.dataset.ds || t.dataset.dsf, sh = fShows();
+      if (t.dataset.dsf){ if (k==="oe") return oeSheetOpen();
+        if (k==="s" && !sh.sights) dsSet(true, sh.food); if (k==="f" && !sh.food) dsSet(sh.sights, true);
+        FSO.next = k; fSheetOpen(); return; }
+      if (k==="oe"){ OE.on = !OE.on; if (OE.on && !oeOnTypes().length) OE_KEYS.forEach(x => OE.types[x] = 1); oeSave(); oeApply(); dsRow(); return; }
+      const s = k==="s" ? !sh.sights : sh.sights, f = k==="f" ? !sh.food : sh.food;
+      if (!s && !f){ toast("Sehenswürdigkeiten oder Essen & Trinken muss an bleiben"); return; }
+      dsSet(s, f); }; }
+  if (row.nextElementSibling !== bar) bar.before(row);
+  const gem = $("#fGem"); if (gem && gem.parentElement !== row) row.appendChild(gem);
+  const sh = fShows(), on = {s: sh.sights, f: sh.food, oe: OE.on};
+  row.querySelectorAll("[data-dsw]").forEach(w => { const k = w.dataset.dsw; w.classList.toggle("on", !!on[k]); w.querySelector(".sw").setAttribute("aria-pressed", !!on[k]); });
+}
+function dsSet(s, f){
+  S.lmode = s && f ? "both" : f ? "food" : "sights"; store.set("lmode", S.lmode);
+  if (f && !LF.cats.size){ LF.cats = new Set(["street","lokal","cafe"]); store.set("listFood", [...LF.cats]); listFoodChips(); }
+  renderList();
+}
+// Filterblatt nur für den gewählten Bereich
+{ const baseFS = fShows; fShows = () => FSO.only && FSO.inR ? {sights: FSO.only==="s", food: FSO.only==="f"} : baseFS(); }
+{ const baseOpen = fSheetOpen; fSheetOpen = function(){ FSO.only = FSO.next || null; FSO.next = null; const r = baseOpen.apply(this, arguments);
+    const h = $("#fSheet .top h3"); if (h && FSO.only) h.textContent = FSO.only==="s" ? "Welche Sehenswürdigkeiten?" : "Welches Essen & Trinken?"; return r; };
+  const baseRen = fSheetRender; fSheetRender = function(){ FSO.inR = true; let r; try { r = baseRen.apply(this, arguments); } finally { FSO.inR = false; }
+    const h = $("#fSheet .top h3"); if (h && FSO.only) h.textContent = FSO.only==="s" ? "Welche Sehenswürdigkeiten?" : "Welches Essen & Trinken?"; return r; };
+  const baseClose = fSheetClose; fSheetClose = function(){ const r = baseClose.apply(this, arguments); FSO.only = null; fbarRender(); return r; };
+}
+{ const baseFB = fbarRender; fbarRender = function(){ const g = $("#fGem"), fb = $("#fbar .fbar"); if (g && fb && g.parentElement !== fb) fb.appendChild(g); baseFB(); dsRow(); }; }
+{ const baseOA = oeApply; oeApply = function(){ baseOA(); dsRow(); }; }
+fbarRender();
 
 /* ---------- Bozen: Orte (fertig vorbereitete Stadt, Audio-Präfix "bz-") ----------
    Recherche Dez. 2026: Fakten gegen mindestens zwei Quellen (Wikipedia + offizielle Seite von Stadt, Tourismusverein oder Betreiber).
