@@ -3,6 +3,7 @@
 // /places?lat&lon&r&g=food|cafe|bar   Google-Bewertungen in der Nähe (Schlüssel bleibt geheim, 1 Tag Zwischenspeicher, Monatsgrenze)
 // /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
 // /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
+// /tips/<gruppe>  GET/POST        Eigene Restaurant-Empfehlungen der Freundesgruppe (nur KV, keine Kosten)
 const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub","night_club","cocktail_bar","lounge_bar","bar_and_grill","sports_bar","brewpub","beer_garden","irish_pub"]};
 const TEXTQ = {food:"restaurant", cafe:"cafe", bar:"bar"};
 const MASK = ["id","displayName","location","rating","userRatingCount","priceLevel","googleMapsUri","primaryType","types","regularOpeningHours.weekdayDescriptions","currentOpeningHours.openNow","businessStatus","websiteUri"].map(f=>"places."+f).join(",");
@@ -144,6 +145,27 @@ async function seen(req, url, env){
   await env.KV.put(key, JSON.stringify(cur)); return {items:cur};
 }
 
+// Eigene Empfehlungen: {id: {c, n, lat, lon, src, l, note, by, k, t, del}}; neuere Zeitstempel gewinnen, gelöschte bleiben als Markierung
+const TSRC = ["sf","mich","gr","fal","gm","fs","fd","own"], TKIND = ["street","lokal","fein","cafe","sweet","eis","snack","bar"];
+const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+async function tips(req, url, env){
+  const g = decodeURIComponent(url.pathname.split("/")[2]||"");
+  if (!/^[a-z0-9-]{6,40}$/.test(g)) return {error:"bad group"};
+  const key = "tips:"+g, cur = await env.KV.get(key, "json") || {};
+  if (req.method !== "POST") return {items:cur};
+  let body; try { body = await req.json(); } catch(e){ return {error:"bad json"}; }
+  const inc = body?.items || {}; let n = 0, changed = false;
+  for (const [id, v] of Object.entries(inc)){
+    if (n++ > 200 || !/^[a-z0-9-]{4,40}$/.test(id) || typeof v?.t !== "number" || (cur[id] && cur[id].t >= v.t)) continue;
+    if (!cur[id] && Object.keys(cur).length >= 500) continue;
+    cur[id] = v.del ? {del:1, t:v.t, c:str(v.c,40)} : {c:str(v.c,40), n:str(v.n,80), lat:+v.lat||null, lon:+v.lon||null, src:TSRC.includes(v.src)?v.src:"own",
+      l:str(v.l,40), note:str(v.note,200), by:str(v.by,30), k:(Array.isArray(v.k)?v.k:[]).filter(x=>TKIND.includes(x)).slice(0,4), t:v.t};
+    changed = true;
+  }
+  if (changed) await env.KV.put(key, JSON.stringify(cur));
+  return {items:cur};
+}
+
 export default {
   async fetch(req, env){
     if (req.method === "OPTIONS") return new Response(null, {headers:cors(req, env)});
@@ -156,6 +178,7 @@ export default {
       if (p === "/resolve") { const r = await resolveLink(url); return json(r, req, env, r.error ? 400 : 200); }
       if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p === "/events") { const r = await events(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
+      if (p.startsWith("/tips/")) { const r = await tips(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
       if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
       return json({error:"not found"}, req, env, 404);
     } catch(e){ return json({error:"server", detail:String(e).slice(0,200)}, req, env, 500); }
