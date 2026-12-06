@@ -37,7 +37,7 @@ for (const t of TESTS){
   console.log("  Beispiele:", st.filter(s => !s.t.includes("bus")).slice(0, 8).map(s => s.n+"["+s.t.join("+")+"]").join(", "));
   console.log("  Linien:", ln.length, ln.map(l => `${l.k}:${l.ref}${l.col?"("+l.col+")":""}/${l.g.length}`).join(" "));
   console.log("  Gespeicherte Größe:", (JSON.stringify(T.OE.cells).length/1024).toFixed(0), "KB");
-  if (t.stop){ await sleep(2000); try { const L = await T.oeRoutesAt(t.stop); console.log(`  Linien an ${t.stop.n}:`, L.map(l => `${l.k}:${l.ref} ${l.from}↔${l.to}`).join(" | ")); } catch(e){ console.log("  FEHLER Linien an Station", e.message); } }
+  if (t.stop){ await sleep(2000); try { ctx.overpassMs = 25000; const L = await T.oeRoutesAt(t.stop); console.log(`  Linien an ${t.stop.n}:`, L.map(l => `${l.k}:${l.ref} ${l.from}↔${l.to}`).join(" | ")); } catch(e){ console.log("  FEHLER Linien an Station", e.message); } }
   await sleep(3000);
 }
 console.log("FERTIG");

@@ -3858,7 +3858,7 @@ async function oeRoutesAt(s){
   const q = `[out:json][timeout:20];
 (node(${a})[public_transport~"^(stop_position|platform)$"];way(${a})[public_transport=platform];node(${a})[highway=bus_stop];node(${a})[railway~"^(tram_stop|station|halt|stop)$"];node(${a})[amenity=ferry_terminal];)->.s;
 (rel(bn.s)[route];rel(bw.s)[route];);out tags;`;
-  OE_RQ[key] = overpass(q).then(j => {
+  OE_RQ[key] = overpass(q, 25000).then(j => {
     const by = {};
     for (const e of j.elements||[]){ const t = e.tags||{}, k = OE_ROUTE[t.route]; if (!k) continue;
       if (k==="train" && /^(long_distance|high_speed|night|car)$/.test(t.service||"") && !t.ref) continue;
