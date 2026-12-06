@@ -30,9 +30,15 @@ const keys = new Map();
 const files = ["stadtgaenger.html", ...fs.readdirSync(new URL("../quelle/cities/", import.meta.url)).map(f => "cities/" + f)];
 for (const f of files){
   const src = fs.readFileSync(new URL("../quelle/" + f, import.meta.url), "utf8");
-  for (const m of src.matchAll(/lat"?\s*:\s*(-?[0-9.]+)\s*,\s*"?lon"?\s*:\s*(-?[0-9.]+)/g)){
-    const la = Math.floor(+m[1]/T.OE_CELL)*T.OE_CELL, lo = Math.floor(+m[2]/T.OE_CELL)*T.OE_CELL;
-    keys.set(T.oeCellKey(la+1e-6, lo+1e-6, T.OE_CELL), [la, lo]); } }
+  // auch Führer-Einträge der Form MI("Name", Sterne, lat, lon, …)
+  const pts = [...src.matchAll(/lat"?\s*:\s*(-?[0-9.]+)\s*,\s*"?lon"?\s*:\s*(-?[0-9.]+)/g), ...src.matchAll(/\bMI\(\s*"[^"]*"\s*,\s*[^,]*,\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)/g)];
+  for (const m of pts){
+    if (Math.abs(+m[1]) < 0.5 && Math.abs(+m[2]) < 0.5) continue; // Platzhalter 0,0
+    // Kachel des Orts plus alle 8 Nachbarn, damit beim Verschieben der Karte rund um die Stadt nichts live nachlädt
+    const la0 = Math.floor(+m[1]/T.OE_CELL), lo0 = Math.floor(+m[2]/T.OE_CELL);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++){
+      const la = (la0+a)*T.OE_CELL, lo = (lo0+b)*T.OE_CELL;
+      keys.set(T.oeCellKey(la+1e-6, lo+1e-6, T.OE_CELL), [la, lo]); } } }
 console.log("Kacheln:", [...keys.keys()].join(" "));
 fs.mkdirSync(new URL("../oe/", import.meta.url), {recursive:true});
 const done = [];
