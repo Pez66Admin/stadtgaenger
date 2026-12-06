@@ -430,10 +430,10 @@ function openNow(oh, d=new Date()){
   return understood ? (res===null ? false : res) : null;
 }
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
-async function overpass(q){
+async function overpass(q, ms=12000){
   let last;
   for (const ep of OVERPASS){
-    const ctl = new AbortController(), tm = setTimeout(()=>ctl.abort(), 12000);
+    const ctl = new AbortController(), tm = setTimeout(()=>ctl.abort(), ms);
     try { const r = await fetch(ep, {method:"POST", body:"data="+encodeURIComponent(q), headers:{"Content-Type":"application/x-www-form-urlencoded"}, signal:ctl.signal});
       clearTimeout(tm); if (!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
     catch(e){ clearTimeout(tm); last = e; }
