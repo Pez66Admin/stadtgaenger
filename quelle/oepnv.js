@@ -296,7 +296,7 @@ function oeApply(){ oeRowBtn(); oeMaps.forEach(m => { oeCtlUpdate(m); if (m.map.
 const OE_RQ = {};
 async function oeRoutesAt(s){
   const key = s.lat.toFixed(4)+","+s.lon.toFixed(4); if (OE_RQ[key]) return OE_RQ[key];
-  const big = s.t.some(k => k==="metro"||k==="train"||k==="cable"), R = big ? 180 : 60, a = `around:${R},${s.lat},${s.lon}`;
+  const big = s.t.some(k => k==="metro"||k==="train"||k==="cable"), R = big ? 180 : s.t.includes("ferry") ? 120 : 60, a = `around:${R},${s.lat},${s.lon}`;
   const q = `[out:json][timeout:20];
 (node(${a})[public_transport~"^(stop_position|platform)$"];way(${a})[public_transport=platform];node(${a})[highway=bus_stop];node(${a})[railway~"^(tram_stop|station|halt|stop)$"];node(${a})[amenity=ferry_terminal];)->.s;
 (rel(bn.s)[route];rel(bw.s)[route];);out tags;`;
