@@ -4325,7 +4325,8 @@ function areasBind(body){
 }
 { const baseRH = renderHome;
   renderHome = function(){ baseRH(); const body = $("#homeBody"); if (!body || !AREAS().length) return;
-    const h = areasHTML(), at = body.querySelector(".aboutsec") || [...body.querySelectorAll(".homesec")].find(x => /Entdecken/.test(x.querySelector("h2")?.textContent||""));
+    // Reihenfolge: erst „Über <Stadt>“, dann Stadtteile, dann Entdecken
+    const h = areasHTML(), at = [...body.querySelectorAll(".homesec")].find(x => /Entdecken/.test(x.querySelector("h2")?.textContent||""));
     const tmp = document.createElement("div"); tmp.innerHTML = h; const sec = tmp.firstElementChild;
     if (at) at.before(sec); else body.appendChild(sec);
     areasBind(sec); };
