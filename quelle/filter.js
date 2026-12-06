@@ -40,7 +40,7 @@
 const FSHORT = {tempel:"Religiöse Orte", kolonial:"Geschichte", museum:"Museen", streetart:"Kunst", essen:"Märkte", viertel:"Viertel", spaziergang:"Spazier­gänge", aussicht:"Aussicht",
   street:"Streetfood", lokal:"Restaurant", fein:"Fein essen", cafe:"Café", sweet:"Süßes", eis:"Eis", snack:"Snack", bar:"Wein & Bar"};
 const fSightKeys = () => { const p = new Set((S.city?.pois||[]).map(x=>x.c)); return Object.keys(CATS).filter(k => p.has(k)); };
-let fShows = () => ({sights: S.lmode!=="food", food: S.lmode!=="sights"});
+let fShows = () => ({sights: S.lmode==="sights" || S.lmode==="both", food: S.lmode==="food" || S.lmode==="both"});
 
 function fApplySights(){ store.set("cats",[...S.cats]); renderChips(); renderList(); renderMapAll(); }
 function fApplyFood(){ store.set("listFood", [...LF.cats]); renderChips(); listFoodRender(); renderListMap(); listFoodLoad(); }

@@ -2723,7 +2723,7 @@ function listFoodRender(){
 { const baseRL = renderList, baseRLM = renderListMap, baseRC = renderChips;
   renderChips = function(){ baseRC(); listFoodChips(); };
   renderList = function(){ baseRL(); listFoodRender(); listFoodLoad(); };
-  renderListMap = function(){ baseRLM(); if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
+  renderListMap = function(){ baseRLM(); if (S.lmode==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet"; if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
     const m = mapList; m.food ??= LEAF.layerGroup().addTo(m.map); m.food.clearLayers();
     const l = listFoodVisible(); if (!l.length) return;
     const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${l.length} Lokale auf der Karte` : `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
@@ -2738,16 +2738,16 @@ function listFoodRender(){
 /* ---- 11. Entdecken-Umschalter: Sehenswürdigkeiten | Essen & Trinken | Beides ---- */
 S.lmode = store.get("lmode", "sights");
 { const baseVP = visiblePois;
-  visiblePois = function(){ return S.lmode==="food" && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
+  visiblePois = function(){ return (S.lmode==="food" || S.lmode==="none") && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
   const baseLV = listFoodVisible;
-  listFoodVisible = function(){ return S.lmode==="sights" ? [] : baseLV(); };
+  listFoodVisible = function(){ return S.lmode==="sights" || S.lmode==="none" ? [] : baseLV(); };
   const baseLFL = listFoodLoad;
-  listFoodLoad = function(){ return S.lmode==="sights" ? Promise.resolve() : baseLFL(); };
+  listFoodLoad = function(){ return S.lmode==="sights" || S.lmode==="none" ? Promise.resolve() : baseLFL(); };
   const baseLFR = listFoodRender;
   listFoodRender = function(){ baseLFR(); lmApply(); };
 }
 function lmApply(){
-  const m = S.lmode, food = m!=="sights", sights = m!=="food";
+  const m = S.lmode, food = m==="food" || m==="both", sights = m==="sights" || m==="both";
   let seg = $("#lmode");
   if (!seg){ seg = document.createElement("div"); seg.id = "lmode"; seg.className = "seg lmode";
     seg.innerHTML = `<button data-lm="sights">🏛️ Sehenswürdigkeiten</button><button data-lm="food">🍜 Essen & Trinken</button><button data-lm="both">Beides</button>`;
@@ -2760,6 +2760,7 @@ function lmApply(){
   $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
+  if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
   if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
 }
 
@@ -2976,14 +2977,14 @@ window.GIFT = window.GIFT || {active:false, after:[]};
 
 
 /* ---------- 16. Essen & Trinken: um deinen Standort laden und „Hier suchen“ auf der Karte ---------- */
-setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
+setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && S.lmode !== "none" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
 { const base = renderListMap; renderListMap = function(){ base.apply(this, arguments);
     const m = mapList; if (!m?.map || m.hereHooked) return; m.hereHooked = true;
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "herebtn"; btn.textContent = "🔍 Lokale hier suchen"; btn.hidden = true;
     btn.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:1001;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#0E6B66;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap";
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => btn.addEventListener(ev, e => e.stopPropagation()));
     m.map.getContainer().parentElement.appendChild(btn);
-    m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
+    m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || S.lmode === "none" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
     btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); };
   }; }
 
@@ -3611,7 +3612,7 @@ function giftShow(F, gf){
 const FSHORT = {tempel:"Religiöse Orte", kolonial:"Geschichte", museum:"Museen", streetart:"Kunst", essen:"Märkte", viertel:"Viertel", spaziergang:"Spazier­gänge", aussicht:"Aussicht",
   street:"Streetfood", lokal:"Restaurant", fein:"Fein essen", cafe:"Café", sweet:"Süßes", eis:"Eis", snack:"Snack", bar:"Wein & Bar"};
 const fSightKeys = () => { const p = new Set((S.city?.pois||[]).map(x=>x.c)); return Object.keys(CATS).filter(k => p.has(k)); };
-let fShows = () => ({sights: S.lmode!=="food", food: S.lmode!=="sights"});
+let fShows = () => ({sights: S.lmode==="sights" || S.lmode==="both", food: S.lmode==="food" || S.lmode==="both"});
 
 function fApplySights(){ store.set("cats",[...S.cats]); renderChips(); renderList(); renderMapAll(); }
 function fApplyFood(){ store.set("listFood", [...LF.cats]); renderChips(); listFoodRender(); renderListMap(); listFoodLoad(); }
@@ -3876,23 +3877,35 @@ function oeMergeLines(rels, keepBus){
   }
   return Object.values(L).filter(l => Object.keys(l.ways).length).map(l => ({k:l.k, ref:l.ref, col:l.col, name:l.name, from:l.from, to:l.to, ids:l.ids, g:Object.values(l.ways).flat()}));
 }
+let oeIx = null;
+function oeStaticIndex(){ if (typeof fetch !== "function" || !/^https?:/.test(globalThis.location?.protocol || "")) return Promise.resolve(new Set());
+  return oeIx ??= fetch("oe/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {keys:[]}).then(j => new Set(j.keys || [])).catch(() => new Set()); }
 async function oeLoadCell(la, lo){
   const key = oeCellKey(la+1e-6, lo+1e-6, OE_CELL);
   if (OE.cells[key] || OE.loading.has(key)) return;
   const st = store.get("oe-"+key, null);
   if (st && Date.now() - st.at < 14*864e5){ OE.cells[key] = st; return; }
   OE.loading.add(key);
+  // Fertige Städte: Kachel liegt als Datei auf der Website (Workflow „ÖPNV-Kacheln erzeugen“), dann kein Overpass nötig
+  try { const ix = await oeStaticIndex();
+    if (ix.has(key)){ const r = await fetch(`oe/${key.replace(",", "_")}.json`); if (r.ok){ const c = await r.json(); if (c?.stops){ OE.cells[key] = c; OE.err = false; OE.loading.delete(key); return; } } } } catch(e){}
   const bb = `${la.toFixed(3)},${lo.toFixed(3)},${(la+OE_CELL).toFixed(3)},${(lo+OE_CELL).toFixed(3)}`;
-  const q = `[out:json][timeout:30][bbox:${bb}];
+  const q = `[out:json][timeout:60][bbox:${bb}];
 (nwr[railway~"^(station|halt|tram_stop)$"];node[highway=bus_stop];nwr[amenity~"^(ferry_terminal|bus_station)$"];node[public_transport~"^(platform|stop_position)$"][ferry=yes];nwr[aerialway=station];);
 out center tags;
-(rel[route~"^(subway|light_rail|monorail|tram|ferry|funicular|aerialway)$"];rel[route=train][ref~"^S ?[0-9]"];rel[route=train][service~"^(commuter|urban)$"];);
+(rel[route~"^(subway|light_rail|monorail|tram|ferry|funicular|aerialway)$"];rel[route=train][ref~"^S ?[0-9]"];rel[route=train][service~"^(commuter|urban)$"];)->.r;
+.r out body;
+way(r.r)(${bb});
 out geom(${bb});`;
+  // Linien-Wege nur einmal laden und danach den Linien zuordnen. Früher kam jede Strecke pro Linie und Richtung einzeln
+  // (Münchner Zentrum: 2,7 MB, oft zu langsam für das Handy). Bei Fehler einmal kurz warten und nochmal versuchen.
   try {
-    const j = await overpass(q, 35000);
-    const stops = [], rels = [];
+    let j; try { j = await overpass(q, 45000); } catch(e){ await new Promise(r => setTimeout(r, 2500)); j = await overpass(q, 45000); }
+    const stops = [], rels = [], wg = {};
+    for (const e of j.elements||[]) if (e.type==="way" && e.geometry) wg[e.id] = e.geometry;
     for (const e of j.elements||[]){
-      if (e.type==="relation" && e.tags?.route){ rels.push(e); continue; }
+      if (e.type==="way" && e.geometry) continue;
+      if (e.type==="relation" && e.tags?.route){ (e.members||[]).forEach(m => { if (m.type==="way" && wg[m.ref]) m.geometry = wg[m.ref]; }); rels.push(e); continue; }
       const t = e.tags||{}, p = e.center || e; if (p.lat==null) continue;
       const T = oeType(t); if (!T.size) continue;
       stops.push({n:oeNameOf(t), lat:+p.lat, lon:+p.lon, T, rail: (t.railway==="station"||t.railway==="halt") ? 1 : 0});
@@ -4584,17 +4597,20 @@ function dsRow(){
       if (t.dataset.dsf){ if (k==="oe") return oeSheetOpen();
         if (k==="s" && !sh.sights) dsSet(true, sh.food); if (k==="f" && !sh.food) dsSet(sh.sights, true);
         FSO.next = k; fSheetOpen(); return; }
-      if (k==="oe"){ OE.on = !OE.on; if (OE.on && !oeOnTypes().length) OE_KEYS.forEach(x => OE.types[x] = 1); oeSave(); oeApply(); dsRow(); return; }
+      if (k==="oe"){ OE.on = !OE.on; if (OE.on && !oeOnTypes().length) OE_KEYS.forEach(x => OE.types[x] = 1); oeSave(); oeApply(); if (S.lmode==="none") renderList(); dsRow(); return; }
       const s = k==="s" ? !sh.sights : sh.sights, f = k==="f" ? !sh.food : sh.food;
-      if (!s && !f){ toast("Sehenswürdigkeiten oder Essen & Trinken muss an bleiben"); return; }
       dsSet(s, f); }; }
   if (row.nextElementSibling !== bar) bar.before(row);
   const gem = $("#fGem"); if (gem && gem.parentElement !== row) row.appendChild(gem);
   const sh = fShows(), on = {s: sh.sights, f: sh.food, oe: OE.on};
+  let hint = $("#dsNone"); const lst = $("#list");
+  if (!hint && lst){ hint = document.createElement("p"); hint.id = "dsNone"; hint.className = "note"; hint.style.margin = "10px 0"; lst.before(hint); }
+  const hs = $("#hideSeen")?.closest("label"); if (hs) hs.hidden = !sh.sights;
+  if (hint){ hint.hidden = sh.sights || sh.food; hint.textContent = OE.on ? "Sehenswürdigkeiten und Essen sind ausgeblendet, die Karte zeigt nur den ÖPNV. Tipp oben auf einen Schalter, um sie wieder einzublenden." : "Alles ist ausgeblendet. Tipp oben auf einen Schalter, um Sehenswürdigkeiten, Essen oder ÖPNV einzublenden."; }
   row.querySelectorAll("[data-dsw]").forEach(w => { const k = w.dataset.dsw; w.classList.toggle("on", !!on[k]); w.querySelector(".sw").setAttribute("aria-pressed", !!on[k]); });
 }
 function dsSet(s, f){
-  S.lmode = s && f ? "both" : f ? "food" : "sights"; store.set("lmode", S.lmode);
+  S.lmode = s && f ? "both" : f ? "food" : s ? "sights" : "none"; store.set("lmode", S.lmode);
   if (f && !LF.cats.size){ LF.cats = new Set(["street","lokal","cafe"]); store.set("listFood", [...LF.cats]); listFoodChips(); }
   renderList();
 }

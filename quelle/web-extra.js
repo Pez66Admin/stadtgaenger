@@ -754,7 +754,7 @@ function listFoodRender(){
 { const baseRL = renderList, baseRLM = renderListMap, baseRC = renderChips;
   renderChips = function(){ baseRC(); listFoodChips(); };
   renderList = function(){ baseRL(); listFoodRender(); listFoodLoad(); };
-  renderListMap = function(){ baseRLM(); if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
+  renderListMap = function(){ baseRLM(); if (S.lmode==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet"; if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
     const m = mapList; m.food ??= LEAF.layerGroup().addTo(m.map); m.food.clearLayers();
     const l = listFoodVisible(); if (!l.length) return;
     const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${l.length} Lokale auf der Karte` : `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
@@ -769,16 +769,16 @@ function listFoodRender(){
 /* ---- 11. Entdecken-Umschalter: Sehenswürdigkeiten | Essen & Trinken | Beides ---- */
 S.lmode = store.get("lmode", "sights");
 { const baseVP = visiblePois;
-  visiblePois = function(){ return S.lmode==="food" && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
+  visiblePois = function(){ return (S.lmode==="food" || S.lmode==="none") && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
   const baseLV = listFoodVisible;
-  listFoodVisible = function(){ return S.lmode==="sights" ? [] : baseLV(); };
+  listFoodVisible = function(){ return S.lmode==="sights" || S.lmode==="none" ? [] : baseLV(); };
   const baseLFL = listFoodLoad;
-  listFoodLoad = function(){ return S.lmode==="sights" ? Promise.resolve() : baseLFL(); };
+  listFoodLoad = function(){ return S.lmode==="sights" || S.lmode==="none" ? Promise.resolve() : baseLFL(); };
   const baseLFR = listFoodRender;
   listFoodRender = function(){ baseLFR(); lmApply(); };
 }
 function lmApply(){
-  const m = S.lmode, food = m!=="sights", sights = m!=="food";
+  const m = S.lmode, food = m==="food" || m==="both", sights = m==="sights" || m==="both";
   let seg = $("#lmode");
   if (!seg){ seg = document.createElement("div"); seg.id = "lmode"; seg.className = "seg lmode";
     seg.innerHTML = `<button data-lm="sights">🏛️ Sehenswürdigkeiten</button><button data-lm="food">🍜 Essen & Trinken</button><button data-lm="both">Beides</button>`;
@@ -791,6 +791,7 @@ function lmApply(){
   $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
+  if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
   if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
 }
 
@@ -1007,14 +1008,14 @@ window.GIFT = window.GIFT || {active:false, after:[]};
 
 
 /* ---------- 16. Essen & Trinken: um deinen Standort laden und „Hier suchen“ auf der Karte ---------- */
-setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
+setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && S.lmode !== "none" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
 { const base = renderListMap; renderListMap = function(){ base.apply(this, arguments);
     const m = mapList; if (!m?.map || m.hereHooked) return; m.hereHooked = true;
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "herebtn"; btn.textContent = "🔍 Lokale hier suchen"; btn.hidden = true;
     btn.style.cssText = "position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:1001;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#0E6B66;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap";
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => btn.addEventListener(ev, e => e.stopPropagation()));
     m.map.getContainer().parentElement.appendChild(btn);
-    m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
+    m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || S.lmode === "none" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
     btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); };
   }; }
 
