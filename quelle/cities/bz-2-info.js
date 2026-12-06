@@ -85,6 +85,7 @@ BZ.food = [
   {chk:"12/2026", n:"Enoteca Il Bacaro", lat:46.49910, lon:11.35320, kinds:["bar"], s:"Winzige, gemütliche Weinbar versteckt in einem Innenhof der Silbergasse. Gute Weine und kleine Häppchen."},
   {chk:"12/2026", n:"Laurin Bar", lat:46.49797, lon:11.35693, kinds:["bar"], s:"Die Bar im Parkhotel Laurin mit Jugendstil-Fresken. Elegant, mit sehr guten Drinks und Blick in den Park."},
   {chk:"12/2026", n:"Walther's", lat:46.49826, lon:11.35522, kinds:["bar","cafe"], s:"Café-Bar direkt am Waltherplatz. Tagsüber Kaffee mit Blick auf den Dom, abends Treffpunkt zum Spritz."},
+  {chk:"12/2026", n:"Alma9", lat:46.49768, lon:11.36646, kinds:["lokal"], s:"Bistro mit Garten im Bozner Boden, nach Slow-Food-Grundsätzen: Gemüse, Kräuter und Blüten vom eigenen Hof in Villnöss, Südtiroler Produkte mit israelischen Aromen, viel Vegetarisches. Hauptgerichte etwa 20 bis 30 €. Mittags meist Mo bis Fr, abends Mi bis Sa, Sonntag zu. Nicht offiziell bei Slow Food gelistet."},
   {chk:"12/2026", n:"Konditorei Monika", lat:46.49835, lon:11.35247, kinds:["cafe","sweet"], s:"Traditionskonditorei in der Goethestraße, gleich beim Obstplatz. Torten, Strudel und Krapfen."},
   {chk:"12/2026", n:"Officina del Gelo Avalon", lat:46.50163, lon:11.34088, kinds:["eis"], s:"Eisdiele in der Freiheitsstraße in der Neustadt, bekannt für Eis aus regionalen und biologischen Zutaten. Auch Gambero Rosso empfiehlt sie."}
 ];

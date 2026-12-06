@@ -4,8 +4,16 @@
 // Slow Food: Osterie d'Italia 2026 führt keine Chiocciola in der Stadt Bozen; die nächsten (z. B. Alter Fausthof, Völs am Schlern) liegen außerhalb.
 // Gambero Rosso: Empfehlungen aus dem Artikel „Dove mangiare a Bolzano“ (20.02.2024), keine Wertung aus dem Jahresführer.
 const GR_BZ = "https://www.gamberorosso.it/ristoranti/dove-mangiare-a-bolzano-migliori-ristoranti-trattorie-e-pause-gourmet/";
+// Slow Food: Liste der Slow-Food-Gastbetriebe von Südtirol Marketing (suedtirol.info), Stand Dez. 2026; in Bozen-Stadt nur Gasthof Kohlern, dazu Geyrerhof am Ritten.
+const SF_ST = "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/o/slow-food-restaurants";
 const MI_BZ = slug => "https://guide.michelin.com/us/en/trentino-alto-adige/bolzano/restaurant/" + slug;
 BZ.guides = [
+  {n:"Gasthof Kohlern", lat:46.47620, lon:11.36923, al:["Kohlern"], a:"Kohlern 11 (Bergstation Kohlerer Bahn)", kinds:["lokal"],
+   s:"Traditionsgasthof oben in Kohlern, mit der Kohlerer Bahn in wenigen Minuten aus der Stadt. Regionale Küche mit Zutaten aus der Umgebung.",
+   g:[{s:"sf", l:"Slow-Food-Lokal", y:"2026", u:SF_ST}]},
+  {n:"Geyrerhof", lat:46.53450, lon:11.40917, al:["Hotel Naturidylle Geyrerhof","Naturidylle Geyrerhof"], a:"Geirerweg, Oberbozen (Ritten)", kinds:["lokal"],
+   s:"Gasthof in Oberbozen am Ritten, ein Ausflug mit der Rittner Seilbahn. Südtiroler Küche nach Slow-Food-Grundsätzen.",
+   g:[{s:"sf", l:"Slow-Food-Lokal", y:"2026", u:SF_ST}]},
   {n:"Vögele", lat:46.49903, lon:11.3525, al:["Wirtshaus Vögele","Gasthaus Vögele"], a:"Goethestraße 3", kinds:["lokal"],
    s:"Holzgetäfeltes Traditionswirtshaus nahe dem Obstplatz, Südtiroler Hausmannskost mit Knödeln und Strudel.",
    g:[{s:"mich", l:"Bib Gourmand", y:"2026", u:MI_BZ("vogele")},

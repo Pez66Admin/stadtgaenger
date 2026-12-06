@@ -4877,6 +4877,7 @@ BZ.food = [
   {chk:"12/2026", n:"Enoteca Il Bacaro", lat:46.49910, lon:11.35320, kinds:["bar"], s:"Winzige, gemütliche Weinbar versteckt in einem Innenhof der Silbergasse. Gute Weine und kleine Häppchen."},
   {chk:"12/2026", n:"Laurin Bar", lat:46.49797, lon:11.35693, kinds:["bar"], s:"Die Bar im Parkhotel Laurin mit Jugendstil-Fresken. Elegant, mit sehr guten Drinks und Blick in den Park."},
   {chk:"12/2026", n:"Walther's", lat:46.49826, lon:11.35522, kinds:["bar","cafe"], s:"Café-Bar direkt am Waltherplatz. Tagsüber Kaffee mit Blick auf den Dom, abends Treffpunkt zum Spritz."},
+  {chk:"12/2026", n:"Alma9", lat:46.49768, lon:11.36646, kinds:["lokal"], s:"Bistro mit Garten im Bozner Boden, nach Slow-Food-Grundsätzen: Gemüse, Kräuter und Blüten vom eigenen Hof in Villnöss, Südtiroler Produkte mit israelischen Aromen, viel Vegetarisches. Hauptgerichte etwa 20 bis 30 €. Mittags meist Mo bis Fr, abends Mi bis Sa, Sonntag zu. Nicht offiziell bei Slow Food gelistet."},
   {chk:"12/2026", n:"Konditorei Monika", lat:46.49835, lon:11.35247, kinds:["cafe","sweet"], s:"Traditionskonditorei in der Goethestraße, gleich beim Obstplatz. Torten, Strudel und Krapfen."},
   {chk:"12/2026", n:"Officina del Gelo Avalon", lat:46.50163, lon:11.34088, kinds:["eis"], s:"Eisdiele in der Freiheitsstraße in der Neustadt, bekannt für Eis aus regionalen und biologischen Zutaten. Auch Gambero Rosso empfiehlt sie."}
 ];
@@ -4914,8 +4915,16 @@ PREPARED.push({wp: "Bolzano", c: () => BZ, img: "linear-gradient(135deg,#2E5E4E,
 // Slow Food: Osterie d'Italia 2026 führt keine Chiocciola in der Stadt Bozen; die nächsten (z. B. Alter Fausthof, Völs am Schlern) liegen außerhalb.
 // Gambero Rosso: Empfehlungen aus dem Artikel „Dove mangiare a Bolzano“ (20.02.2024), keine Wertung aus dem Jahresführer.
 const GR_BZ = "https://www.gamberorosso.it/ristoranti/dove-mangiare-a-bolzano-migliori-ristoranti-trattorie-e-pause-gourmet/";
+// Slow Food: Liste der Slow-Food-Gastbetriebe von Südtirol Marketing (suedtirol.info), Stand Dez. 2026; in Bozen-Stadt nur Gasthof Kohlern, dazu Geyrerhof am Ritten.
+const SF_ST = "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/o/slow-food-restaurants";
 const MI_BZ = slug => "https://guide.michelin.com/us/en/trentino-alto-adige/bolzano/restaurant/" + slug;
 BZ.guides = [
+  {n:"Gasthof Kohlern", lat:46.47620, lon:11.36923, al:["Kohlern"], a:"Kohlern 11 (Bergstation Kohlerer Bahn)", kinds:["lokal"],
+   s:"Traditionsgasthof oben in Kohlern, mit der Kohlerer Bahn in wenigen Minuten aus der Stadt. Regionale Küche mit Zutaten aus der Umgebung.",
+   g:[{s:"sf", l:"Slow-Food-Lokal", y:"2026", u:SF_ST}]},
+  {n:"Geyrerhof", lat:46.53450, lon:11.40917, al:["Hotel Naturidylle Geyrerhof","Naturidylle Geyrerhof"], a:"Geirerweg, Oberbozen (Ritten)", kinds:["lokal"],
+   s:"Gasthof in Oberbozen am Ritten, ein Ausflug mit der Rittner Seilbahn. Südtiroler Küche nach Slow-Food-Grundsätzen.",
+   g:[{s:"sf", l:"Slow-Food-Lokal", y:"2026", u:SF_ST}]},
   {n:"Vögele", lat:46.49903, lon:11.3525, al:["Wirtshaus Vögele","Gasthaus Vögele"], a:"Goethestraße 3", kinds:["lokal"],
    s:"Holzgetäfeltes Traditionswirtshaus nahe dem Obstplatz, Südtiroler Hausmannskost mit Knödeln und Strudel.",
    g:[{s:"mich", l:"Bib Gourmand", y:"2026", u:MI_BZ("vogele")},
