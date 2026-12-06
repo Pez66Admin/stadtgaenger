@@ -139,17 +139,20 @@ function dsRow(){
       if (t.dataset.dsf){ if (k==="oe") return oeSheetOpen();
         if (k==="s" && !sh.sights) dsSet(true, sh.food); if (k==="f" && !sh.food) dsSet(sh.sights, true);
         FSO.next = k; fSheetOpen(); return; }
-      if (k==="oe"){ OE.on = !OE.on; if (OE.on && !oeOnTypes().length) OE_KEYS.forEach(x => OE.types[x] = 1); oeSave(); oeApply(); dsRow(); return; }
+      if (k==="oe"){ OE.on = !OE.on; if (OE.on && !oeOnTypes().length) OE_KEYS.forEach(x => OE.types[x] = 1); oeSave(); oeApply(); if (S.lmode==="none") renderList(); dsRow(); return; }
       const s = k==="s" ? !sh.sights : sh.sights, f = k==="f" ? !sh.food : sh.food;
-      if (!s && !f){ toast("Sehenswürdigkeiten oder Essen & Trinken muss an bleiben"); return; }
       dsSet(s, f); }; }
   if (row.nextElementSibling !== bar) bar.before(row);
   const gem = $("#fGem"); if (gem && gem.parentElement !== row) row.appendChild(gem);
   const sh = fShows(), on = {s: sh.sights, f: sh.food, oe: OE.on};
+  let hint = $("#dsNone"); const lst = $("#list");
+  if (!hint && lst){ hint = document.createElement("p"); hint.id = "dsNone"; hint.className = "note"; hint.style.margin = "10px 0"; lst.before(hint); }
+  const hs = $("#hideSeen")?.closest("label"); if (hs) hs.hidden = !sh.sights;
+  if (hint){ hint.hidden = sh.sights || sh.food; hint.textContent = OE.on ? "Sehenswürdigkeiten und Essen sind ausgeblendet, die Karte zeigt nur den ÖPNV. Tipp oben auf einen Schalter, um sie wieder einzublenden." : "Alles ist ausgeblendet. Tipp oben auf einen Schalter, um Sehenswürdigkeiten, Essen oder ÖPNV einzublenden."; }
   row.querySelectorAll("[data-dsw]").forEach(w => { const k = w.dataset.dsw; w.classList.toggle("on", !!on[k]); w.querySelector(".sw").setAttribute("aria-pressed", !!on[k]); });
 }
 function dsSet(s, f){
-  S.lmode = s && f ? "both" : f ? "food" : "sights"; store.set("lmode", S.lmode);
+  S.lmode = s && f ? "both" : f ? "food" : s ? "sights" : "none"; store.set("lmode", S.lmode);
   if (f && !LF.cats.size){ LF.cats = new Set(["street","lokal","cafe"]); store.set("listFood", [...LF.cats]); listFoodChips(); }
   renderList();
 }
