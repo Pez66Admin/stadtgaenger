@@ -974,6 +974,11 @@ function planCore(){
   const twoOpt = () => { let improved=true, n=0; while(improved && n++<50){ improved=false;
     for(let i=0;i<order.length-1;i++) for(let j=i+1;j<order.length;j++){ const o=[...order.slice(0,i),...order.slice(i,j+1).reverse(),...order.slice(j+1)];
       if (tourTime(start,o,ret) < tourTime(start,order,ret)-0.5){ order=o; improved=true; } } } };
+  // Pflicht-Orte („Muss dabei sein“): zuerst an der günstigsten Stelle einplanen, auch wenn ihre Art abgewählt ist oder die Zeit knapp wird
+  const PF = typeof pflichtPois==="function" ? pflichtPois(start, ret) : [];
+  for (const p of PF){ if (order.includes(p)) continue; let best=null;
+    for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)], t=tourTime(start,o,ret); if (!best || t<best.t) best={t,o}; } order=best.o; }
+  if (PF.length > 2) twoOpt();
   const core = cands.filter(p => F==="gem" ? p.g : p.r===3);
   // Ganzer Tag mit Verkehrsmitteln: ein lohnendes Ausflugsziel außerhalb mitnehmen
   if (S.transport!=="walk" && B >= 360){
@@ -989,7 +994,7 @@ function planCore(){
     if (M) for (const id of M.ids){ const p = poiById(id); if (!p) continue; order = order.filter(q => q !== p); const w = M.win[id];
       if (w && w[0] >= 16*60){ order.push(p); continue; }
       let best = null; for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)], t=tourTime(start,o,ret); if (!best || t<best.t) best={t,o}; } order = best.o; }
-    if (M) while (order.length > 1 && tourTime(start,order,ret) > B*1.15){ const drop = [...order].reverse().find(q => !M.ids.includes(q.id)); if (!drop) break; order = order.filter(q => q!==drop); } }
+    if (M) while (order.length > 1 && tourTime(start,order,ret) > B*1.15){ const drop = [...order].reverse().find(q => !M.ids.includes(q.id) && !PF.includes(q)); if (!drop) break; order = order.filter(q => q!==drop); } }
   // time windows: keep evening food late in the order where possible
   const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
   for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
@@ -1055,6 +1060,8 @@ function renderTour(){
   { const M = typeof mustToday==="function" && mustToday(); if (M) T.stops.forEach(x => { const w = M.win[x.p.id]; if (!w) return;
     if (x.arr < w[0]) warn.push(`${x.p.n}: Der Termin beginnt erst um ${fmtClock(w[0])}. Plane dort etwas Wartezeit ein oder starte später.`);
     else if (x.arr > w[1]) warn.push(`${x.p.n}: Der Termin ist um ${fmtClock(w[1]%1440)} vorbei. Starte früher oder nimm weniger Orte mit.`); }); }
+  { const pf = typeof pflichtSet==="function" ? pflichtSet() : null;
+    if (pf && pf.size && T.total > S.budget + 10 && T.stops.some(x => pf.has(x.p.id))) warn.push(`Deine Pflicht-Orte brauchen mehr Zeit als geplant (ca. ${fmtDur(T.total)} statt ${fmtDur(S.budget)}). Nimm mehr Zeit oder weniger Pflicht-Orte.`); }
   const ride = T.stops.some(x=>x.leg.mode==="ride");
   let h = `<div class="row" style="margin:0 0 10px"><button class="btn small" id="btnSettings" type="button">← Einstellungen ändern</button>${visited===0?`<button class="btn small" id="btnOther" type="button" style="margin-left:6px">🔀 Anderer Vorschlag</button>`:""}</div><div class="panel">
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
