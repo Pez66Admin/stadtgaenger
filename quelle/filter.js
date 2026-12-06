@@ -63,7 +63,8 @@ function fbarRender(){
   const line = (cols, all, allTxt, label) => `<div>${cols.length ? `<span class="dots">${cols.map(c=>`<i style="--cc:${c}"></i>`).join("")}</span>` : ""}<span${cols.length?"":' class="none"'}>${cols.length===all ? allTxt : `${cols.length} von ${all} ${label}`}</span></div>`;
   bar.querySelector("#fSum").innerHTML =
     (sh.sights ? line(sOn.map(k=>`var(--c-${k})`), sk.length, "Alle Sehenswürdigkeiten", "Sehenswürdigkeiten") : "") +
-    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "");
+    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "") +
+    (sh.food && GF.only && hasRecs() ? `<div><span class="gbdg gcnt">Nur Führer-Tipps</span></div>` : "");
 }
 
 function fSheetOpen(){
@@ -72,13 +73,15 @@ function fSheetOpen(){
     document.body.appendChild(fs);
     fs.onclick = e => {
       if (e.target.classList.contains("dim") || e.target.closest(".done")) return fSheetClose();
-      const t = e.target.closest("[data-fs],[data-ff],[data-all]"); if (!t) return;
+      const t = e.target.closest("[data-fs],[data-ff],[data-all],[data-gs]"); if (!t) return;
+      if (t.dataset.gs){ toggleGuideSrc(t.dataset.gs); fApplyFood(); fSheetRender(); return; }
       if (t.dataset.fs){ const k = t.dataset.fs; S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k); fApplySights(); }
       else if (t.dataset.ff){ const k = t.dataset.ff; LF.cats.has(k) ? LF.cats.delete(k) : LF.cats.add(k); fApplyFood(); }
       else if (t.dataset.all==="s"){ const sk = fSightKeys(), all = sk.every(k => S.cats.has(k)); sk.forEach(k => all ? S.cats.delete(k) : S.cats.add(k)); fApplySights(); }
       else if (t.dataset.all==="f"){ const all = PK.every(x => LF.cats.has(x.k)); LF.cats = new Set(all ? [] : PK.map(x=>x.k)); fApplyFood(); }
       fSheetRender(); };
-    fs.onchange = e => { if (e.target.id==="fsMin"){ setMin(e.target.value); listFoodRender(); renderListMap(); } };
+    fs.onchange = e => { if (e.target.id==="fsMin"){ setMin(e.target.value); listFoodRender(); renderListMap(); }
+      if (e.target.id==="fsGuide"){ setGuideOnly(e.target.checked); fApplyFood(); fSheetRender(); } };
     document.addEventListener("keydown", e => { if (e.key==="Escape" && $("#fSheet") && !$("#fSheet").hidden) fSheetClose(); }); }
   fs.hidden = false; fs.classList.add("op"); fSheetRender(); setTimeout(() => fs.classList.remove("op"), 400);
 }
@@ -93,6 +96,9 @@ function fSheetRender(){
     <div class="top"><h3>Was willst du sehen?</h3><button class="done" type="button">Fertig</button></div>
     ${sh.sights ? head("🏛️", "Sehenswürdigkeiten", sOn, sk.length, "s") + `<div class="fgrid">${sk.map(k => tile("data-fs", k, `var(--c-${k})`, icon(k, 22), catName(k), S.cats.has(k))).join("")}</div>` : ""}
     ${sh.food ? head("🍜", "Essen & Trinken", fOn, PK.length, "f") + `<div class="fgrid">${PK.map(x => tile("data-ff", x.k, x.c, `<span class="e">${PICON[x.k]}</span>`, x.n, LF.cats.has(x.k))).join("")}</div>` : ""}
+    ${sh.food && hasRecs() ? `<label class="gswitch"><span>Nur Lokale aus Restaurantführern und Tipps</span><input type="checkbox" id="fsGuide" ${GF.only?"checked":""}></label>
+      ${GF.only ? `<div class="gh">Empfohlen von</div><div class="fgrid">${[...guideSrcs(), ...((S.city.food||[]).length?["tip"]:[])].map(k => { const G = GSRC[k] || {n:"Tipps", i:"✎", c:"#D99A12"};
+        return `<button class="ftile" type="button" data-gs="${k}" style="--cc:${G.c}" aria-pressed="${!GF.off.has(k)}"><span class="e">${G.i}</span><span>${esc(G.n)}</span></button>`; }).join("")}</div>` : ""}` : ""}
     ${sh.food && LF.hasG ? `<div class="foot">${minSel("fsMin")}</div>` : ""}</div>`;
   fs.querySelector(".pan").scrollTop = y;
 }
