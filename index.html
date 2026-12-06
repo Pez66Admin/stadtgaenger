@@ -1948,7 +1948,7 @@ function applyFriend(){ const F = S.friend, h = document.querySelector("#v-citie
 function friendWish(F, h){
   if (document.getElementById("fwish")) return;
   const box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
-  box.innerHTML = `<h2>Nächste Reise wünschen</h2><p class="note" style="margin:0 0 8px">Wohin soll es zusammen mit ${esc(F.owner||"mir")} gehen? Dann wird die Stadt in bester Qualität vorbereitet.</p>
+  box.innerHTML = `<h2>Nächste Reise wünschen</h2><p class="note" style="margin:0 0 8px">Reise per WhatsApp von ${esc(F.owner||"mir")} wünschen: Stadt und Zeit eintragen, dann wird die Stadt in bester Qualität vorbereitet.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><input id="fwCity" type="text" placeholder="Stadt, z. B. Lissabon" autocomplete="off" style="flex:2 1 160px">
     <input id="fwWhen" type="text" placeholder="Wann?" autocomplete="off" style="flex:1 1 110px"></div>
     <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">✈️ Reise per WhatsApp wünschen</button>`;
