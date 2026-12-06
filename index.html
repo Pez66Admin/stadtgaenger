@@ -3668,7 +3668,7 @@ async function oeLoadCell(la, lo){
   const q = `[out:json][timeout:30][bbox:${bb}];
 (nwr[railway~"^(station|halt|tram_stop)$"];node[highway=bus_stop];nwr[amenity~"^(ferry_terminal|bus_station)$"];node[public_transport~"^(platform|stop_position)$"][ferry=yes];nwr[aerialway=station];);
 out center tags;
-rel[route~"^(subway|light_rail|monorail|tram|train|ferry|funicular|aerialway)$"];
+(rel[route~"^(subway|light_rail|monorail|tram|ferry|funicular|aerialway)$"];rel[route=train][ref~"^S ?[0-9]"];rel[route=train][service~"^(commuter|urban)$"];);
 out geom(${bb});`;
   try {
     const j = await overpass(q, 35000);
@@ -3710,6 +3710,7 @@ const oeMaps = new Set();
 const oeLineCol = l => /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(l.col) ? (l.col[0]==="#" ? l.col : "#"+l.col) : (/^[a-z]+$/i.test(l.col) ? l.col : OE_T[l.k].c);
 const oeLight = c => { const m = /^#([0-9a-f]{6})$/i.exec(c) || (/^#([0-9a-f]{3})$/i.exec(c) ? [0, c.slice(1).split("").map(x=>x+x).join("")] : null);
   if (!m) return /^(white|yellow|lightyellow|gold|khaki)$/i.test(c); const v = parseInt(m[1],16); return (0.299*(v>>16) + 0.587*((v>>8)&255) + 0.114*(v&255)) > 170; };
+const oeShort = l => { const r = l.ref || OE_T[l.k].s; return r.length > 10 ? r.slice(0, 9)+"…" : r; };
 const oeLineId = l => l.k+"|"+l.ref+"|"+(l.col||"").toLowerCase();
 function oeAllLines(){
   const by = {};
@@ -3729,8 +3730,8 @@ function oeTourPts(){ const T = S.tour; if (!T || !T.stops?.length) return null;
 function oeIcon(s){
   const pri = ["metro","train","cable","ferry","tram","bus"].find(k => s.t.includes(k) && OE.types[k]) || s.t[0];
   const dach = oeDACH();
-  const txt = pri==="metro" ? (dach ? "U" : "M") : pri==="train" ? (dach ? "S" : "Z") : pri==="cable" ? "▲" : pri==="ferry" ? "≈" : "";
-  const big = pri==="metro" || pri==="train" || pri==="cable" || pri==="ferry";
+  const txt = pri==="metro" ? (dach ? "U" : "M") : pri==="train" ? (dach ? "S" : "Z") : pri==="cable" ? "▲" : "";
+  const big = pri==="metro" || pri==="train" || pri==="cable";
   const col = OE_T[pri].c;
   return big ? LEAF.divIcon({className:"", iconSize:[22,18], iconAnchor:[11,9], html:`<span class="oest" style="background:${pri==="metro"?"#0E1716":col}">${txt}</span>`})
              : null;
@@ -3765,9 +3766,9 @@ function oeRender(m){
   for (const s of stops){
     const ic = oeIcon(s);
     if (ic){ if (z < 12) continue; LEAF.marker([s.lat, s.lon], {icon:ic, pane:"oeStops", zIndexOffset:-200}).addTo(m.oe.stops).on("click", () => oeStopOpen(s)); continue; }
-    const tram = s.t.includes("tram") && OE.types.tram;
-    if (z < (tram ? 15 : 16)){ hidden++; continue; }
-    LEAF.circleMarker([s.lat, s.lon], {renderer:m.oe.rS, pane:"oeStops", radius: tram ? 5 : 4.5, color:"#fff", weight:2, fillColor: tram ? OE_T.tram.c : OE_T.bus.c, fillOpacity:1}).addTo(m.oe.stops).on("click", () => oeStopOpen(s));
+    const k = ["ferry","tram","bus"].find(x => s.t.includes(x) && OE.types[x]) || "bus";
+    if (z < (k==="ferry" ? 14 : k==="tram" ? 15 : 16)){ hidden++; continue; }
+    LEAF.circleMarker([s.lat, s.lon], {renderer:m.oe.rS, pane:"oeStops", radius: k==="bus" ? 4.5 : 5.5, color:"#fff", weight:2, fillColor: OE_T[k].c, fillOpacity:1}).addTo(m.oe.stops).on("click", () => oeStopOpen(s));
   }
   // Legende
   if (!lg){ lg = document.createElement("div"); lg.className = "oelg";
@@ -3783,10 +3784,10 @@ function oeRender(m){
     : z < 13 ? "Zum Laden der Haltestellen näher heranzoomen."
     : hlL ? `<b>${esc(hlL.ref)}</b> ${esc(hlL.from && hlL.to ? hlL.from+" ↔ "+hlL.to : hlL.name)} · nochmal tippen für alle`
     : !vis.length && !stops.length ? "Hier keine ÖPNV-Daten in OpenStreetMap."
-    : hidden ? `${OE.types.bus ? "Bus" : "Tram"}haltestellen erscheinen beim Hineinzoomen · Station antippen für Linien`
+    : hidden ? "Weitere Haltestellen erscheinen beim Hineinzoomen · Station antippen für Linien"
     : "Station antippen für Linien und Abfahrten";
   lg.innerHTML = (vis.length ? `<div class="cs">${vis.slice(0, 60).map(l => { const c = oeLineCol(l), id = oeLineId(l);
-      return `<button type="button" class="oeln${oeLight(c)?" light":""}${OE.hl && OE.hl!==id?" dim":""}" style="background:${c}" data-oel="${esc(id)}">${esc(l.ref || OE_T[l.k].s)}</button>`; }).join("")}</div>` : "")
+      return `<button type="button" class="oeln${oeLight(c)?" light":""}${OE.hl && OE.hl!==id?" dim":""}" style="background:${c}" data-oel="${esc(id)}" title="${esc(l.ref)}">${esc(oeShort(l))}</button>`; }).join("")}</div>` : "")
     + `<div class="msg">${msg}</div><div class="msg" style="font-size:10px;margin-top:2px">ÖPNV-Daten © OpenStreetMap-Mitwirkende</div>`;
 }
 function oeRenderAll(){ oeMaps.forEach(m => { try { if (m.map.getContainer().offsetParent || m.el?.classList.contains("mfull")) oeRender(m); } catch(e){} }); }
@@ -3882,7 +3883,7 @@ function oeStopOpen(s){
   const types = s.t.filter(k => OE_T[k]).map(k => OE_T[k].s).join(" + ");
   const ic = s.t.includes("metro") ? OE_T.metro.e : s.t.includes("train") ? OE_T.train.e : s.t.includes("ferry") ? OE_T.ferry.e : s.t.includes("tram") ? OE_T.tram.e : s.t.includes("cable") ? OE_T.cable.e : OE_T.bus.e;
   fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
-    <div class="top"><h3>${ic} ${esc(s.n || "Haltestelle")}</h3><button class="done" type="button" aria-label="Schließen">✕</button></div>
+    <div class="top"><h3>${ic} ${esc(s.n || (s.t.includes("ferry") ? "Anlegestelle" : "Haltestelle"))}</h3><button class="done" type="button" aria-label="Schließen">✕</button></div>
     <div class="note" style="margin:0 0 6px">${esc(types)}${near!=null ? ` · ${fmtKm(near)} von dir · ca. ${Math.max(1, Math.round(near*1000/75))} Min. zu Fuß` : ""}</div>
     <div class="oelines" id="oeStopLines"><div class="note"><span class="spin"></span> Suche Linien …</div></div>
     <div class="acts">
@@ -3895,7 +3896,7 @@ function oeStopOpen(s){
   oeRoutesAt(s).then(L => { const box = $("#oeStopLines"); if (!box || fs.hidden) return;
     const vis = L.filter(l => OE.types[l.k]);
     box.innerHTML = vis.length ? vis.map(l => { const c = oeLineCol(l);
-        return `<button type="button" data-oer="${esc(JSON.stringify({k:l.k, ref:l.ref, col:l.col, ids:l.ids.slice(0, 8), from:l.from, to:l.to, name:l.name}))}"><span class="oeln${oeLight(c)?" light":""}" style="background:${c}">${esc(l.ref || OE_T[l.k].s)}</span><span>${esc(l.from && l.to ? l.from+" ↔ "+l.to : l.name || OE_T[l.k].n)}</span></button>`; }).join("")
+        return `<button type="button" data-oer="${esc(JSON.stringify({k:l.k, ref:l.ref, col:l.col, ids:l.ids.slice(0, 8), from:l.from, to:l.to, name:l.name}))}"><span class="oeln${oeLight(c)?" light":""}" style="background:${c}">${esc(oeShort(l))}</span><span>${esc(l.from && l.to ? l.from+" ↔ "+l.to : l.name || OE_T[l.k].n)}</span></button>`; }).join("")
       : `<div class="note">Keine Linien zu dieser Haltestelle in OpenStreetMap gefunden.</div>`;
   }).catch(() => { const box = $("#oeStopLines"); if (box) box.innerHTML = `<div class="note">Linien gerade nicht erreichbar. Abfahrten findest du in Google Maps.</div>`; });
 }
