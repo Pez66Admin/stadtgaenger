@@ -26,8 +26,10 @@ vm.runInContext(code + "\n;globalThis.T = {OE, oeLoadCell, oeCellKey, OE_CELL};"
 const T = ctx.T; T.OE.on = true;
 // Kacheln: jede Kachel mit mindestens einem Ort einer fertigen Stadt (Dateien quelle/cities/*.js)
 const keys = new Map();
-for (const f of fs.readdirSync(new URL("../quelle/cities/", import.meta.url))){
-  const src = fs.readFileSync(new URL("../quelle/cities/" + f, import.meta.url), "utf8");
+// George Town und Malakka stehen in quelle/stadtgaenger.html, alle weiteren in quelle/cities/*.js
+const files = ["stadtgaenger.html", ...fs.readdirSync(new URL("../quelle/cities/", import.meta.url)).map(f => "cities/" + f)];
+for (const f of files){
+  const src = fs.readFileSync(new URL("../quelle/" + f, import.meta.url), "utf8");
   for (const m of src.matchAll(/lat"?\s*:\s*(-?[0-9.]+)\s*,\s*"?lon"?\s*:\s*(-?[0-9.]+)/g)){
     const la = Math.floor(+m[1]/T.OE_CELL)*T.OE_CELL, lo = Math.floor(+m[2]/T.OE_CELL)*T.OE_CELL;
     keys.set(T.oeCellKey(la+1e-6, lo+1e-6, T.OE_CELL), [la, lo]); } }
@@ -35,6 +37,8 @@ console.log("Kacheln:", [...keys.keys()].join(" "));
 fs.mkdirSync(new URL("../oe/", import.meta.url), {recursive:true});
 const done = [];
 for (const [key, [la, lo]] of keys){
+  const fn = new URL(`../oe/${key.replace(",", "_")}.json`, import.meta.url);
+  if (!process.env.FORCE && fs.existsSync(fn) && Date.now() - JSON.parse(fs.readFileSync(fn, "utf8")).at < 60*864e5){ console.log("==", key, "schon vorhanden"); done.push(key); continue; }
   console.log("==", key); T.OE.cells = {}; T.OE.err = false;
   await T.oeLoadCell(la, lo);
   const c = T.OE.cells[key];

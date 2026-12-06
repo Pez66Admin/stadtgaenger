@@ -1,8 +1,12 @@
 name: ÖPNV-Kacheln erzeugen
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Alle Kacheln neu laden (1 = ja)"
+        default: ""
   push:
-    paths: ["tools/oepnv-cache.mjs"]
+    paths: ["tools/oepnv-cache.mjs", "quelle/cities/**"]
 permissions:
   contents: write
 jobs:
@@ -13,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node tools/oepnv-cache.mjs
+        env:
+          FORCE: ${{ inputs.force }}
       - name: Kacheln einchecken
         run: |
           git config user.name "OePNV-Bot"
