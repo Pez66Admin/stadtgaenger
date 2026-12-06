@@ -2,7 +2,7 @@
    Stand 06.12.2026, recherchiert von Claude mit dem festen Quellen-Mix (Südtirol Marketing suedtirol.info, Tourismusvereine,
    Betreiber der Bahnen und Gärten, Wikipedia). Fahrzeiten sind ca.-Werte ab Waltherplatz, die Knöpfe öffnen Google Maps live.
    Weinführer: Gambero Rosso Vini d'Italia 2026 (Tre Bicchieri), Falstaff Weinguide Italien 2026, Vinum Weinguide 2026, Henris 2026,
-   Doctor Wine 2026, Bibenda 2026. Sammelquelle: Konsortium Südtirol Wein (suedtirolwein.com). Feinschmecker bewertet keine Südtiroler Weingüter. */
+   Doctor Wine 2026, Bibenda 2026. Koordinaten aus OpenStreetMap (Workflow „Orte prüfen“, check-bz-umg*.json). Sammelquelle: Konsortium Südtirol Wein (suedtirolwein.com). Feinschmecker bewertet keine Südtiroler Weingüter. */
 const RG_SW = "https://www.suedtirolwein.com/images/internationale-weinfuhrer/2025-2026/";
 const RGU = {
   gr: "https://www.gamberorossointernational.com/?p=546546",
@@ -47,7 +47,7 @@ Wer höher hinaus will, fährt von Pemmern mit der Kabinenbahn Richtung Rittner 
  vor:["Lärchenwiesen am Salten","Haflinger auf den Weiden","Gasthöfe am Weg, viele mit Südtiroler Küche"],
  src:[["Wikipedia: Jenesien","https://de.wikipedia.org/wiki/Jenesien"],["Wikipedia: Salten","https://de.wikipedia.org/wiki/Salten"],RGS.st]},
 
-{k:"seiseralm", n:"Seiser Alm", c:["alm","bahn"], lat:46.5409, lon:11.6301, km:30, d:3, q:"Seiser Alm Bahn Bergstation Compatsch",
+{k:"seiseralm", n:"Seiser Alm", c:["alm","bahn"], lat:46.54027, lon:11.61791, km:30, d:3, q:"Seiser Alm Bahn Bergstation Compatsch",
  pt:{min:75, how:[["🚌","Bus von Bozen nach Seis am Schlern, ca. 45 bis 50 Min."],["🚡","Seiser Alm Bahn von Seis nach Compatsch, ca. 15 Min."],["🚶","Oben Wanderwege, Winterwege oder Loipen in alle Richtungen"]]},
  car:{min:50, park:"Parkhaus an der Talstation in Seis. Die Straße auf die Alm ist tagsüber für Autos gesperrt, nimm die Seilbahn."},
  sn:"Die Seiser Alm Bahn macht im Frühjahr und Spätherbst einige Wochen Pause. Im Winter ist die Alm ein Ski- und Langlaufgebiet, Winterwandern geht auch.",
@@ -94,7 +94,7 @@ Vom Dorf führt ein Weg in etwa 45 Minuten durch die Weinberge hinunter zum See.
  vor:["Strandbäder am Ost- und Westufer (Sommer)","Weinwanderweg Kaltern – See","Südtiroler Weinmuseum in Kaltern","Weingüter: Kellerei Kaltern, Manincor, Castel Sallegg"],
  src:[["Wikipedia: Kalterer See","https://de.wikipedia.org/wiki/Kalterer_See"],["Wikipedia: Kaltern","https://de.wikipedia.org/wiki/Kaltern_an_der_Weinstra%C3%9Fe"],RGS.st]},
 
-{k:"mendel", n:"Mendelbahn & Mendelpass", c:["bahn"], lat:46.4180, lon:11.2350, km:17, d:2, q:"Mendelbahn Talstation St. Anton Kaltern",
+{k:"mendel", n:"Mendelbahn & Mendelpass", c:["bahn"], lat:46.40757, lon:11.2341, km:17, d:2, q:"Mendelbahn Talstation St. Anton Kaltern",
  m:[1,2,3,4,5,6,7,8,9,10,12],
  pt:{min:55, how:[["🚌","Bus von Bozen Richtung Kaltern bis St. Anton (Talstation Mendelbahn), ca. 40 Min."],["🚞","Mendelbahn auf den Mendelpass, ca. 12 Min."]]},
  car:{min:25, park:"Parkplatz an der Talstation in St. Anton"},
@@ -242,7 +242,7 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  vor:["Domplatz mit Dom und Neptunbrunnen","Castello del Buonconsiglio mit Monatsbildern","MUSE (Wissenschaftsmuseum)","Ein Glas Trentodoc"],
  src:[["Trento Tourismus","https://www.discovertrento.it/de/"],["Wikipedia: Trient","https://de.wikipedia.org/wiki/Trient"],["Wikipedia: Konzil von Trient","https://de.wikipedia.org/wiki/Konzil_von_Trient"]]},
 
-{k:"bletterbach", n:"Bletterbachschlucht", c:["natur","alm"], lat:46.3685, lon:11.4290, km:30, d:3, q:"GEOPARC Bletterbach Besucherzentrum Aldein",
+{k:"bletterbach", n:"Bletterbachschlucht", c:["natur","alm"], lat:46.36225, lon:11.40178, km:30, d:3, q:"GEOPARC Bletterbach Besucherzentrum Aldein",
  m:[5,6,7,8,9,10], pt:null, ptno:"Mit Bus und Bahn nur umständlich und meist nur im Sommer erreichbar. Besser mit dem Auto.",
  car:{min:45, park:"Parkplatz am Besucherzentrum in Aldein (gebührenpflichtig)"},
  sn:"Besucherzentrum und Schluchtweg etwa Mai bis Oktober. Im Winter ist die Schlucht gesperrt.",
@@ -288,7 +288,7 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Die Kellerei Terlan ist berühmt dafür, dass ihre Weißweine Jahrzehnte reifen können. Die Rarity-Weine liegen oft über zehn Jahre im Keller, bevor sie verkauft werden. 2026 bekam der Weißburgunder Rarity von Henris sogar die vollen 100 Punkte. Mit dem Zug bist du in einer Viertelstunde da.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Terlan")]},
 
-{k:"w-nals", n:"Kellerei Nals Margreid", c:["wein"], lat:46.5439, lon:11.2068, km:16, d:1, q:"Kellerei Nals Margreid",
+{k:"w-nals", n:"Kellerei Nals Margreid", c:["wein"], lat:46.53883, lon:11.20404, km:16, d:1, q:"Kellerei Nals Margreid",
  pt:{min:40, how:[["🚌","Bus von Bozen nach Nals, ca. 30 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Bianco Sirmian 2023", y:"2026", u:RGU.gr},{s:"bib", l:"Top 10 Italiens", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.all},{s:"fal", l:"97 Punkte", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.fal},{s:"hen", l:"98 Punkte", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
@@ -323,28 +323,28 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Die Kellerei Tramin erkennst du schon von der Weinstraße aus: Der Bau des Architekten Werner Tscholl umschließt das Gebäude mit grünen Stahlranken wie mit Weinlaub. Innen probierst du Gewürztraminer aus seinem Heimatdorf. Der Epokale reift jahrelang in einem Bergwerksstollen und bekam von Henris 100 Punkte.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],["Falstaff 2026", RGU.fal],rgW("Kellerei Tramin")]},
 
-{k:"w-walch", n:"Elena Walch", c:["wein"], lat:46.3437, lon:11.2412, km:25, d:1, q:"Weingut Elena Walch Tramin",
+{k:"w-walch", n:"Elena Walch", c:["wein"], lat:46.33863, lon:11.23865, km:25, d:1, q:"Weingut Elena Walch Tramin",
  pt:{min:55, how:[["🚌","Bus von Bozen nach Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
  w:[{s:"hen", l:"Weingut des Jahres", wn:"", y:"2026", u:RGU.henp},{s:"gr", l:"Tre Bicchieri", wn:"Gewürztraminer Vigna Kastelaz 2023", y:"2026", u:RGU.gr},{s:"fal", l:"96 Punkte", wn:"Blauburgunder Riserva Aton 2020", y:"2026", u:RGU.fal},{s:"dw", l:"Grande Vino", wn:"Blauburgunder Riserva Aton 2020", y:"2026", u:RGU.all}],
  visit:RG_VISIT,
  x:`Das Weingut Elena Walch liegt mitten in Tramin. Die Familie bewirtschaftet unter anderem die steile Lage Kastelaz oberhalb des Dorfes. Henris hat Elena Walch zum Weingut des Jahres 2026 gewählt, und ihr Gewürztraminer Kastelaz hat drei Gläser. Im Haus gibt es eine Vinothek und im Sommer einen Garten zum Probieren.`,
  src:[["Henris 2026 (Preise)", RGU.henp],["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],rgW("Elena Walch")]},
 
-{k:"w-hofstaetter", n:"J. Hofstätter", c:["wein"], lat:46.3428, lon:11.2428, km:25, d:1, q:"Weingut J. Hofstätter Tramin",
+{k:"w-hofstaetter", n:"J. Hofstätter", c:["wein"], lat:46.34173, lon:11.23958, km:25, d:1, q:"Weingut J. Hofstätter Tramin",
  pt:{min:55, how:[["🚌","Bus von Bozen nach Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Gewürztraminer Vigna Castel Rechtenthal Riserva 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Gewürztraminer Vigna Pirchschrait Riserva 2009", y:"2026", u:RGU.fal},{s:"vin", l:"96 Punkte", wn:"Blauburgunder Vigna Roccolo Barthenau 2018", y:"2026", u:RGU.vin}],
  visit:RG_VISIT,
  x:`Das Familienweingut Hofstätter liegt am Dorfplatz von Tramin, gleich bei der Kirche. Es ist bekannt für Gewürztraminer aus Einzellagen und für seinen Blauburgunder vom Gut Barthenau. Mit Kellerei Tramin und Elena Walch kannst du hier drei Spitzenadressen zu Fuß verbinden.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Vinum 2026", RGU.vin],rgW("J. Hofstätter Tramin")]},
 
-{k:"w-kurtatsch", n:"Kellerei Kurtatsch", c:["wein"], lat:46.3150, lon:11.2236, km:28, d:1, q:"Kellerei Kurtatsch",
+{k:"w-kurtatsch", n:"Kellerei Kurtatsch", c:["wein"], lat:46.31347, lon:11.2235, km:28, d:1, q:"Kellerei Kurtatsch",
  pt:{min:70, how:[["🚆","Zug von Bozen nach Auer oder Neumarkt, ca. 15 bis 20 Min."],["🚌","Bus nach Kurtatsch, ca. 30 Min."]]}, car:{min:35, park:RG_DRIVE},
  w:[{s:"hen", l:"Kellerei des Jahres", wn:"", y:"2026", u:RGU.henp},{s:"gr", l:"Tre Bicchieri", wn:"Cabernet Sauvignon Riserva Freienfeld 2022", y:"2026", u:RGU.gr},{s:"hen", l:"98 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.hen},{s:"fal", l:"97 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.fal},{s:"vin", l:"95 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.vin}],
  visit:RG_VISIT,
  x:`Kurtatsch liegt auf einer Terrasse im Süden der Weinstraße, mit Reben von 220 bis über 900 Metern Höhe. Die Kellerei ist Henris' Kellerei des Jahres 2026 und besonders stark bei Rotweinen wie Cabernet und Merlot. Von hier blickst du weit über das Unterland.`,
  src:[["Henris 2026 (Preise)", RGU.henp],["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],rgW("Kellerei Kurtatsch")]},
 
-{k:"w-tiefenbrunner", n:"Tiefenbrunner (Schlosskellerei Turmhof)", c:["wein","burg"], lat:46.3012, lon:11.2262, km:30, d:1, q:"Tiefenbrunner Schlosskellerei Turmhof Entiklar",
+{k:"w-tiefenbrunner", n:"Tiefenbrunner (Schlosskellerei Turmhof)", c:["wein","burg"], lat:46.301, lon:11.21342, km:30, d:1, q:"Tiefenbrunner Schlosskellerei Turmhof Entiklar",
  pt:{min:75, how:[["🚆","Zug nach Neumarkt/Auer, ca. 20 Min."],["🚌","Bus nach Entiklar (Kurtatsch), ca. 30 Min."]]}, car:{min:35, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Müller Thurgau Vigna Feldmarschall von Fenner 2022", y:"2026", u:RGU.gr},{s:"hen", l:"97 Punkte", wn:"Chardonnay Riserva Vigna Au 2022", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
@@ -358,21 +358,21 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Alois Lageder in Margreid ist einer der Pioniere des biodynamischen Weinbaus in Italien. Im Ansitz Löwengang und im Weinbistro Paradeis probierst du die Weine zu kleinen Gerichten aus eigenem Anbau. Ein schöner Endpunkt im Süden der Weinstraße.`,
  src:[["Henris 2026", RGU.hen],rgW("Alois Lageder Paradeis")]},
 
-{k:"w-haas", n:"Franz Haas", c:["wein"], lat:46.3369, lon:11.3010, km:25, d:1, q:"Weingut Franz Haas Montan",
+{k:"w-haas", n:"Franz Haas", c:["wein"], lat:46.32201, lon:11.2881, km:25, d:1, q:"Weingut Franz Haas Montan",
  pt:{min:65, how:[["🚆","Zug nach Auer, ca. 15 Min."],["🚌","Bus nach Montan, ca. 15 Min."]]}, car:{min:30, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Schweizer 2021", y:"2026", u:RGU.gr},{s:"fal", l:"98 Punkte", wn:"Blauburgunder Pònkler 2019", y:"2026", u:RGU.fal}],
  visit:RG_VISIT,
  x:`Das Familienweingut Franz Haas in Montan gilt als eine der ersten Adressen für Blauburgunder in Italien. Die Reben wachsen hoch am Hang, wo die kühlen Nächte den Pinot Noir fein machen. Der Schweizer hat drei Gläser von Gambero Rosso, und Wine Enthusiast zählte ihn zu den 100 besten Weinen des Jahres.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Übersicht Südtirol Wein", RGU.all],rgW("Franz Haas Montan")]},
 
-{k:"w-gojer", n:"Glögglhof (Franz Gojer)", c:["wein"], lat:46.5050, lon:11.3720, km:3, d:1, q:"Glögglhof Gojer St. Magdalena Bozen",
+{k:"w-gojer", n:"Glögglhof (Franz Gojer)", c:["wein"], lat:46.50183, lon:11.37225, km:3, d:1, q:"Glögglhof Franz Gojer, Rivelaunweg 1, Bozen",
  pt:{min:30, how:[["🚶","Zu Fuß von der Altstadt durch die Weinberge nach St. Magdalena, ca. 30 Min."]]}, car:{min:10, park:"Wenige Plätze, besser zu Fuß"},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"St. Magdalener Classico Vigna Rondell 2024", y:"2026", u:RGU.gr}],
  visit:"Kleiner Familienbetrieb mit Hofverkauf. Am besten vorher anrufen oder eine E-Mail schreiben.",
  x:`Der Glögglhof liegt am Stadtrand von Bozen in St. Magdalena, mitten in den Weinbergen. Die Familie Gojer macht hier seit Generationen St. Magdalener, den typischen Bozner Rotwein aus Vernatsch und etwas Lagrein. Ihr Rondell hat für 2026 drei Gläser bekommen. Ein schöner Spaziergang aus der Stadt.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],rgW("Glögglhof Gojer")]},
 
-{k:"w-neustift", n:"Stiftskellerei Neustift", c:["wein","burg"], lat:46.7366, lon:11.6524, km:42, d:2, rain:1, q:"Kloster Neustift Brixen",
+{k:"w-neustift", n:"Stiftskellerei Neustift", c:["wein","burg"], lat:46.7437, lon:11.64838, km:42, d:2, rain:1, q:"Kloster Neustift Brixen",
  pt:{min:60, how:[["🚆","Zug nach Brixen, ca. 30 bis 35 Min."],["🚌","Bus nach Neustift, ca. 10 Min., oder 40 Min. zu Fuß"]]}, car:{min:45, park:"Parkplatz am Kloster"},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Riesling Praepositus 2023", y:"2026", u:RGU.gr}],
  visit:RG_VISIT + " Das Kloster mit Kirche, Bibliothek und Kreuzgang kannst du bei Führungen besichtigen.",
