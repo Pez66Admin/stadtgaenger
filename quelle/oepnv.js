@@ -212,25 +212,27 @@ function oeRender(m){
     if (z < (k==="ferry" ? 14 : k==="tram" ? 15 : 16)){ hidden++; continue; }
     LEAF.circleMarker([s.lat, s.lon], {renderer:m.oe.rS, pane:"oeStops", radius: k==="bus" ? 4.5 : 5.5, color:"#fff", weight:2, fillColor: OE_T[k].c, fillOpacity:1}).addTo(m.oe.stops).on("click", () => oeStopOpen(s));
   }
-  // Legende
-  if (!lg){ lg = document.createElement("div"); lg.className = "oelg";
-    ["click","pointerdown","touchstart","mousedown","dblclick","wheel"].forEach(ev => lg.addEventListener(ev, e => e.stopPropagation()));
-    lg.addEventListener("click", e => { const b = e.target.closest("[data-oel]"); if (!b) return; OE.hl = OE.hl === b.dataset.oel ? null : b.dataset.oel; oeRenderAll(); });
-    box.appendChild(lg); }
-  vis.sort(oeRefSort);
+  // Keine Legende mehr (nahm Platz weg). Nur wenn eine Linie hervorgehoben ist, eine kleine Leiste zum Zurücksetzen.
+  // Status steht als kurze Notiz neben den Schaltern über der Karte, die Quelle in der normalen Leaflet-Zeile.
+  if (!m.oe.attr){ map.attributionControl?.addAttribution("ÖPNV: OpenStreetMap"); m.oe.attr = 1; }
   const hlL = OE.hl && vis.find(l => oeLineId(l) === OE.hl);
   const busy = OE.loading.size, nT = oeOnTypes().length;
-  const msg = !nT ? "Keine Verkehrsmittel gewählt."
-    : busy ? `<span class="spin"></span> Lade Haltestellen und Linien …`
-    : OE.err && !stops.length ? "ÖPNV-Daten gerade nicht erreichbar. Später noch einmal versuchen."
-    : z < 13 ? "Zum Laden der Haltestellen näher heranzoomen."
-    : hlL ? `<b>${esc(hlL.ref)}</b> ${esc(hlL.from && hlL.to ? hlL.from+" ↔ "+hlL.to : hlL.name)} · nochmal tippen für alle`
-    : !vis.length && !stops.length ? "Hier keine ÖPNV-Daten in OpenStreetMap."
-    : hidden ? "Weitere Haltestellen erscheinen beim Hineinzoomen · Station antippen für Linien"
-    : "Station antippen für Linien und Abfahrten";
-  lg.innerHTML = (vis.length ? `<div class="cs">${vis.slice(0, 60).map(l => { const c = oeLineCol(l), id = oeLineId(l);
-      return `<button type="button" class="oeln${oeLight(c)?" light":""}${OE.hl && OE.hl!==id?" dim":""}" style="background:${c}" data-oel="${esc(id)}" title="${esc(l.ref)}">${esc(oeShort(l))}</button>`; }).join("")}</div>` : "")
-    + `<div class="msg">${msg}</div><div class="msg" style="font-size:10px;margin-top:2px">ÖPNV-Daten © OpenStreetMap-Mitwirkende</div>`;
+  OE.msg = !nT ? "Keine Verkehrsmittel gewählt"
+    : busy ? "Lade Haltestellen …"
+    : OE.err && !stops.length ? "ÖPNV-Daten gerade nicht erreichbar"
+    : z < 13 ? "Für Haltestellen näher heranzoomen"
+    : !vis.length && !stops.length ? "Hier keine ÖPNV-Daten"
+    : hidden ? "Mehr Haltestellen beim Hineinzoomen" : "";
+  if (!hlL){ lg?.remove(); }
+  else {
+    if (!lg){ lg = document.createElement("div"); lg.className = "oelg";
+      ["click","pointerdown","touchstart","mousedown","dblclick","wheel"].forEach(ev => lg.addEventListener(ev, e => e.stopPropagation()));
+      lg.addEventListener("click", e => { if (!e.target.closest("[data-oex]")) return; OE.hl = null; oeRenderAll(); });
+      box.appendChild(lg); }
+    const c = oeLineCol(hlL);
+    lg.innerHTML = `<div class="msg" style="display:flex;align-items:center;gap:8px"><span class="oeln${oeLight(c)?" light":""}" style="background:${c}">${esc(oeShort(hlL))}</span><span style="flex:1">${esc(hlL.from && hlL.to ? hlL.from+" ↔ "+hlL.to : hlL.name)}</span><button type="button" data-oex="1" class="btn small">✕</button></div>`;
+  }
+  if (typeof mlRow === "function" && m === mapAll) mlRow();
 }
 function oeRenderAll(){ oeMaps.forEach(m => { try { if (m.map.getContainer().offsetParent || m.el?.classList.contains("mfull")) oeRender(m); } catch(e){} }); }
 // Kacheln nacheinander laden (die öffentlichen Server erlauben nur wenige gleichzeitige Abfragen), die Mitte zuerst
