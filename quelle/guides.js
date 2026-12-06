@@ -1,7 +1,7 @@
 /* ---------- 19. Empfehlungen aus Restaurantführern (Slow Food, Michelin, Gambero Rosso …) ----------
    Daten: pro Stadt von Claude vorab kuratiert, nur Name, Auszeichnung, Jahrgang, Link und ein eigener Satz.
    Nichts wird live aus den Führern geladen.
-   Stadtdaten: city.guides = [{n:"Name", lat, lon, kinds:["lokal"], s:"eigener Satz", g:[{s:"sf", l:"Chiocciola", y:"2026", u:"https://…"}]}]
+   Stadtdaten: city.guides = [{n:"Name", al:["Zweitname"], a:"Adresse", lat, lon, kinds:["lokal"], s:"eigener Satz", g:[{s:"sf", l:"Chiocciola", y:"2026", u:"https://…"}]}]
    Ohne lat/lon wird nur per Name an Lokale aus OpenStreetMap/Google gehängt. Für Städte ohne Vorbereitung: GUIDES["<stadtname>"] = [...].
    Michelin-Listen (city.michelin) werden automatisch in dieses Schema übernommen. */
 const GSRC = {
@@ -22,15 +22,18 @@ function cityGuides(){ const c = S.city; if (!c) return [];
   return c.guides || GUIDES[normN(c.name)] || (c.alias||[]).map(a => GUIDES[normN(a)]).find(Boolean) || []; }
 const gSearch = (n, src) => `https://www.google.com/search?q=${encodeURIComponent(n + " " + (S.city.gq || S.city.name) + " " + src)}`;
 // Gleicher strenger Namensvergleich wie bei Michelin
-function gNameEq(a, b){ a = mCore(a); b = mCore(b); if (a.length < 3 || b.length < 3) return false; if (a===b) return true;
+const gCore = s => mCore((s||"").replace(/\b(wirtshaus|gasthaus|gasthof|osteria|trattoria|ristorante|pizzeria|enoteca|bar|bistro)\b/gi, " "));
+function gNameEq(a, b){ a = gCore(a); b = gCore(b); if (a.length < 3 || b.length < 3) return false; if (a===b) return true;
   const [sh, lo] = a.length < b.length ? [a,b] : [b,a]; return sh.length >= 9 && lo.startsWith(sh); }
+// Treffer über Namen oder Zweitnamen (al), z. B. „Vögele“ und „Wirtshaus Vögele“
+const gHit = (e, n) => [e.n, ...(e.al||[])].some(m => m === n || gNameEq(m, n));
 function guidesOf(x){
   const out = [], M = S.city?.michelin;
   if (x.mich && M) out.push({s:"mich", l:MICHL[x.mich], y:M.year||"", u:M.url || gSearch(x.n, "Guide Michelin")});
-  for (const e of cityGuides()) if (e.n === x.n || gNameEq(e.n, x.n)) for (const g of e.g) if (!out.some(o => o.s===g.s)) out.push(g);
+  for (const e of cityGuides()) if (gHit(e, x.n)) for (const g of e.g) if (!out.some(o => o.s===g.s)) out.push(g);
   return out.sort((a,b) => GORDER.indexOf(a.s) - GORDER.indexOf(b.s));
 }
-function tagGuides(x){ if (!x.mich) x.mich = michelinOf(x.n); x.gd = guidesOf(x); if (x.gd.length && !x.s) x.s = cityGuides().find(e => e.n===x.n || gNameEq(e.n, x.n))?.s; return x; }
+function tagGuides(x){ if (!x.mich) x.mich = michelinOf(x.n); x.gd = guidesOf(x); if (x.gd.length && !x.s) x.s = cityGuides().find(e => gHit(e, x.n))?.s; return x; }
 // Führer-Lokale mit Koordinaten erscheinen auch, wenn OpenStreetMap und Google sie nicht kennen
 const guideItems = () => cityGuides().filter(e => e.lat && e.lon).map(e => ({id:"q"+e.n, n:e.n, lat:e.lat, lon:e.lon, kinds:e.kinds||["lokal"], s:e.s, cur:true, oh:""}));
 const isRec = x => !!(x.tip || x.gd?.length);
