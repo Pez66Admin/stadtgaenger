@@ -1960,9 +1960,16 @@ function friendWish(F, h){
 }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
-  if (f){ if (f==="aus") store.set("friend", null); else if (/^[a-z0-9-]{4,40}$/.test(f)) store.set("friend", f);
-    u.searchParams.delete("f"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }
-  const code = store.get("friend", null);
+  // Persönliche Startseite nur mit eigenem Link (?f=code). Der Code bleibt in der Adresse und wird nicht dauerhaft gemerkt,
+  // die allgemeine Adresse zeigt also immer die allgemeine Startseite (Pez, 2026-12-06).
+  const code = /^[a-z0-9-]{4,40}$/.test(f) && f !== "aus" ? f : null;
+  store.set("friend", code);
+  if (code) try { // Homescreen-Symbol vom Freundes-Link aus soll den Link behalten: Manifest mit eigener Startadresse
+    const base = location.origin + location.pathname, link = document.querySelector('link[rel="manifest"]');
+    const man = {name:"Stadtgänger", short_name:"Stadtgänger", lang:"de", start_url: base + "?f=" + code, scope: base, display:"standalone", background_color:"#F2F5F1", theme_color:"#0E6B66",
+      icons:[{src: new URL("icon-192.png", base).href, sizes:"192x192", type:"image/png"}, {src: new URL("icon-512.png", base).href, sizes:"512x512", type:"image/png", purpose:"any maskable"}]};
+    if (link) link.href = URL.createObjectURL(new Blob([JSON.stringify(man)], {type:"application/manifest+json"}));
+  } catch(e){}
   if (code && /^https?:/.test(location.protocol) && !window.claude)
     fetch("friends/" + code + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.name){ S.friend = d; applyFriend(); } }).catch(()=>{});
 }catch(e){} })();
