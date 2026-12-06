@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://localhost:8765/'))return r.fulfill({path:path.join(__dirname,'web','index.html')});return r.abort();});
 await p.goto('http://localhost:8765/');await p.waitForTimeout(300);
 const items=await p.evaluate(()=>{const out=[];[GT,MK].forEach(c=>{const pre=c.id==='gt'?'':c.id+'-';c.pois.forEach(x=>{out.push({key:pre+x.id+'-s',text:shortText(x),h:thash(shortText(x))});
- const secs=parseSections(x.l||''); if(secs) secs.forEach((s,i)=>out.push({key:pre+x.id+'-l'+i,text:s.x,h:thash(s.x)})); else if(x.l) out.push({key:pre+x.id+'-l',text:x.l,h:thash(x.l)});});(c.about||[]).forEach(a=>out.push({key:c.id+'-info-'+a.k,text:a.x,h:thash(a.x)}));});return out;});
+ const secs=parseSections(x.l||''); if(secs) secs.forEach((s,i)=>out.push({key:pre+x.id+'-l'+i,text:s.x,h:thash(s.x)})); else if(x.l) out.push({key:pre+x.id+'-l',text:x.l,h:thash(x.l)});});(c.about||[]).forEach(a=>out.push({key:c.id+'-info-'+a.k,text:a.x,h:thash(a.x)}));(c.areas||[]).forEach(a=>out.push({key:c.id+'-area-'+a.k,text:a.x,h:thash(a.x)}));});return out;});
 fs.mkdirSync(path.join(__dirname,'web','audio'),{recursive:true});
 fs.writeFileSync(path.join(__dirname,'web','audio','texts.json'),JSON.stringify(items,null,0));
 console.log(items.length,'Texte,',items.reduce((a,x)=>a+x.text.length,0),'Zeichen');await b.close();})();
