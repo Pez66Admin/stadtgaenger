@@ -1,11 +1,14 @@
 import json, os, re
 src = open('stadtgaenger.html').read()
-extra = open('web-extra.js').read() + '\n' + open('guides.js').read() + '\n' + open('gift.js').read() + '\n' + open('filter.js').read() + '\n' + open('tourfilter.js').read()
+extra = open('web-extra.js').read() + '\n' + open('guides.js').read() + '\n' + open('gift.js').read() + '\n' + open('filter.js').read() + '\n' + open('tourfilter.js').read()  + '\n' + open('oepnv.js').read()
 out = 'web'
 os.makedirs(out, exist_ok=True)
 # Kopf aus dem Artifact entfernen (title/meta), Rest behalten
 body = src.replace('<title>Stadtgänger</title>\n','').replace('<meta name="claude:viewport-fit-sides" content="cover">\n','').replace('<meta name="apple-mobile-web-app-capable" content="yes">\n','')
 body = body.replace('const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
+# Fertig vorbereitete Städte in eigenen Dateien (cities/<id>.js): definieren ihr Objekt und melden sich mit PREPARED.push und SKY.<id> an
+import glob
+extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
 body = body.replace('if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();',
