@@ -277,12 +277,12 @@ add(id=29,q="Nancy's Kitchen Melaka",n="Nancy's Kitchen (Nyonya-Küche)",c="esse
 
 Probier hier Ayam Buah Keluak, ein Hühnchen-Curry mit schwarzen, erdigen Nüssen, die erst wochenlang eingelegt werden müssen, damit sie nicht giftig sind. Oder Chicken Candlenut, Hühnchen in einer Soße mit Kerzennüssen, eine Spezialität des Hauses. Dazu Chap Chye, geschmortes Gemüse, und zum Nachtisch bunte Kuih, kleine Kuchen aus Reismehl und Kokos.""")
 
-add(id=30,q="Capitol Satay Celup Melaka",n="Capitol Satay Celup",c="essen",lat=2.19528,lon=102.25230,m=45,r=2,
+add(id=30,q="Capitol Satay Celup Melaka",n="Capitol Satay Celup",c="essen",lat=2.19670,lon=102.23200,m=45,r=2,
  s="Malakkas eigene Fondue-Variante: Spieße mit Fleisch, Fisch und Gemüse, die du selbst in einen Topf mit heißer Erdnusssoße tauchst.",
- t="Abends, oft Wartezeit. Bezahlt wird nach Anzahl der Spieße.",open="abends",wp=["en:Satay celup"],
+ t="Umgezogen: nicht mehr an der Lorong Bukit Cina, sondern in Kota Syahbandar, ca. 2 km westlich der Altstadt (Grab ca. 10 Min.). Ab 16 Uhr, Fr und Sa bis spät in die Nacht, montags geschlossen. Bezahlt wird nach Anzahl der Spieße.",open="abends",wp=["en:Satay celup"],
  l="""Satay Celup ist eine Spezialität, die es so fast nur in Malakka gibt. In der Mitte des Tisches steht ein Topf mit brodelnder, würziger Erdnusssoße. Aus Kühlschränken holst du dir selbst Spieße: Fleischbällchen, Garnelen, Tintenfisch, Tofu, Pilze, Gemüse, Wachteleier. Dann tauchst du sie in die heiße Soße, celup heißt eintauchen, und isst sie direkt vom Spieß.
 
-Am Ende zählt das Personal die leeren Stäbchen auf deinem Tisch, und danach richtet sich der Preis. Capitol gilt als einer der bekanntesten Läden dafür und ist seit Jahrzehnten beliebt. Es ist laut, heiß und gesellig, ein typisch malaysisches Abendessen.""")
+Am Ende zählt das Personal die leeren Stäbchen auf deinem Tisch, und danach richtet sich der Preis. Capitol gilt als einer der bekanntesten Läden dafür. Über 30 Jahre lang lag er an der Lorong Bukit Cina, nach der Pandemie zog er 2021 mit einem neuen Partner nach Kota Syahbandar um, westlich der Altstadt. Es ist laut, heiß und gesellig, ein typisch malaysisches Abendessen.""")
 
 add(id=31,q="Melaka River Walk Street Art",n="Wandbilder am Flussufer",c="streetart",lat=2.1965,lon=102.2482,m=25,r=2,sc=1,
  s="Entlang des Flussufers sind ganze Häuserwände bemalt, mit Szenen, Tieren und Mustern. Schön auf einem Spaziergang flussaufwärts.",
@@ -312,6 +312,62 @@ add(id=34,q="Queen Victoria's Fountain Melaka",n="Victoria-Brunnen und Uhrturm",
 
 Hier warten auch die berühmten Trishaws von Malakka: Fahrradrikschas, die mit Plastikblumen, Lichterketten, Figuren aus Zeichentrickfilmen und lauter Musik geschmückt sind. Abends leuchten sie in allen Farben. Eine kurze Runde durch die Altstadt ist kitschig, aber ein Erlebnis.""")
 
+add(id=35,q="Chitty Museum Melaka",n="Kampung Chitty (Chitty-Dorf und Museum)",c="viertel",lat=2.20372,lon=102.24150,m=40,r=1,g=1,
+ s="Kleines Dorf der Chitty, der Hindu-Peranakan Malakkas, mit Tempeln und einem Museum über ihre Geschichte. Kaum besucht und sehr ursprünglich.",
+ t="Museum ca. 9 bis 17 Uhr, montags und dienstags geschlossen, Eintritt nur ein paar Ringgit. Im Dorf gibt es keine Läden oder Lokale. Grab ca. 5 Min. ab Jonker Street.",wp=["en:Chitty Museum"],
+ l="""## Im Dorf
+Hier an der Jalan Gajah Berang lebt eine der kleinsten Gemeinschaften Malaysias: die Chitty, auch Hindu-Peranakan genannt. Ihre Vorfahren waren tamilische Händler, die schon zur Zeit des Sultanats nach Malakka kamen und einheimische Frauen heirateten. So entstand eine eigene Kultur: Die Chitty sprechen Malaiisch, kleiden sich oft malaiisch und kochen ähnlich wie die Nyonya, sind aber Hindus geblieben.
+
+Heute wohnen nur noch wenige Familien im Dorf, das seit 2000 unter Denkmalschutz steht. Zwischen den Häusern stehen drei Hindu-Tempel. Der bekannteste ist der Sri-Maha-Mariamman-Tempel mit seiner bunten Fassade. Sein großes Fest feiert die Gemeinde jedes Jahr im Mai.
+
+## Im Museum
+Am Eingang des Dorfes, neben dem Torbogen, liegt das kleine Chitty-Museum. Es wurde 2003 in einem traditionellen Chitty-Haus eröffnet. Du siehst Fotos, Kleidung, Schmuck, Kochgeschirr und Dinge aus dem Tempelleben und erfährst, wie sich tamilische und malaiische Bräuche hier vermischt haben. Ein ruhiger Ort, an dem du eine Seite Malakkas kennenlernst, die die meisten Besucher nie sehen.""")
+
 MK_META = dict(id="mk", name="Malakka", gq="Melaka", region="Melaka, Malaysia", center=[2.1950,102.2485],
   transport=[{"n":"Trishaw","min":0.5,"max":3,"gm":"driving"},{"n":"Grab","min":0.8,"max":40,"gm":"driving"},{"n":"Panorama-Melaka-Bus","min":2,"max":20,"gm":"transit"}],
   intro="Malakka war im 15. Jahrhundert einer der reichsten Häfen der Welt. Nacheinander herrschten hier Sultane, Portugiesen, Niederländer und Briten, und jede Epoche hat Spuren hinterlassen. Seit 2008 ist die Altstadt zusammen mit George Town UNESCO-Welterbe.")
+
+# Quellen je Ort (geprüft 2026-12-06): Fakten gegen mindestens zwei Quellen, Geheimtipp-Empfehlung mindestens eine glaubwürdige Quelle
+WPE = lambda t: ("Wikipedia", "https://en.wikipedia.org/wiki/" + t)
+LP = lambda u: ("Lonely Planet", "https://www.lonelyplanet.com/points-of-interest/" + u)
+MT = lambda u: ("Malaysia Traveller", "https://www.malaysia-traveller.com/" + u)
+TM = ("Tourism Malaysia: Museen in Melaka", "https://malaysia.travel/explore/museums-in-melaka")
+SRC = {
+ 1: [WPE("Christ_Church,_Malacca"), LP("christ-church/1215304")],
+ 2: [WPE("Stadthuys"), TM, LP("history-ethnography-museum/1152676")],
+ 3: [WPE("St._Paul%27s_Church,_Malacca"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 4: [WPE("A_Famosa"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 5: [WPE("Malacca_Sultanate_Palace_Museum"), TM],
+ 6: [WPE("Proclamation_of_Independence_Memorial"), MT("proclamation-of-independence-memorial.html")],
+ 7: [TM, ("Wikipedia: Flor de la Mar", "https://en.wikipedia.org/wiki/Flor_de_la_Mar")],
+ 8: [WPE("Jonker_Walk"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 9: [WPE("Cheng_Hoon_Teng"), ("Time Out: Melaka", "https://www.timeout.com/kuala-lumpur/travel/best-things-to-do-in-melaka")],
+ 10: [WPE("Kampung_Kling_Mosque"), ("Time Out: Melaka", "https://www.timeout.com/kuala-lumpur/travel/best-things-to-do-in-melaka")],
+ 11: [WPE("Sri_Poyatha_Moorthi_Temple"), ("Time Out: Melaka", "https://www.timeout.com/kuala-lumpur/travel/best-things-to-do-in-melaka")],
+ 12: [("Baba & Nyonya Heritage Museum (offiziell)", "https://babanyonyamuseum.com/"), TM, ("Free Malaysia Today 2023", "https://www.freemalaysiatoday.com/category/top-lifestyle/2023/02/01/baba-nyonya-museum-possibly-melakas-best")],
+ 13: [LP("8-heeren-street/1152679"), ("Time Out: Melaka", "https://www.timeout.com/kuala-lumpur/travel/best-things-to-do-in-melaka"), ("GoMelaka", "https://www.gomelaka.my/no-8-heeren-street-heritage-centre/")],
+ 14: [("Trip.com: Melaka River Cruise", "https://my.trip.com/guide/transport/melaka-river-crruise.html"), ("Wikipedia: Malacca River", "https://en.wikipedia.org/wiki/Malacca_River")],
+ 15: [WPE("Kampung_Morten"), TM],
+ 16: [WPE("Church_of_St._Francis_Xavier_(Melaka)"), MT("st-francis-xavier-church.html")],
+ 17: [WPE("St._Peter%27s_Church,_Malacca"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 18: [WPE("Bukit_Cina"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 19: [WPE("Hang_Li_Poh%27s_Well"), WPE("Bukit_Cina"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 20: [WPE("Kampung_Hulu_Mosque"), LP("masjid-kampung-hulu/1152681"), ("New Straits Times 2023", "https://api.nst.com.my/lifestyle/jom/2023/05/914563/jom-melaka-mosques-past-and-present")],
+ 21: [WPE("Malacca_Straits_Mosque"), ("New Straits Times 2023", "https://api.nst.com.my/lifestyle/jom/2023/05/914563/jom-melaka-mosques-past-and-present")],
+ 22: [WPE("Portuguese_Settlement,_Malacca"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 23: [WPE("Dutch_Graveyard"), ("Lonely Planet: Melaka", "https://www.lonelyplanet.com/malaysia/peninsular-malaysia-west-coast/melaka/attractions")],
+ 24: [WPE("Taming_Sari_Tower"), ("Utusan Malaysia, Aug. 2025", "https://www.utusan.com.my/gaya/2025/08/penyelenggaraan-rapi-jaminan-keselamatan-menara-taming-sari/")],
+ 25: [WPE("Middelburg_Bastion"), ("Penang Travel Tips", "https://www.penang-traveltips.com/malaysia/malacca/middelsburgh-bastion.htm")],
+ 26: [WPE("Cheng_Ho_Cultural_Museum"), TM, MT("cheng-ho-cultural-museum.html")],
+ 27: [("Burpple: Chung Wah", "https://www.burpple.com/chop-chung-wah-chicken-rice"), ("Wikipedia: Jonker Walk", "https://en.wikipedia.org/wiki/Jonker_Walk")],
+ 28: [("Yahoo/Malay Mail 2022", "https://malaysia.news.yahoo.com/melaka-tourist-packed-jonker-street-021705189.html"), ("Burpple: Jonker 88", "https://burpple.com/jonker")],
+ 29: [("Fodor's", "https://www.fodors.com/world/asia/malaysia/restaurants/reviews/nancys-kitchen-restaurant-608729"), ("OpenStreetMap", "https://www.openstreetmap.org/search?query=Nancy%27s%20Kitchen%20Melaka")],
+ 30: [("Tourism Melaka: Capitol Satay", "https://tourismmelaka.pages.dev/eat/capitol-satay-celup"), ("Wanderlog", "https://wanderlog.com/place/details/3794802"), ("Umzug 2021/22", "https://stirlingwourfact.blogspot.com/2022/02/hit-hard-by-pandemic-30-year-old-melaka.html")],
+ 31: [("Wikipedia: Malacca River", "https://en.wikipedia.org/wiki/Malacca_River"), ("Trip.com: Melaka River Cruise", "https://my.trip.com/guide/transport/melaka-river-crruise.html")],
+ 32: [MT("top-melaka-attractions.html")],
+ 33: [WPE("Tranquerah_Mosque"), MT("masjid-tranquerah.html")],
+ 34: [WPE("Malacca_clock_tower"), ("New Straits Times 2020", "https://nst.com.my/news/nation/2020/01/560076/tourists-flock-melakas-red-clock-tower"), ("Penang Travel Tips", "https://penang-traveltips.com/malaysia/malacca/tan-beng-swee-clocktower.htm")],
+ 35: [WPE("Chitty_Museum"), MT("chitty-village.html"), ("Free Malaysia Today 2018", "https://freemalaysiatoday.com/category/leisure/2018/12/12/the-fascinating-history-of-the-chittys-of-melaka")],
+}
+for p in P:
+    p['src'] = [list(x) for x in SRC.get(p['id'], [])]
