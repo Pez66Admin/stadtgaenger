@@ -23,7 +23,7 @@ const RG_DRIVE = "Wenn du Wein verkostest, fahr nicht selbst. Mit Bus und Bahn o
 
 BZ.around = { max: 90, trips: [
 /* ---- Ausflüge ---- */
-{k:"ritten", n:"Ritten & Erdpyramiden", c:["bahn","alm","natur"], lat:46.5390, lon:11.4605, km:15, d:2, q:"Klobenstein, Ritten",
+{k:"ritten", n:"Ritten & Erdpyramiden", c:["bahn","alm","natur"], lat:46.54039, lon:11.45703, km:15, d:2, q:"Klobenstein, Ritten",
  pt:{min:45, how:[["🚶","Vom Waltherplatz ca. 10 Min. zur Talstation der Rittner Seilbahn (Rittner Straße)"],["🚡","Rittner Seilbahn bis Oberbozen, 12 Min., fährt alle paar Minuten"],["🚋","Rittner Bahn bis Klobenstein, ca. 18 Min."],["🚶","Zu den Erdpyramiden bei Lengmoos ca. 30 bis 45 Min."]]},
  car:{min:30, park:"Parkplätze in Klobenstein und Oberbozen"},
  sn:"Seilbahn und Rittner Bahn fahren das ganze Jahr. Im Winter können die Wege vereist sein, gutes Schuhwerk mitnehmen.",
@@ -40,7 +40,7 @@ Wer höher hinaus will, fährt von Pemmern mit der Kabinenbahn Richtung Rittner 
  vor:["Freud-Promenade zwischen Oberbozen und Klobenstein, fast eben","Erdpyramiden bei Lengmoos","Rittner Horn mit Kabinenbahn ab Pemmern (Winter: Skigebiet)","Einkehr: Geyrerhof in Oberbozen (Slow-Food-Lokal, siehe Pause machen)"],
  src:[["Rittner Seilbahn und Bahn","https://www.ritten.com/de/"],["Wikipedia: Rittner Bahn","https://de.wikipedia.org/wiki/Rittner_Bahn"],["Wikipedia: Erdpyramiden","https://de.wikipedia.org/wiki/Erdpyramiden_(Ritten)"],RGS.st]},
 
-{k:"jenesien", n:"Jenesien & Salten", c:["bahn","alm"], lat:46.5353, lon:11.3313, km:10, d:2, q:"Jenesien",
+{k:"jenesien", n:"Jenesien & Salten", c:["bahn","alm"], lat:46.53503, lon:11.33138, km:10, d:2, q:"Jenesien",
  pt:{min:35, how:[["🚶","Ca. 20 Min. zu Fuß (oder Stadtbus) zur Talstation der Seilbahn Jenesien im Norden der Stadt, Richtung Runkelstein"],["🚡","Seilbahn nach Jenesien, wenige Minuten"],["🚶","Vom Dorf auf den Salten: ca. 1 bis 1,5 Std. Wanderung"]]},
  car:{min:25, park:"Parkplätze in Jenesien"},
  x:`Hoch über Bozen liegt Jenesien, das Tor zum Tschögglberg. Mit der Seilbahn bist du in wenigen Minuten oben. Von dort wanderst du auf den Salten, ein weites Hochplateau mit lichten Lärchenwiesen. Hier grasen oft Haflinger-Pferde, und der Blick reicht vom Rosengarten bis zum Ortler. Im Winter ist es ein schönes Gebiet für Winterwanderungen.`,
@@ -64,7 +64,7 @@ Plane für die Seiser Alm einen ganzen Tag ein, und schau vor der Fahrt auf das 
  vor:["Wanderung Compatsch – Saltria, fast eben","Hütten mit Sonnenterrasse","Blick auf Schlern, Langkofel und Plattkofel","Winter: Skigebiet und Loipen"],
  src:[["Seiser Alm (Tourismus)","https://www.seiseralm.it/de/"],["Wikipedia: Seiser Alm","https://de.wikipedia.org/wiki/Seiser_Alm"],RGS.st]},
 
-{k:"karersee", n:"Karersee & Rosengarten", c:["see","natur","alm"], lat:46.4093, lon:11.5751, km:25, d:2, q:"Karersee",
+{k:"karersee", n:"Karersee & Rosengarten", c:["see","natur","alm"], lat:46.41053, lon:11.57577, km:25, d:2, q:"Karersee",
  pt:{min:65, how:[["🚌","Bus von Bozen durch das Eggental Richtung Karerpass, ca. 1 Std., Haltestelle Karersee"],["🚶","Rundweg um den See, ca. 15 bis 20 Min."]]},
  car:{min:40, park:"Parkplatz an der Straße gegenüber dem See, Unterführung zum Ufer (gebührenpflichtig)"},
  sn:"Im Winter ist der See meist zugefroren und verschneit. Der Blick auf den Latemar bleibt schön.",
@@ -79,7 +79,7 @@ Ein Weg führt in etwa einer Viertelstunde um den See. Wer mehr Zeit hat, fährt
  vor:["Rundweg um den See","Blick auf den Latemar","Welschnofen und der Rosengarten auf dem Weg"],
  src:[["Wikipedia: Karersee","https://de.wikipedia.org/wiki/Karersee"],["Eggental Tourismus","https://www.eggental.com/de/"],RGS.st]},
 
-{k:"kalterersee", n:"Kalterer See & Kaltern", c:["see","wein","dorf"], lat:46.3893, lon:11.2620, km:18, d:2, q:"Kalterer See",
+{k:"kalterersee", n:"Kalterer See & Kaltern", c:["see","wein","dorf"], lat:46.37873, lon:11.26413, km:18, d:2, q:"Kalterer See",
  pt:{min:50, how:[["🚌","Bus von Bozen (Bahnhof) nach Kaltern, ca. 35 Min."],["🚌","Weiter mit dem Bus zum See, ca. 10 Min., oder ca. 45 Min. zu Fuß durch die Weinberge"]]},
  car:{min:25, park:"Parkplätze am See, im Sommer früh kommen"},
  sn:"Badesaison etwa Mai bis September. Im Winter ist es am See still, schön für einen Spaziergang.",
@@ -103,14 +103,14 @@ Vom Dorf führt ein Weg in etwa 45 Minuten durch die Weinberge hinunter zum See.
  vor:["Aussicht über das Überetsch","Spaziergänge am Mendelpass","Penegal mit Aussichtsturm (Auto/Bus)"],
  src:[["Südtiroler Land: Mendelbahn","https://www.suedtirolerland.it/de/highlights/sehenswuerdigkeiten/mendelbahn/"],["Wikipedia: Mendelbahn","https://de.wikipedia.org/wiki/Mendelbahn"]]},
 
-{k:"montiggl", n:"Montiggler Seen", c:["see","alm"], lat:46.4255, lon:11.2925, km:15, d:1, q:"Großer Montiggler See",
+{k:"montiggl", n:"Montiggler Seen", c:["see","alm"], lat:46.4231, lon:11.2899, km:15, d:1, q:"Großer Montiggler See",
  pt:{min:45, how:[["🚌","Bus von Bozen nach Eppan, dann Bus nach Montiggl, zusammen ca. 45 Min."]]},
  car:{min:25, park:"Parkplätze an den Seen (gebührenpflichtig)"},
  x:`Im Montiggler Wald bei Eppan liegen zwei Seen: der Große und der Kleine Montiggler See. Im Sommer sind sie beliebte Badeseen, mit Liegewiesen und Bad am großen See. Rundherum führen schattige Waldwege, ideal für einen ruhigen Spaziergang. Im Winter friert der große See in kalten Jahren zu, dann wird darauf Schlittschuh gelaufen.`,
  vor:["Rundweg um den Großen See, ca. 1 Std.","Strandbad am Großen See (Sommer)","Kleiner Montiggler See im Wald"],
  src:[["Wikipedia: Montiggler Seen","https://de.wikipedia.org/wiki/Montiggler_Seen"],["Eppan Tourismus","https://www.eppan.com/de/"]]},
 
-{k:"hocheppan", n:"Burgen von Eppan (Hocheppan)", c:["burg","alm"], lat:46.4917, lon:11.2362, km:14, d:2, q:"Hocheppan",
+{k:"hocheppan", n:"Burgen von Eppan (Hocheppan)", c:["burg","alm"], lat:46.49255, lon:11.24233, km:14, d:2, q:"Hocheppan",
  m:[4,5,6,7,8,9,10],
  pt:{min:70, how:[["🚌","Bus von Bozen nach Eppan / St. Pauls, ca. 30 Min."],["🚶","Aufstieg durch Wald und Weinberge nach Hocheppan, ca. 40 Min."]]},
  car:{min:25, park:"Parkplatz unterhalb der Burg, dann ca. 20 Min. zu Fuß"},
@@ -119,14 +119,14 @@ Vom Dorf führt ein Weg in etwa 45 Minuten durch die Weinberge hinunter zum See.
  vor:["Burgkapelle mit Fresken","Burgendreieck-Wanderung Hocheppan – Boymont – Korb","Burgschenke"],
  src:[["Wikipedia: Hocheppan","https://de.wikipedia.org/wiki/Burg_Hocheppan"],["Eppan Tourismus","https://www.eppan.com/de/"]]},
 
-{k:"tramin", n:"Tramin & Weinstraße", c:["wein","dorf"], lat:46.3426, lon:11.2426, km:25, d:2, q:"Tramin an der Weinstraße",
+{k:"tramin", n:"Tramin & Weinstraße", c:["wein","dorf"], lat:46.34151, lon:11.24227, km:25, d:2, q:"Tramin an der Weinstraße",
  pt:{min:55, how:[["🚌","Bus von Bozen über Kaltern nach Tramin, ca. 50 Min. (oder Zug nach Auer, dann Bus)"]]},
  car:{min:30, park:"Parkplätze am Ortsrand"},
  x:`Tramin ist das Dorf des Gewürztraminers. Die duftende Rebsorte trägt seinen Namen, und rund ums Dorf wachsen die Reben bis an die Häuser. Oberhalb liegt das Kirchlein St. Jakob in Kastelaz mit romanischen Fresken voller Fabelwesen. Hier stehen auch mehrere Spitzenweingüter, darunter die Kellerei Tramin mit ihrem markanten grünen Bau.`,
  vor:["St. Jakob in Kastelaz mit Fabelwesen-Fresken","Weinlehrpfad","Weingüter: Kellerei Tramin, Elena Walch, J. Hofstätter"],
  src:[["Wikipedia: Tramin","https://de.wikipedia.org/wiki/Tramin_an_der_Weinstra%C3%9Fe"],["Südtiroler Weinstraße","https://www.weinstrasse.com/de/"],RGS.st]},
 
-{k:"meran", n:"Meran", c:["dorf","feste"], lat:46.6713, lon:11.1593, km:30, d:3, rain:1, q:"Meran Lauben",
+{k:"meran", n:"Meran", c:["dorf","feste"], lat:46.67201, lon:11.1606, km:30, d:3, rain:1, q:"Meran Lauben",
  pt:{min:45, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Meran, ca. 40 Min., meist zweimal pro Stunde"],["🚶","Vom Bahnhof Meran ca. 10 Min. in die Altstadt"]]},
  car:{min:35, park:"Parkhäuser am Rand der Altstadt, z. B. an der Therme"},
  sn:"Im Dezember: Meraner Weihnacht, Christkindlmarkt an der Passerpromenade, 27.11.2026 bis 06.01.2027.",
@@ -143,7 +143,7 @@ Zum Abschluss kannst du in die Therme Meran gehen, mitten in der Stadt. Und im A
  vor:["Laubengasse","Kurhaus und Passerpromenade","Gilfpromenade und Tappeinerweg","Therme Meran (eigener Eintrag)","Gärten von Schloss Trauttmansdorff (eigener Eintrag)"],
  src:[["Meran Tourismus","https://www.meran.eu/de/"],["Wikipedia: Meran","https://de.wikipedia.org/wiki/Meran"],RGS.xmas]},
 
-{k:"trauttmansdorff", n:"Gärten von Schloss Trauttmansdorff", c:["natur","burg"], lat:46.6593, lon:11.1888, km:31, d:2, q:"Gärten von Schloss Trauttmansdorff",
+{k:"trauttmansdorff", n:"Gärten von Schloss Trauttmansdorff", c:["natur","burg"], lat:46.65999, lon:11.18596, km:31, d:2, q:"Gärten von Schloss Trauttmansdorff",
  m:[1,4,5,6,7,8,9,10,11,12],
  pt:{min:65, how:[["🚆","Zug nach Meran, ca. 40 Min."],["🚌","Stadtbus vom Bahnhof Meran zu den Gärten, ca. 15 Min."]]},
  car:{min:40, park:"Parkplatz an den Gärten (gebührenpflichtig)"},
@@ -152,14 +152,14 @@ Zum Abschluss kannst du in die Therme Meran gehen, mitten in der Stadt. Und im A
  vor:["Gartenwelten aus aller Welt","Aussichtsplattform","Touriseum im Schloss","Winter: Lumagica am Abend"],
  src:[["Gärten von Schloss Trauttmansdorff","https://www.trauttmansdorff.it/de/"],["Wikipedia: Schloss Trauttmansdorff","https://de.wikipedia.org/wiki/Schloss_Trauttmansdorff"]]},
 
-{k:"therme", n:"Therme Meran", c:["therme"], lat:46.6701, lon:11.1617, km:30, d:2, rain:1, q:"Therme Meran",
+{k:"therme", n:"Therme Meran", c:["therme"], lat:46.66892, lon:11.16073, km:30, d:2, rain:1, q:"Therme Meran",
  pt:{min:50, how:[["🚆","Zug nach Meran, ca. 40 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Therme am Thermenplatz"]]},
  car:{min:35, park:"Tiefgarage an der Therme"},
  x:`Mitten in Meran liegt die Therme, ein gläserner Würfel des Designers Matteo Thun. Innen und außen gibt es mehrere Becken, eine Saunawelt und einen großen Park mit Blick auf die Berge. Ein schöner Plan für einen Regentag oder zum Aufwärmen nach einem Wintertag in der Stadt.`,
  vor:["Innen- und Außenbecken","Saunawelt","Thermenpark"],
  src:[["Therme Meran","https://www.thermemeran.it/de/"],["Wikipedia: Therme Meran","https://de.wikipedia.org/wiki/Therme_Meran"]]},
 
-{k:"brixen", n:"Brixen", c:["dorf","feste"], lat:46.7155, lon:11.6566, km:40, d:2, rain:1, q:"Domplatz Brixen",
+{k:"brixen", n:"Brixen", c:["dorf","feste"], lat:46.7158, lon:11.65694, km:40, d:2, rain:1, q:"Domplatz Brixen",
  pt:{min:45, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Brixen, ca. 30 bis 35 Min."],["🚶","Vom Bahnhof Brixen ca. 10 Min. zum Domplatz"]]},
  car:{min:40, park:"Parkhäuser am Rand der Altstadt"},
  sn:"Im Dezember: Christkindlmarkt auf dem Domplatz, 27.11.2026 bis 06.01.2027.",
@@ -176,7 +176,7 @@ Im Advent leuchten auf dem Domplatz die Hütten des Christkindlmarkts, und der D
  vor:["Dom und Kreuzgang mit Fresken","Hofburg mit Diözesanmuseum und Krippen","Lauben und Großer Graben","Kloster Neustift mit Stiftskellerei (Weingut-Eintrag)"],
  src:[["Brixen Tourismus","https://www.brixen.org/de/"],["Wikipedia: Brixen","https://de.wikipedia.org/wiki/Brixen"],RGS.xmas]},
 
-{k:"klausen", n:"Klausen & Kloster Säben", c:["dorf","burg"], lat:46.6386, lon:11.5654, km:30, d:2, rain:1, q:"Klausen Südtirol",
+{k:"klausen", n:"Klausen & Kloster Säben", c:["dorf","burg"], lat:46.63992, lon:11.56635, km:30, d:2, rain:1, q:"Klausen Südtirol",
  pt:{min:35, how:[["🚆","Zug von Bozen nach Klausen, ca. 25 Min."],["🚶","Vom Bahnhof in die Altstadt ca. 5 Min., hinauf nach Säben ca. 30 bis 40 Min."]]},
  car:{min:30, park:"Parkplätze am Rand der Altstadt"},
  x:`Klausen ist eines der kleinsten Städtchen Südtirols und eines der malerischsten. Die Gassen sind eng, die Häuser haben Erker und bunte Fassaden. Hoch über dem Ort thront auf einem Felsen das Kloster Säben, einst Sitz der ersten Bischöfe Tirols. Ein steiler, schöner Weg führt hinauf. Albrecht Dürer hat Klausen schon um 1500 auf einem Kupferstich verewigt.`,
@@ -192,7 +192,7 @@ Im Herbst ist Klausen ein guter Ausgangspunkt zum Törggelen. Rund um den Ort li
  vor:["Altstadt mit Erkern und Lauben","Aufstieg zum Kloster Säben","Dürer-Blick","Kellerei Eisacktal am Ortsrand (Weingut-Eintrag)"],
  src:[["Klausen Tourismus","https://www.klausen.it/de/"],["Wikipedia: Klausen","https://de.wikipedia.org/wiki/Klausen_(S%C3%BCdtirol)"],["Wikipedia: Kloster Säben","https://de.wikipedia.org/wiki/Kloster_S%C3%A4ben"]]},
 
-{k:"trostburg", n:"Trostburg", c:["burg"], lat:46.5980, lon:11.5332, km:22, d:1, q:"Trostburg Waidbruck",
+{k:"trostburg", n:"Trostburg", c:["burg"], lat:46.59785, lon:11.53179, km:22, d:1, q:"Trostburg Waidbruck",
  m:[4,5,6,7,8,9,10],
  pt:{min:55, how:[["🚆","Zug von Bozen nach Waidbruck, ca. 20 Min."],["🚶","Aufstieg zur Burg, ca. 30 Min."]]},
  car:{min:25, park:"Parkplätze in Waidbruck, dann ca. 30 Min. zu Fuß"},
@@ -201,7 +201,7 @@ Im Herbst ist Klausen ein guter Ausgangspunkt zum Törggelen. Rund um den Ort li
  vor:["Führung durch die Burg","Burgenmodelle Südtirols","Blick ins Eisacktal"],
  src:[["Südtiroler Burgeninstitut","https://www.burgeninstitut.com/"],["Wikipedia: Trostburg","https://de.wikipedia.org/wiki/Trostburg"]]},
 
-{k:"proesels", n:"Schloss Prösels", c:["burg"], lat:46.5150, lon:11.5050, km:20, d:1, q:"Schloss Prösels",
+{k:"proesels", n:"Schloss Prösels", c:["burg"], lat:46.50551, lon:11.49574, km:20, d:1, q:"Schloss Prösels",
  m:[5,6,7,8,9,10],
  pt:{min:60, how:[["🚌","Bus von Bozen nach Völs am Schlern, ca. 40 Min."],["🚌","Weiter nach Prösels oder ca. 30 Min. zu Fuß"]]},
  car:{min:30, park:"Parkplatz am Schloss"},
@@ -210,14 +210,14 @@ Im Herbst ist Klausen ein guter Ausgangspunkt zum Törggelen. Rund um den Ort li
  vor:["Führung durch das Schloss","Blick auf den Schlern","Völser Weiher in der Nähe"],
  src:[["Schloss Prösels","https://www.schloss-proesels.it/"],["Wikipedia: Schloss Prösels","https://de.wikipedia.org/wiki/Schloss_Pr%C3%B6sels"]]},
 
-{k:"groeden", n:"Gröden (St. Ulrich)", c:["dorf","alm","bahn"], lat:46.5764, lon:11.6723, km:35, d:3, rain:1, q:"St. Ulrich in Gröden",
+{k:"groeden", n:"Gröden (St. Ulrich)", c:["dorf","alm","bahn"], lat:46.57521, lon:11.67214, km:35, d:3, rain:1, q:"St. Ulrich in Gröden",
  pt:{min:70, how:[["🚌","Bus von Bozen nach Gröden, ca. 1 Std. bis St. Ulrich"]]},
  car:{min:45, park:"Parkhäuser in St. Ulrich"},
  x:`Gröden ist eines der ladinischen Täler der Dolomiten. Hier spricht man neben Deutsch und Italienisch Ladinisch, und die Holzschnitzer haben das Tal weltberühmt gemacht. In St. Ulrich siehst du ihre Arbeiten in Werkstätten und im Museum. Von hier fahren Seilbahnen auf die Seiser Alm und Richtung Seceda, im Winter ist Gröden ein großes Skigebiet.`,
  vor:["Fußgängerzone von St. Ulrich mit Schnitzwerkstätten","Museum Gherdëina","Seilbahn auf die Seiser Alm oder Richtung Seceda"],
  src:[["Gröden Tourismus","https://www.valgardena.it/de/"],["Wikipedia: St. Ulrich in Gröden","https://de.wikipedia.org/wiki/St._Ulrich_in_Gr%C3%B6den"]]},
 
-{k:"sterzing", n:"Sterzing", c:["dorf","feste"], lat:46.8960, lon:11.4300, km:65, d:2, rain:1, q:"Zwölferturm Sterzing",
+{k:"sterzing", n:"Sterzing", c:["dorf","feste"], lat:46.89884, lon:11.43133, km:65, d:2, rain:1, q:"Zwölferturm Sterzing",
  pt:{min:70, how:[["🚆","Zug von Bozen über Brixen nach Sterzing, ca. 1 Std."],["🚶","Vom Bahnhof ca. 10 Min. in die Altstadt"]]},
  car:{min:50, park:"Parkplätze am Rand der Altstadt"},
  sn:"Im Dezember: Christkindlmarkt rund um den Zwölferturm, 27.11.2026 bis 06.01.2027.",
@@ -225,7 +225,7 @@ Im Herbst ist Klausen ein guter Ausgangspunkt zum Törggelen. Rund um den Ort li
  vor:["Zwölferturm","Neustadt mit Bürgerhäusern","Christkindlmarkt (Advent)"],
  src:[["Sterzing Tourismus","https://www.sterzing.com/de/"],["Wikipedia: Sterzing","https://de.wikipedia.org/wiki/Sterzing"],RGS.xmas]},
 
-{k:"trient", n:"Trient", c:["dorf"], lat:46.0679, lon:11.1211, km:60, d:3, rain:1, q:"Piazza Duomo Trento",
+{k:"trient", n:"Trient", c:["dorf"], lat:46.06735, lon:11.12143, km:60, d:3, rain:1, q:"Piazza Duomo Trento",
  pt:{min:55, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Trient, ca. 35 bis 50 Min."],["🚶","Vom Bahnhof ca. 10 Min. zum Domplatz"]]},
  car:{min:50, park:"Parkhäuser am Rand der Altstadt"},
  sn:"Im Dezember steht auch in Trient ein Weihnachtsmarkt (Piazza Fiera).",
@@ -250,7 +250,7 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  vor:["Besucherzentrum Aldein","GEO-Weg durch die Schlucht (Helm empfohlen)","Wasserfall am Talschluss","GEOMuseum Radein"],
  src:[["GEOPARC Bletterbach","https://www.bletterbach.info/de/"],["Südtirols Süden: Geopark Bletterbach","https://www.suedtirol.com/suedtirols-sueden/aldein-radein/geopark-bletterbach"],["Wikipedia: Bletterbachschlucht","https://de.wikipedia.org/wiki/Bletterbachschlucht"]]},
 
-{k:"toerggelen", n:"Törggelen im Eisacktal", c:["feste","wein","alm"], lat:46.6488, lon:11.5976, km:32, d:2, q:"Feldthurns",
+{k:"toerggelen", n:"Törggelen im Eisacktal", c:["feste","wein","alm"], lat:46.66867, lon:11.59844, km:32, d:2, q:"Feldthurns",
  m:[10,11],
  pt:{min:50, how:[["🚆","Zug nach Klausen oder Brixen, ca. 25 bis 35 Min."],["🚌","Bus nach Feldthurns oder zu Fuß auf dem Keschtnweg zu den Höfen"]]},
  car:{min:35, park:"An den Höfen, aber nach dem Törggelen lieber nicht fahren"},
@@ -260,28 +260,28 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  src:[["Wikipedia: Törggelen","https://de.wikipedia.org/wiki/T%C3%B6rggelen"],["Brixen Tourismus: Törggelen","https://www.brixen.org/de/"],RGS.st]},
 
 /* ---- Weingüter (nach Weinführer-Bewertungen, Ausgabe 2026) ---- */
-{k:"w-stmichael", n:"Kellerei St. Michael-Eppan", c:["wein"], lat:46.4600, lon:11.2600, km:12, d:1, q:"Kellerei St. Michael-Eppan",
+{k:"w-stmichael", n:"Kellerei St. Michael-Eppan", c:["wein"], lat:46.45233, lon:11.26872, km:12, d:1, q:"Kellerei St. Michael-Eppan",
  pt:{min:35, how:[["🚌","Bus von Bozen nach Eppan (St. Michael), ca. 30 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Riserva Sanct Valentin 2022", y:"2026", u:RGU.gr},{s:"fal", l:"98 Punkte", wn:"Sauvignon The Wine Collection 2021", y:"2026", u:RGU.fal},{s:"hen", l:"99 Punkte", wn:"Sauvignon The Wine Collection 2021", y:"2026", u:RGU.hen},{s:"vin", l:"98 Punkte", wn:"Gewürztraminer Passito 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Grande Vino", wn:"Appius 2020", y:"2026", u:RGU.all}],
  visit:RG_VISIT,
  x:`Die Kellerei St. Michael-Eppan ist eine der bekanntesten Genossenschaftskellereien Südtirols. Ihre Linie Sanct Valentin hat den Ruf der Südtiroler Weißweine in die Welt getragen. Gambero Rosso zählt sie zu den Ikonen des italienischen Weins. In der Vinothek kannst du die Weine probieren, vom frischen Weißburgunder bis zum Sauvignon.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],["Vinum 2026", RGU.vin],rgW("Kellerei St. Michael-Eppan")]},
 
-{k:"w-girlan", n:"Kellerei Girlan", c:["wein"], lat:46.4720, lon:11.2780, km:10, d:1, q:"Kellerei Girlan",
+{k:"w-girlan", n:"Kellerei Girlan", c:["wein"], lat:46.4618, lon:11.28346, km:10, d:1, q:"Kellerei Girlan",
  pt:{min:35, how:[["🚌","Bus von Bozen nach Girlan, ca. 25 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Riserva Trattmann 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Blauburgunder Riserva Vigna Ganger 2021", y:"2026", u:RGU.fal},{s:"hen", l:"98 Punkte", wn:"Blauburgunder Riserva Vigna Ganger 2021", y:"2026", u:RGU.hen},{s:"vin", l:"96 Punkte", wn:"Gewürztraminer Spätlese 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Vino di territorio", wn:"Vernatsch Alte Reben Gschleier 2023", y:"2026", u:RGU.all}],
  visit:RG_VISIT,
  x:`In Girlan, dem Weindorf oberhalb von Bozen, liegt diese Genossenschaftskellerei. Bekannt ist sie für ihren Blauburgunder, also Pinot Noir, und für den Vernatsch von alten Reben. Girlan liegt nah an Bozen, ein guter erster Halt an der Weinstraße.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Girlan")]},
 
-{k:"w-schreckbichl", n:"Kellerei Schreckbichl (Colterenzio)", c:["wein"], lat:46.4730, lon:11.2840, km:10, d:1, q:"Kellerei Schreckbichl Girlan",
+{k:"w-schreckbichl", n:"Kellerei Schreckbichl (Colterenzio)", c:["wein"], lat:46.46401, lon:11.28896, km:10, d:1, q:"Kellerei Schreckbichl Girlan",
  pt:{min:35, how:[["🚌","Bus von Bozen nach Girlan, ca. 25 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.fal},{s:"hen", l:"97 Punkte", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
  x:`Die Kellerei Schreckbichl, italienisch Colterenzio, liegt in Girlan und ist eine Genossenschaft vieler kleiner Weinbauern. Ihr Aushängeschild ist die Lafóa-Linie, vor allem der Sauvignon. Mit der Kellerei Girlan hast du hier zwei Spitzenkellereien in Gehweite.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Schreckbichl Colterenzio")]},
 
-{k:"w-terlan", n:"Kellerei Terlan", c:["wein"], lat:46.5317, lon:11.2465, km:12, d:1, q:"Kellerei Terlan",
+{k:"w-terlan", n:"Kellerei Terlan", c:["wein"], lat:46.53068, lon:11.25154, km:12, d:1, q:"Kellerei Terlan",
  pt:{min:30, how:[["🚆","Zug von Bozen Richtung Meran bis Terlan, ca. 15 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Kellerei"]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Terlaner Riserva Nova Domus 2022", y:"2026", u:RGU.gr},{s:"fal", l:"99 Punkte", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.fal},{s:"hen", l:"100 Punkte", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.hen},{s:"vin", l:"95 Punkte", wn:"Sauvignon Quarz 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Grande Vino", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.all}],
  visit:RG_VISIT,
@@ -295,28 +295,28 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Die Kellerei Nals Margreid verbindet Weinbauern aus dem Norden und dem Süden des Weinlands. Ihr moderner Bau in Nals ist schon ein Grund für den Besuch. Der Chardonnay Nama steht bei Bibenda unter den zehn besten Weinen Italiens, und der Weißburgunder Sirmian hat drei Gläser von Gambero Rosso.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Übersicht Südtirol Wein (Bibenda)", RGU.all],["Henris 2026", RGU.hen],rgW("Kellerei Nals Margreid")]},
 
-{k:"w-kaltern", n:"Kellerei Kaltern", c:["wein"], lat:46.4128, lon:11.2468, km:16, d:1, q:"Kellerei Kaltern",
+{k:"w-kaltern", n:"Kellerei Kaltern", c:["wein"], lat:46.4205, lon:11.25213, km:16, d:1, q:"Kellerei Kaltern",
  pt:{min:40, how:[["🚌","Bus von Bozen nach Kaltern, ca. 35 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Kalterersee Classico Superiore Quintessenz 2024", y:"2026", u:RGU.gr},{s:"hen", l:"95 Punkte", wn:"Cabernet Sauvignon Riserva Quintessenz 2022", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
  x:`Die Kellerei Kaltern ist die Kellerei des Dorfes, in dem in Südtirol am meisten Wein wächst. Ihr Kalterersee Quintessenz zeigt, wie fein der früher unterschätzte Vernatsch sein kann: Er hat für 2026 drei Gläser von Gambero Rosso bekommen. Die Vinothek liegt mitten im Ort.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Kellerei Kaltern")]},
 
-{k:"w-manincor", n:"Manincor", c:["wein"], lat:46.3985, lon:11.2558, km:17, d:1, q:"Manincor Kaltern",
+{k:"w-manincor", n:"Manincor", c:["wein"], lat:46.39135, lon:11.25563, km:17, d:1, q:"Manincor Kaltern",
  pt:{min:50, how:[["🚌","Bus von Bozen nach Kaltern, dann Bus Richtung See, zusammen ca. 45 Min."]]}, car:{min:25, park:RG_DRIVE},
  w:[{s:"hen", l:"Weinpersönlichkeit des Jahres", wn:"Michael Graf Goëss-Enzenberg", y:"2026", u:RGU.henp},{s:"hen", l:"98 Punkte", wn:"Castel Campan 2022", y:"2026", u:RGU.hen},{s:"dw", l:"Preis für nachhaltigen Weinbau", wn:"", y:"2026", u:RGU.all}],
  visit:RG_VISIT,
  x:`Manincor liegt in den Weinbergen über dem Kalterer See. Das Weingut arbeitet biodynamisch, und der Keller ist fast vollständig in den Hang gebaut, damit er die Landschaft nicht stört. Der Besitzer, Michael Graf Goëss-Enzenberg, ist laut Henris die Weinpersönlichkeit des Jahres 2026. Gut zu verbinden mit einem Spaziergang am See.`,
  src:[["Henris 2026 (Preise)", RGU.henp],["Henris 2026", RGU.hen],rgW("Manincor")]},
 
-{k:"w-sallegg", n:"Castel Sallegg", c:["wein","burg"], lat:46.4110, lon:11.2420, km:16, d:1, q:"Castel Sallegg Kaltern",
+{k:"w-sallegg", n:"Castel Sallegg", c:["wein","burg"], lat:46.41422, lon:11.24063, km:16, d:1, q:"Castel Sallegg Kaltern",
  pt:{min:40, how:[["🚌","Bus von Bozen nach Kaltern, ca. 35 Min."]]}, car:{min:20, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Merlot Riserva Nussleiten 2021", y:"2026", u:RGU.gr},{s:"hen", l:"97 Punkte", wn:"Merlot Riserva Nussleiten 2021", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
  x:`Castel Sallegg ist ein Schlossweingut mitten in Kaltern, mit Kellern unter dem alten Ansitz. Bekannt ist es für seinen Merlot Nussleiten, der für 2026 drei Gläser von Gambero Rosso bekam. Ein kleines, feines Haus, ideal für einen Halt bei einem Bummel durch Kaltern.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Castel Sallegg")]},
 
-{k:"w-tramin", n:"Kellerei Tramin", c:["wein"], lat:46.3528, lon:11.2432, km:23, d:1, q:"Kellerei Tramin",
+{k:"w-tramin", n:"Kellerei Tramin", c:["wein"], lat:46.34523, lon:11.25138, km:23, d:1, q:"Kellerei Tramin",
  pt:{min:55, how:[["🚌","Bus von Bozen über Kaltern Richtung Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Chardonnay Riserva Troy 2022", y:"2026", u:RGU.gr},{s:"hen", l:"100 Punkte", wn:"Gewürztraminer Spätlese Epokale 2017", y:"2026", u:RGU.hen},{s:"fal", l:"97 Punkte", wn:"Chardonnay Riserva Troy 2021", y:"2026", u:RGU.fal},{s:"vin", l:"97 Punkte", wn:"Gewürztraminer Spätlese Epokale 2017", y:"2026", u:RGU.vin}],
  visit:RG_VISIT,
@@ -351,7 +351,7 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Die Schlosskellerei Turmhof in Entiklar ist ein kleines Schloss mit Garten voller Figuren. Bekannt ist sie für den Müller-Thurgau Feldmarschall von Fenner, der auf über 1.000 Metern wächst und zu den höchsten Weinbergen Südtirols gehört. Er hat drei Gläser für 2026.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Tiefenbrunner Turmhof")]},
 
-{k:"w-lageder", n:"Alois Lageder", c:["wein"], lat:46.2898, lon:11.2108, km:32, d:1, q:"Alois Lageder Margreid",
+{k:"w-lageder", n:"Alois Lageder", c:["wein"], lat:46.28813, lon:11.20982, km:32, d:1, q:"Alois Lageder Margreid",
  pt:{min:75, how:[["🚆","Zug nach Salurn oder Neumarkt, ca. 20 bis 25 Min."],["🚌","Bus nach Margreid, ca. 20 bis 30 Min."]]}, car:{min:35, park:RG_DRIVE},
  w:[{s:"hen", l:"96 Punkte", wn:"Merlot MCMLVII Vecchie Viti 2020", y:"2026", u:RGU.hen}],
  visit:RG_VISIT + " Im Ansitz Löwengang gibt es außerdem das Weinbistro Paradeis.",
@@ -379,7 +379,7 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Das Augustiner-Chorherrenstift Neustift bei Brixen wurde 1142 gegründet und gehört zu den nördlichsten Weingütern Italiens. Im Eisacktal wachsen frische, mineralische Weißweine. Der Riesling Praepositus hat für 2026 drei Gläser von Gambero Rosso. Verbinde die Weinprobe mit einer Führung durch Kirche und Bibliothek.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Wikipedia: Kloster Neustift","https://de.wikipedia.org/wiki/Kloster_Neustift"],rgW("Stiftskellerei Neustift")]},
 
-{k:"w-eisacktal", n:"Kellerei Eisacktal", c:["wein"], lat:46.6330, lon:11.5690, km:30, d:1, q:"Kellerei Eisacktal Klausen",
+{k:"w-eisacktal", n:"Kellerei Eisacktal", c:["wein"], lat:46.64787, lon:11.58383, km:30, d:1, q:"Kellerei Eisacktal Klausen",
  pt:{min:40, how:[["🚆","Zug nach Klausen, ca. 25 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Kellerei"]]}, car:{min:30, park:RG_DRIVE},
  w:[{s:"gr", l:"Tre Bicchieri", wn:"Kerner Aristos 2024", y:"2026", u:RGU.gr},{s:"vin", l:"95 Punkte", wn:"Cuvée Adamantis 2021", y:"2026", u:RGU.vin},{s:"hen", l:"95 Punkte", wn:"Cuvée Adamantis 2022", y:"2026", u:RGU.hen}],
  visit:RG_VISIT,
