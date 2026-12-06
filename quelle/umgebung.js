@@ -1,0 +1,261 @@
+/* ---------- 22. Umgebung: eigener Tab mit Ausflügen rund um die Stadt (bis ca. 1,5 Std. Anfahrt) ----------
+   Daten je fertiger Stadt in city.around = {max:90, trips:[…]}.
+   Ausflug: {k, n, c:["alm",…], lat, lon, km, pt:{min, how:[["🚆","…"],…]} | null, car:{min, park}, d:1|2|3 (2–3 Std./Halbtag/Tag),
+             rain?:1, m?:[offene Monate 1–12], sn?:"Saison-Hinweis", x:"Kurzinfo", l?:"Führung", vor?:["…"], q?:"Ziel für Google Maps",
+             w?:[{s:"gr", l:"Tre Bicchieri", wn:"Wein", y:"2026", u:"…"}] (nur Weingüter), visit?:"Besuch/Verkostung", src:[["Name","URL"],…]}
+   Anfahrt-Zeiten hat Claude bei der Stadtvorbereitung festgelegt (ca.-Werte ab Altstadt). Die Knöpfe öffnen Google Maps mit der aktuellen Verbindung.
+   Texte werden vorab eingesprochen (Schlüssel <stadt>-rg-<k>-s und -l). Kosten im Betrieb: keine. */
+{ const st = document.createElement("style"); st.textContent = `
+nav.tabs .in.five{grid-template-columns:repeat(5,1fr)}
+#v-region h2.rgh{font-size:1.35rem;margin:14px 0 0}
+.rgask{border:1px solid var(--teal);border-radius:16px;background:color-mix(in srgb,var(--teal) 10%,var(--surface));padding:14px;margin:12px 0 0}
+.rgask b{display:block;font-size:1.02rem;margin-bottom:4px}
+.rgask .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rgask .two button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 8px;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rgask .two button span{font-size:1.6rem}
+.rgmode{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.rgmode .lb{font-size:.85rem;color:var(--muted)}
+.rgmap{position:relative;height:330px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:10px 0 0;isolation:isolate;z-index:0;background:var(--surface2)}
+.rgmap .leaflet-container{position:absolute;inset:0}
+.rgpin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;color:#fff;font:700 10.5px/1 Inter,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;background:var(--rc)}
+.rgpin.w{border-radius:8px}
+.rgcity{display:inline-block;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:3px 9px;font:700 11.5px Inter,system-ui,sans-serif;border:2px solid #fff;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%);position:absolute}
+.rgbar{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.rgbar .sum{flex:1;min-width:0;font-size:.85rem;color:var(--muted);line-height:1.35}
+.rgbar .sum b{color:var(--ink)}
+.rglist{margin-top:6px}
+.rglist .sub{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+.rgrow{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:11px 0;cursor:pointer}
+.rgrow .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;flex:none;background:color-mix(in srgb,var(--rc) 18%,transparent)}
+.rgrow .tx{flex:1;min-width:0}
+.rgrow .tx b{display:block;font-size:.98rem;line-height:1.3}
+.rgrow .mt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-top:3px}
+.rgrow .mt .on{color:var(--ink);font-weight:600}
+.rgrow .mt .cl{color:var(--warn)}
+.rgrow .bd{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rgrow .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface);color:var(--ink);font-size:.72rem;margin-top:5px}
+.rgnone{padding:16px 0;color:var(--muted);font-size:.9rem}
+.wbdg{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--gc) 60%,transparent);color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,transparent);white-space:nowrap}
+@media (prefers-color-scheme: dark){ .wbdg{color:color-mix(in srgb,var(--gc) 55%,#fff)} }
+.rgchips{display:flex;flex-wrap:wrap;gap:6px}
+.rgchips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.86rem}
+.rgchips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink);font-weight:600}
+#rgSheet .ah{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+#rgSheet .ah .ic{font-size:1.5rem}
+#rgSheet .ah h3{flex:1;font-size:1.25rem;margin:0;line-height:1.2}
+#rgSheet .tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px}
+#rgSheet .tags span{font-size:.75rem;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--muted)}
+#rgSheet .prose p{margin:10px 0 0;line-height:1.55}
+#rgSheet .lbl{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+#rgSheet .way{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px;margin:8px 0 0}
+#rgSheet .way.on{border-color:var(--teal)}
+#rgSheet .way .wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#rgSheet .way .wh b{font-size:.95rem}
+#rgSheet .way .wh span{font-size:.78rem;color:var(--muted);text-align:right}
+#rgSheet .step{display:flex;gap:8px;font-size:.88rem;margin:6px 0 0;line-height:1.4}
+#rgSheet .step i{font-style:normal;width:22px;text-align:center;flex:none}
+#rgSheet .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#rgSheet .season{border-radius:12px;padding:9px 11px;font-size:.88rem;line-height:1.45;margin:10px 0 0;background:color-mix(in srgb,var(--saffron) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--saffron) 45%,transparent)}
+#rgSheet .season.cl{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+#rgSheet ul.vor{margin:4px 0 0;padding-left:20px}#rgSheet ul.vor li{margin:3px 0;line-height:1.45}
+#rgSheet .wl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.4}
+#rgSheet .wl:last-child{border-bottom:0}
+#rgSheet .wl a{color:var(--teal);font-size:.8rem;white-space:nowrap}
+#rgSheet .src a{color:var(--teal)}
+#rgSheet .src{font-size:.8rem;color:var(--muted);line-height:1.6}`; document.head.appendChild(st); }
+
+const RGCATS = {
+  alm:    {n:"Wandern & Almen",        i:"⛰️", c:"#2E8B57"},
+  bahn:   {n:"Bergbahnen & Aussicht",  i:"🚡", c:"#0E7C86"},
+  see:    {n:"Seen",                   i:"🏞️", c:"#2F7FB0"},
+  burg:   {n:"Burgen & Schlösser",     i:"🏰", c:"#6B5BA8"},
+  wein:   {n:"Weingüter & Weinstraße", i:"🍷", c:"#A3324F"},
+  dorf:   {n:"Dörfer & Städtchen",     i:"🏘️", c:"#C27C0E"},
+  therme: {n:"Thermen & Wellness",     i:"♨️", c:"#C0563A"},
+  natur:  {n:"Naturwunder",            i:"🌋", c:"#7A6A2F"},
+  feste:  {n:"Märkte & Feste",         i:"🎄", c:"#B23A3A"}
+};
+// Weinführer für Weingüter (Abzeichen wie bei den Restaurant-Führern)
+const WSRC = {
+  gr:  {n:"Gambero Rosso", c:"#9A7410", d:"Vini d’Italia, „Tre Bicchieri“ = höchste Auszeichnung für einen Wein"},
+  fal: {n:"Falstaff",      c:"#8C1D40", d:"Falstaff Weinguide Italien, Punkte für Weine (bis 100)"},
+  vin: {n:"Vinum",         c:"#2F5F8A", d:"Vinum Weinguide, Punkte für Weine (bis 100)"},
+  hen: {n:"Henris",        c:"#3F7A3A", d:"Henris, Weinführer nur für Südtirol, Punkte (bis 100) und Jahrespreise"},
+  dw:  {n:"Doctor Wine",   c:"#6A4C93", d:"Guida Essenziale ai Vini d’Italia (Daniele Cernilli)"},
+  bib: {n:"Bibenda",       c:"#7A5A2A", d:"Guida Bibenda, „I 10 migliori vini d’Italia“"}
+};
+const WORDER = Object.keys(WSRC);
+const RGD = {1:"2–3 Std.", 2:"Halbtag", 3:"Ganzer Tag"};
+const RGF = {cats: new Set(store.get("rgCats", Object.keys(RGCATS))), max: store.get("rgMax", 90), d: store.get("rgD", 0), open: store.get("rgOpen", false), rain: store.get("rgRain", false), rated: store.get("rgRated", false)};
+const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const RG = () => S.city?.around || null;
+const rgTrips = () => RG()?.trips || [];
+const rgByK = k => rgTrips().find(t => t.k===k);
+const rgMode = () => store.get("rgMode", null);          // "pt" (Bus & Bahn) oder "car" (eigenes Auto), null = noch nicht gefragt
+const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
+const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
+const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
+const rgNow = () => new Date().getMonth()+1;
+const rgOpenNow = t => !t.m || t.m.includes(rgNow());
+const fmtMin = m => m==null ? "–" : m < 60 ? m + " Min." : Math.floor(m/60) + ":" + String(m%60).padStart(2,"0") + " Std.";
+const rgIsWine = t => !!t.w || !!t.visit;
+function rgPass(t, m){
+  if (!t.c.some(c => RGF.cats.has(c))) return false;
+  const mn = rgMin(t, m); if (mn==null || mn > RGF.max) return false;
+  if (RGF.d && t.d !== RGF.d) return false;
+  if (RGF.open && !rgOpenNow(t)) return false;
+  if (RGF.rain && !t.rain) return false;
+  if (RGF.rated && rgIsWine(t) && !(t.w||[]).length) return false;
+  return true; }
+function wBadges(t, short){
+  const w = (t.w||[]).slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s));
+  return w.map(g => { const s = WSRC[g.s]; return `<span class="wbdg" style="--gc:${s.c}">${g.s==="gr"&&/Tre Bicchieri/.test(g.l)?"🍷🍷🍷 ":""}${esc(s.n)}${g.l && !(short && g.s==="gr") ? " · "+esc(g.l) : ""}</span>`; }).join("");
+}
+function playTrip(k, long){ const t = rgByK(k); if (!t) return;
+  const txt = long ? t.l : t.x, key = rgKey(t, long ? "-l" : "-s"), title = t.n + (long ? " · Führung" : "");
+  if (!txt) return;
+  if (audioOk(key, txt)) playAudio([{key, title, text:txt}], title); else speak([{title, text:(long ? "" : t.n + ". ") + txt}], title); }
+
+/* ---- Tab-Leiste: fünfter Knopf „Umgebung“, nur bei Städten mit Umgebung ---- */
+(function(){
+  const nav = $("nav.tabs .in"); if (!nav || $('nav.tabs button[data-v="region"]')) return;
+  const b = document.createElement("button"); b.dataset.v = "region";
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 19l6-10 4 6 2.5-3.5 6.5 7.5z"/><circle cx="17" cy="6" r="2"/></svg>Umgebung`;
+  b.onclick = () => { S.pickMode = false; if (!S.chosen){ show("cities"); toast("Bitte zuerst eine Stadt wählen"); return; } show("region"); };
+  nav.appendChild(b);
+  const sec = document.createElement("section"); sec.className = "view"; sec.id = "v-region";
+  sec.innerHTML = `<div class="wrap" id="rgBody"></div>`; $("main").appendChild(sec);
+})();
+function rgTabSync(){ const has = !!(S.chosen && rgTrips().length), b = $('nav.tabs button[data-v="region"]'); if (!b) return;
+  b.hidden = !has; $("nav.tabs .in").classList.toggle("five", has); }
+
+/* ---- Seite „Umgebung“ ---- */
+let rgMapObj = null;
+function renderRegion(){
+  const body = $("#rgBody"); if (!body) return; const R = RG();
+  if (!R){ body.innerHTML = `<h2 class="rgh">Umgebung</h2><p class="note">Für ${esc(S.city?.name||"diese Stadt")} ist die Umgebung noch nicht vorbereitet.</p>`; return; }
+  const m = rgMode(), T = rgTrips(), n = T.filter(t => !rgIsWine(t)).length, nw = T.filter(rgIsWine).length;
+  body.innerHTML = `<h2 class="rgh">Rund um ${esc(S.city.name)}</h2>
+    <p class="note" style="margin:6px 0 0">${n} Ausflüge und ${nw} Weingüter bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab der Altstadt.</p>
+    ${m ? `<div class="rgmode"><span class="lb">Unterwegs mit</span><div class="seg" id="rgSeg"><button data-v="pt" aria-pressed="${m==="pt"}">🚌 Bus & Bahn</button><button data-v="car" aria-pressed="${m==="car"}">🚗 Eigenes Auto</button></div></div>`
+        : `<div class="rgask"><b>Wie bist du unterwegs?</b><span class="note" style="margin:0">Dann zeige ich dir die passenden Fahrzeiten und Wege. Du kannst es jederzeit umstellen.</span>
+           <div class="two"><button type="button" data-rgm="pt"><span>🚌</span>Bus & Bahn</button><button type="button" data-rgm="car"><span>🚗</span>Eigenes Auto</button></div></div>`}
+    <div class="rgmap" id="rgMap"></div>
+    <div class="rgbar"><button class="btn fbtn" type="button" id="rgFilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg>Filter</button><span class="sum" id="rgSum"></span></div>
+    <div class="rglist" id="rgList"></div>
+    <p class="note" style="margin-top:14px">Fahrzeiten sind ca.-Werte ab der Altstadt. ${m==="car" ? "Die Route öffnet Google Maps mit der aktuellen Verkehrslage." : "Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan. Mit dem Südtirol Guest Pass (gibt es bei vielen Unterkünften) fährst du mit Bus und Bahn gratis."}</p>`;
+  body.querySelectorAll("[data-rgm]").forEach(b => b.onclick = () => { store.set("rgMode", b.dataset.rgm); renderRegion(); });
+  body.querySelector("#rgSeg")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; store.set("rgMode", b.dataset.v); renderRegion(); });
+  body.querySelector("#rgFilt").onclick = rgFilterOpen;
+  body.querySelector("#rgSum").onclick = rgFilterOpen;
+  rgListRender(); rgMapDraw();
+}
+function rgListRender(){
+  const m = rgMode() || "pt", list = $("#rgList"); if (!list) return;
+  const T = rgTrips().filter(t => rgPass(t, m)).sort((a,b) => rgMin(a,m) - rgMin(b,m));
+  const trips = T.filter(t => !rgIsWine(t) && rgOpenNow(t)), wines = T.filter(rgIsWine), shut = T.filter(t => !rgIsWine(t) && !rgOpenNow(t));
+  const row = t => { const c = rgCat(t), o = rgOpenNow(t), pm = t.pt?.min, cm = t.car?.min;
+    return `<button class="rgrow" type="button" data-rg="${t.k}" style="--rc:${c.c}"><span class="ic">${c.i}</span><span class="tx"><b>${esc(t.n)}</b>
+      <span class="mt"><span class="${m==="pt"?"on":""}">🚌 ${pm!=null ? fmtMin(pm) : "kaum"}</span><span class="${m==="car"?"on":""}">🚗 ${fmtMin(cm)}</span><span>⏱ ${RGD[t.d]}</span>${o ? "" : `<span class="cl">jetzt geschlossen</span>`}</span>
+      ${t.w?.length ? `<span class="bd">${wBadges(t, true)}</span>` : ""}</span>${t.x ? `<span class="pl" role="button" data-rgplay="${t.k}" aria-label="${esc(t.n)} anhören">▶</span>` : ""}</button>`; };
+  list.innerHTML = (trips.length ? trips.map(row).join("") : "") +
+    (wines.length ? `<div class="sub">🍷 Weingüter mit Verkostung</div>` + wines.map(row).join("") : "") +
+    (shut.length ? `<div class="sub">Gerade keine Saison (${MON[rgNow()-1]})</div>` + shut.map(row).join("") : "") +
+    (!T.length ? `<div class="rgnone">Mit diesem Filter passt kein Ausflug. Tipp auf „Filter“ und erweitere die Auswahl.</div>` : "");
+  list.querySelectorAll("[data-rgplay]").forEach(b => b.onclick = e => { e.stopPropagation(); playTrip(b.dataset.rgplay); });
+  list.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => rgOpen(b.dataset.rg));
+  // Zusammenfassung
+  const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
+  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
+    "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? "nur bewertete Weingüter" : ""].filter(Boolean);
+  const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
+  rgMapDraw();
+}
+function rgMapDraw(){
+  const el = $("#rgMap"); if (!el) return;
+  if (rgMapObj){ try{ rgMapObj.remove(); }catch(e){} rgMapObj = null; }
+  const map = typeof arMakeMap==="function" ? arMakeMap(el, {drag:true}) : null; if (!map){ el.hidden = true; return; } rgMapObj = map;
+  const m = rgMode() || "pt", T = rgTrips().filter(t => rgPass(t, m)), cc = S.city.center;
+  [10,20,30].forEach(r => LEAF.circle(cc, {radius:r*1000, color:"#47B3AA", weight:1, opacity:.55, dashArray:"3 5", fill:false, interactive:false}).addTo(map));
+  LEAF.marker(cc, {interactive:false, icon:LEAF.divIcon({className:"", iconSize:[0,0], html:`<span class="rgcity">${esc(S.city.name)}</span>`})}).addTo(map);
+  T.forEach(t => { const c = rgCat(t), mn = rgMin(t, m);
+    LEAF.marker([t.lat, t.lon], {icon:LEAF.divIcon({className:"", iconSize:[26,26], iconAnchor:[13,13], html:`<span class="rgpin${rgIsWine(t)?" w":""}" style="--rc:${c.c}">${mn ?? "–"}</span>`})})
+      .bindTooltip(t.n, {direction:"top", offset:[0,-12], className:"pinlabel"}).on("click", () => rgOpen(t.k)).addTo(map); });
+  setTimeout(() => { if (rgMapObj !== map || !el.isConnected) return; map.invalidateSize();
+    const near = T.filter(t => t.km <= 40), pts = [cc, ...(near.length ? near : T).map(t => [t.lat, t.lon])]; map.fitBounds(LEAF.latLngBounds(pts.length > 1 ? pts : [cc, [cc[0]+.25, cc[1]+.25], [cc[0]-.25, cc[1]-.25]]), {padding:[22,22], maxZoom:12}); }, 30);
+}
+
+/* ---- Filter-Blatt ---- */
+function rgFilterOpen(){
+  const sh = tSheet("rgFS", "Ausflüge filtern"), body = sh.querySelector(".tbody");
+  if (!sh.dataset.bound){ sh.dataset.bound = 1;
+    body.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+      if (b.dataset.rc){ const k = b.dataset.rc; RGF.cats.has(k) ? RGF.cats.delete(k) : RGF.cats.add(k); }
+      if (b.dataset.rcall){ const cs = Object.keys(RGCATS); RGF.cats = b.dataset.rcall==="1" ? new Set(cs) : new Set(); }
+      if (b.dataset.rmax) RGF.max = +b.dataset.rmax;
+      if (b.dataset.rd != null) RGF.d = +b.dataset.rd;
+      if (b.dataset.rt){ RGF[b.dataset.rt] = !RGF[b.dataset.rt]; }
+      if (b.dataset.rm){ store.set("rgMode", b.dataset.rm); }
+      store.set("rgCats", [...RGF.cats]); store.set("rgMax", RGF.max); store.set("rgD", RGF.d); store.set("rgOpen", RGF.open); store.set("rgRain", RGF.rain); store.set("rgRated", RGF.rated);
+      rgFilterFill(); if (b.dataset.rm) renderRegion(); else rgListRender(); });
+    sh.addEventListener("click", e => { if (e.target.classList.contains("dim") || e.target.closest(".done")) sh.hidden = true; }); }
+  rgFilterFill(); tOpen("rgFS");
+}
+function rgFilterFill(){
+  const body = $("#rgFS .tbody"); if (!body) return; const m = rgMode() || "pt";
+  const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k)));
+  const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
+  body.innerHTML = `<div class="gh">Was? <span><button type="button" data-rcall="1">Alle</button> <button type="button" data-rcall="0">Keine</button></span></div>
+    <div class="fgrid">${cs.map(k => { const c = RGCATS[k], n = rgTrips().filter(t => t.c.includes(k)).length;
+      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${c.i}</span>${esc(c.n)}<small>${n}</small></button>`; }).join("")}</div>
+    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt","🚌 Bus & Bahn")}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
+    <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : "mit Bus & Bahn"}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
+    <div class="gh">Wie lange?</div><div class="rgchips">${ch("rd",0,!RGF.d,"Egal")}${[1,2,3].map(v => ch("rd", v, RGF.d===v, RGD[v])).join("")}</div>
+    <div class="gh">Außerdem</div><div class="rgchips">${ch("rt","open",RGF.open,"✓ Jetzt offen (" + MON[rgNow()-1] + ")")}${ch("rt","rain",RGF.rain,"🌧 Auch bei Regen")}${rgTrips().some(rgIsWine) ? ch("rt","rated",RGF.rated,"🍷 Nur Weingüter mit Bewertung") : ""}</div>
+    <p class="note" style="margin:12px 0 0">${rgTrips().filter(t => rgPass(t, m)).length} von ${rgTrips().length} passen.</p>`;
+}
+
+/* ---- Ausflug-Blatt ---- */
+function rgGm(t, mode){ const d = t.q ? encodeURIComponent(t.q) : t.lat + "," + t.lon;
+  return `https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${mode==="car" ? "driving" : "transit"}`; }
+function rgOpen(k){
+  const t = rgByK(k); if (!t) return; const c = rgCat(t), m = rgMode() || "pt";
+  let fs = $("#rgSheet");
+  if (!fs){ fs = document.createElement("div"); fs.id = "rgSheet"; fs.className = "fsheet"; fs.setAttribute("role","dialog"); fs.setAttribute("aria-modal","true"); document.body.appendChild(fs);
+    fs.addEventListener("click", e => { if (e.target.classList.contains("dim") || e.target.closest(".done")) return rgClose();
+      const b = e.target.closest("[data-rgplay]"); if (b) playTrip(b.dataset.rgplay, b.dataset.long==="1");
+      const lg = e.target.closest("[data-rglong]"); if (lg){ const box = fs.querySelector(".longtx"); box.hidden = !box.hidden; lg.textContent = box.hidden ? "Führung lesen" : "Führung ausblenden"; } });
+    document.addEventListener("keydown", e => { if (e.key==="Escape" && !$("#rgSheet").hidden) rgClose(); }); }
+  const ps = s => s.split(/\n\n+/).map(y => `<p>${esc(y)}</p>`).join("");
+  const lmin = t.l ? Math.max(1, Math.round(t.l.length/14/60)) : 0, o = rgOpenNow(t);
+  const way = mode => { const on = mode===m;
+    if (mode==="pt") return `<div class="way${on?" on":""}"><div class="wh"><b>🚌 Bus & Bahn · ${t.pt ? "ca. " + fmtMin(t.pt.min) : "kaum möglich"}</b>${t.pt?.note ? `<span>${esc(t.pt.note)}</span>` : ""}</div>
+      ${(t.pt?.how||[]).map(([i, s]) => `<div class="step"><i>${i}</i><span>${esc(s)}</span></div>`).join("")}
+      ${t.pt ? `<div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"pt")}">Verbindung in Google Maps</a></div>` : `<div class="step"><i>ℹ️</i><span>${esc(t.ptno || "Mit Bus und Bahn nur umständlich erreichbar. Besser mit dem Auto.")}</span></div>`}</div>`;
+    return `<div class="way${on?" on":""}"><div class="wh"><b>🚗 Auto · ca. ${fmtMin(t.car.min)}</b><span>${esc(t.km)} km</span></div>
+      ${t.car.park ? `<div class="step"><i>🅿️</i><span>${esc(t.car.park)}</span></div>` : ""}
+      <div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"car")}">Route in Google Maps</a></div></div>`; };
+  fs.setAttribute("aria-label", t.n);
+  fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
+    <div class="ah"><span class="ic">${c.i}</span><h3>${esc(t.n)}</h3><button class="done" type="button">Fertig</button></div>
+    <div class="tags">${t.x ? `<button class="btn small primary" type="button" data-rgplay="${t.k}">▶ Kurzinfo</button>` : ""}${t.l ? `<button class="btn small" type="button" data-rgplay="${t.k}" data-long="1">▶ Führung · ${lmin} Min.</button>` : ""}
+      ${t.c.map(k => `<span>${esc(RGCATS[k].n)}</span>`).join("")}<span>${esc(t.km)} km</span><span>⏱ ${RGD[t.d]}</span>${t.rain ? "<span>🌧 auch bei Regen</span>" : ""}</div>
+    ${t.w?.length ? `<div class="bd" style="display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px">${wBadges(t)}</div>` : ""}
+    ${t.sn || !o ? `<div class="season${o ? "" : " cl"}">${o ? "🗓 " : "⛔ Jetzt (" + MON[rgNow()-1] + ") geschlossen. "}${esc(t.sn || "")}</div>` : ""}
+    <div class="prose">${ps(t.x)}</div>
+    ${t.visit ? `<div class="lbl">Besuch</div><div class="prose" style="font-size:.92rem">${ps(t.visit)}</div>` : ""}
+    ${t.w?.length ? `<div class="lbl">Bewertungen der Weinführer</div>` + t.w.slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s)).map(g => { const s = WSRC[g.s];
+        return `<div class="wl"><span class="wbdg" style="--gc:${s.c}">${esc(s.n)}</span><span style="flex:1">${esc(g.l)}${g.wn ? ` für ${esc(g.wn)}` : ""}<br><small class="note" style="margin:0">${esc(s.d)}, Ausgabe ${esc(g.y)}</small></span>${g.u ? `<a href="${esc(g.u)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div>`; }).join("") : ""}
+    <div class="lbl">Anfahrt</div>${m==="car" ? way("car") + way("pt") : way("pt") + way("car")}
+    ${t.vor?.length ? `<div class="lbl">Vor Ort</div><ul class="vor">${t.vor.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+    ${t.l ? `<div class="lbl">Führung</div><button class="btn small" type="button" data-rglong="1">Führung lesen</button><div class="prose longtx" hidden>${ps(t.l)}</div>` : ""}
+    ${t.src?.length ? `<div class="lbl">Quellen</div><div class="src">${t.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>` : ""}
+  </div>`;
+  fs.hidden = false; fs.classList.add("op"); setTimeout(() => fs.classList.remove("op"), 400);
+}
+function rgClose(){ const fs = $("#rgSheet"); if (fs) fs.hidden = true; }
+
+/* ---- Einbindung: Seitenwechsel, Stadtwechsel ---- */
+{ const baseShow = show; show = function(v, page){ rgClose(); const r = baseShow(v, page); if (v==="region" && S.view==="region") requestAnimationFrame(renderRegion); rgTabSync(); return r; }; }
+{ const baseSC = setCity; setCity = function(city, keepHash){ rgClose(); const r = baseSC(city, keepHash); rgTabSync(); if (S.view==="region") requestAnimationFrame(renderRegion); return r; }; }
+setTimeout(rgTabSync, 0);

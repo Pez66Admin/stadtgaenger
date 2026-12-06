@@ -4633,6 +4633,268 @@ function dsSet(s, f){
 { const baseOA = oeApply; oeApply = function(){ baseOA(); dsRow(); }; }
 fbarRender();
 
+/* ---------- 22. Umgebung: eigener Tab mit Ausflügen rund um die Stadt (bis ca. 1,5 Std. Anfahrt) ----------
+   Daten je fertiger Stadt in city.around = {max:90, trips:[…]}.
+   Ausflug: {k, n, c:["alm",…], lat, lon, km, pt:{min, how:[["🚆","…"],…]} | null, car:{min, park}, d:1|2|3 (2–3 Std./Halbtag/Tag),
+             rain?:1, m?:[offene Monate 1–12], sn?:"Saison-Hinweis", x:"Kurzinfo", l?:"Führung", vor?:["…"], q?:"Ziel für Google Maps",
+             w?:[{s:"gr", l:"Tre Bicchieri", wn:"Wein", y:"2026", u:"…"}] (nur Weingüter), visit?:"Besuch/Verkostung", src:[["Name","URL"],…]}
+   Anfahrt-Zeiten hat Claude bei der Stadtvorbereitung festgelegt (ca.-Werte ab Altstadt). Die Knöpfe öffnen Google Maps mit der aktuellen Verbindung.
+   Texte werden vorab eingesprochen (Schlüssel <stadt>-rg-<k>-s und -l). Kosten im Betrieb: keine. */
+{ const st = document.createElement("style"); st.textContent = `
+nav.tabs .in.five{grid-template-columns:repeat(5,1fr)}
+#v-region h2.rgh{font-size:1.35rem;margin:14px 0 0}
+.rgask{border:1px solid var(--teal);border-radius:16px;background:color-mix(in srgb,var(--teal) 10%,var(--surface));padding:14px;margin:12px 0 0}
+.rgask b{display:block;font-size:1.02rem;margin-bottom:4px}
+.rgask .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rgask .two button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 8px;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rgask .two button span{font-size:1.6rem}
+.rgmode{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.rgmode .lb{font-size:.85rem;color:var(--muted)}
+.rgmap{position:relative;height:330px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:10px 0 0;isolation:isolate;z-index:0;background:var(--surface2)}
+.rgmap .leaflet-container{position:absolute;inset:0}
+.rgpin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;color:#fff;font:700 10.5px/1 Inter,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;background:var(--rc)}
+.rgpin.w{border-radius:8px}
+.rgcity{display:inline-block;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:3px 9px;font:700 11.5px Inter,system-ui,sans-serif;border:2px solid #fff;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%);position:absolute}
+.rgbar{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.rgbar .sum{flex:1;min-width:0;font-size:.85rem;color:var(--muted);line-height:1.35}
+.rgbar .sum b{color:var(--ink)}
+.rglist{margin-top:6px}
+.rglist .sub{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+.rgrow{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:11px 0;cursor:pointer}
+.rgrow .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;flex:none;background:color-mix(in srgb,var(--rc) 18%,transparent)}
+.rgrow .tx{flex:1;min-width:0}
+.rgrow .tx b{display:block;font-size:.98rem;line-height:1.3}
+.rgrow .mt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-top:3px}
+.rgrow .mt .on{color:var(--ink);font-weight:600}
+.rgrow .mt .cl{color:var(--warn)}
+.rgrow .bd{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rgrow .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface);color:var(--ink);font-size:.72rem;margin-top:5px}
+.rgnone{padding:16px 0;color:var(--muted);font-size:.9rem}
+.wbdg{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--gc) 60%,transparent);color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,transparent);white-space:nowrap}
+@media (prefers-color-scheme: dark){ .wbdg{color:color-mix(in srgb,var(--gc) 55%,#fff)} }
+.rgchips{display:flex;flex-wrap:wrap;gap:6px}
+.rgchips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.86rem}
+.rgchips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink);font-weight:600}
+#rgSheet .ah{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+#rgSheet .ah .ic{font-size:1.5rem}
+#rgSheet .ah h3{flex:1;font-size:1.25rem;margin:0;line-height:1.2}
+#rgSheet .tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px}
+#rgSheet .tags span{font-size:.75rem;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--muted)}
+#rgSheet .prose p{margin:10px 0 0;line-height:1.55}
+#rgSheet .lbl{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+#rgSheet .way{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px;margin:8px 0 0}
+#rgSheet .way.on{border-color:var(--teal)}
+#rgSheet .way .wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#rgSheet .way .wh b{font-size:.95rem}
+#rgSheet .way .wh span{font-size:.78rem;color:var(--muted);text-align:right}
+#rgSheet .step{display:flex;gap:8px;font-size:.88rem;margin:6px 0 0;line-height:1.4}
+#rgSheet .step i{font-style:normal;width:22px;text-align:center;flex:none}
+#rgSheet .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#rgSheet .season{border-radius:12px;padding:9px 11px;font-size:.88rem;line-height:1.45;margin:10px 0 0;background:color-mix(in srgb,var(--saffron) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--saffron) 45%,transparent)}
+#rgSheet .season.cl{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+#rgSheet ul.vor{margin:4px 0 0;padding-left:20px}#rgSheet ul.vor li{margin:3px 0;line-height:1.45}
+#rgSheet .wl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.4}
+#rgSheet .wl:last-child{border-bottom:0}
+#rgSheet .wl a{color:var(--teal);font-size:.8rem;white-space:nowrap}
+#rgSheet .src a{color:var(--teal)}
+#rgSheet .src{font-size:.8rem;color:var(--muted);line-height:1.6}`; document.head.appendChild(st); }
+
+const RGCATS = {
+  alm:    {n:"Wandern & Almen",        i:"⛰️", c:"#2E8B57"},
+  bahn:   {n:"Bergbahnen & Aussicht",  i:"🚡", c:"#0E7C86"},
+  see:    {n:"Seen",                   i:"🏞️", c:"#2F7FB0"},
+  burg:   {n:"Burgen & Schlösser",     i:"🏰", c:"#6B5BA8"},
+  wein:   {n:"Weingüter & Weinstraße", i:"🍷", c:"#A3324F"},
+  dorf:   {n:"Dörfer & Städtchen",     i:"🏘️", c:"#C27C0E"},
+  therme: {n:"Thermen & Wellness",     i:"♨️", c:"#C0563A"},
+  natur:  {n:"Naturwunder",            i:"🌋", c:"#7A6A2F"},
+  feste:  {n:"Märkte & Feste",         i:"🎄", c:"#B23A3A"}
+};
+// Weinführer für Weingüter (Abzeichen wie bei den Restaurant-Führern)
+const WSRC = {
+  gr:  {n:"Gambero Rosso", c:"#9A7410", d:"Vini d’Italia, „Tre Bicchieri“ = höchste Auszeichnung für einen Wein"},
+  fal: {n:"Falstaff",      c:"#8C1D40", d:"Falstaff Weinguide Italien, Punkte für Weine (bis 100)"},
+  vin: {n:"Vinum",         c:"#2F5F8A", d:"Vinum Weinguide, Punkte für Weine (bis 100)"},
+  hen: {n:"Henris",        c:"#3F7A3A", d:"Henris, Weinführer nur für Südtirol, Punkte (bis 100) und Jahrespreise"},
+  dw:  {n:"Doctor Wine",   c:"#6A4C93", d:"Guida Essenziale ai Vini d’Italia (Daniele Cernilli)"},
+  bib: {n:"Bibenda",       c:"#7A5A2A", d:"Guida Bibenda, „I 10 migliori vini d’Italia“"}
+};
+const WORDER = Object.keys(WSRC);
+const RGD = {1:"2–3 Std.", 2:"Halbtag", 3:"Ganzer Tag"};
+const RGF = {cats: new Set(store.get("rgCats", Object.keys(RGCATS))), max: store.get("rgMax", 90), d: store.get("rgD", 0), open: store.get("rgOpen", false), rain: store.get("rgRain", false), rated: store.get("rgRated", false)};
+const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const RG = () => S.city?.around || null;
+const rgTrips = () => RG()?.trips || [];
+const rgByK = k => rgTrips().find(t => t.k===k);
+const rgMode = () => store.get("rgMode", null);          // "pt" (Bus & Bahn) oder "car" (eigenes Auto), null = noch nicht gefragt
+const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
+const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
+const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
+const rgNow = () => new Date().getMonth()+1;
+const rgOpenNow = t => !t.m || t.m.includes(rgNow());
+const fmtMin = m => m==null ? "–" : m < 60 ? m + " Min." : Math.floor(m/60) + ":" + String(m%60).padStart(2,"0") + " Std.";
+const rgIsWine = t => !!t.w || !!t.visit;
+function rgPass(t, m){
+  if (!t.c.some(c => RGF.cats.has(c))) return false;
+  const mn = rgMin(t, m); if (mn==null || mn > RGF.max) return false;
+  if (RGF.d && t.d !== RGF.d) return false;
+  if (RGF.open && !rgOpenNow(t)) return false;
+  if (RGF.rain && !t.rain) return false;
+  if (RGF.rated && rgIsWine(t) && !(t.w||[]).length) return false;
+  return true; }
+function wBadges(t, short){
+  const w = (t.w||[]).slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s));
+  return w.map(g => { const s = WSRC[g.s]; return `<span class="wbdg" style="--gc:${s.c}">${g.s==="gr"&&/Tre Bicchieri/.test(g.l)?"🍷🍷🍷 ":""}${esc(s.n)}${g.l && !(short && g.s==="gr") ? " · "+esc(g.l) : ""}</span>`; }).join("");
+}
+function playTrip(k, long){ const t = rgByK(k); if (!t) return;
+  const txt = long ? t.l : t.x, key = rgKey(t, long ? "-l" : "-s"), title = t.n + (long ? " · Führung" : "");
+  if (!txt) return;
+  if (audioOk(key, txt)) playAudio([{key, title, text:txt}], title); else speak([{title, text:(long ? "" : t.n + ". ") + txt}], title); }
+
+/* ---- Tab-Leiste: fünfter Knopf „Umgebung“, nur bei Städten mit Umgebung ---- */
+(function(){
+  const nav = $("nav.tabs .in"); if (!nav || $('nav.tabs button[data-v="region"]')) return;
+  const b = document.createElement("button"); b.dataset.v = "region";
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 19l6-10 4 6 2.5-3.5 6.5 7.5z"/><circle cx="17" cy="6" r="2"/></svg>Umgebung`;
+  b.onclick = () => { S.pickMode = false; if (!S.chosen){ show("cities"); toast("Bitte zuerst eine Stadt wählen"); return; } show("region"); };
+  nav.appendChild(b);
+  const sec = document.createElement("section"); sec.className = "view"; sec.id = "v-region";
+  sec.innerHTML = `<div class="wrap" id="rgBody"></div>`; $("main").appendChild(sec);
+})();
+function rgTabSync(){ const has = !!(S.chosen && rgTrips().length), b = $('nav.tabs button[data-v="region"]'); if (!b) return;
+  b.hidden = !has; $("nav.tabs .in").classList.toggle("five", has); }
+
+/* ---- Seite „Umgebung“ ---- */
+let rgMapObj = null;
+function renderRegion(){
+  const body = $("#rgBody"); if (!body) return; const R = RG();
+  if (!R){ body.innerHTML = `<h2 class="rgh">Umgebung</h2><p class="note">Für ${esc(S.city?.name||"diese Stadt")} ist die Umgebung noch nicht vorbereitet.</p>`; return; }
+  const m = rgMode(), T = rgTrips(), n = T.filter(t => !rgIsWine(t)).length, nw = T.filter(rgIsWine).length;
+  body.innerHTML = `<h2 class="rgh">Rund um ${esc(S.city.name)}</h2>
+    <p class="note" style="margin:6px 0 0">${n} Ausflüge und ${nw} Weingüter bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab der Altstadt.</p>
+    ${m ? `<div class="rgmode"><span class="lb">Unterwegs mit</span><div class="seg" id="rgSeg"><button data-v="pt" aria-pressed="${m==="pt"}">🚌 Bus & Bahn</button><button data-v="car" aria-pressed="${m==="car"}">🚗 Eigenes Auto</button></div></div>`
+        : `<div class="rgask"><b>Wie bist du unterwegs?</b><span class="note" style="margin:0">Dann zeige ich dir die passenden Fahrzeiten und Wege. Du kannst es jederzeit umstellen.</span>
+           <div class="two"><button type="button" data-rgm="pt"><span>🚌</span>Bus & Bahn</button><button type="button" data-rgm="car"><span>🚗</span>Eigenes Auto</button></div></div>`}
+    <div class="rgmap" id="rgMap"></div>
+    <div class="rgbar"><button class="btn fbtn" type="button" id="rgFilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg>Filter</button><span class="sum" id="rgSum"></span></div>
+    <div class="rglist" id="rgList"></div>
+    <p class="note" style="margin-top:14px">Fahrzeiten sind ca.-Werte ab der Altstadt. ${m==="car" ? "Die Route öffnet Google Maps mit der aktuellen Verkehrslage." : "Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan. Mit dem Südtirol Guest Pass (gibt es bei vielen Unterkünften) fährst du mit Bus und Bahn gratis."}</p>`;
+  body.querySelectorAll("[data-rgm]").forEach(b => b.onclick = () => { store.set("rgMode", b.dataset.rgm); renderRegion(); });
+  body.querySelector("#rgSeg")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; store.set("rgMode", b.dataset.v); renderRegion(); });
+  body.querySelector("#rgFilt").onclick = rgFilterOpen;
+  body.querySelector("#rgSum").onclick = rgFilterOpen;
+  rgListRender(); rgMapDraw();
+}
+function rgListRender(){
+  const m = rgMode() || "pt", list = $("#rgList"); if (!list) return;
+  const T = rgTrips().filter(t => rgPass(t, m)).sort((a,b) => rgMin(a,m) - rgMin(b,m));
+  const trips = T.filter(t => !rgIsWine(t) && rgOpenNow(t)), wines = T.filter(rgIsWine), shut = T.filter(t => !rgIsWine(t) && !rgOpenNow(t));
+  const row = t => { const c = rgCat(t), o = rgOpenNow(t), pm = t.pt?.min, cm = t.car?.min;
+    return `<button class="rgrow" type="button" data-rg="${t.k}" style="--rc:${c.c}"><span class="ic">${c.i}</span><span class="tx"><b>${esc(t.n)}</b>
+      <span class="mt"><span class="${m==="pt"?"on":""}">🚌 ${pm!=null ? fmtMin(pm) : "kaum"}</span><span class="${m==="car"?"on":""}">🚗 ${fmtMin(cm)}</span><span>⏱ ${RGD[t.d]}</span>${o ? "" : `<span class="cl">jetzt geschlossen</span>`}</span>
+      ${t.w?.length ? `<span class="bd">${wBadges(t, true)}</span>` : ""}</span>${t.x ? `<span class="pl" role="button" data-rgplay="${t.k}" aria-label="${esc(t.n)} anhören">▶</span>` : ""}</button>`; };
+  list.innerHTML = (trips.length ? trips.map(row).join("") : "") +
+    (wines.length ? `<div class="sub">🍷 Weingüter mit Verkostung</div>` + wines.map(row).join("") : "") +
+    (shut.length ? `<div class="sub">Gerade keine Saison (${MON[rgNow()-1]})</div>` + shut.map(row).join("") : "") +
+    (!T.length ? `<div class="rgnone">Mit diesem Filter passt kein Ausflug. Tipp auf „Filter“ und erweitere die Auswahl.</div>` : "");
+  list.querySelectorAll("[data-rgplay]").forEach(b => b.onclick = e => { e.stopPropagation(); playTrip(b.dataset.rgplay); });
+  list.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => rgOpen(b.dataset.rg));
+  // Zusammenfassung
+  const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
+  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
+    "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? "nur bewertete Weingüter" : ""].filter(Boolean);
+  const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
+  rgMapDraw();
+}
+function rgMapDraw(){
+  const el = $("#rgMap"); if (!el) return;
+  if (rgMapObj){ try{ rgMapObj.remove(); }catch(e){} rgMapObj = null; }
+  const map = typeof arMakeMap==="function" ? arMakeMap(el, {drag:true}) : null; if (!map){ el.hidden = true; return; } rgMapObj = map;
+  const m = rgMode() || "pt", T = rgTrips().filter(t => rgPass(t, m)), cc = S.city.center;
+  [10,20,30].forEach(r => LEAF.circle(cc, {radius:r*1000, color:"#47B3AA", weight:1, opacity:.55, dashArray:"3 5", fill:false, interactive:false}).addTo(map));
+  LEAF.marker(cc, {interactive:false, icon:LEAF.divIcon({className:"", iconSize:[0,0], html:`<span class="rgcity">${esc(S.city.name)}</span>`})}).addTo(map);
+  T.forEach(t => { const c = rgCat(t), mn = rgMin(t, m);
+    LEAF.marker([t.lat, t.lon], {icon:LEAF.divIcon({className:"", iconSize:[26,26], iconAnchor:[13,13], html:`<span class="rgpin${rgIsWine(t)?" w":""}" style="--rc:${c.c}">${mn ?? "–"}</span>`})})
+      .bindTooltip(t.n, {direction:"top", offset:[0,-12], className:"pinlabel"}).on("click", () => rgOpen(t.k)).addTo(map); });
+  setTimeout(() => { if (rgMapObj !== map || !el.isConnected) return; map.invalidateSize();
+    const near = T.filter(t => t.km <= 40), pts = [cc, ...(near.length ? near : T).map(t => [t.lat, t.lon])]; map.fitBounds(LEAF.latLngBounds(pts.length > 1 ? pts : [cc, [cc[0]+.25, cc[1]+.25], [cc[0]-.25, cc[1]-.25]]), {padding:[22,22], maxZoom:12}); }, 30);
+}
+
+/* ---- Filter-Blatt ---- */
+function rgFilterOpen(){
+  const sh = tSheet("rgFS", "Ausflüge filtern"), body = sh.querySelector(".tbody");
+  if (!sh.dataset.bound){ sh.dataset.bound = 1;
+    body.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+      if (b.dataset.rc){ const k = b.dataset.rc; RGF.cats.has(k) ? RGF.cats.delete(k) : RGF.cats.add(k); }
+      if (b.dataset.rcall){ const cs = Object.keys(RGCATS); RGF.cats = b.dataset.rcall==="1" ? new Set(cs) : new Set(); }
+      if (b.dataset.rmax) RGF.max = +b.dataset.rmax;
+      if (b.dataset.rd != null) RGF.d = +b.dataset.rd;
+      if (b.dataset.rt){ RGF[b.dataset.rt] = !RGF[b.dataset.rt]; }
+      if (b.dataset.rm){ store.set("rgMode", b.dataset.rm); }
+      store.set("rgCats", [...RGF.cats]); store.set("rgMax", RGF.max); store.set("rgD", RGF.d); store.set("rgOpen", RGF.open); store.set("rgRain", RGF.rain); store.set("rgRated", RGF.rated);
+      rgFilterFill(); if (b.dataset.rm) renderRegion(); else rgListRender(); });
+    sh.addEventListener("click", e => { if (e.target.classList.contains("dim") || e.target.closest(".done")) sh.hidden = true; }); }
+  rgFilterFill(); tOpen("rgFS");
+}
+function rgFilterFill(){
+  const body = $("#rgFS .tbody"); if (!body) return; const m = rgMode() || "pt";
+  const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k)));
+  const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
+  body.innerHTML = `<div class="gh">Was? <span><button type="button" data-rcall="1">Alle</button> <button type="button" data-rcall="0">Keine</button></span></div>
+    <div class="fgrid">${cs.map(k => { const c = RGCATS[k], n = rgTrips().filter(t => t.c.includes(k)).length;
+      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${c.i}</span>${esc(c.n)}<small>${n}</small></button>`; }).join("")}</div>
+    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt","🚌 Bus & Bahn")}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
+    <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : "mit Bus & Bahn"}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
+    <div class="gh">Wie lange?</div><div class="rgchips">${ch("rd",0,!RGF.d,"Egal")}${[1,2,3].map(v => ch("rd", v, RGF.d===v, RGD[v])).join("")}</div>
+    <div class="gh">Außerdem</div><div class="rgchips">${ch("rt","open",RGF.open,"✓ Jetzt offen (" + MON[rgNow()-1] + ")")}${ch("rt","rain",RGF.rain,"🌧 Auch bei Regen")}${rgTrips().some(rgIsWine) ? ch("rt","rated",RGF.rated,"🍷 Nur Weingüter mit Bewertung") : ""}</div>
+    <p class="note" style="margin:12px 0 0">${rgTrips().filter(t => rgPass(t, m)).length} von ${rgTrips().length} passen.</p>`;
+}
+
+/* ---- Ausflug-Blatt ---- */
+function rgGm(t, mode){ const d = t.q ? encodeURIComponent(t.q) : t.lat + "," + t.lon;
+  return `https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${mode==="car" ? "driving" : "transit"}`; }
+function rgOpen(k){
+  const t = rgByK(k); if (!t) return; const c = rgCat(t), m = rgMode() || "pt";
+  let fs = $("#rgSheet");
+  if (!fs){ fs = document.createElement("div"); fs.id = "rgSheet"; fs.className = "fsheet"; fs.setAttribute("role","dialog"); fs.setAttribute("aria-modal","true"); document.body.appendChild(fs);
+    fs.addEventListener("click", e => { if (e.target.classList.contains("dim") || e.target.closest(".done")) return rgClose();
+      const b = e.target.closest("[data-rgplay]"); if (b) playTrip(b.dataset.rgplay, b.dataset.long==="1");
+      const lg = e.target.closest("[data-rglong]"); if (lg){ const box = fs.querySelector(".longtx"); box.hidden = !box.hidden; lg.textContent = box.hidden ? "Führung lesen" : "Führung ausblenden"; } });
+    document.addEventListener("keydown", e => { if (e.key==="Escape" && !$("#rgSheet").hidden) rgClose(); }); }
+  const ps = s => s.split(/\n\n+/).map(y => `<p>${esc(y)}</p>`).join("");
+  const lmin = t.l ? Math.max(1, Math.round(t.l.length/14/60)) : 0, o = rgOpenNow(t);
+  const way = mode => { const on = mode===m;
+    if (mode==="pt") return `<div class="way${on?" on":""}"><div class="wh"><b>🚌 Bus & Bahn · ${t.pt ? "ca. " + fmtMin(t.pt.min) : "kaum möglich"}</b>${t.pt?.note ? `<span>${esc(t.pt.note)}</span>` : ""}</div>
+      ${(t.pt?.how||[]).map(([i, s]) => `<div class="step"><i>${i}</i><span>${esc(s)}</span></div>`).join("")}
+      ${t.pt ? `<div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"pt")}">Verbindung in Google Maps</a></div>` : `<div class="step"><i>ℹ️</i><span>${esc(t.ptno || "Mit Bus und Bahn nur umständlich erreichbar. Besser mit dem Auto.")}</span></div>`}</div>`;
+    return `<div class="way${on?" on":""}"><div class="wh"><b>🚗 Auto · ca. ${fmtMin(t.car.min)}</b><span>${esc(t.km)} km</span></div>
+      ${t.car.park ? `<div class="step"><i>🅿️</i><span>${esc(t.car.park)}</span></div>` : ""}
+      <div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"car")}">Route in Google Maps</a></div></div>`; };
+  fs.setAttribute("aria-label", t.n);
+  fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
+    <div class="ah"><span class="ic">${c.i}</span><h3>${esc(t.n)}</h3><button class="done" type="button">Fertig</button></div>
+    <div class="tags">${t.x ? `<button class="btn small primary" type="button" data-rgplay="${t.k}">▶ Kurzinfo</button>` : ""}${t.l ? `<button class="btn small" type="button" data-rgplay="${t.k}" data-long="1">▶ Führung · ${lmin} Min.</button>` : ""}
+      ${t.c.map(k => `<span>${esc(RGCATS[k].n)}</span>`).join("")}<span>${esc(t.km)} km</span><span>⏱ ${RGD[t.d]}</span>${t.rain ? "<span>🌧 auch bei Regen</span>" : ""}</div>
+    ${t.w?.length ? `<div class="bd" style="display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px">${wBadges(t)}</div>` : ""}
+    ${t.sn || !o ? `<div class="season${o ? "" : " cl"}">${o ? "🗓 " : "⛔ Jetzt (" + MON[rgNow()-1] + ") geschlossen. "}${esc(t.sn || "")}</div>` : ""}
+    <div class="prose">${ps(t.x)}</div>
+    ${t.visit ? `<div class="lbl">Besuch</div><div class="prose" style="font-size:.92rem">${ps(t.visit)}</div>` : ""}
+    ${t.w?.length ? `<div class="lbl">Bewertungen der Weinführer</div>` + t.w.slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s)).map(g => { const s = WSRC[g.s];
+        return `<div class="wl"><span class="wbdg" style="--gc:${s.c}">${esc(s.n)}</span><span style="flex:1">${esc(g.l)}${g.wn ? ` für ${esc(g.wn)}` : ""}<br><small class="note" style="margin:0">${esc(s.d)}, Ausgabe ${esc(g.y)}</small></span>${g.u ? `<a href="${esc(g.u)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div>`; }).join("") : ""}
+    <div class="lbl">Anfahrt</div>${m==="car" ? way("car") + way("pt") : way("pt") + way("car")}
+    ${t.vor?.length ? `<div class="lbl">Vor Ort</div><ul class="vor">${t.vor.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+    ${t.l ? `<div class="lbl">Führung</div><button class="btn small" type="button" data-rglong="1">Führung lesen</button><div class="prose longtx" hidden>${ps(t.l)}</div>` : ""}
+    ${t.src?.length ? `<div class="lbl">Quellen</div><div class="src">${t.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div>` : ""}
+  </div>`;
+  fs.hidden = false; fs.classList.add("op"); setTimeout(() => fs.classList.remove("op"), 400);
+}
+function rgClose(){ const fs = $("#rgSheet"); if (fs) fs.hidden = true; }
+
+/* ---- Einbindung: Seitenwechsel, Stadtwechsel ---- */
+{ const baseShow = show; show = function(v, page){ rgClose(); const r = baseShow(v, page); if (v==="region" && S.view==="region") requestAnimationFrame(renderRegion); rgTabSync(); return r; }; }
+{ const baseSC = setCity; setCity = function(city, keepHash){ rgClose(); const r = baseSC(city, keepHash); rgTabSync(); if (S.view==="region") requestAnimationFrame(renderRegion); return r; }; }
+setTimeout(rgTabSync, 0);
+
 /* ---------- 21. Tour planen: „Muss dabei sein“ (Pflicht-Orte) ----------
    Eine oder mehrere Sehenswürdigkeiten fest in die Tour nehmen. Sie werden zuerst eingeplant,
    auch wenn ihre Art oder ihr Viertel abgewählt ist; der Rest der Tour füllt sich drumherum.
@@ -5270,6 +5532,395 @@ BZ.guides = [
    s:"Bäckerei mit herzhaftem Gebäck, Krapfen und Kuchen.",
    g:[{s:"gr", l:"Empfehlung", y:"2024", u:GR_BZ}]}
 ];
+
+/* ---------- Bozen: Umgebung (Tab „Umgebung“, Format quelle/umgebung.js) ----------
+   Stand 06.12.2026, recherchiert von Claude mit dem festen Quellen-Mix (Südtirol Marketing suedtirol.info, Tourismusvereine,
+   Betreiber der Bahnen und Gärten, Wikipedia). Fahrzeiten sind ca.-Werte ab Waltherplatz, die Knöpfe öffnen Google Maps live.
+   Weinführer: Gambero Rosso Vini d'Italia 2026 (Tre Bicchieri), Falstaff Weinguide Italien 2026, Vinum Weinguide 2026, Henris 2026,
+   Doctor Wine 2026, Bibenda 2026. Koordinaten aus OpenStreetMap (Workflow „Orte prüfen“, check-bz-umg*.json). Sammelquelle: Konsortium Südtirol Wein (suedtirolwein.com). Feinschmecker bewertet keine Südtiroler Weingüter. */
+const RG_SW = "https://www.suedtirolwein.com/images/internationale-weinfuhrer/2025-2026/";
+const RGU = {
+  gr: "https://www.gamberorossointernational.com/?p=546546",
+  fal: RG_SW + "de_auszeichnungen-weinfuhrer-int._falstaff-2025.pdf",
+  vin: RG_SW + "de_auszeichnungen-weinfuhrer-int._vinum-weinguide-2026.pdf",
+  hen: RG_SW + "de_auszeichnungen-weinfuhrer-int._henris-2026.pdf",
+  henp: "https://www.hogapage.de/nachrichten/beverage/wein-sekt/henris-weinguide-2026-s%C3%BCdtirols-beste-weine-und-pers%C3%B6nlichkeiten-ausgezeichnet/",
+  all: RG_SW + "de_auszeichnungen-_national-_und_international.pdf"
+};
+const RGS = {
+  st: ["Südtirol Marketing", "https://www.suedtirol.info/de/"],
+  xmas: ["Original Südtiroler Christkindlmärkte", "https://www.suedtirol.info/de/de/jahreszeiten/winter/weihnachten-und-weihnachtsmaerkte/original-suedtiroler-christkindlmaerkte"],
+  guest: ["Südtirol Guest Pass", "https://guestpass.suedtirol.info/de"]
+};
+const rgW = n => ["Öffnungszeiten (Google)", "https://www.google.com/search?q=" + encodeURIComponent(n + " Öffnungszeiten Verkostung")];
+const RG_VISIT = "Vinothek mit Weinverkauf und Verkostung, meist Montag bis Samstag. Führungen durch den Keller meist nur nach Anmeldung. Öffnungszeiten ändern sich im Winter, darum vorher kurz prüfen.";
+const RG_DRIVE = "Wenn du Wein verkostest, fahr nicht selbst. Mit Bus und Bahn oder einem Taxi bist du entspannter unterwegs.";
+
+BZ.around = { max: 90, trips: [
+/* ---- Ausflüge ---- */
+{k:"ritten", n:"Ritten & Erdpyramiden", c:["bahn","alm","natur"], lat:46.54039, lon:11.45703, km:15, d:2, q:"Klobenstein, Ritten",
+ pt:{min:45, how:[["🚶","Vom Waltherplatz ca. 10 Min. zur Talstation der Rittner Seilbahn (Rittner Straße)"],["🚡","Rittner Seilbahn bis Oberbozen, 12 Min., fährt alle paar Minuten"],["🚋","Rittner Bahn bis Klobenstein, ca. 18 Min."],["🚶","Zu den Erdpyramiden bei Lengmoos ca. 30 bis 45 Min."]]},
+ car:{min:30, park:"Parkplätze in Klobenstein und Oberbozen"},
+ sn:"Seilbahn und Rittner Bahn fahren das ganze Jahr. Im Winter können die Wege vereist sein, gutes Schuhwerk mitnehmen.",
+ x:`Der Ritten ist das sonnige Hochplateau über Bozen. Mit der Seilbahn schwebst du in zwölf Minuten hinauf nach Oberbozen, dort wartet die kleine Rittner Bahn, die seit 1907 über Wiesen und durch Lärchenwälder nach Klobenstein zuckelt. Unterwegs siehst du die Dolomiten, vom Schlern bis zum Rosengarten. Unterhalb von Lengmoos stehen die Erdpyramiden: schlanke Säulen aus Lehm, auf denen oben ein Stein balanciert.`,
+ l:`Der Ritten ist Bozens Sommerfrische. Schon vor über dreihundert Jahren flohen die reichen Bozner Kaufleute im Sommer vor der Hitze im Talkessel hier herauf. In Oberbozen und Klobenstein bauten sie ihre Sommerhäuser, viele davon stehen noch heute zwischen den Wiesen.
+
+Die Rittner Seilbahn bringt dich in zwölf Minuten von der Stadt nach Oberbozen. Die heutige Bahn ist von 2009, die Kabinen fahren im Takt von wenigen Minuten. Oben steigst du in die Rittner Bahn um, eine Schmalspurbahn, die seit 1907 fährt. Früher fuhr sie als Zahnradbahn bis hinunter nach Bozen, heute bleibt sie auf dem Hochplateau.
+
+Zwischen Oberbozen und Klobenstein kannst du auch zu Fuß gehen, auf der Freud-Promenade. Sie ist nach Sigmund Freud benannt, der 1911 in Klobenstein Urlaub machte und von der Gegend begeistert war. Der Weg ist fast eben und bietet den ganzen Weg über Blick auf die Dolomiten.
+
+Die Erdpyramiden im Finsterbachgraben unterhalb von Lengmoos sind das bekannteste Naturwunder am Ritten. Sie entstanden aus dem lehmigen Material, das die Gletscher der Eiszeit hier liegen ließen. Regen wäscht den Lehm aus, nur dort, wo ein Stein ihn wie ein Hut schützt, bleibt eine Säule stehen. Fällt der Stein herunter, wird auch die Säule bald kleiner.
+
+Wer höher hinaus will, fährt von Pemmern mit der Kabinenbahn Richtung Rittner Horn. Von oben reicht der Blick an klaren Tagen über die halben Dolomiten. Zum Abschluss lohnt eine Einkehr in einem der Gasthöfe am Ritten, im Herbst vor allem zum Törggelen.`,
+ vor:["Freud-Promenade zwischen Oberbozen und Klobenstein, fast eben","Erdpyramiden bei Lengmoos","Rittner Horn mit Kabinenbahn ab Pemmern (Winter: Skigebiet)","Einkehr: Geyrerhof in Oberbozen (Slow-Food-Lokal, siehe Pause machen)"],
+ src:[["Rittner Seilbahn und Bahn","https://www.ritten.com/de/"],["Wikipedia: Rittner Bahn","https://de.wikipedia.org/wiki/Rittner_Bahn"],["Wikipedia: Erdpyramiden","https://de.wikipedia.org/wiki/Erdpyramiden_(Ritten)"],RGS.st]},
+
+{k:"jenesien", n:"Jenesien & Salten", c:["bahn","alm"], lat:46.53503, lon:11.33138, km:10, d:2, q:"Jenesien",
+ pt:{min:35, how:[["🚶","Ca. 20 Min. zu Fuß (oder Stadtbus) zur Talstation der Seilbahn Jenesien im Norden der Stadt, Richtung Runkelstein"],["🚡","Seilbahn nach Jenesien, wenige Minuten"],["🚶","Vom Dorf auf den Salten: ca. 1 bis 1,5 Std. Wanderung"]]},
+ car:{min:25, park:"Parkplätze in Jenesien"},
+ x:`Hoch über Bozen liegt Jenesien, das Tor zum Tschögglberg. Mit der Seilbahn bist du in wenigen Minuten oben. Von dort wanderst du auf den Salten, ein weites Hochplateau mit lichten Lärchenwiesen. Hier grasen oft Haflinger-Pferde, und der Blick reicht vom Rosengarten bis zum Ortler. Im Winter ist es ein schönes Gebiet für Winterwanderungen.`,
+ vor:["Lärchenwiesen am Salten","Haflinger auf den Weiden","Gasthöfe am Weg, viele mit Südtiroler Küche"],
+ src:[["Wikipedia: Jenesien","https://de.wikipedia.org/wiki/Jenesien"],["Wikipedia: Salten","https://de.wikipedia.org/wiki/Salten"],RGS.st]},
+
+{k:"seiseralm", n:"Seiser Alm", c:["alm","bahn"], lat:46.54027, lon:11.61791, km:30, d:3, q:"Seiser Alm Bahn Bergstation Compatsch",
+ pt:{min:75, how:[["🚌","Bus von Bozen nach Seis am Schlern, ca. 45 bis 50 Min."],["🚡","Seiser Alm Bahn von Seis nach Compatsch, ca. 15 Min."],["🚶","Oben Wanderwege, Winterwege oder Loipen in alle Richtungen"]]},
+ car:{min:50, park:"Parkhaus an der Talstation in Seis. Die Straße auf die Alm ist tagsüber für Autos gesperrt, nimm die Seilbahn."},
+ sn:"Die Seiser Alm Bahn macht im Frühjahr und Spätherbst einige Wochen Pause. Im Winter ist die Alm ein Ski- und Langlaufgebiet, Winterwandern geht auch.",
+ x:`Die Seiser Alm gilt als größte Hochalm Europas. Unter dem Schlern und dem Langkofel breiten sich sanfte Wiesen aus, mit Heustadeln, Almhütten und einem Blick, der kaum schöner sein könnte. Mit der Seiser Alm Bahn schwebst du von Seis hinauf. Oben kannst du stundenlang wandern, ohne viele Höhenmeter zu machen. Im Winter wird die Alm zum Ski- und Langlaufgebiet.`,
+ l:`Die Seiser Alm liegt auf rund 1.700 bis 2.300 Metern und bedeckt etwa 56 Quadratkilometer. Damit gilt sie als größte Hochalm Europas. Im Süden ragt der Schlern auf, das Wahrzeichen Südtirols, im Osten die zackigen Gipfel von Langkofel und Plattkofel.
+
+Damit die Alm ruhig bleibt, ist die Straße hinauf tagsüber für Autos gesperrt. Seit 2003 bringt dich die Seiser Alm Bahn von Seis in etwa einer Viertelstunde nach Compatsch. Von dort führen breite Wege über die Wiesen, im Sommer auch mit Almbussen zu den Ausgangspunkten der Wanderungen.
+
+Im Frühsommer blühen hier unzählige Blumen. Im Hochsommer sind die Wiesen gemäht, und die Heustadel stehen voll. Im Herbst färben sich die Lärchen golden, und im Winter liegt die Alm unter einer dicken Schneedecke. Dann ziehen Langläufer ihre Spuren, und die Skifahrer kommen über die Pisten bis nach Gröden.
+
+Rund um die Alm stehen viele Hütten. Hier gibt es Kaiserschmarrn, Knödel und Speck, und auf den Sonnenterrassen sitzt du mit Blick auf die Berge. Der Schlern selbst ist Teil des Naturparks Schlern-Rosengarten. Der Sage nach tanzten auf seinem Plateau einst die Hexen.
+
+Plane für die Seiser Alm einen ganzen Tag ein, und schau vor der Fahrt auf das Wetter. Bei Nebel siehst du von den Bergen leider wenig.`,
+ vor:["Wanderung Compatsch – Saltria, fast eben","Hütten mit Sonnenterrasse","Blick auf Schlern, Langkofel und Plattkofel","Winter: Skigebiet und Loipen"],
+ src:[["Seiser Alm (Tourismus)","https://www.seiseralm.it/de/"],["Wikipedia: Seiser Alm","https://de.wikipedia.org/wiki/Seiser_Alm"],RGS.st]},
+
+{k:"karersee", n:"Karersee & Rosengarten", c:["see","natur","alm"], lat:46.41053, lon:11.57577, km:25, d:2, q:"Karersee",
+ pt:{min:65, how:[["🚌","Bus von Bozen durch das Eggental Richtung Karerpass, ca. 1 Std., Haltestelle Karersee"],["🚶","Rundweg um den See, ca. 15 bis 20 Min."]]},
+ car:{min:40, park:"Parkplatz an der Straße gegenüber dem See, Unterführung zum Ufer (gebührenpflichtig)"},
+ sn:"Im Winter ist der See meist zugefroren und verschneit. Der Blick auf den Latemar bleibt schön.",
+ x:`Der Karersee ist der berühmteste Bergsee Südtirols. Sein Wasser schimmert grün und blau, und darin spiegeln sich die Zacken des Latemar. Der Sage nach lebte hier eine Nixe, und ein Hexenmeister wollte sie mit einem Regenbogen fangen. Als sie ihn durchschaute, zerschlug er den Regenbogen, und die Farben fielen in den See. Ein kurzer Rundweg führt ums Ufer.`,
+ l:`Der Karersee liegt auf gut 1.500 Metern im Wald unter dem Latemar. Er ist klein, aber seine Farben machen ihn zu einem der meistfotografierten Orte der Dolomiten. Je nach Licht und Jahreszeit schimmert er smaragdgrün, türkis oder tiefblau. Ladinisch heißt er Lec de Ergobando, der Regenbogensee.
+
+Dazu gehört eine Sage. In dem See lebte eine schöne Nixe. Ein Hexenmeister vom Latemar verliebte sich in sie und wollte sie fangen. Eine Hexe riet ihm, sich als Juwelenhändler zu verkleiden und einen Regenbogen über den See zu spannen. Doch er vergaß die Verkleidung, die Nixe erkannte ihn und tauchte unter. Voller Wut riss er den Regenbogen herunter und warf ihn in den See. Seitdem leuchtet das Wasser in allen Farben.
+
+Gespeist wird der See von unterirdischen Quellen. Darum schwankt sein Wasserstand: Im Frühsommer, wenn der Schnee schmilzt, ist er am vollsten. Baden ist nicht erlaubt, das Ufer ist geschützt.
+
+Ein Weg führt in etwa einer Viertelstunde um den See. Wer mehr Zeit hat, fährt weiter zum Karerpass oder mit dem Sessellift unter die Wände des Rosengartens. Auf dem Rückweg lohnt ein Halt in Welschnofen. Von dort fährt eine Kabinenbahn hinauf zum Rosengarten, an dessen Felsen sich die Sage von König Laurin knüpft. Abends, wenn die Wände rot aufglühen, nennt man das Alpenglühen.`,
+ vor:["Rundweg um den See","Blick auf den Latemar","Welschnofen und der Rosengarten auf dem Weg"],
+ src:[["Wikipedia: Karersee","https://de.wikipedia.org/wiki/Karersee"],["Eggental Tourismus","https://www.eggental.com/de/"],RGS.st]},
+
+{k:"kalterersee", n:"Kalterer See & Kaltern", c:["see","wein","dorf"], lat:46.37873, lon:11.26413, km:18, d:2, q:"Kalterer See",
+ pt:{min:50, how:[["🚌","Bus von Bozen (Bahnhof) nach Kaltern, ca. 35 Min."],["🚌","Weiter mit dem Bus zum See, ca. 10 Min., oder ca. 45 Min. zu Fuß durch die Weinberge"]]},
+ car:{min:25, park:"Parkplätze am See, im Sommer früh kommen"},
+ sn:"Badesaison etwa Mai bis September. Im Winter ist es am See still, schön für einen Spaziergang.",
+ x:`Der Kalterer See ist der größte natürliche Badesee Südtirols und gilt als einer der wärmsten Badeseen der Alpen. Rundherum wachsen Reben, und oberhalb liegt Kaltern, das größte Weindorf Südtirols. Im Sommer badest du im See, im Herbst wanderst du durch goldene Weinberge, und im Dorf probierst du den Kalterersee, einen leichten Rotwein aus der Vernatsch-Traube.`,
+ l:`Der Kalterer See liegt in einer Senke südlich von Kaltern, umgeben von Weinbergen. Er ist nur wenige Meter tief und erwärmt sich darum im Sommer schnell. Im Juli und August hat das Wasser oft über 25 Grad. Am Südufer liegt ein Schilfgürtel, ein Schutzgebiet für Vögel.
+
+Oberhalb des Sees liegt Kaltern an der Weinstraße. Hier wachsen auf vielen Hektar Reben, so viele wie in kaum einem anderen Ort Südtirols. Das Dorf ist bekannt für den Kalterersee, einen leichten, fruchtigen Rotwein aus der Vernatsch-Traube, der früher in großen Mengen nach Österreich und in die Schweiz ging. Heute setzen die Winzer auf Qualität: Mehrere Kellereien aus Kaltern stehen unter den Weingütern in diesem Tab.
+
+Im Ortskern stehen Ansitze im Überetscher Stil, mit Erkern und Torbögen. Das Südtiroler Weinmuseum erzählt, wie hier früher Wein gemacht wurde. Am Marktplatz sitzt du in Cafés, und abends gibt es Wein in den Vinotheken.
+
+Vom Dorf führt ein Weg in etwa 45 Minuten durch die Weinberge hinunter zum See. Wer höher hinaus will, fährt mit der Mendelbahn auf den Mendelpass. Und im Herbst, zur Weinlese, duftet die ganze Gegend nach Most.`,
+ vor:["Strandbäder am Ost- und Westufer (Sommer)","Weinwanderweg Kaltern – See","Südtiroler Weinmuseum in Kaltern","Weingüter: Kellerei Kaltern, Manincor, Castel Sallegg"],
+ src:[["Wikipedia: Kalterer See","https://de.wikipedia.org/wiki/Kalterer_See"],["Wikipedia: Kaltern","https://de.wikipedia.org/wiki/Kaltern_an_der_Weinstra%C3%9Fe"],RGS.st]},
+
+{k:"mendel", n:"Mendelbahn & Mendelpass", c:["bahn"], lat:46.40757, lon:11.2341, km:17, d:2, q:"Mendelbahn Talstation St. Anton Kaltern",
+ m:[1,2,3,4,5,6,7,8,9,10,12],
+ pt:{min:55, how:[["🚌","Bus von Bozen Richtung Kaltern bis St. Anton (Talstation Mendelbahn), ca. 40 Min."],["🚞","Mendelbahn auf den Mendelpass, ca. 12 Min."]]},
+ car:{min:25, park:"Parkplatz an der Talstation in St. Anton"},
+ sn:"Winterbetrieb 13.12.2026 bis 14.03.2027, täglich ca. 8:30 bis 17:45 Uhr. Im November und Anfang Dezember Pause mit Ersatzbus.",
+ x:`Die Mendelbahn ist eine der steilsten Standseilbahnen Europas. Seit 1903 fährt sie von St. Anton bei Kaltern auf den Mendelpass, über 850 Höhenmeter mit bis zu 64 Prozent Steigung. Die Fahrt dauert zwölf Minuten, und unter dir liegen das Etschtal, der Kalterer See und die Weinberge. Oben auf 1.363 Metern gibt es Spazierwege und Aussichtspunkte.`,
+ vor:["Aussicht über das Überetsch","Spaziergänge am Mendelpass","Penegal mit Aussichtsturm (Auto/Bus)"],
+ src:[["Südtiroler Land: Mendelbahn","https://www.suedtirolerland.it/de/highlights/sehenswuerdigkeiten/mendelbahn/"],["Wikipedia: Mendelbahn","https://de.wikipedia.org/wiki/Mendelbahn"]]},
+
+{k:"montiggl", n:"Montiggler Seen", c:["see","alm"], lat:46.4231, lon:11.2899, km:15, d:1, q:"Großer Montiggler See",
+ pt:{min:45, how:[["🚌","Bus von Bozen nach Eppan, dann Bus nach Montiggl, zusammen ca. 45 Min."]]},
+ car:{min:25, park:"Parkplätze an den Seen (gebührenpflichtig)"},
+ x:`Im Montiggler Wald bei Eppan liegen zwei Seen: der Große und der Kleine Montiggler See. Im Sommer sind sie beliebte Badeseen, mit Liegewiesen und Bad am großen See. Rundherum führen schattige Waldwege, ideal für einen ruhigen Spaziergang. Im Winter friert der große See in kalten Jahren zu, dann wird darauf Schlittschuh gelaufen.`,
+ vor:["Rundweg um den Großen See, ca. 1 Std.","Strandbad am Großen See (Sommer)","Kleiner Montiggler See im Wald"],
+ src:[["Wikipedia: Montiggler Seen","https://de.wikipedia.org/wiki/Montiggler_Seen"],["Eppan Tourismus","https://www.eppan.com/de/"]]},
+
+{k:"hocheppan", n:"Burgen von Eppan (Hocheppan)", c:["burg","alm"], lat:46.49255, lon:11.24233, km:14, d:2, q:"Hocheppan",
+ m:[4,5,6,7,8,9,10],
+ pt:{min:70, how:[["🚌","Bus von Bozen nach Eppan / St. Pauls, ca. 30 Min."],["🚶","Aufstieg durch Wald und Weinberge nach Hocheppan, ca. 40 Min."]]},
+ car:{min:25, park:"Parkplatz unterhalb der Burg, dann ca. 20 Min. zu Fuß"},
+ sn:"Burg und Burgschenke etwa von Ostern bis Anfang November geöffnet.",
+ x:`Über dem Eppaner Weinland stehen gleich drei Burgen: Hocheppan, Boymont und Korb, das Burgendreieck. Hocheppan ist die bekannteste. In ihrer Kapelle siehst du romanische Fresken aus dem 12. Jahrhundert, darunter eine Frau, die Knödel isst. Es ist eine der ältesten Darstellungen von Knödeln überhaupt. Unten in der Burgschenke gibt es dann echte.`,
+ vor:["Burgkapelle mit Fresken","Burgendreieck-Wanderung Hocheppan – Boymont – Korb","Burgschenke"],
+ src:[["Wikipedia: Hocheppan","https://de.wikipedia.org/wiki/Burg_Hocheppan"],["Eppan Tourismus","https://www.eppan.com/de/"]]},
+
+{k:"tramin", n:"Tramin & Weinstraße", c:["wein","dorf"], lat:46.34151, lon:11.24227, km:25, d:2, q:"Tramin an der Weinstraße",
+ pt:{min:55, how:[["🚌","Bus von Bozen über Kaltern nach Tramin, ca. 50 Min. (oder Zug nach Auer, dann Bus)"]]},
+ car:{min:30, park:"Parkplätze am Ortsrand"},
+ x:`Tramin ist das Dorf des Gewürztraminers. Die duftende Rebsorte trägt seinen Namen, und rund ums Dorf wachsen die Reben bis an die Häuser. Oberhalb liegt das Kirchlein St. Jakob in Kastelaz mit romanischen Fresken voller Fabelwesen. Hier stehen auch mehrere Spitzenweingüter, darunter die Kellerei Tramin mit ihrem markanten grünen Bau.`,
+ vor:["St. Jakob in Kastelaz mit Fabelwesen-Fresken","Weinlehrpfad","Weingüter: Kellerei Tramin, Elena Walch, J. Hofstätter"],
+ src:[["Wikipedia: Tramin","https://de.wikipedia.org/wiki/Tramin_an_der_Weinstra%C3%9Fe"],["Südtiroler Weinstraße","https://www.weinstrasse.com/de/"],RGS.st]},
+
+{k:"meran", n:"Meran", c:["dorf","feste"], lat:46.67201, lon:11.1606, km:30, d:3, rain:1, q:"Meran Lauben",
+ pt:{min:45, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Meran, ca. 40 Min., meist zweimal pro Stunde"],["🚶","Vom Bahnhof Meran ca. 10 Min. in die Altstadt"]]},
+ car:{min:35, park:"Parkhäuser am Rand der Altstadt, z. B. an der Therme"},
+ sn:"Im Dezember: Meraner Weihnacht, Christkindlmarkt an der Passerpromenade, 27.11.2026 bis 06.01.2027.",
+ x:`Meran war die Hauptstadt Tirols und wurde im 19. Jahrhundert zum berühmten Kurort. Kaiserin Sisi kam mehrmals hierher. Heute bummelst du durch die Laubengasse, spazierst an der Passer entlang und über die Gilfpromenade mit ihren Palmen hinauf zum Tappeinerweg. Im Dezember steht an der Passerpromenade einer der Original Südtiroler Christkindlmärkte.`,
+ l:`Meran liegt dort, wo das Passeiertal ins Etschtal mündet, geschützt von Bergen im Norden. Darum ist das Klima hier mild: An der Promenade wachsen Palmen, Zypressen und Oleander.
+
+Im Mittelalter war Meran die Hauptstadt der Grafschaft Tirol. Die Landesfürsten saßen auf Schloss Tirol oberhalb der Stadt. Im 15. Jahrhundert zog der Hof nach Innsbruck, und Meran wurde stiller. Aus dieser Zeit stammt die Laubengasse, die längste Einkaufsstraße der Stadt, mit ihren niedrigen Bögen.
+
+Im 19. Jahrhundert entdeckten Ärzte das milde Klima. Meran wurde zum Kurort, und reiche Gäste aus ganz Europa kamen zur Traubenkur und zum Spazieren. Kaiserin Elisabeth, genannt Sisi, wohnte 1870 und später mehrmals auf Schloss Trauttmansdorff. Aus dieser Zeit stammen das Kurhaus im Jugendstil und das Stadttheater.
+
+Am schönsten ist ein Spaziergang an der Passer. Die Winterpromenade liegt in der Sonne, die Sommerpromenade auf der anderen Seite im Schatten. Über die Gilfpromenade geht es hinauf zum Tappeinerweg, einem Höhenweg mit Blick über die Stadt.
+
+Zum Abschluss kannst du in die Therme Meran gehen, mitten in der Stadt. Und im Advent duftet es an der Passer nach Glühwein und Zelten, dem Südtiroler Früchtebrot.`,
+ vor:["Laubengasse","Kurhaus und Passerpromenade","Gilfpromenade und Tappeinerweg","Therme Meran (eigener Eintrag)","Gärten von Schloss Trauttmansdorff (eigener Eintrag)"],
+ src:[["Meran Tourismus","https://www.meran.eu/de/"],["Wikipedia: Meran","https://de.wikipedia.org/wiki/Meran"],RGS.xmas]},
+
+{k:"trauttmansdorff", n:"Gärten von Schloss Trauttmansdorff", c:["natur","burg"], lat:46.65999, lon:11.18596, km:31, d:2, q:"Gärten von Schloss Trauttmansdorff",
+ m:[1,4,5,6,7,8,9,10,11,12],
+ pt:{min:65, how:[["🚆","Zug nach Meran, ca. 40 Min."],["🚌","Stadtbus vom Bahnhof Meran zu den Gärten, ca. 15 Min."]]},
+ car:{min:40, park:"Parkplatz an den Gärten (gebührenpflichtig)"},
+ sn:"Gärten etwa April bis Anfang November geöffnet. Vom 19.11.2026 bis 10.01.2027 abends die Lichtershow Lumagica (16:30 bis 21 Uhr).",
+ x:`Rund um das Schloss, in dem Kaiserin Sisi ihre Kuren verbrachte, liegen die Gärten von Trauttmansdorff. Auf einem steilen Hang wachsen Pflanzen aus aller Welt, von Kakteen bis zu Reisfeldern, mit Teichen, Aussichtsplattformen und Blick auf Meran. Im Schloss erzählt das Touriseum, wie der Tourismus in die Alpen kam.`,
+ vor:["Gartenwelten aus aller Welt","Aussichtsplattform","Touriseum im Schloss","Winter: Lumagica am Abend"],
+ src:[["Gärten von Schloss Trauttmansdorff","https://www.trauttmansdorff.it/de/"],["Wikipedia: Schloss Trauttmansdorff","https://de.wikipedia.org/wiki/Schloss_Trauttmansdorff"]]},
+
+{k:"therme", n:"Therme Meran", c:["therme"], lat:46.66892, lon:11.16073, km:30, d:2, rain:1, q:"Therme Meran",
+ pt:{min:50, how:[["🚆","Zug nach Meran, ca. 40 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Therme am Thermenplatz"]]},
+ car:{min:35, park:"Tiefgarage an der Therme"},
+ x:`Mitten in Meran liegt die Therme, ein gläserner Würfel des Designers Matteo Thun. Innen und außen gibt es mehrere Becken, eine Saunawelt und einen großen Park mit Blick auf die Berge. Ein schöner Plan für einen Regentag oder zum Aufwärmen nach einem Wintertag in der Stadt.`,
+ vor:["Innen- und Außenbecken","Saunawelt","Thermenpark"],
+ src:[["Therme Meran","https://www.thermemeran.it/de/"],["Wikipedia: Therme Meran","https://de.wikipedia.org/wiki/Therme_Meran"]]},
+
+{k:"brixen", n:"Brixen", c:["dorf","feste"], lat:46.7158, lon:11.65694, km:40, d:2, rain:1, q:"Domplatz Brixen",
+ pt:{min:45, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Brixen, ca. 30 bis 35 Min."],["🚶","Vom Bahnhof Brixen ca. 10 Min. zum Domplatz"]]},
+ car:{min:40, park:"Parkhäuser am Rand der Altstadt"},
+ sn:"Im Dezember: Christkindlmarkt auf dem Domplatz, 27.11.2026 bis 06.01.2027.",
+ x:`Brixen ist die älteste Stadt Tirols. Über Jahrhunderte regierten hier Fürstbischöfe, und das sieht man: am Dom mit seinem prächtigen Kreuzgang, an der Hofburg und an den Bürgerhäusern in den Lauben. Ein paar Kilometer nördlich liegt das Kloster Neustift mit seiner Stiftskellerei. Im Advent steht auf dem Domplatz ein stimmungsvoller Christkindlmarkt.`,
+ l:`Brixen wird im Jahr 901 zum ersten Mal erwähnt. Damals schenkte der König dem Bischof von Säben einen Hof namens Prihsna. Ein knappes Jahrhundert später zogen die Bischöfe von ihrem Felsen bei Klausen hierher, und Brixen wurde für 800 Jahre Bischofsstadt.
+
+Mittelpunkt ist der Domplatz. Der Dom Mariä Aufnahme in den Himmel ist innen barock, mit Fresken des Malers Paul Troger. Gleich daneben liegt der Kreuzgang, für viele der schönste Teil: Seine Bögen sind über und über mit Fresken aus dem 14. und 15. Jahrhundert bemalt, mit biblischen Szenen und einem Elefanten, den der Maler offenbar nur vom Hörensagen kannte.
+
+Hinter dem Dom steht die Hofburg, der frühere Palast der Fürstbischöfe. Heute zeigt sie das Diözesanmuseum, mit einer großen Sammlung von Weihnachtskrippen. Die Lauben in der Altstadt sind schmaler und ruhiger als in Bozen.
+
+Nördlich der Stadt liegt das Augustiner-Chorherrenstift Neustift, gegründet 1142. Hier kehrten früher Pilger auf dem Weg nach Rom ein. Heute ist das Kloster bekannt für seine Bibliothek und für seine Weine. Der Riesling Praepositus aus der Stiftskellerei hat für 2026 drei Gläser von Gambero Rosso bekommen.
+
+Im Advent leuchten auf dem Domplatz die Hütten des Christkindlmarkts, und der Dom wird abends angestrahlt.`,
+ vor:["Dom und Kreuzgang mit Fresken","Hofburg mit Diözesanmuseum und Krippen","Lauben und Großer Graben","Kloster Neustift mit Stiftskellerei (Weingut-Eintrag)"],
+ src:[["Brixen Tourismus","https://www.brixen.org/de/"],["Wikipedia: Brixen","https://de.wikipedia.org/wiki/Brixen"],RGS.xmas]},
+
+{k:"klausen", n:"Klausen & Kloster Säben", c:["dorf","burg"], lat:46.63992, lon:11.56635, km:30, d:2, rain:1, q:"Klausen Südtirol",
+ pt:{min:35, how:[["🚆","Zug von Bozen nach Klausen, ca. 25 Min."],["🚶","Vom Bahnhof in die Altstadt ca. 5 Min., hinauf nach Säben ca. 30 bis 40 Min."]]},
+ car:{min:30, park:"Parkplätze am Rand der Altstadt"},
+ x:`Klausen ist eines der kleinsten Städtchen Südtirols und eines der malerischsten. Die Gassen sind eng, die Häuser haben Erker und bunte Fassaden. Hoch über dem Ort thront auf einem Felsen das Kloster Säben, einst Sitz der ersten Bischöfe Tirols. Ein steiler, schöner Weg führt hinauf. Albrecht Dürer hat Klausen schon um 1500 auf einem Kupferstich verewigt.`,
+ l:`Klausen liegt im engen Eisacktal, dort, wo früher eine Zollsperre den Weg versperrte. Daher kommt der Name: Die Klause war eine Engstelle, an der Reisende auf der Straße über den Brenner Zoll zahlen mussten.
+
+Über dem Ort ragt der Säbener Felsen auf. Hier oben stand schon in der Spätantike eine Kirche, und vom 6. bis ins 10. Jahrhundert war Säben Bischofssitz. Dann zogen die Bischöfe nach Brixen. Seit 1686 leben auf dem Felsen Benediktinerinnen. Das Kloster selbst ist nicht zu besichtigen, die Kirchen am Weg und die Aussicht aber schon.
+
+Der Weg hinauf beginnt in der Altstadt und führt über Treppen und durch Weinberge. Nach einer guten halben Stunde stehst du oben, mit Blick über die Dächer und das ganze Tal.
+
+Im 19. und frühen 20. Jahrhundert kamen viele Maler nach Klausen, angezogen von der Kulisse. Man nannte es darum das Künstlerstädtchen. Schon Albrecht Dürer zeichnete den Ort auf seiner Reise nach Italien. Auf seinem Kupferstich „Das große Glück“ ist Klausen unter einer schwebenden Figur zu sehen.
+
+Im Herbst ist Klausen ein guter Ausgangspunkt zum Törggelen. Rund um den Ort liegen viele Höfe und Buschenschänke, und am Keschtnweg reifen die Kastanien.`,
+ vor:["Altstadt mit Erkern und Lauben","Aufstieg zum Kloster Säben","Dürer-Blick","Kellerei Eisacktal am Ortsrand (Weingut-Eintrag)"],
+ src:[["Klausen Tourismus","https://www.klausen.it/de/"],["Wikipedia: Klausen","https://de.wikipedia.org/wiki/Klausen_(S%C3%BCdtirol)"],["Wikipedia: Kloster Säben","https://de.wikipedia.org/wiki/Kloster_S%C3%A4ben"]]},
+
+{k:"trostburg", n:"Trostburg", c:["burg"], lat:46.59785, lon:11.53179, km:22, d:1, q:"Trostburg Waidbruck",
+ m:[4,5,6,7,8,9,10],
+ pt:{min:55, how:[["🚆","Zug von Bozen nach Waidbruck, ca. 20 Min."],["🚶","Aufstieg zur Burg, ca. 30 Min."]]},
+ car:{min:25, park:"Parkplätze in Waidbruck, dann ca. 30 Min. zu Fuß"},
+ sn:"Besichtigung nur mit Führung, etwa Ostern bis Ende Oktober. Zeiten vorher prüfen.",
+ x:`Hoch über Waidbruck, am Eingang zum Grödnertal, steht die Trostburg. Über Jahrhunderte gehörte sie den Herren von Wolkenstein, aus deren Familie der berühmte Liederdichter Oswald von Wolkenstein stammt. Bei der Führung siehst du die gotische Stube, den Rittersaal und ein Museum mit Modellen der Burgen Südtirols.`,
+ vor:["Führung durch die Burg","Burgenmodelle Südtirols","Blick ins Eisacktal"],
+ src:[["Südtiroler Burgeninstitut","https://www.burgeninstitut.com/"],["Wikipedia: Trostburg","https://de.wikipedia.org/wiki/Trostburg"]]},
+
+{k:"proesels", n:"Schloss Prösels", c:["burg"], lat:46.50551, lon:11.49574, km:20, d:1, q:"Schloss Prösels",
+ m:[5,6,7,8,9,10],
+ pt:{min:60, how:[["🚌","Bus von Bozen nach Völs am Schlern, ca. 40 Min."],["🚌","Weiter nach Prösels oder ca. 30 Min. zu Fuß"]]},
+ car:{min:30, park:"Parkplatz am Schloss"},
+ sn:"Führungen etwa Mai bis Oktober. Zeiten vorher prüfen.",
+ x:`Schloss Prösels liegt bei Völs am Schlern, mit dem Schlern im Rücken. Um 1500 baute Leonhard von Völs, damals Landeshauptmann von Tirol, die mittelalterliche Burg zu einem Renaissanceschloss aus. Bei der Führung siehst du Waffen und Säle, und du hörst von den Hexenprozessen, die zu seiner Zeit in Völs stattfanden.`,
+ vor:["Führung durch das Schloss","Blick auf den Schlern","Völser Weiher in der Nähe"],
+ src:[["Schloss Prösels","https://www.schloss-proesels.it/"],["Wikipedia: Schloss Prösels","https://de.wikipedia.org/wiki/Schloss_Pr%C3%B6sels"]]},
+
+{k:"groeden", n:"Gröden (St. Ulrich)", c:["dorf","alm","bahn"], lat:46.57521, lon:11.67214, km:35, d:3, rain:1, q:"St. Ulrich in Gröden",
+ pt:{min:70, how:[["🚌","Bus von Bozen nach Gröden, ca. 1 Std. bis St. Ulrich"]]},
+ car:{min:45, park:"Parkhäuser in St. Ulrich"},
+ x:`Gröden ist eines der ladinischen Täler der Dolomiten. Hier spricht man neben Deutsch und Italienisch Ladinisch, und die Holzschnitzer haben das Tal weltberühmt gemacht. In St. Ulrich siehst du ihre Arbeiten in Werkstätten und im Museum. Von hier fahren Seilbahnen auf die Seiser Alm und Richtung Seceda, im Winter ist Gröden ein großes Skigebiet.`,
+ vor:["Fußgängerzone von St. Ulrich mit Schnitzwerkstätten","Museum Gherdëina","Seilbahn auf die Seiser Alm oder Richtung Seceda"],
+ src:[["Gröden Tourismus","https://www.valgardena.it/de/"],["Wikipedia: St. Ulrich in Gröden","https://de.wikipedia.org/wiki/St._Ulrich_in_Gr%C3%B6den"]]},
+
+{k:"sterzing", n:"Sterzing", c:["dorf","feste"], lat:46.89884, lon:11.43133, km:65, d:2, rain:1, q:"Zwölferturm Sterzing",
+ pt:{min:70, how:[["🚆","Zug von Bozen über Brixen nach Sterzing, ca. 1 Std."],["🚶","Vom Bahnhof ca. 10 Min. in die Altstadt"]]},
+ car:{min:50, park:"Parkplätze am Rand der Altstadt"},
+ sn:"Im Dezember: Christkindlmarkt rund um den Zwölferturm, 27.11.2026 bis 06.01.2027.",
+ x:`Sterzing liegt kurz vor dem Brenner und war im Mittelalter durch Handel und Bergbau reich. Mitten in der Altstadt steht der Zwölferturm, das Wahrzeichen. Die Neustadt dahinter ist eine einzige Prachtstraße mit Erkern, Zinnen und bunten Fassaden. Im Advent ist sie mit ihrem Christkindlmarkt einer der schönsten Weihnachtsorte Südtirols.`,
+ vor:["Zwölferturm","Neustadt mit Bürgerhäusern","Christkindlmarkt (Advent)"],
+ src:[["Sterzing Tourismus","https://www.sterzing.com/de/"],["Wikipedia: Sterzing","https://de.wikipedia.org/wiki/Sterzing"],RGS.xmas]},
+
+{k:"trient", n:"Trient", c:["dorf"], lat:46.06735, lon:11.12143, km:60, d:3, rain:1, q:"Piazza Duomo Trento",
+ pt:{min:55, how:[["🚶","Ca. 7 Min. zum Bahnhof Bozen"],["🚆","Zug nach Trient, ca. 35 bis 50 Min."],["🚶","Vom Bahnhof ca. 10 Min. zum Domplatz"]]},
+ car:{min:50, park:"Parkhäuser am Rand der Altstadt"},
+ sn:"Im Dezember steht auch in Trient ein Weihnachtsmarkt (Piazza Fiera).",
+ x:`Trient ist die Hauptstadt des Trentino und schon ganz italienisch. Hier tagte im 16. Jahrhundert das Konzil von Trient, das die katholische Kirche neu ordnete. Am Domplatz stehen der romanische Dom und bemalte Renaissancehäuser, im Castello del Buonconsiglio siehst du Fresken der zwölf Monate. Das MUSE, ein Wissenschaftsmuseum von Renzo Piano, lohnt sich bei Regen.`,
+ l:`Trient liegt an der Etsch, etwa 60 Kilometer südlich von Bozen. Hier endet das deutschsprachige Südtirol, und das Trentino beginnt. Du merkst es sofort: Die Stadt ist italienisch, mit Piazze, Palazzi und Aperitivo.
+
+Berühmt wurde Trient durch das Konzil. Von 1545 bis 1563 trafen sich hier immer wieder Bischöfe und Gelehrte, um auf die Reformation zu antworten. Ihre Beschlüsse prägten die katholische Kirche für Jahrhunderte. Getagt wurde unter anderem im Dom San Vigilio, einem mächtigen romanischen Bau am Domplatz.
+
+Der Domplatz ist das Herz der Stadt. In der Mitte steht der Neptunbrunnen, an der Seite die Case Cazuffi-Rella mit ihren bemalten Fassaden aus der Renaissance. Von hier aus bummelst du durch die Via Belenzani mit ihren Palästen.
+
+Am Rand der Altstadt liegt das Castello del Buonconsiglio, die Burg der Fürstbischöfe. Im Adlerturm sind die Monatsbilder zu sehen, ein Zyklus von Fresken aus der Zeit um 1400. Sie zeigen das Leben von Adligen und Bauern durch das Jahr, bis hin zu einer Schneeballschlacht.
+
+Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renzo Piano entworfen hat. Seine Dachlinie erinnert an die Berge rundum. Und zum Schluss gönnst du dir einen Spritz oder ein Glas Trentodoc, den Schaumwein aus dem Trentino.`,
+ vor:["Domplatz mit Dom und Neptunbrunnen","Castello del Buonconsiglio mit Monatsbildern","MUSE (Wissenschaftsmuseum)","Ein Glas Trentodoc"],
+ src:[["Trento Tourismus","https://www.discovertrento.it/de/"],["Wikipedia: Trient","https://de.wikipedia.org/wiki/Trient"],["Wikipedia: Konzil von Trient","https://de.wikipedia.org/wiki/Konzil_von_Trient"]]},
+
+{k:"bletterbach", n:"Bletterbachschlucht", c:["natur","alm"], lat:46.36225, lon:11.40178, km:30, d:3, q:"GEOPARC Bletterbach Besucherzentrum Aldein",
+ m:[5,6,7,8,9,10], pt:null, ptno:"Mit Bus und Bahn nur umständlich und meist nur im Sommer erreichbar. Besser mit dem Auto.",
+ car:{min:45, park:"Parkplatz am Besucherzentrum in Aldein (gebührenpflichtig)"},
+ sn:"Besucherzentrum und Schluchtweg etwa Mai bis Oktober. Im Winter ist die Schlucht gesperrt.",
+ x:`Die Bletterbachschlucht ist der Grand Canyon Südtirols. Etwa acht Kilometer lang und bis zu 400 Meter tief hat sich der Bach in die Gesteinsschichten gegraben. Wie in einem aufgeschlagenen Buch liest du darin rund 250 Millionen Jahre Erdgeschichte, mit versteinerten Pflanzen, Muscheln und sogar Fußspuren von Sauriern. Die Schlucht gehört zum UNESCO-Welterbe Dolomiten.`,
+ vor:["Besucherzentrum Aldein","GEO-Weg durch die Schlucht (Helm empfohlen)","Wasserfall am Talschluss","GEOMuseum Radein"],
+ src:[["GEOPARC Bletterbach","https://www.bletterbach.info/de/"],["Südtirols Süden: Geopark Bletterbach","https://www.suedtirol.com/suedtirols-sueden/aldein-radein/geopark-bletterbach"],["Wikipedia: Bletterbachschlucht","https://de.wikipedia.org/wiki/Bletterbachschlucht"]]},
+
+{k:"toerggelen", n:"Törggelen im Eisacktal", c:["feste","wein","alm"], lat:46.66867, lon:11.59844, km:32, d:2, q:"Feldthurns",
+ m:[10,11],
+ pt:{min:50, how:[["🚆","Zug nach Klausen oder Brixen, ca. 25 bis 35 Min."],["🚌","Bus nach Feldthurns oder zu Fuß auf dem Keschtnweg zu den Höfen"]]},
+ car:{min:35, park:"An den Höfen, aber nach dem Törggelen lieber nicht fahren"},
+ sn:"Törggelen ist von Anfang Oktober bis zum Beginn des Advents. Bei bekannten Höfen vorher reservieren.",
+ x:`Törggelen ist der Südtiroler Herbst. Nach der Weinlese ziehen die Leute zu den Bauernhöfen und Buschenschänken, probieren den neuen Wein, den Nuien, und essen Schlachtplatte, Schlutzkrapfen und zum Schluss geröstete Kastanien, die Keschtn. Am schönsten ist es im Eisacktal rund um Feldthurns und Klausen, am besten mit einer Wanderung auf dem Keschtnweg.`,
+ vor:["Keschtnweg durch die Kastanienhaine","Buschenschänke rund um Feldthurns","Geröstete Kastanien und neuer Wein"],
+ src:[["Wikipedia: Törggelen","https://de.wikipedia.org/wiki/T%C3%B6rggelen"],["Brixen Tourismus: Törggelen","https://www.brixen.org/de/"],RGS.st]},
+
+/* ---- Weingüter (nach Weinführer-Bewertungen, Ausgabe 2026) ---- */
+{k:"w-stmichael", n:"Kellerei St. Michael-Eppan", c:["wein"], lat:46.45233, lon:11.26872, km:12, d:1, q:"Kellerei St. Michael-Eppan",
+ pt:{min:35, how:[["🚌","Bus von Bozen nach Eppan (St. Michael), ca. 30 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Riserva Sanct Valentin 2022", y:"2026", u:RGU.gr},{s:"fal", l:"98 Punkte", wn:"Sauvignon The Wine Collection 2021", y:"2026", u:RGU.fal},{s:"hen", l:"99 Punkte", wn:"Sauvignon The Wine Collection 2021", y:"2026", u:RGU.hen},{s:"vin", l:"98 Punkte", wn:"Gewürztraminer Passito 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Grande Vino", wn:"Appius 2020", y:"2026", u:RGU.all}],
+ visit:RG_VISIT,
+ x:`Die Kellerei St. Michael-Eppan ist eine der bekanntesten Genossenschaftskellereien Südtirols. Ihre Linie Sanct Valentin hat den Ruf der Südtiroler Weißweine in die Welt getragen. Gambero Rosso zählt sie zu den Ikonen des italienischen Weins. In der Vinothek kannst du die Weine probieren, vom frischen Weißburgunder bis zum Sauvignon.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],["Vinum 2026", RGU.vin],rgW("Kellerei St. Michael-Eppan")]},
+
+{k:"w-girlan", n:"Kellerei Girlan", c:["wein"], lat:46.4618, lon:11.28346, km:10, d:1, q:"Kellerei Girlan",
+ pt:{min:35, how:[["🚌","Bus von Bozen nach Girlan, ca. 25 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Riserva Trattmann 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Blauburgunder Riserva Vigna Ganger 2021", y:"2026", u:RGU.fal},{s:"hen", l:"98 Punkte", wn:"Blauburgunder Riserva Vigna Ganger 2021", y:"2026", u:RGU.hen},{s:"vin", l:"96 Punkte", wn:"Gewürztraminer Spätlese 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Vino di territorio", wn:"Vernatsch Alte Reben Gschleier 2023", y:"2026", u:RGU.all}],
+ visit:RG_VISIT,
+ x:`In Girlan, dem Weindorf oberhalb von Bozen, liegt diese Genossenschaftskellerei. Bekannt ist sie für ihren Blauburgunder, also Pinot Noir, und für den Vernatsch von alten Reben. Girlan liegt nah an Bozen, ein guter erster Halt an der Weinstraße.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Girlan")]},
+
+{k:"w-schreckbichl", n:"Kellerei Schreckbichl (Colterenzio)", c:["wein"], lat:46.46401, lon:11.28896, km:10, d:1, q:"Kellerei Schreckbichl Girlan",
+ pt:{min:35, how:[["🚌","Bus von Bozen nach Girlan, ca. 25 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.fal},{s:"hen", l:"97 Punkte", wn:"Sauvignon Riserva Gran Lafóa 2022", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Schreckbichl, italienisch Colterenzio, liegt in Girlan und ist eine Genossenschaft vieler kleiner Weinbauern. Ihr Aushängeschild ist die Lafóa-Linie, vor allem der Sauvignon. Mit der Kellerei Girlan hast du hier zwei Spitzenkellereien in Gehweite.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Schreckbichl Colterenzio")]},
+
+{k:"w-terlan", n:"Kellerei Terlan", c:["wein"], lat:46.53068, lon:11.25154, km:12, d:1, q:"Kellerei Terlan",
+ pt:{min:30, how:[["🚆","Zug von Bozen Richtung Meran bis Terlan, ca. 15 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Kellerei"]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Terlaner Riserva Nova Domus 2022", y:"2026", u:RGU.gr},{s:"fal", l:"99 Punkte", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.fal},{s:"hen", l:"100 Punkte", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.hen},{s:"vin", l:"95 Punkte", wn:"Sauvignon Quarz 2023", y:"2026", u:RGU.vin},{s:"dw", l:"Grande Vino", wn:"Weißburgunder Rarity 2012", y:"2026", u:RGU.all}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Terlan ist berühmt dafür, dass ihre Weißweine Jahrzehnte reifen können. Die Rarity-Weine liegen oft über zehn Jahre im Keller, bevor sie verkauft werden. 2026 bekam der Weißburgunder Rarity von Henris sogar die vollen 100 Punkte. Mit dem Zug bist du in einer Viertelstunde da.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Henris 2026", RGU.hen],rgW("Kellerei Terlan")]},
+
+{k:"w-nals", n:"Kellerei Nals Margreid", c:["wein"], lat:46.53883, lon:11.20404, km:16, d:1, q:"Kellerei Nals Margreid",
+ pt:{min:40, how:[["🚌","Bus von Bozen nach Nals, ca. 30 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Bianco Sirmian 2023", y:"2026", u:RGU.gr},{s:"bib", l:"Top 10 Italiens", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.all},{s:"fal", l:"97 Punkte", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.fal},{s:"hen", l:"98 Punkte", wn:"Chardonnay Nama 2021", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Nals Margreid verbindet Weinbauern aus dem Norden und dem Süden des Weinlands. Ihr moderner Bau in Nals ist schon ein Grund für den Besuch. Der Chardonnay Nama steht bei Bibenda unter den zehn besten Weinen Italiens, und der Weißburgunder Sirmian hat drei Gläser von Gambero Rosso.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Übersicht Südtirol Wein (Bibenda)", RGU.all],["Henris 2026", RGU.hen],rgW("Kellerei Nals Margreid")]},
+
+{k:"w-kaltern", n:"Kellerei Kaltern", c:["wein"], lat:46.4205, lon:11.25213, km:16, d:1, q:"Kellerei Kaltern",
+ pt:{min:40, how:[["🚌","Bus von Bozen nach Kaltern, ca. 35 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Kalterersee Classico Superiore Quintessenz 2024", y:"2026", u:RGU.gr},{s:"hen", l:"95 Punkte", wn:"Cabernet Sauvignon Riserva Quintessenz 2022", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Kaltern ist die Kellerei des Dorfes, in dem in Südtirol am meisten Wein wächst. Ihr Kalterersee Quintessenz zeigt, wie fein der früher unterschätzte Vernatsch sein kann: Er hat für 2026 drei Gläser von Gambero Rosso bekommen. Die Vinothek liegt mitten im Ort.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Kellerei Kaltern")]},
+
+{k:"w-manincor", n:"Manincor", c:["wein"], lat:46.39135, lon:11.25563, km:17, d:1, q:"Manincor Kaltern",
+ pt:{min:50, how:[["🚌","Bus von Bozen nach Kaltern, dann Bus Richtung See, zusammen ca. 45 Min."]]}, car:{min:25, park:RG_DRIVE},
+ w:[{s:"hen", l:"Weinpersönlichkeit des Jahres", wn:"Michael Graf Goëss-Enzenberg", y:"2026", u:RGU.henp},{s:"hen", l:"98 Punkte", wn:"Castel Campan 2022", y:"2026", u:RGU.hen},{s:"dw", l:"Preis für nachhaltigen Weinbau", wn:"", y:"2026", u:RGU.all}],
+ visit:RG_VISIT,
+ x:`Manincor liegt in den Weinbergen über dem Kalterer See. Das Weingut arbeitet biodynamisch, und der Keller ist fast vollständig in den Hang gebaut, damit er die Landschaft nicht stört. Der Besitzer, Michael Graf Goëss-Enzenberg, ist laut Henris die Weinpersönlichkeit des Jahres 2026. Gut zu verbinden mit einem Spaziergang am See.`,
+ src:[["Henris 2026 (Preise)", RGU.henp],["Henris 2026", RGU.hen],rgW("Manincor")]},
+
+{k:"w-sallegg", n:"Castel Sallegg", c:["wein","burg"], lat:46.41422, lon:11.24063, km:16, d:1, q:"Castel Sallegg Kaltern",
+ pt:{min:40, how:[["🚌","Bus von Bozen nach Kaltern, ca. 35 Min."]]}, car:{min:20, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Merlot Riserva Nussleiten 2021", y:"2026", u:RGU.gr},{s:"hen", l:"97 Punkte", wn:"Merlot Riserva Nussleiten 2021", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Castel Sallegg ist ein Schlossweingut mitten in Kaltern, mit Kellern unter dem alten Ansitz. Bekannt ist es für seinen Merlot Nussleiten, der für 2026 drei Gläser von Gambero Rosso bekam. Ein kleines, feines Haus, ideal für einen Halt bei einem Bummel durch Kaltern.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Castel Sallegg")]},
+
+{k:"w-tramin", n:"Kellerei Tramin", c:["wein"], lat:46.34523, lon:11.25138, km:23, d:1, q:"Kellerei Tramin",
+ pt:{min:55, how:[["🚌","Bus von Bozen über Kaltern Richtung Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Chardonnay Riserva Troy 2022", y:"2026", u:RGU.gr},{s:"hen", l:"100 Punkte", wn:"Gewürztraminer Spätlese Epokale 2017", y:"2026", u:RGU.hen},{s:"fal", l:"97 Punkte", wn:"Chardonnay Riserva Troy 2021", y:"2026", u:RGU.fal},{s:"vin", l:"97 Punkte", wn:"Gewürztraminer Spätlese Epokale 2017", y:"2026", u:RGU.vin}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Tramin erkennst du schon von der Weinstraße aus: Der Bau des Architekten Werner Tscholl umschließt das Gebäude mit grünen Stahlranken wie mit Weinlaub. Innen probierst du Gewürztraminer aus seinem Heimatdorf. Der Epokale reift jahrelang in einem Bergwerksstollen und bekam von Henris 100 Punkte.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],["Falstaff 2026", RGU.fal],rgW("Kellerei Tramin")]},
+
+{k:"w-walch", n:"Elena Walch", c:["wein"], lat:46.33863, lon:11.23865, km:25, d:1, q:"Weingut Elena Walch Tramin",
+ pt:{min:55, how:[["🚌","Bus von Bozen nach Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
+ w:[{s:"hen", l:"Weingut des Jahres", wn:"", y:"2026", u:RGU.henp},{s:"gr", l:"Tre Bicchieri", wn:"Gewürztraminer Vigna Kastelaz 2023", y:"2026", u:RGU.gr},{s:"fal", l:"96 Punkte", wn:"Blauburgunder Riserva Aton 2020", y:"2026", u:RGU.fal},{s:"dw", l:"Grande Vino", wn:"Blauburgunder Riserva Aton 2020", y:"2026", u:RGU.all}],
+ visit:RG_VISIT,
+ x:`Das Weingut Elena Walch liegt mitten in Tramin. Die Familie bewirtschaftet unter anderem die steile Lage Kastelaz oberhalb des Dorfes. Henris hat Elena Walch zum Weingut des Jahres 2026 gewählt, und ihr Gewürztraminer Kastelaz hat drei Gläser. Im Haus gibt es eine Vinothek und im Sommer einen Garten zum Probieren.`,
+ src:[["Henris 2026 (Preise)", RGU.henp],["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],rgW("Elena Walch")]},
+
+{k:"w-hofstaetter", n:"J. Hofstätter", c:["wein"], lat:46.34173, lon:11.23958, km:25, d:1, q:"Weingut J. Hofstätter Tramin",
+ pt:{min:55, how:[["🚌","Bus von Bozen nach Tramin, ca. 50 Min."]]}, car:{min:30, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Gewürztraminer Vigna Castel Rechtenthal Riserva 2022", y:"2026", u:RGU.gr},{s:"fal", l:"97 Punkte", wn:"Gewürztraminer Vigna Pirchschrait Riserva 2009", y:"2026", u:RGU.fal},{s:"vin", l:"96 Punkte", wn:"Blauburgunder Vigna Roccolo Barthenau 2018", y:"2026", u:RGU.vin}],
+ visit:RG_VISIT,
+ x:`Das Familienweingut Hofstätter liegt am Dorfplatz von Tramin, gleich bei der Kirche. Es ist bekannt für Gewürztraminer aus Einzellagen und für seinen Blauburgunder vom Gut Barthenau. Mit Kellerei Tramin und Elena Walch kannst du hier drei Spitzenadressen zu Fuß verbinden.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Vinum 2026", RGU.vin],rgW("J. Hofstätter Tramin")]},
+
+{k:"w-kurtatsch", n:"Kellerei Kurtatsch", c:["wein"], lat:46.31347, lon:11.2235, km:28, d:1, q:"Kellerei Kurtatsch",
+ pt:{min:70, how:[["🚆","Zug von Bozen nach Auer oder Neumarkt, ca. 15 bis 20 Min."],["🚌","Bus nach Kurtatsch, ca. 30 Min."]]}, car:{min:35, park:RG_DRIVE},
+ w:[{s:"hen", l:"Kellerei des Jahres", wn:"", y:"2026", u:RGU.henp},{s:"gr", l:"Tre Bicchieri", wn:"Cabernet Sauvignon Riserva Freienfeld 2022", y:"2026", u:RGU.gr},{s:"hen", l:"98 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.hen},{s:"fal", l:"97 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.fal},{s:"vin", l:"95 Punkte", wn:"Merlot-Cabernet Riserva Tres 2018", y:"2026", u:RGU.vin}],
+ visit:RG_VISIT,
+ x:`Kurtatsch liegt auf einer Terrasse im Süden der Weinstraße, mit Reben von 220 bis über 900 Metern Höhe. Die Kellerei ist Henris' Kellerei des Jahres 2026 und besonders stark bei Rotweinen wie Cabernet und Merlot. Von hier blickst du weit über das Unterland.`,
+ src:[["Henris 2026 (Preise)", RGU.henp],["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],rgW("Kellerei Kurtatsch")]},
+
+{k:"w-tiefenbrunner", n:"Tiefenbrunner (Schlosskellerei Turmhof)", c:["wein","burg"], lat:46.301, lon:11.21342, km:30, d:1, q:"Tiefenbrunner Schlosskellerei Turmhof Entiklar",
+ pt:{min:75, how:[["🚆","Zug nach Neumarkt/Auer, ca. 20 Min."],["🚌","Bus nach Entiklar (Kurtatsch), ca. 30 Min."]]}, car:{min:35, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Müller Thurgau Vigna Feldmarschall von Fenner 2022", y:"2026", u:RGU.gr},{s:"hen", l:"97 Punkte", wn:"Chardonnay Riserva Vigna Au 2022", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Die Schlosskellerei Turmhof in Entiklar ist ein kleines Schloss mit Garten voller Figuren. Bekannt ist sie für den Müller-Thurgau Feldmarschall von Fenner, der auf über 1.000 Metern wächst und zu den höchsten Weinbergen Südtirols gehört. Er hat drei Gläser für 2026.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Henris 2026", RGU.hen],rgW("Tiefenbrunner Turmhof")]},
+
+{k:"w-lageder", n:"Alois Lageder", c:["wein"], lat:46.28813, lon:11.20982, km:32, d:1, q:"Alois Lageder Margreid",
+ pt:{min:75, how:[["🚆","Zug nach Salurn oder Neumarkt, ca. 20 bis 25 Min."],["🚌","Bus nach Margreid, ca. 20 bis 30 Min."]]}, car:{min:35, park:RG_DRIVE},
+ w:[{s:"hen", l:"96 Punkte", wn:"Merlot MCMLVII Vecchie Viti 2020", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT + " Im Ansitz Löwengang gibt es außerdem das Weinbistro Paradeis.",
+ x:`Alois Lageder in Margreid ist einer der Pioniere des biodynamischen Weinbaus in Italien. Im Ansitz Löwengang und im Weinbistro Paradeis probierst du die Weine zu kleinen Gerichten aus eigenem Anbau. Ein schöner Endpunkt im Süden der Weinstraße.`,
+ src:[["Henris 2026", RGU.hen],rgW("Alois Lageder Paradeis")]},
+
+{k:"w-haas", n:"Franz Haas", c:["wein"], lat:46.32201, lon:11.2881, km:25, d:1, q:"Weingut Franz Haas Montan",
+ pt:{min:65, how:[["🚆","Zug nach Auer, ca. 15 Min."],["🚌","Bus nach Montan, ca. 15 Min."]]}, car:{min:30, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Pinot Nero Schweizer 2021", y:"2026", u:RGU.gr},{s:"fal", l:"98 Punkte", wn:"Blauburgunder Pònkler 2019", y:"2026", u:RGU.fal}],
+ visit:RG_VISIT,
+ x:`Das Familienweingut Franz Haas in Montan gilt als eine der ersten Adressen für Blauburgunder in Italien. Die Reben wachsen hoch am Hang, wo die kühlen Nächte den Pinot Noir fein machen. Der Schweizer hat drei Gläser von Gambero Rosso, und Wine Enthusiast zählte ihn zu den 100 besten Weinen des Jahres.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Falstaff 2026", RGU.fal],["Übersicht Südtirol Wein", RGU.all],rgW("Franz Haas Montan")]},
+
+{k:"w-gojer", n:"Glögglhof (Franz Gojer)", c:["wein"], lat:46.50183, lon:11.37225, km:3, d:1, q:"Glögglhof Franz Gojer, Rivelaunweg 1, Bozen",
+ pt:{min:30, how:[["🚶","Zu Fuß von der Altstadt durch die Weinberge nach St. Magdalena, ca. 30 Min."]]}, car:{min:10, park:"Wenige Plätze, besser zu Fuß"},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"St. Magdalener Classico Vigna Rondell 2024", y:"2026", u:RGU.gr}],
+ visit:"Kleiner Familienbetrieb mit Hofverkauf. Am besten vorher anrufen oder eine E-Mail schreiben.",
+ x:`Der Glögglhof liegt am Stadtrand von Bozen in St. Magdalena, mitten in den Weinbergen. Die Familie Gojer macht hier seit Generationen St. Magdalener, den typischen Bozner Rotwein aus Vernatsch und etwas Lagrein. Ihr Rondell hat für 2026 drei Gläser bekommen. Ein schöner Spaziergang aus der Stadt.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],rgW("Glögglhof Gojer")]},
+
+{k:"w-neustift", n:"Stiftskellerei Neustift", c:["wein","burg"], lat:46.7437, lon:11.64838, km:42, d:2, rain:1, q:"Kloster Neustift Brixen",
+ pt:{min:60, how:[["🚆","Zug nach Brixen, ca. 30 bis 35 Min."],["🚌","Bus nach Neustift, ca. 10 Min., oder 40 Min. zu Fuß"]]}, car:{min:45, park:"Parkplatz am Kloster"},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Riesling Praepositus 2023", y:"2026", u:RGU.gr}],
+ visit:RG_VISIT + " Das Kloster mit Kirche, Bibliothek und Kreuzgang kannst du bei Führungen besichtigen.",
+ x:`Das Augustiner-Chorherrenstift Neustift bei Brixen wurde 1142 gegründet und gehört zu den nördlichsten Weingütern Italiens. Im Eisacktal wachsen frische, mineralische Weißweine. Der Riesling Praepositus hat für 2026 drei Gläser von Gambero Rosso. Verbinde die Weinprobe mit einer Führung durch Kirche und Bibliothek.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Wikipedia: Kloster Neustift","https://de.wikipedia.org/wiki/Kloster_Neustift"],rgW("Stiftskellerei Neustift")]},
+
+{k:"w-eisacktal", n:"Kellerei Eisacktal", c:["wein"], lat:46.64787, lon:11.58383, km:30, d:1, q:"Kellerei Eisacktal Klausen",
+ pt:{min:40, how:[["🚆","Zug nach Klausen, ca. 25 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Kellerei"]]}, car:{min:30, park:RG_DRIVE},
+ w:[{s:"gr", l:"Tre Bicchieri", wn:"Kerner Aristos 2024", y:"2026", u:RGU.gr},{s:"vin", l:"95 Punkte", wn:"Cuvée Adamantis 2021", y:"2026", u:RGU.vin},{s:"hen", l:"95 Punkte", wn:"Cuvée Adamantis 2022", y:"2026", u:RGU.hen}],
+ visit:RG_VISIT,
+ x:`Die Kellerei Eisacktal am Rand von Klausen ist die Kellerei der Bergbauern des Tals. Hier wachsen frische Weißweine wie Kerner, Sylvaner und Grüner Veltliner. Der Kerner Aristos hat für 2026 drei Gläser. Gut zu verbinden mit Klausen und dem Kloster Säben.`,
+ src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Vinum 2026", RGU.vin],rgW("Kellerei Eisacktal")]}
+]};
 
 /* ---------- München: Orte (fertig vorbereitete Stadt, Audio-Präfix "mu-") ----------
    Recherche Dez. 2026: Fakten gegen mindestens zwei Quellen (Wikipedia + offizielle Seite der Stadt bzw. des Betreibers).
