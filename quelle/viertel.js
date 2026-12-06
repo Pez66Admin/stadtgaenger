@@ -256,7 +256,7 @@ function woRender(){
 { const basePC = planCore;
   planCore = function(){
     if (!S.tourArea.size || !AREAS().length) return basePC();
-    const all = S.city.pois; S.city.pois = all.filter(p => inAreas(p, S.tourArea));
+    const all = S.city.pois; S.city.pois = all.filter(p => inAreas(p, S.tourArea) || (typeof pflichtSet==="function" && pflichtSet().has(p.id)));
     try { return basePC(); } finally { S.city.pois = all; }
   };
 }

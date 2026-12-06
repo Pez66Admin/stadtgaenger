@@ -8,6 +8,7 @@ body = src.replace('<title>Stadtgänger</title>\n','').replace('<meta name="clau
 body = body.replace('const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
 # Fertig vorbereitete Städte in eigenen Dateien (cities/<id>.js): definieren ihr Objekt und melden sich mit PREPARED.push und SKY.<id> an
 import glob
+extra += '\n' + open('pflicht.js').read()
 extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
