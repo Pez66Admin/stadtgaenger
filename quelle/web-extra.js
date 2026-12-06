@@ -578,7 +578,7 @@ function pauseRender(){
           ${x.tip && x.chk?`<small class="pzoh">Tipp geprüft ${esc(x.chk)}${x.area?", ganzes Viertel":!x.pid && !x.osm && !x.g?", Lage ungefähr":""}</small>`:""}${gSources(x)}
           <div class="links" style="margin-top:6px"><a class="btn small primary" data-go="${esc(x.id)}" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a>
           <a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"In Google Maps":"Bewertungen ansehen"}</a>
-          ${(x.web||x.g?.web)?`<a class="btn small" href="${esc(x.web||x.g.web)}" target="_blank" rel="noopener">Website</a>`:""}${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}
+          ${(x.web||x.g?.web)?`<a class="btn small" href="${esc(x.web||x.g.web)}" target="_blank" rel="noopener">Website</a>`:""}${x.pid?`<button class="btn small" data-pid="${x.pid}" type="button">Infos</button>`:""}<button class="btn small" data-rec="${esc(x.id)}" type="button">✎ ${x.gd?.some(g=>g.own)?"Empfehlung ändern":"Empfehlen"}</button>
           ${T?`<button class="btn small" data-cont="${esc(x.id)}" type="button">Danach: Tour ab hier fortsetzen</button>`:""}</div>`
         : `<small class="pzmore">Tippen für Details und Weg</small>`}</div></div>`; }).join("")
     : PAUSE.loading ? `<div class="empty searching"><span class="spin"></span> Suche Lokale in der Nähe …</div>` : `<div class="empty">Nichts gefunden. ${gHid?"„Alle Lokale“ wählen, ":""}${hidden?"Bewertung auf „alle zeigen“ stellen, ":""}mehr Arten wählen oder den Umkreis vergrößern.</div>`;
@@ -660,6 +660,7 @@ function openPause(opts={}){
     <p class="note" id="pzCount" style="margin:8px 0"></p>
     <div class="mapbox" id="pzMap" style="height:min(36vh,280px)"></div>
     <div id="pzList" style="margin-top:12px"></div>
+    <button class="btn small ownadd" type="button" id="ownAdd">＋ Lokal empfehlen, z. B. aus einem Restaurantführer</button>
     <p class="note" id="pzSrc">Daten: OpenStreetMap-Mitwirkende${""}. Öffnungszeiten sind nicht immer aktuell. „Tipp“ markiert von uns ausgewählte Orte, farbige Abzeichen Empfehlungen aus Restaurantführern wie Michelin oder Slow Food.</p></div>`;
   sh.hidden = false; sh.scrollTop = 0; PAUSE.map = null; document.body.classList.add("sheet-open");
   if (typeof navPush==="function") navPush(false);

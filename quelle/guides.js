@@ -35,7 +35,7 @@ function guidesOf(x){
 }
 function tagGuides(x){ if (!x.mich) x.mich = michelinOf(x.n); x.gd = guidesOf(x); if (x.gd.length && !x.s) x.s = cityGuides().find(e => gHit(e, x.n))?.s; return x; }
 // Führer-Lokale mit Koordinaten erscheinen auch, wenn OpenStreetMap und Google sie nicht kennen
-const guideItems = () => cityGuides().filter(e => e.lat && e.lon).map(e => ({id:"q"+e.n, n:e.n, lat:e.lat, lon:e.lon, kinds:e.kinds||["lokal"], s:e.s, cur:true, oh:""}));
+function guideItems(){ return cityGuides().filter(e => e.lat && e.lon).map(e => ({id:"q"+e.n, n:e.n, lat:e.lat, lon:e.lon, kinds:e.kinds||["lokal"], s:e.s, cur:true, oh:""})); }
 const isRec = x => !!(x.tip || x.gd?.length);
 // Filter „Nur Führer-Tipps“: Tipps und Lokale aus den Führern, abgewählte Führer zählen nicht
 function guidePass(x){ if (!GF.only) return true;
@@ -43,7 +43,7 @@ function guidePass(x){ if (!GF.only) return true;
   return (x.gd||[]).some(g => !GF.off.has(g.s)); }
 // Welche Führer kommen in dieser Stadt vor (für Kacheln)
 function guideSrcs(){ const s = new Set(); if (S.city?.michelin) s.add("mich"); cityGuides().forEach(e => e.g.forEach(g => s.add(g.s))); return GORDER.filter(k => s.has(k)); }
-const hasRecs = () => guideSrcs().length > 0 || (S.city?.food||[]).length > 0;
+function hasRecs(){ return guideSrcs().length > 0 || (S.city?.food||[]).length > 0; }
 function setGuideOnly(v){ GF.only = !!v; store.set("guideOnly", GF.only); }
 function toggleGuideSrc(k){ GF.off.has(k) ? GF.off.delete(k) : GF.off.add(k); store.set("guideOff", [...GF.off]); }
 
@@ -58,7 +58,7 @@ function gBadges(x){
 function gSources(x){
   const gd = x.gd || []; if (!gd.length) return "";
   return `<div class="gsrc">${gd.length > 1 ? `<b>Von ${gd.length} Führern empfohlen</b>` : ""}${gd.map(g => { const S0 = GSRC[g.s];
-    return `<div class="gsrow"><span class="gico" style="--gc:${S0.c}">${S0.i}</span><span><span>${esc(S0.n)}${g.y?" "+esc(g.y):""}${g.l?" · "+esc(g.l):""}</span><small>${esc(S0.d)}</small></span>${g.u?`<a href="${esc(g.u)}" target="_blank" rel="noopener">Quelle ›</a>`:""}</div>`; }).join("")}
+    return `<div class="gsrow"><span class="gico" style="--gc:${S0.c}">${S0.i}</span><span><span>${esc(S0.n)}${g.y?" "+esc(g.y):""}${g.l?" · "+esc(g.l):""}</span><small>${esc(S0.d)}</small>${g.by?`<small>eingetragen von ${esc(g.by)}${g.note?`: <span class="gnote">${esc(g.note)}</span>`:""}</small>`:""}</span>${g.own?`<a href="#" data-rec="${esc(x.id)}">Ändern</a>`:""}${g.u?`<a href="${esc(g.u)}" target="_blank" rel="noopener">Quelle ›</a>`:""}</div>`; }).join("")}
     <small class="pzoh">Auszeichnungen ändern sich, bitte vorher prüfen.</small></div>`;
 }
 const gRing = x => x.gd?.length ? `box-shadow:0 0 0 3px ${GSRC[x.gd[0].s].c}` : x.tip ? "box-shadow:0 0 0 3px #F6D77A" : "";
