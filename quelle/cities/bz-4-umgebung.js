@@ -386,3 +386,97 @@ Etwas außerhalb steht das MUSE, ein Wissenschaftsmuseum, das der Architekt Renz
  x:`Die Kellerei Eisacktal am Rand von Klausen ist die Kellerei der Bergbauern des Tals. Hier wachsen frische Weißweine wie Kerner, Sylvaner und Grüner Veltliner. Der Kerner Aristos hat für 2026 drei Gläser. Gut zu verbinden mit Klausen und dem Kloster Säben.`,
  src:[["Gambero Rosso Tre Bicchieri 2026", RGU.gr],["Vinum 2026", RGU.vin],rgW("Kellerei Eisacktal")]}
 ]};
+
+/* ---- Essen & Trinken in der Umgebung (Stand 06.12.2026) ----
+   Michelin Italia 2026 (Sterne und Grüner Stern), Slow Food Osterie d'Italia 2027 (Chiocciola),
+   Slow-Food-Gastbetriebe Südtirol (Liste von Südtirol Marketing), Bäuerlicher Feinschmecker 2025/26 (Roter Hahn, Südtiroler Bauernbund).
+   Koordinaten aus OpenStreetMap (check-bz-umg-food*.json). Lokale ohne eindeutige OSM-Lage (z. B. In Viaggio, Luisl Stube, Röckhof,
+   Ebnicherhof, Rielingerhof, Robert Stube) fehlen vorerst. Gambero Rosso Ristoranti d'Italia 2026 war nicht abrufbar. */
+const RGF_U = {
+  mich: "https://guide.michelin.com/ch/it/trentino-alto-adige/ristoranti/1-stella-michelin",
+  michg: "https://www.ildolomiti.it/cronaca/2025/guida-michelin-2026-incetta-di-stelle-per-lalto-adige-premiato-anche-alfio-ghezzi-sul-garda-ecco-la-lista",
+  oste: "https://www.dissapore.com/ristoranti/le-migliori-osterie-ditalia-del-2027-secondo-slow-food-regione-per-regione/",
+  sfg: "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/o/slow-food-restaurants",
+  rh: "https://www.suedtirol.info/content/dam/idm/de/pdf/baeuerlicher-feinschmecker_de.pdf"
+};
+const RGM1 = {s:"mich", l:"Stern", y:"2026", u:RGF_U.mich}, RGOS = {s:"sf", l:"Chiocciola (Osterie d’Italia)", y:"2027", u:RGF_U.oste},
+      RGSG = {s:"sf", l:"Slow-Food-Gastbetrieb", y:"2026", u:RGF_U.sfg}, RGRH = {s:"rh", l:"Bäuerlicher Feinschmecker", y:"2025/26", u:RGF_U.rh};
+const RG_HOF = "Buschenschänke und Hofschänke öffnen oft nur zu bestimmten Zeiten, vor allem im Herbst zum Törggelen. Vorher anrufen.";
+BZ.around.food = [
+/* Michelin-Sterne */
+{k:"zurrose", n:"Zur Rose", kind:"fein", a:"St. Michael (Eppan)", lat:46.45509, lon:11.25881, near:"w-stmichael", g:[RGM1],
+ s:"Herbert Hintners Restaurant in einem alten Ansitz mitten in St. Michael. Feine Südtiroler Küche, gut zu verbinden mit einer Weinprobe in der Kellerei nebenan."},
+{k:"acquarol", n:"Osteria Acquarol", kind:"fein", a:"St. Michael (Eppan)", lat:46.45565, lon:11.25890, near:"w-stmichael", g:[RGM1],
+ s:"Kleines Sternelokal in St. Michael mit italienischer Küche und Gerichten aus Fisch und Gemüse."},
+{k:"johannesstube", n:"Johannesstube (Hotel Engel)", kind:"fein", a:"Welschnofen", lat:46.42939, lon:11.53323, near:"karersee", add:[-15,-10], g:[RGM1],
+ s:"Gourmetstube im Hotel Engel in Welschnofen, am Weg zum Karersee. Gekocht wird mit Zutaten aus den Bergen ringsum."},
+{k:"annastuben", n:"Anna Stuben (Hotel Gardena)", kind:"fein", a:"St. Ulrich in Gröden", lat:46.57221, lon:11.67357, near:"groeden", g:[RGM1],
+ s:"Sternerestaurant im Hotel Gardena Grödnerhof in St. Ulrich, in einer holzgetäfelten Stube."},
+{k:"alpenroyal", n:"Alpenroyal Gourmet", kind:"fein", a:"Wolkenstein in Gröden", lat:46.55873, lon:11.74559, near:"groeden", add:[15,10], g:[RGM1],
+ s:"Gourmetrestaurant im Hotel Alpenroyal am Ortseingang von Wolkenstein, hinten im Grödnertal."},
+{k:"suinsom", n:"Suinsom", kind:"fein", a:"Wolkenstein in Gröden", lat:46.55700, lon:11.75989, near:"groeden", add:[15,10], g:[RGM1],
+ s:"Kleines Sternerestaurant in Wolkenstein mit Blick auf die Dolomiten."},
+{k:"sissi", n:"Sissi (Andrea Fenoglio)", kind:"fein", a:"Meran", lat:46.67289, lon:11.16233, near:"meran", g:[RGM1],
+ s:"Andrea Fenoglios Restaurant in einer Jugendstilvilla nahe dem Tappeinerweg. Italienische Küche mit Leichtigkeit, seit vielen Jahren mit Stern."},
+{k:"prezioso", n:"Prezioso (Castel Fragsburg)", kind:"fein", a:"Meran, Labers", lat:46.63850, lon:11.19200, near:"meran", add:[25,10], g:[RGM1],
+ s:"Sternerestaurant im Schlosshotel Fragsburg hoch über Meran, mit weitem Blick ins Tal."},
+{k:"quellenhof", n:"Quellenhof Gourmetstube 1897", kind:"fein", a:"St. Martin in Passeier", lat:46.74507, lon:11.20438, near:"meran", add:[35,25], g:[{...RGM1, l:"Stern (neu 2026)", u:RGF_U.michg}],
+ s:"Neu mit Stern im Michelin 2026: kleine Gourmetstube im Resort Quellenhof im Passeiertal, nördlich von Meran."},
+{k:"apostelstube", n:"Apostelstube (Hotel Elephant)", kind:"fein", a:"Brixen", lat:46.71939, lon:11.65351, near:"brixen", g:[RGM1],
+ s:"Kleine Gourmetstube im traditionsreichen Hotel Elephant in Brixen, nur wenige Tische."},
+{k:"einhorn", n:"Gourmetstube Einhorn (Romantik Hotel Stafler)", kind:"fein", a:"Mauls (Freienfeld)", lat:46.85100, lon:11.52075, near:"sterzing", add:[15,-5], g:[RGM1],
+ s:"Sternestube im alten Posthotel Stafler in Mauls, an der Brennerstraße kurz vor Sterzing."},
+{k:"kuppelrain", n:"Kuppelrain", kind:"fein", a:"Kastelbell (Vinschgau)", lat:46.62659, lon:10.89755, near:"meran", add:[25,20], g:[RGM1],
+ s:"Familienrestaurant der Familie Trafoier am Bahnhof Kastelbell im Vinschgau, seit vielen Jahren mit Stern."},
+{k:"kircherhof", n:"Kircherhof", kind:"gast", a:"Albeins (Brixen)", lat:46.67529, lon:11.63285, near:"brixen", add:[15,5], g:[{s:"mich", l:"Grüner Stern", y:"2026", u:RGF_U.michg}],
+ s:"Gasthaus in Albeins südlich von Brixen. Der Michelin hat es 2026 mit dem Grünen Stern für besonders nachhaltige Küche ausgezeichnet."},
+/* Slow Food: Chiocciola in den Osterie d'Italia 2027 */
+{k:"fausthof", n:"Alter Fausthof", kind:"gast", a:"Völs am Schlern", lat:46.50411, lon:11.46664, near:"proesels", add:[-10,-5], g:[RGOS, RGSG],
+ s:"Traditionsgasthaus bei Völs am Schlern. Eine der wenigen Schnecken (Chiocciola) von Slow Food in Südtirol: ehrliche Südtiroler Küche mit Zutaten aus der Umgebung."},
+{k:"pitzock", n:"Pitzock", kind:"gast", a:"St. Peter (Villnöss)", lat:46.64064, lon:11.68395, near:"klausen", add:[35,20], g:[RGOS, RGSG, {s:"sf", l:"Alleanza der Slow-Food-Köche", y:"", u:"https://www.slowfoodtrentinoaltoadige.com/"}],
+ s:"Oskar Messners Gasthaus im Villnößtal unter den Geislerspitzen. Chiocciola von Slow Food, bekannt für das Fleisch vom Villnösser Brillenschaf."},
+{k:"kuerbishof", n:"Kürbishof", kind:"gast", a:"Altrei", lat:46.27442, lon:11.37286, near:"w-haas", add:[35,20], g:[RGOS, RGSG],
+ s:"Kleines Gasthaus in Altrei, einem Bergdorf hoch über dem Unterland. Chiocciola von Slow Food, mit Gerichten aus der Gegend, etwa dem Altreier Kaffee aus Lupinen."},
+{k:"lamm", n:"Gasthaus Lamm – Mitterwirt", kind:"gast", a:"St. Martin in Passeier", lat:46.78461, lon:11.22767, near:"meran", add:[35,25], g:[RGOS, RGSG],
+ s:"Altes Dorfgasthaus im Passeiertal nördlich von Meran. Chiocciola von Slow Food, mit bodenständiger Küche aus dem Tal."},
+/* Slow-Food-Gastbetriebe Südtirol */
+{k:"lanzenschuster", n:"Berggasthof Lanzenschuster", kind:"huette", a:"Flaas (Jenesien)", lat:46.59491, lon:11.29701, near:"jenesien", add:[25,15], g:[RGSG],
+ s:"Berggasthof auf dem Tschögglberg oberhalb von Jenesien, ein schönes Ziel bei einer Wanderung über den Salten."},
+{k:"steinbock", n:"Ansitz Steinbock", kind:"fein", a:"Villanders", lat:46.63213, lon:11.54025, near:"klausen", add:[20,10], g:[RGSG],
+ s:"Restaurant in einem Ansitz aus dem 18. Jahrhundert in Villanders, hoch über Klausen. Gehobene Küche nach Slow-Food-Grundsätzen."},
+{k:"fink", n:"Restaurant Fink", kind:"gast", a:"Brixen", lat:46.71630, lon:11.65542, near:"brixen", g:[RGSG],
+ s:"Traditionsgasthaus unter den Lauben in der Altstadt von Brixen, Südtiroler und Eisacktaler Küche."},
+{k:"kaserill", n:"Kaserill Alm", kind:"huette", a:"Villnöss (Gampenwiesen)", lat:46.63938, lon:11.78901, near:"klausen", add:[55,35], g:[RGSG],
+ s:"Almhütte hinten im Villnößtal mit Blick auf die Geislerspitzen. Einkehr bei einer Wanderung, mit Produkten aus eigener Landwirtschaft.",
+ sn:"Almhütte mit Saisonbetrieb. Öffnungszeiten vorher prüfen."},
+{k:"oberlechner", n:"Gasthof Oberlechner", kind:"gast", a:"Vellau (Algund)", lat:46.69627, lon:11.11752, near:"meran", add:[25,15], g:[RGSG],
+ s:"Gasthof in Vellau hoch über Meran, mit Terrasse und Blick über das Etschtal."},
+{k:"schaurhof", n:"Schaurhof", kind:"gast", a:"Ried (Sterzing)", lat:46.91866, lon:11.44694, near:"sterzing", add:[10,5], g:[RGSG],
+ s:"Familiengasthof am Rand von Sterzing mit Wipptaler Küche."},
+{k:"fichtenhof", n:"Fichtenhof", kind:"gast", a:"Gfrill (Salurn)", lat:46.27206, lon:11.28311, near:"w-lageder", add:[25,15], g:[RGSG],
+ s:"Bergbauernhof mit Gasthaus in Gfrill hoch über Salurn, im Süden Südtirols."},
+{k:"dornach", n:"Ansitz Dornach", kind:"hof", a:"Buchholz (Salurn)", lat:46.24136, lon:11.22787, near:"w-lageder", add:[20,10], g:[RGSG, RGRH], sn:RG_HOF,
+ s:"Bio-Buschenschank in einem alten Ansitz bei Salurn. Im Bäuerlichen Feinschmecker und auf der Slow-Food-Liste, mit Wein aus eigenem Anbau."},
+/* Roter Hahn: Bäuerlicher Feinschmecker 2025/26 */
+{k:"steffele", n:"Luggin Steffelehof", kind:"hof", a:"St. Nikolaus (Kaltern)", lat:46.41840, lon:11.23352, near:"w-kaltern", add:[10,5], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank oberhalb von Kaltern. Der Wein kommt ausschließlich aus eigenem Anbau, dazu Südtiroler Hofküche."},
+{k:"planitzer", n:"Planitzer", kind:"hof", a:"Glen (Montan)", lat:46.31723, lon:11.29778, near:"w-haas", add:[10,5], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank in Glen bei Montan, mit Blick über das Unterland und eigenem Wein."},
+{k:"fronthof", n:"Fronthof", kind:"hof", a:"Völser Aicha", lat:46.49095, lon:11.48237, near:"proesels", g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank in Völser Aicha am Fuß des Schlern, mit eigenem Wein. Gut zu verbinden mit Schloss Prösels."},
+{k:"gostnerhof", n:"Gostnerhof", kind:"hof", a:"Barbian", lat:46.60165, lon:11.52801, near:"trostburg", add:[15,10], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank in Barbian, auf der Sonnenseite des Eisacktals gegenüber der Trostburg."},
+{k:"oberpartegger", n:"Oberpartegger", kind:"hof", a:"Villanders", lat:46.62658, lon:11.54458, near:"klausen", add:[25,10], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank am Hang von Villanders über Klausen, ein klassisches Ziel zum Törggelen."},
+{k:"obermoser", n:"Obermoserhof", kind:"hof", a:"Feldthurns", lat:46.68093, lon:11.59967, near:"toerggelen", add:[10,5], g:[RGRH], sn:RG_HOF,
+ s:"Hofschank in Feldthurns. Gekocht wird mit Fleisch aus eigener Landwirtschaft, mitten im Törggele-Gebiet am Keschtnweg."},
+{k:"burgerhof", n:"Burgerhof", kind:"hof", a:"Untereben (Brixen)", lat:46.72297, lon:11.64118, near:"brixen", add:[15,5], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank am Weinberg oberhalb von Brixen, mit Eisacktaler Weißwein aus eigenem Anbau."},
+{k:"schnalshuber", n:"Schnalshuberhof", kind:"hof", a:"Oberplars (Algund)", lat:46.68612, lon:11.10311, near:"meran", add:[25,15], g:[RGRH], sn:RG_HOF,
+ s:"Buschenschank am Algunder Waalweg bei Meran, schön bei einer Wanderung entlang der Waale."},
+{k:"zmailer", n:"Zmailer-Hof", kind:"hof", a:"Schenna", lat:46.68820, lon:11.20907, near:"meran", add:[25,15], g:[RGRH], sn:RG_HOF,
+ s:"Hofschank in Schenna über Meran, mit Gerichten aus Fleisch vom eigenen Hof."},
+/* Eigener Tipp, nicht in einem Führer */
+{k:"gostnerschwaige", n:"Gostner Schwaige", kind:"huette", a:"Seiser Alm (Saltria)", lat:46.53864, lon:11.63478, near:"seiseralm", add:[20,20], nl:1,
+ s:"Almhütte auf der Seiser Alm, bekannt für kreative Almküche mit Kräutern und Käse aus der Umgebung. Von Compatsch zu Fuß oder mit dem Almbus erreichbar. Reservieren lohnt sich."}
+];

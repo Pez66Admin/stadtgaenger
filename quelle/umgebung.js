@@ -259,3 +259,164 @@ function rgClose(){ const fs = $("#rgSheet"); if (fs) fs.hidden = true; }
 { const baseShow = show; show = function(v, page){ rgClose(); const r = baseShow(v, page); if (v==="region" && S.view==="region") requestAnimationFrame(renderRegion); rgTabSync(); return r; }; }
 { const baseSC = setCity; setCity = function(city, keepHash){ rgClose(); const r = baseSC(city, keepHash); rgTabSync(); if (S.view==="region") requestAnimationFrame(renderRegion); return r; }; }
 setTimeout(rgTabSync, 0);
+
+/* ---------- 22b. Umgebung: Essen & Trinken ----------
+   Standard: nur Lokale aus Führern und kuratierte Tipps (city.around.food, vorab recherchiert, keine Abfragen).
+   Google-Lokale nur auf Knopfdruck rund um einen Ausflug oder ein Lokal (1 Abfrage über den Server, zählt zur Monatsgrenze von 900).
+   Eintrag: {k, n, kind:"huette|hof|gast|fein", a:"Ort", lat, lon, near:"<Ausflug k>", add?:[ptMin, carMin], s:"eigener Satz",
+             g:[{s:"mich|sf|rh|gr|fal", l, y, u}], tip?:1, nl?:1 (nicht offiziell gelistet), m?:[Monate], sn?} */
+if (typeof GSRC !== "undefined" && !GSRC.rh){ GSRC.rh = {n:"Roter Hahn", i:"🐓", c:"#B3261E", d:"Bäuerlicher Feinschmecker, Führer der besten Hofschänke und Buschenschänke (Südtiroler Bauernbund)"}; if (!GORDER.includes("rh")) GORDER.push("rh"); }
+{ const st = document.createElement("style"); st.textContent = `
+#v-region .mlrow{margin-top:12px}
+.rgfd .ic{background:color-mix(in srgb,#D99A12 18%,transparent)}
+.rgfd .pl{display:none}
+.rgfpin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:#D99A12;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box}
+.rgnl{display:inline-block;font-size:.7rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:1px 6px}
+.rgg{margin-top:8px}
+.rgg .row1{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.rgg .row1 a{color:var(--teal);font-size:.8rem;white-space:nowrap}
+.rgg .row1 small{color:var(--muted)}
+.rgnear{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:8px 0;cursor:pointer}
+.rgnear b{display:block;font-size:.93rem}.rgnear small{display:block;color:var(--muted);font-size:.78rem}`; document.head.appendChild(st); }
+
+const RGFK = {huette:{n:"Hütten & Almen", i:"🛖"}, hof:{n:"Buschenschank & Hofschank", i:"🍇"}, gast:{n:"Gasthaus & regionale Küche", i:"🍲"}, fein:{n:"Gourmet", i:"⭐"}};
+const RGFS = {mich:"Michelin", sf:"Slow Food", rh:"Roter Hahn", gr:"Gambero Rosso", fal:"Falstaff", tip:"Unsere Tipps"};
+const RGL = {s: store.get("rgShowS", true), f: store.get("rgShowF", true)};
+const RGFF = {kinds: new Set(store.get("rgFK", Object.keys(RGFK))), src: new Set(store.get("rgFS", Object.keys(RGFS)))};
+const rgFood = () => RG()?.food || [];
+const rgFoodByK = k => rgFood().find(f => f.k===k);
+function fdMin(f, m){ const t = rgByK(f.near), a = f.add || [0,0]; if (!t) return null; const b = rgMin(t, m); return b==null ? null : b + (m==="car" ? a[1] : a[0]); }
+const fdGd = f => (f.g||[]).slice().sort((a,b) => GORDER.indexOf(a.s) - GORDER.indexOf(b.s));
+const fdOpen = f => !f.m || f.m.includes(rgNow());
+function fdPass(f, m){
+  if (!RGFF.kinds.has(f.kind)) return false;
+  const srcs = (f.g||[]).map(g => g.s); if (f.tip || f.nl) srcs.push("tip");
+  if (!srcs.some(s => RGFF.src.has(s))) return false;
+  const mn = fdMin(f, m); if (mn==null || mn > RGF.max) return false;
+  if (RGF.open && !fdOpen(f)) return false;
+  return true; }
+const kmBetween = (a, b) => typeof dist==="function" ? dist(a, b) : 0;
+
+/* ---- Schalter oben: Sehenswert & Aktivitäten | Essen & Trinken ---- */
+function rgToggles(){
+  const nS = Object.keys(RGCATS).filter(k => RGF.cats.has(k) && rgTrips().some(t => t.c.includes(k))).length, nF = RGFF.kinds.size;
+  return `<div class="mlrow" id="rgTg"><span class="mltg${RGL.s?" on":""}"><button class="sw" type="button" data-rgl="s" aria-pressed="${RGL.s}">🏔 Sehenswert & Aktivitäten</button><button class="fi" type="button" data-rglf="s" aria-label="Filter Sehenswert">⚙</button></span>
+    <span class="mltg${RGL.f?" on":""}"><button class="sw" type="button" data-rgl="f" aria-pressed="${RGL.f}">🍽 Essen & Trinken</button><button class="fi" type="button" data-rglf="f" aria-label="Filter Essen">⚙</button></span></div>`;
+}
+function rgTogglesBind(){
+  const row = $("#rgTg"); if (!row) return;
+  row.onclick = e => { const t = e.target.closest("[data-rgl],[data-rglf]"); if (!t) return;
+    if (t.dataset.rgl){ RGL[t.dataset.rgl] = !RGL[t.dataset.rgl]; store.set("rgShowS", RGL.s); store.set("rgShowF", RGL.f); row.outerHTML = rgToggles(); rgTogglesBind(); rgListRender(); }
+    else if (t.dataset.rglf === "s") rgFilterOpen(); else rgFoodFilterOpen(); };
+}
+// Seite: Schalter statt der alten Filterzeile
+{ const baseRR = renderRegion;
+  renderRegion = function(){ baseRR(); const bar = $("#rgFilt")?.closest(".rgbar"); if (!bar) return;
+    $("#rgFilt").hidden = true; bar.insertAdjacentHTML("beforebegin", rgToggles()); rgTogglesBind(); };
+}
+// Liste und Karte um Lokale ergänzen
+{ const baseLR = rgListRender;
+  rgListRender = function(){ baseLR(); const list = $("#rgList"); if (!list) return; const m = rgMode() || "pt";
+    if (!RGL.s){ list.innerHTML = ""; }
+    if (RGL.f && rgFood().length){
+      const F = rgFood().filter(f => fdPass(f, m)).sort((a,b) => fdMin(a,m) - fdMin(b,m));
+      const row = f => { const t = rgByK(f.near), gd = fdGd(f), o = fdOpen(f);
+        return `<button class="rgrow rgfd" type="button" data-rgf="${f.k}"><span class="ic">${RGFK[f.kind].i}</span><span class="tx"><b>${esc(f.n)}</b>
+          <span class="mt"><span>${esc(f.a)}</span><span class="${m==="pt"?"on":""}">${m==="pt" ? "🚌 " + fmtMin(fdMin(f,"pt")) : "🚗 " + fmtMin(fdMin(f,"car"))}</span>${t ? `<span>bei ${esc(t.n)}</span>` : ""}${o ? "" : `<span class="cl">jetzt zu</span>`}</span>
+          <span class="bd">${gBadges({gd, tip:f.tip})}${f.nl ? '<span class="rgnl">nicht offiziell gelistet</span>' : ""}</span></span></button>`; };
+      const h = `<div class="sub">🍽 Essen & Trinken aus Führern${F.length ? ` (${F.length})` : ""}</div>` + (F.length ? F.map(row).join("") : `<div class="rgnone">Mit diesem Filter passt kein Lokal. Tipp auf ⚙ bei „Essen & Trinken“.</div>`) +
+        `<p class="note" style="margin:8px 0 0">Nur Lokale aus Restaurantführern und unsere Tipps. Weitere Lokale aus Google findest du bei jedem Ausflug unter „Einkehren in der Nähe“.</p>`;
+      list.insertAdjacentHTML(RGL.s ? "beforeend" : "afterbegin", h);
+      list.querySelectorAll("[data-rgf]").forEach(b => b.onclick = () => rgFoodOpen(b.dataset.rgf));
+    }
+    if (!RGL.s && !RGL.f) list.innerHTML = `<div class="rgnone">Beide Schalter sind aus. Schalte oben „Sehenswert & Aktivitäten“ oder „Essen & Trinken“ ein.</div>`;
+    const sum = $("#rgSum"); if (sum && !RGL.s) sum.innerHTML = RGL.f ? `<b>${rgFood().filter(f => fdPass(f, m)).length} Lokale</b> · bis ${fmtMin(RGF.max)}` : "";
+  };
+}
+{ const baseMD = rgMapDraw; rgMapDraw = function(){ baseMD(); rgMapFood(); }; }
+function rgMapFood(){
+  const map = rgMapObj; if (!map || !window.LEAF) return; const m = rgMode() || "pt";
+  if (!RGL.s) map.eachLayer(l => { if (l instanceof LEAF.Marker && l.options.icon?.options?.html?.includes("rgpin")) map.removeLayer(l); });
+  if (!RGL.f) return;
+  rgFood().filter(f => fdPass(f, m)).forEach(f => LEAF.marker([f.lat, f.lon], {zIndexOffset:-100, icon:LEAF.divIcon({className:"", iconSize:[20,20], iconAnchor:[10,10], html:`<span class="rgfpin">${RGFK[f.kind].i}</span>`})})
+    .bindTooltip(f.n, {direction:"top", offset:[0,-10], className:"pinlabel"}).on("click", () => rgFoodOpen(f.k)).addTo(map));
+}
+
+/* ---- Filter-Blatt Essen & Trinken ---- */
+function rgFoodFilterOpen(){
+  const sh = tSheet("rgFF", "Essen & Trinken filtern"), body = sh.querySelector(".tbody");
+  if (!sh.dataset.bound){ sh.dataset.bound = 1;
+    body.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+      if (b.dataset.fk){ const k = b.dataset.fk; RGFF.kinds.has(k) ? RGFF.kinds.delete(k) : RGFF.kinds.add(k); }
+      if (b.dataset.fs){ const k = b.dataset.fs; RGFF.src.has(k) ? RGFF.src.delete(k) : RGFF.src.add(k); }
+      if (b.dataset.fall){ RGFF.kinds = b.dataset.fall==="1" ? new Set(Object.keys(RGFK)) : new Set(); }
+      if (b.dataset.rmax) RGF.max = +b.dataset.rmax;
+      if (b.dataset.rm) store.set("rgMode", b.dataset.rm);
+      store.set("rgFK", [...RGFF.kinds]); store.set("rgFS", [...RGFF.src]); store.set("rgMax", RGF.max);
+      rgFoodFilterFill(); if (b.dataset.rm) renderRegion(); else rgListRender(); });
+    sh.addEventListener("click", e => { if (e.target.classList.contains("dim") || e.target.closest(".done")) sh.hidden = true; }); }
+  rgFoodFilterFill(); tOpen("rgFF");
+}
+function rgFoodFilterFill(){
+  const body = $("#rgFF .tbody"); if (!body) return; const m = rgMode() || "pt", F = rgFood();
+  const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
+  const srcs = Object.keys(RGFS).filter(s => F.some(f => (f.g||[]).some(g => g.s===s) || (s==="tip" && (f.tip || f.nl))));
+  body.innerHTML = `<div class="gh">Was? <span><button type="button" data-fall="1">Alle</button> <button type="button" data-fall="0">Keine</button></span></div>
+    <div class="fgrid">${Object.keys(RGFK).map(k => `<button class="ftile" type="button" data-fk="${k}" style="--cc:#D99A12" aria-pressed="${RGFF.kinds.has(k)}"><span class="e">${RGFK[k].i}</span>${esc(RGFK[k].n)}<small>${F.filter(f => f.kind===k).length}</small></button>`).join("")}</div>
+    <div class="gh">Aus welchen Führern?</div><div class="rgchips">${srcs.map(s => ch("fs", s, RGFF.src.has(s), (s==="tip" ? "💡 " : "") + esc(RGFS[s]))).join("")}</div>
+    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt","🚌 Bus & Bahn")}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
+    <div class="gh">Höchstens so weit</div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
+    <p class="note" style="margin:12px 0 0">${F.filter(f => fdPass(f, m)).length} von ${F.length} Lokalen passen. Weitere Lokale aus Google gibt es auf Knopfdruck bei jedem Ausflug.</p>`;
+}
+
+/* ---- Google-Lokale nur bei Bedarf ---- */
+async function rgGoogle(lat, lon, box){
+  if (!box) return; box.innerHTML = `<p class="note" style="margin:6px 0 0">Suche Lokale in der Nähe …</p>`;
+  let items = null; try { items = await gNearby({lat, lon}, 1500, ["food"]); } catch(e){}
+  if (!items || !items.length){ box.innerHTML = `<p class="note" style="margin:6px 0 0">${items ? "Keine weiteren Lokale gefunden." : "Die Suche hat gerade nicht geklappt. Versuche es später noch einmal."}</p>`; return; }
+  const cur = rgFood().map(f => normN(f.n));
+  const L = items.filter(x => x.r && !cur.some(c => c.length > 4 && normN(x.n).includes(c))).sort((a,b) => (b.r - a.r) || ((b.rn||0) - (a.rn||0))).slice(0, 8);
+  box.innerHTML = `<div class="rgg">${L.map(x => `<div class="row1"><span><b>${esc(x.n)}</b><br><small>★ ${String(x.r).replace(".",",")}${x.rn ? ` (${x.rn})` : ""} · ${Math.round(kmBetween({lat,lon},{lat:x.lat,lon:x.lon})*10)/10} km</small></span><a href="${esc(x.url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(x.n)))}" target="_blank" rel="noopener">Google Maps ›</a></div>`).join("")}</div>
+    <p class="note" style="margin:6px 0 0">Aus Google, nicht aus Führern. Nach Bewertung sortiert.</p>`;
+}
+function rgNearHTML(lat, lon, skip){
+  const N = rgFood().filter(f => f.k!==skip).map(f => ({f, d:kmBetween({lat,lon},{lat:f.lat, lon:f.lon})})).filter(x => x.d <= 6).sort((a,b) => a.d - b.d).slice(0, 5);
+  return `<div class="lbl">Einkehren in der Nähe</div>` +
+    (N.length ? N.map(({f, d}) => `<button class="rgnear" type="button" data-rgf="${f.k}"><span>${RGFK[f.kind].i}</span><span style="flex:1"><b>${esc(f.n)}</b><small>${esc(RGFK[f.kind].n)} · ${String(Math.round(d*10)/10).replace(".",",")} km</small></span><span class="bd">${gBadges({gd:fdGd(f), tip:f.tip})}</span></button>`).join("") : `<p class="note" style="margin:0">Kein Lokal aus den Führern in der Nähe.</p>`) +
+    `<div class="acts"><button class="btn small" type="button" data-rgg="${lat},${lon}">🔎 Weitere Lokale hier suchen (Google)</button></div><div class="rgggbox"></div>`;
+}
+// Ausflug-Blatt: Einkehren in der Nähe
+{ const baseOpen = rgOpen;
+  rgOpen = function(k){ baseOpen(k); const t = rgByK(k), fs = $("#rgSheet"); if (!t || !fs) return;
+    const anchor = [...fs.querySelectorAll(".lbl")].find(x => /Vor Ort|Führung|Quellen/.test(x.textContent));
+    const h = rgNearHTML(t.lat, t.lon); if (anchor) anchor.insertAdjacentHTML("beforebegin", h); else fs.querySelector(".pan").insertAdjacentHTML("beforeend", h);
+    rgNearBind(fs); };
+}
+function rgNearBind(fs){
+  fs.querySelectorAll("[data-rgf]").forEach(b => b.onclick = e => { e.stopPropagation(); rgFoodOpen(b.dataset.rgf); });
+  fs.querySelectorAll("[data-rgg]").forEach(b => b.onclick = e => { e.stopPropagation(); const [la, lo] = b.dataset.rgg.split(",").map(Number); b.disabled = true; rgGoogle(la, lo, fs.querySelector(".rgggbox")); });
+}
+/* ---- Lokal-Blatt ---- */
+function rgFoodOpen(k){
+  const f = rgFoodByK(k); if (!f) return; const m = rgMode() || "pt", t = rgByK(f.near), gd = fdGd(f);
+  let fs = $("#rgSheet");
+  if (!fs){ rgOpen(rgTrips()[0].k); fs = $("#rgSheet"); }
+  const q = encodeURIComponent(f.n + ", " + f.a), gm = mode => `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=${mode==="car" ? "driving" : "transit"}`;
+  fs.setAttribute("aria-label", f.n);
+  fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
+    <div class="ah"><span class="ic">${RGFK[f.kind].i}</span><h3>${esc(f.n)}</h3><button class="done" type="button">Fertig</button></div>
+    <div class="tags"><span>${esc(RGFK[f.kind].n)}</span><span>${esc(f.a)}</span>${t ? `<span>bei ${esc(t.n)}</span>` : ""}</div>
+    <div class="bd" style="display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px">${gBadges({gd, tip:f.tip})}${f.nl ? '<span class="rgnl">nicht offiziell gelistet</span>' : ""}</div>
+    ${f.sn || !fdOpen(f) ? `<div class="season${fdOpen(f) ? "" : " cl"}">${fdOpen(f) ? "🗓 " : "⛔ Jetzt (" + MON[rgNow()-1] + ") meist geschlossen. "}${esc(f.sn || "")}</div>` : ""}
+    <div class="prose"><p>${esc(f.s)}</p></div>
+    ${gd.length ? gSources({gd}) : ""}${f.nl ? `<p class="note">Dieses Lokal steht in keinem Restaurantführer. Wir haben es über regionale Quellen gefunden.</p>` : ""}
+    <div class="lbl">Hinkommen</div>
+    <div class="way on"><div class="wh"><b>${m==="car" ? "🚗 Auto" : "🚌 Bus & Bahn"} · ca. ${fmtMin(fdMin(f, m))}</b><span>${t ? "Fahrzeit wie " + esc(t.n) + (f.add && (f.add[0]||f.add[1]) ? " plus ein Stück" : "") : ""}</span></div>
+      <div class="acts"><a class="btn small primary" target="_blank" rel="noopener" href="${gm(m)}">${m==="car" ? "Route" : "Verbindung"} in Google Maps</a><a class="btn small" target="_blank" rel="noopener" href="${gm(m==="car" ? "pt" : "car")}">${m==="car" ? "Mit Bus & Bahn" : "Mit dem Auto"}</a>${t ? `<button class="btn small" type="button" data-rgtrip="${t.k}">${esc(t.n)} ansehen</button>` : ""}</div></div>
+    <p class="note">Öffnungszeiten und Ruhetage bitte vorher prüfen, viele Lokale auf dem Land machen im Winter Pause. Reservieren lohnt sich.</p>
+    ${rgNearHTML(f.lat, f.lon, f.k).replace("Einkehren in der Nähe", "Weitere in der Nähe")}
+  </div>`;
+  fs.hidden = false; fs.classList.add("op"); setTimeout(() => fs.classList.remove("op"), 400);
+  fs.querySelector("[data-rgtrip]")?.addEventListener("click", e => { e.stopPropagation(); rgOpen(e.currentTarget.dataset.rgtrip); });
+  rgNearBind(fs);
+}
