@@ -91,7 +91,7 @@ const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","Se
 const RG = () => S.city?.around || null;
 const rgTrips = () => RG()?.trips || [];
 const rgByK = k => rgTrips().find(t => t.k===k);
-const rgMode = () => store.get("rgMode", null);          // "pt" (Bus & Bahn) oder "car" (eigenes Auto), null = noch nicht gefragt
+const rgMode = () => store.get("rgMode", null) || "pt";  // "pt" (Bus & Bahn, Standard) oder "car" (eigenes Auto); Umschalten im ⚙-Filter
 const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
 const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
 const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
@@ -137,9 +137,6 @@ function renderRegion(){
   const m = rgMode(), T = rgTrips(), n = T.filter(t => !rgIsWine(t)).length, nw = T.filter(rgIsWine).length;
   body.innerHTML = `<h2 class="rgh">Rund um ${esc(S.city.name)}</h2>
     <p class="note" style="margin:6px 0 0">${n} Ausflüge und ${nw} Weingüter bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab der Altstadt.</p>
-    ${m ? `<div class="rgmode"><span class="lb">Unterwegs mit</span><div class="seg" id="rgSeg"><button data-v="pt" aria-pressed="${m==="pt"}">🚌 Bus & Bahn</button><button data-v="car" aria-pressed="${m==="car"}">🚗 Eigenes Auto</button></div></div>`
-        : `<div class="rgask"><b>Wie bist du unterwegs?</b><span class="note" style="margin:0">Dann zeige ich dir die passenden Fahrzeiten und Wege. Du kannst es jederzeit umstellen.</span>
-           <div class="two"><button type="button" data-rgm="pt"><span>🚌</span>Bus & Bahn</button><button type="button" data-rgm="car"><span>🚗</span>Eigenes Auto</button></div></div>`}
     <div class="rgmap" id="rgMap"></div>
     <div class="rgbar"><button class="btn fbtn" type="button" id="rgFilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg>Filter</button><span class="sum" id="rgSum"></span></div>
     <div class="rglist" id="rgList"></div>
@@ -167,7 +164,7 @@ function rgListRender(){
   // Zusammenfassung
   const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
   const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
-    "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? "nur bewertete Weingüter" : ""].filter(Boolean);
+    (m==="car" ? "🚗 " : "🚌 ") + "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? "nur bewertete Weingüter" : ""].filter(Boolean);
   const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
   rgMapDraw();
 }
@@ -330,7 +327,7 @@ function rgTogglesBind(){
       list.querySelectorAll("[data-rgf]").forEach(b => b.onclick = () => rgFoodOpen(b.dataset.rgf));
     }
     if (!RGL.s && !RGL.f) list.innerHTML = `<div class="rgnone">Beide Schalter sind aus. Schalte oben „Sehenswert & Aktivitäten“ oder „Essen & Trinken“ ein.</div>`;
-    const sum = $("#rgSum"); if (sum && !RGL.s) sum.innerHTML = RGL.f ? `<b>${rgFood().filter(f => fdPass(f, m)).length} Lokale</b> · bis ${fmtMin(RGF.max)}` : "";
+    const sum = $("#rgSum"); if (sum && !RGL.s) sum.innerHTML = RGL.f ? `<b>${rgFood().filter(f => fdPass(f, m)).length} Lokale</b> · ${m==="car" ? "🚗" : "🚌"} bis ${fmtMin(RGF.max)}` : "";
   };
 }
 { const baseMD = rgMapDraw; rgMapDraw = function(){ baseMD(); rgMapFood(); }; }
