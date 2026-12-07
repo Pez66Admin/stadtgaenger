@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"at":1796586095031,"stops":[{"n":"Schalders, Schulen","lat":46.74009,"lon":11.59923,"t":["bus"]},{"n":"Moar","lat":46.73891,"lon":11.59552,"t":["bus"]},{"n":"Schalders, Kirche","lat":46.73976,"lon":11.59658,"t":["bus"]},{"n":"","lat":46.70225,"lon":11.58558,"t":["cable"]},{"n":"","lat":46.70794,"lon":11.58055,"t":["cable"]}],"lines":[]}
-=======
 {"at":1796584996145,"stops":[{"n":"Schalders, Schulen","lat":46.74009,"lon":11.59923,"t":["bus"]},{"n":"Moar","lat":46.73891,"lon":11.59552,"t":["bus"]},{"n":"Schalders, Kirche","lat":46.73976,"lon":11.59658,"t":["bus"]},{"n":"","lat":46.70225,"lon":11.58558,"t":["cable"]},{"n":"","lat":46.70794,"lon":11.58055,"t":["cable"]}],"lines":[]}
->>>>>>> origin/main

@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"at":1796587513589,"stops":[{"n":"Abzweigung Obertulfer","lat":46.91461,"lon":11.51836,"t":["bus"]},{"n":"Afens Brücke","lat":46.91978,"lon":11.5207,"t":["bus"]},{"n":"Afens","lat":46.91689,"lon":11.51427,"t":["bus"]},{"n":"Ried","lat":46.92949,"lon":11.5233,"t":["bus"]},{"n":"Burgum","lat":46.93654,"lon":11.53157,"t":["bus"]},{"n":"Fussendraß","lat":46.9493,"lon":11.53857,"t":["bus"]}],"lines":[]}
-=======
 {"at":1796590065939,"stops":[{"n":"Abzweigung Obertulfer","lat":46.91461,"lon":11.51836,"t":["bus"]},{"n":"Afens Brücke","lat":46.91978,"lon":11.5207,"t":["bus"]},{"n":"Afens","lat":46.91689,"lon":11.51427,"t":["bus"]},{"n":"Ried","lat":46.92949,"lon":11.5233,"t":["bus"]},{"n":"Burgum","lat":46.93654,"lon":11.53157,"t":["bus"]},{"n":"Fussendraß","lat":46.9493,"lon":11.53857,"t":["bus"]}],"lines":[]}
->>>>>>> origin/main

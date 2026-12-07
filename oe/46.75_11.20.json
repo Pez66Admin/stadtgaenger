@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"at":1796587125789,"stops":[{"n":"Kalmtal","lat":46.76747,"lon":11.21498,"t":["bus"]},{"n":"St. Martin, Handwerkzone Lahne","lat":46.79269,"lon":11.23004,"t":["bus"]},{"n":"St. Martin, Außerdorf","lat":46.78057,"lon":11.22667,"t":["bus"]},{"n":"St. Martin, Schwimmbad","lat":46.78503,"lon":11.22978,"t":["bus"]}],"lines":[]}
-=======
 {"at":1796589788761,"stops":[{"n":"Kalmtal","lat":46.76747,"lon":11.21498,"t":["bus"]},{"n":"St. Martin, Handwerkzone Lahne","lat":46.79269,"lon":11.23004,"t":["bus"]},{"n":"St. Martin, Außerdorf","lat":46.78057,"lon":11.22667,"t":["bus"]},{"n":"St. Martin, Schwimmbad","lat":46.78503,"lon":11.22978,"t":["bus"]}],"lines":[]}
->>>>>>> origin/main

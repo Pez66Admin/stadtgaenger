@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"at":1796580007892,"stops":[{"n":"Huben","lat":47.70539,"lon":12.27835,"t":["bus"]},{"n":"Innerwald","lat":47.71311,"lon":12.28514,"t":["bus"]},{"n":"Geigelstein, Aufstieg","lat":47.70892,"lon":12.28187,"t":["bus"]},{"n":"Stein","lat":47.72692,"lon":12.29692,"t":["bus"]},{"n":"Grattenbach","lat":47.7199,"lon":12.28953,"t":["bus"]},{"n":"Hochriesbahn Bergstation","lat":47.74791,"lon":12.25001,"t":["cable"]}],"lines":[]}
-=======
 {"at":1796590035100,"stops":[{"n":"Huben","lat":47.70539,"lon":12.27835,"t":["bus"]},{"n":"Innerwald","lat":47.71311,"lon":12.28514,"t":["bus"]},{"n":"Geigelstein, Aufstieg","lat":47.70892,"lon":12.28187,"t":["bus"]},{"n":"Stein","lat":47.72692,"lon":12.29692,"t":["bus"]},{"n":"Grattenbach","lat":47.7199,"lon":12.28953,"t":["bus"]},{"n":"Hochriesbahn Bergstation","lat":47.74791,"lon":12.25001,"t":["cable"]}],"lines":[]}
->>>>>>> origin/main
