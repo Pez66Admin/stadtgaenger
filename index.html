@@ -279,9 +279,6 @@ details.evsec[open]>summary{margin-bottom:6px}
 .evstate{font-size:.82rem;margin:6px 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
 .evtag.live{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--ink)}
 .evtag.warn{background:color-mix(in srgb,var(--saffron) 22%,transparent);color:var(--ink)}
-.pzq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pzq button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:.85rem}
-.pzq span{font-size:1.5rem;line-height:1}
 .pz{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);transition:background .3s}
 .pz.hl{background:color-mix(in srgb,var(--saffron,#e8a33d) 18%,transparent)}
 .pz > i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px}
@@ -1645,8 +1642,8 @@ function renderHome(){
   h += aboutHTML();
   const counts = {}; S.city.pois.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);
   h += `<div class="homesec"><h2>Entdecken</h2><div class="catgrid">${Object.keys(CATS).filter(k=>counts[k]).map(k=>`<button data-cat="${k}" style="--cc:var(--c-${k})"><i></i>${esc(catName(k))}<em>${counts[k]}</em></button>`).join("")}</div></div>`;
-  if (window.HOOKS?.openPause) h += `<div class="homesec"><h2>Hunger oder Durst?</h2><p class="note" style="margin-top:0">Zeigt, was in deiner Nähe gerade passt, nach Entfernung sortiert. Tipps und Michelin-Empfehlungen sind markiert.</p><div class="pzq">
-    ${[["cafe","☕","Kaffee"],["street","🍜","Streetfood"],["sweet,eis","🍰","Süßes & Eis"],["lokal,fein","🍽️","Essen gehen"],["bar","🍷","Wein & Bar"],["snack","🥟","Snack"]].map(([k,i,n])=>`<button type="button" data-pause="${k}"><span>${i}</span>${n}</button>`).join("")}</div></div>`;
+  if (window.HOOKS?.openPause) h += `<div class="homesec"><h2>Hunger oder Durst?</h2><p class="note" style="margin-top:0">Zeigt, was in deiner Nähe gerade passt, nach Entfernung sortiert. Tipps und Michelin-Empfehlungen sind markiert.</p><div class="pzg">
+    ${(window.HOOKS.pauseGroups||[]).map(g=>`<button type="button" data-pause="${g.c.join(",")}"><span>${g.i}</span>${esc(g.n)}</button>`).join("")}</div></div>`;
   h += `<p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
   $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
@@ -2460,6 +2457,7 @@ function segDist(p, a, b){ const k = Math.cos(a.lat*Math.PI/180)*111.32, ax=a.lo
 // Schnellwahl: Gruppen für unterwegs
 const PG = [{k:"hunger", n:"Hunger", i:"🍜", c:["street","lokal","fein","snack"]}, {k:"kaffee", n:"Kaffee & Kuchen", i:"☕", c:["cafe","sweet"]},
   {k:"suess", n:"Süßes & Eis", i:"🍨", c:["sweet","eis"]}, {k:"drinks", n:"Drinks & Wein", i:"🍷", c:["bar"]}, {k:"alles", n:"Alles", i:"✨", c:PK.map(x=>x.k)}];
+window.HOOKS.pauseGroups = PG; // gleiche Kacheln auf der Stadtseite
 const PICON = {street:"🍜", lokal:"🍛", fein:"🍽️", cafe:"☕", sweet:"🍰", eis:"🍨", snack:"🥟", bar:"🍷"};
 const MICH = {star:"Michelin-Stern", bib:"Bib Gourmand", sel:"Michelin-Empfehlung"};
 Object.assign(PAUSE, {min: store.get("pauseMin", store.get("pauseGood", true) ? 4 : 0), price: store.get("pausePrice", 0), sort: "near", gcache:{}, sel:null});

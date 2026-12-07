@@ -466,6 +466,7 @@ function segDist(p, a, b){ const k = Math.cos(a.lat*Math.PI/180)*111.32, ax=a.lo
 // Schnellwahl: Gruppen für unterwegs
 const PG = [{k:"hunger", n:"Hunger", i:"🍜", c:["street","lokal","fein","snack"]}, {k:"kaffee", n:"Kaffee & Kuchen", i:"☕", c:["cafe","sweet"]},
   {k:"suess", n:"Süßes & Eis", i:"🍨", c:["sweet","eis"]}, {k:"drinks", n:"Drinks & Wein", i:"🍷", c:["bar"]}, {k:"alles", n:"Alles", i:"✨", c:PK.map(x=>x.k)}];
+window.HOOKS.pauseGroups = PG; // gleiche Kacheln auf der Stadtseite
 const PICON = {street:"🍜", lokal:"🍛", fein:"🍽️", cafe:"☕", sweet:"🍰", eis:"🍨", snack:"🥟", bar:"🍷"};
 const MICH = {star:"Michelin-Stern", bib:"Bib Gourmand", sel:"Michelin-Empfehlung"};
 Object.assign(PAUSE, {min: store.get("pauseMin", store.get("pauseGood", true) ? 4 : 0), price: store.get("pausePrice", 0), sort: "near", gcache:{}, sel:null});
