@@ -334,10 +334,6 @@ details.evsec[open]>summary{margin-bottom:6px}
 .hlcard small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
 .hlcard b{font-family:var(--f-display);font-size:1.15rem;line-height:1.1}
 .hlcard span{font-size:.78rem;opacity:.9}
-.catgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.catgrid button{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-weight:500;font-size:.9rem}
-.catgrid i{width:12px;height:12px;border-radius:4px;background:var(--cc);flex:none}
-.catgrid em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
 .homefoot{display:flex;gap:8px;flex-wrap:wrap}
 @media (prefers-reduced-motion: no-preference){ .homehero .sunc{animation:sunrise 1.6s ease-out both} @keyframes sunrise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}} }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -1640,8 +1636,7 @@ function renderHome(){
   const hl = S.city.pois.filter(p=>p.r===3).sort((a,b)=>(b.l?1:0)-(a.l?1:0)).slice(0,8);
   if (hl.length) h += `<div class="homesec"><h2>Nicht verpassen</h2><div class="hl">${hl.map(p=>`<button class="hlcard" data-open="${p.id}" style="--cc:var(--c-${p.c})"><span class="ic">${icon(p.c,84)}</span><small>${esc(catName(p.c))}</small><b>${esc(p.n)}</b><span>${p.m} Min.${p.l?" · mit Führung":""}</span></button>`).join("")}</div></div>`;
   h += aboutHTML();
-  const counts = {}; S.city.pois.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);
-  h += `<div class="homesec"><h2>Entdecken</h2><div class="catgrid">${Object.keys(CATS).filter(k=>counts[k]).map(k=>`<button data-cat="${k}" style="--cc:var(--c-${k})"><i></i>${esc(catName(k))}<em>${counts[k]}</em></button>`).join("")}</div></div>`;
+  h += `<div class="homesec"><button class="btn" id="hDisc" type="button" style="width:100%;justify-content:center">Alle ${S.city.pois.length} Orte entdecken</button></div>`;
   if (window.HOOKS?.openPause) h += `<div class="homesec"><h2>Hunger oder Durst?</h2><p class="note" style="margin-top:0">Zeigt, was in deiner Nähe gerade passt, nach Entfernung sortiert. Tipps und Michelin-Empfehlungen sind markiert.</p><div class="pzg">
     ${(window.HOOKS.pauseGroups||[]).map(g=>`<button type="button" data-pause="${g.c.join(",")}"><span>${g.i}</span>${esc(g.n)}</button>`).join("")}</div></div>`;
   h += `<p class="note">${esc(S.city.intro||"")}</p>`;
@@ -1652,7 +1647,7 @@ function renderHome(){
   body.querySelectorAll("[data-about]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); playAbout(b.dataset.about); });
   $("#evSec")?.addEventListener("toggle", e => { S.evOpen = e.target.open ? S.city.id : null; });
   body.querySelectorAll("[data-evadd]").forEach(b => b.onclick = () => addEventToTour(+b.dataset.evadd));
-  body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf „Filter“, um weitere Kategorien zu zeigen"); });
+  $("#hDisc")?.addEventListener("click", () => show("list"));
 }
 
 /* ---------- City switch ---------- */
