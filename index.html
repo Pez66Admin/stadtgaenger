@@ -1614,9 +1614,7 @@ function renderHome(){
       <b>${next ? (vis? "Weiter mit "+esc(next.p.n) : "Starten bei "+esc(next.p.n)) : "Tour geschafft, ansehen"}</b>
       <span class="bar2"><i style="width:${vis/T.stops.length*100}%"></i></span></button>`;
   }
-  h += `<div class="quick"><h2>Wie viel Zeit hast du?</h2><div class="quickgrid">
-    ${[[60,"1","Stunde"],[120,"2","Stunden"],[180,"3","Stunden"],[300,"5","Halber Tag"]].map(([m,a,b])=>`<button data-min="${m}"><b>${a}</b><span>${b}</span></button>`).join("")}
-  </div><p class="note" style="margin-top:8px">Ein Tipp, und die App plant eine Tour ab ${esc(S.start?.label || "der Stadtmitte")}.</p></div>`;
+  h += `<div class="quick" style="margin-top:4px"><button class="btn primary" type="button" id="hPlan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h6"/></svg>Tour planen</button></div>`;
   h += eventsHTML();
   const g = gemOfDay();
   if (g) h += `<div class="gemcard"><span class="label">Geheimtipp des Tages</span><h3>${esc(g.n)}</h3><p>${esc(g.s)}</p>
@@ -1632,8 +1630,7 @@ function renderHome(){
     <p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
   $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
-  body.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { S.budget=+b.dataset.min; $("#budget").value=S.budget; $("#budgetOut").textContent=fmtDur(S.budget);
-    const now=new Date(); $("#startTime").value=fmtClock(Math.ceil((now.getHours()*60+now.getMinutes())/5)*5); plan(); show("tour");  });
+  $("#hPlan")?.addEventListener("click", () => show("tour", "plan"));
   body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
   body.querySelectorAll("[data-about]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); playAbout(b.dataset.about); });
   $("#evSec")?.addEventListener("toggle", e => { S.evOpen = e.target.open ? S.city.id : null; });
