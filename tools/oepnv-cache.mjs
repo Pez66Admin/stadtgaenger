@@ -22,7 +22,7 @@ const ctx = {console, overpass, dist, R, Date, JSON, Math, Object, Set, Promise,
   store:{get:(k,d)=>d, set(){}}, esc:s=>String(s), $:()=>null, toast(){}, localStorage:{setItem(){}, removeItem(){}},
   document:{createElement:()=>({}), head:{appendChild(){}}, addEventListener(){}}, window:{}, S:{city:{}}, fetch:undefined};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.T = {OE, oeLoadCell, oeCellKey, OE_CELL};", ctx);
+vm.runInContext(code + "\n;globalThis.T = {OE, oeLoadCell, oeCellKey, OE_CELL, oeBusPack};", ctx);
 const T = ctx.T; T.OE.on = true;
 // Kacheln: jede Kachel mit mindestens einem Ort einer fertigen Stadt (Dateien quelle/cities/*.js)
 const keys = new Map();
@@ -54,7 +54,24 @@ for (const [key, [la, lo]] of keys){
   console.log(`  ${c.stops.length} Stationen, ${c.lines.length} Linien, ${(JSON.stringify(out).length/1024).toFixed(0)} KB`);
   done.push(key); await sleep(5000);
 }
+// Buslinien je Kachel (oe/bus/), lädt die App nur bei „Buslinien zeichnen“
+fs.mkdirSync(new URL("../oe/bus/", import.meta.url), {recursive:true});
+const busDone = [];
+for (const [key, [la, lo]] of keys){
+  const fn = new URL(`../oe/bus/${key.replace(",", "_")}.json`, import.meta.url);
+  if (!process.env.FORCE && fs.existsSync(fn) && Date.now() - JSON.parse(fs.readFileSync(fn, "utf8")).at < 60*864e5){ busDone.push(key); continue; }
+  console.log("== Bus", key);
+  const bb = `${la.toFixed(3)},${lo.toFixed(3)},${(la+T.OE_CELL).toFixed(3)},${(lo+T.OE_CELL).toFixed(3)}`;
+  try { const j = await overpass(`[out:json][timeout:180][bbox:${bb}];rel[route~"^(bus|trolleybus)$"];out geom(${bb});`);
+    const out = {at: Date.now(), ...T.oeBusPack((j.elements||[]).filter(e => e.type==="relation"))};
+    fs.writeFileSync(fn, JSON.stringify(out));
+    console.log(`  ${out.lines.length} Buslinien, ${(JSON.stringify(out).length/1024).toFixed(0)} KB`); busDone.push(key); }
+  catch(e){ console.log("  FEHLER, Buskachel bleibt ohne Datei", e.message); }
+  await sleep(5000);
+}
 const old = fs.existsSync(new URL("../oe/index.json", import.meta.url)) ? JSON.parse(fs.readFileSync(new URL("../oe/index.json", import.meta.url), "utf8")).keys : [];
 const all = [...new Set([...old.filter(k => fs.existsSync(new URL(`../oe/${k.replace(",", "_")}.json`, import.meta.url))), ...done])].sort();
-fs.writeFileSync(new URL("../oe/index.json", import.meta.url), JSON.stringify({at: new Date().toISOString().slice(0,10), keys: all}));
+const oldBus = fs.existsSync(new URL("../oe/index.json", import.meta.url)) ? (JSON.parse(fs.readFileSync(new URL("../oe/index.json", import.meta.url), "utf8")).bus || []) : [];
+const bus = [...new Set([...oldBus, ...busDone])].filter(k => fs.existsSync(new URL(`../oe/bus/${k.replace(",", "_")}.json`, import.meta.url))).sort();
+fs.writeFileSync(new URL("../oe/index.json", import.meta.url), JSON.stringify({at: new Date().toISOString().slice(0,10), keys: all, bus}));
 console.log("FERTIG", done.length, "von", keys.size, "Kacheln");

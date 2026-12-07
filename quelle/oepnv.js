@@ -10,6 +10,11 @@ const OE_T = {
   cable: {n:"Seil- & Zahnradbahn", s:"Seilbahn", e:"🚡", c:"#8E6CC9"},
 };
 const OE_KEYS = Object.keys(OE_T);
+// Kleine weiße Symbole für Haltestellen-Schilder
+const OE_SYM = {
+  bus: `<svg viewBox="0 0 24 24" width="62%" height="62%" fill="#fff"><path d="M6 3h12a2 2 0 012 2v11a2 2 0 01-1 1.7V20a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H8v1a1 1 0 01-1 1H6a1 1 0 01-1-1v-2.3A2 2 0 014 16V5a2 2 0 012-2zm0 3v5h12V6H6zm1.5 7.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm9 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>`,
+  tram: `<svg viewBox="0 0 24 24" width="62%" height="62%" fill="#fff"><path d="M11 2h2v2h3a2 2 0 012 2v10a2 2 0 01-1.2 1.8L18 21h-2l-1-3H9l-1 3H6l1.2-3.2A2 2 0 016 16V6a2 2 0 012-2h3V2zM8 7v4h8V7H8zm1 6.5a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6zm6 0a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z"/></svg>`,
+  ferry: `<svg viewBox="0 0 24 24" width="62%" height="62%" fill="#fff"><path d="M9 3h6v3h3l2 6-8 3-8-3 2-6h3V3zm-7 15c2 0 3-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1v2c-2 0-3-1-5-1s-3 1-5 1-3-1-5-1-3 1-5 1v-2z"/></svg>`};
 const OE_ROUTE = {subway:"metro", light_rail:"metro", monorail:"metro", tram:"tram", train:"train", ferry:"ferry", funicular:"cable", aerialway:"cable", bus:"bus", trolleybus:"bus"};
 const OE_CELL = 0.05, OE_BCELL = 0.02;
 const OE = Object.assign({on:false, types:{metro:1, train:1, tram:1, bus:1, ferry:1, cable:1}, lines:true, busLines:false, tourOnly:false}, store.get("oepnv", {}));
@@ -100,9 +105,36 @@ function oeMergeLines(rels, keepBus){
   }
   return Object.values(L).filter(l => Object.keys(l.ways).length).map(l => ({k:l.k, ref:l.ref, col:l.col, name:l.name, from:l.from, to:l.to, ids:l.ids, g:Object.values(l.ways).flat()}));
 }
+// Buslinien kompakt speichern: jeder Straßenabschnitt nur einmal (w), Linien verweisen per Nummer darauf (x)
+function oeBusPack(rels){
+  const W = {}, L = {};
+  for (const r of rels){
+    const t = r.tags||{}; if (OE_ROUTE[t.route] !== "bus") continue;
+    const ref = (t.ref || t.name || "").trim(), key = ref+"|"+(t.colour||"").toLowerCase();
+    const l = L[key] ||= {k:"bus", ref, col:t.colour||"", name:t.name||"", from:t.from||"", to:t.to||"", ids:[], x:[]};
+    if (!l.ids.includes(r.id)) l.ids.push(r.id);
+    for (const m of r.members||[]){
+      if (m.type!=="way" || !m.geometry) continue;
+      if (!W[m.ref]){ const segs = []; let cur = [];
+        for (const g of m.geometry){ if (!g){ if (cur.length > 1) segs.push(cur); cur = []; continue; } cur.push([+g.lat.toFixed(5), +g.lon.toFixed(5)]); }
+        if (cur.length > 1) segs.push(cur); if (!segs.length) continue; W[m.ref] = segs; }
+      if (!l.x.includes(m.ref)) l.x.push(m.ref);
+    }
+  }
+  return {w:W, lines:Object.values(L).filter(l => l.x.length)};
+}
+const oeBusUnpack = d => (d.lines||[]).map(l => ({k:"bus", ref:l.ref, col:l.col, name:l.name, from:l.from, to:l.to, ids:l.ids, g:l.x.flatMap(i => d.w[i] || [])})).filter(l => l.g.length);
 let oeIx = null;
-function oeStaticIndex(){ if (typeof fetch !== "function" || !/^https?:/.test(globalThis.location?.protocol || "")) return Promise.resolve(new Set());
-  return oeIx ??= fetch("oe/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {keys:[]}).then(j => new Set(j.keys || [])).catch(() => new Set()); }
+function oeStaticIndex(){ const none = {keys:new Set(), bus:new Set()};
+  if (typeof fetch !== "function" || !/^https?:/.test(globalThis.location?.protocol || "")) return Promise.resolve(none);
+  return oeIx ??= fetch("oe/index.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).then(j => ({keys:new Set(j.keys || []), bus:new Set(j.bus || [])})).catch(() => none); }
+// Buslinien einer vorbereiteten Stadt (Datei oe/bus/<Kachel>.json), nur wenn „Buslinien zeichnen“ an ist
+async function oeLoadStaticBus(key){
+  if (OE.bcells["s"+key] || OE.loading.has("s"+key)) return;
+  OE.loading.add("s"+key);
+  try { const r = await fetch(`oe/bus/${key.replace(",", "_")}.json`); if (r.ok) OE.bcells["s"+key] = {lines: oeBusUnpack(await r.json())}; } catch(e){}
+  finally { OE.loading.delete("s"+key); }
+}
 async function oeLoadCell(la, lo){
   const key = oeCellKey(la+1e-6, lo+1e-6, OE_CELL);
   if (OE.cells[key] || OE.loading.has(key)) return;
@@ -111,7 +143,7 @@ async function oeLoadCell(la, lo){
   OE.loading.add(key);
   // Fertige Städte: Kachel liegt als Datei auf der Website (Workflow „ÖPNV-Kacheln erzeugen“), dann kein Overpass nötig
   try { const ix = await oeStaticIndex();
-    if (ix.has(key)){ const r = await fetch(`oe/${key.replace(",", "_")}.json`); if (r.ok){ const c = await r.json(); if (c?.stops){ OE.cells[key] = c; OE.err = false; OE.loading.delete(key); return; } } } } catch(e){}
+    if (ix.keys.has(key)){ const r = await fetch(`oe/${key.replace(",", "_")}.json`); if (r.ok){ const c = await r.json(); if (c?.stops){ OE.cells[key] = c; OE.err = false; OE.loading.delete(key); return; } } } } catch(e){}
   const bb = `${la.toFixed(3)},${lo.toFixed(3)},${(la+OE_CELL).toFixed(3)},${(lo+OE_CELL).toFixed(3)}`;
   const q = `[out:json][timeout:60][bbox:${bb}];
 (nwr[railway~"^(station|halt|tram_stop)$"];node[highway=bus_stop];nwr[amenity~"^(ferry_terminal|bus_station)$"];node[public_transport~"^(platform|stop_position)$"][ferry=yes];nwr[aerialway=station];);
@@ -204,7 +236,7 @@ function oeRender(m){
   if (!OE.on){ lg?.remove(); return; }
   const z = map.getZoom(), vb = map.getBounds().pad(.25);
   // Linien
-  const lines = OE.lines ? oeAllLines().filter(l => OE.types[l.k]) : [];
+  const lines = OE.lines ? oeAllLines().filter(l => OE.types[l.k] && (l.k !== "bus" || z >= 14)) : [];
   const vis = [];
   for (const l of lines){
     const segs = l.g.filter(s => s.some(p => vb.contains(p))); if (!segs.length) continue; vis.push(l);
@@ -221,8 +253,11 @@ function oeRender(m){
     const ic = oeIcon(s);
     if (ic){ if (z < 12) continue; LEAF.marker([s.lat, s.lon], {icon:ic, pane:"oeStops", zIndexOffset:-200}).addTo(m.oe.stops).on("click", () => oeStopOpen(s)); continue; }
     const k = ["ferry","tram","bus"].find(x => s.t.includes(x) && OE.types[x]) || "bus";
-    if (z < (k==="ferry" ? 14 : k==="tram" ? 15 : 16)){ hidden++; continue; }
-    LEAF.circleMarker([s.lat, s.lon], {renderer:m.oe.rS, pane:"oeStops", radius: k==="bus" ? 4.5 : 5.5, color:"#fff", weight:2, fillColor: OE_T[k].c, fillOpacity:1}).addTo(m.oe.stops).on("click", () => oeStopOpen(s));
+    if (z < (k==="ferry" ? 14 : 15)){ hidden++; continue; }
+    // Bus, Tram, Fähre als runde Schilder mit Symbol, damit man sie nicht mit Sehenswürdigkeiten verwechselt
+    const d = z >= 17 ? 24 : z >= 16 ? 21 : 18;
+    LEAF.marker([s.lat, s.lon], {pane:"oeStops", zIndexOffset:-300, icon: LEAF.divIcon({className:"", iconSize:[d, d], iconAnchor:[d/2, d/2],
+      html:`<span class="oest r" style="background:${OE_T[k].c}">${OE_SYM[k]}</span>`})}).addTo(m.oe.stops).on("click", () => oeStopOpen(s));
   }
   // Keine Legende mehr (nahm Platz weg). Nur wenn eine Linie hervorgehoben ist, eine kleine Leiste zum Zurücksetzen.
   // Status steht als kurze Notiz neben den Schaltern über der Karte, die Quelle in der normalen Leaflet-Zeile.
@@ -255,7 +290,12 @@ async function oeEnsure(m){
   if (!OE.on || !oeOnTypes().length || m.map.getZoom() < 13) return;
   const b = m.map.getBounds().pad(.1), c = m.map.getCenter(), byC = (x, y) => Math.hypot(x[0]-c.lat, x[1]-c.lng) - Math.hypot(y[0]-c.lat, y[1]-c.lng);
   const todo = oeCellsFor(b, OE_CELL).sort(byC).slice(0, 6).map(([la, lo]) => () => oeLoadCell(la, lo));
-  if (OE.busLines && OE.types.bus && m.map.getZoom() >= 14) oeCellsFor(b, OE_BCELL).sort(byC).slice(0, 6).forEach(([la, lo]) => todo.push(() => oeLoadBusCell(la, lo)));
+  if (OE.busLines && OE.types.bus && m.map.getZoom() >= 14){
+    // Vorbereitete Städte: Buslinien aus Dateien. Sonst live über Overpass in kleinen Kacheln.
+    const ix = await oeStaticIndex(), big = oeCellsFor(b, OE_CELL).map(([la, lo]) => oeCellKey(la+1e-6, lo+1e-6, OE_CELL));
+    big.filter(k => ix.bus.has(k)).forEach(k => todo.push(() => oeLoadStaticBus(k)));
+    oeCellsFor(b, OE_BCELL).filter(([la, lo]) => !ix.bus.has(oeCellKey(la+1e-6, lo+1e-6, OE_CELL))).sort(byC).slice(0, 6).forEach(([la, lo]) => todo.push(() => oeLoadBusCell(la, lo)));
+  }
   for (const t of todo) await oeQueue(async () => { await t(); oeRender(m); });
   oeRender(m);
 }
