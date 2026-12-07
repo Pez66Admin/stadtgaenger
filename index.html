@@ -2857,23 +2857,24 @@ setTimeout(() => seenSync(true), 2500);
 .mapbox.mfull .fsbtn{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;padding:0 18px;height:44px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .mapbox.mfull .leaflet-top{top:env(safe-area-inset-top,0px)}
 body.mapfull{overflow:hidden}
+.bigrow + #mapAll{margin-top:0}
 body.mapfull nav.tabs,body.mapfull .player{display:none!important}`;
   document.head.appendChild(st);
   const ICO_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Groß`;
   const setFull = (box, on) => {
     box.classList.toggle("mfull", on); document.body.classList.toggle("mapfull", !!document.querySelector(".mapbox.mfull"));
     const b = box.querySelector(":scope > .fsbtn"); if (b){ b.innerHTML = on ? "✕ Karte verkleinern" : ICO_BIG; b.setAttribute("aria-label", on ? "Karte verkleinern" : "Karte groß anzeigen"); }
-    const lm = [typeof mapList!=="undefined" && mapList, typeof mapTour!=="undefined" && mapTour, PAUSE.map].find(m => m && m.map && m.map.getContainer && box.contains(m.map.getContainer()));
+    const lm = [typeof mapList!=="undefined" && mapList, typeof mapTour!=="undefined" && mapTour, typeof mapAll!=="undefined" && mapAll, PAUSE.map].find(m => m && m.map && m.map.getContainer && box.contains(m.map.getContainer()));
     [0, 80, 300, 700].forEach(t => setTimeout(() => { window.dispatchEvent(new Event("resize")); try { lm?.map.invalidateSize({pan:false}); } catch(e){} }, t));
   };
-  const addBtns = () => document.querySelectorAll(".mapbox:not(#mapAll)").forEach(box => {
+  const addBtns = () => document.querySelectorAll(".mapbox").forEach(box => {
     if (box.querySelector(":scope > .fsbtn")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "fsbtn"; b.innerHTML = ICO_BIG; b.setAttribute("aria-label", "Karte groß anzeigen");
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
     b.addEventListener("click", e => { e.preventDefault(); setFull(box, !box.classList.contains("mfull")); });
     box.appendChild(b);
-    // Zusätzlich ein gut sichtbarer Knopf über der Karte (Pause und Tour)
-    if ((box.id === "pzMap" || box.id === "mapTour") && !box.previousElementSibling?.classList?.contains("bigrow")){
+    // Zusätzlich ein gut sichtbarer Knopf über der Karte (Pause, Tour und Tab Karte)
+    if ((box.id === "pzMap" || box.id === "mapTour" || box.id === "mapAll") && !box.previousElementSibling?.classList?.contains("bigrow")){
       const r = document.createElement("div"); r.className = "bigrow"; r.style.cssText = "display:flex;justify-content:flex-end;margin:4px 0 6px";
       r.innerHTML = `<button type="button" class="btn small">⤢ Karte groß</button>`; r.firstChild.onclick = () => setFull(box, true);
       box.insertAdjacentElement("beforebegin", r);
