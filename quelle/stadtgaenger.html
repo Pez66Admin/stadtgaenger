@@ -1598,8 +1598,7 @@ function renderHome(){
   if (hl.length) h += `<div class="homesec"><h2>Nicht verpassen</h2><div class="hl">${hl.map(p=>`<button class="hlcard" data-open="${p.id}" style="--cc:var(--c-${p.c})"><span class="ic">${icon(p.c,84)}</span><small>${esc(catName(p.c))}</small><b>${esc(p.n)}</b><span>${p.m} Min.${p.l?" · mit Führung":""}</span></button>`).join("")}</div></div>`;
   h += aboutHTML();
   h += `<div class="homesec"><button class="btn" id="hDisc" type="button" style="width:100%;justify-content:center">Alle ${S.city.pois.length} Orte entdecken</button></div>`;
-  if (window.HOOKS?.openPause) h += `<div class="homesec"><h2>Hunger oder Durst?</h2><p class="note" style="margin-top:0">Zeigt, was in deiner Nähe gerade passt, nach Entfernung sortiert. Tipps und Michelin-Empfehlungen sind markiert.</p><div class="pzg">
-    ${(window.HOOKS.pauseGroups||[]).map(g=>`<button type="button" data-pause="${g.c.join(",")}"><span>${g.i}</span>${esc(g.n)}</button>`).join("")}</div></div>`;
+  if (window.HOOKS?.openPause) h += `<div class="homesec"><button class="btn" type="button" data-pause="" style="width:100%;justify-content:center">🍜 Hunger oder Durst? Pause machen</button></div>`;
   h += `<p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
   $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
