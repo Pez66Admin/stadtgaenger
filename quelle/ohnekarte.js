@@ -1,7 +1,7 @@
 /* ---------- 22. Ohne Tab „Karte“: alles auf der Karte unter Entdecken ----------
    Der Tab Karte entfällt (Pez, 2026-12-07). Was nur dort ging, kann jetzt die Entdecken-Karte:
    Startpunkt auf der Karte wählen und die Herzen ♥ für Lieblingsorte. Aufrufe von show("map")
-   (Startseite „Alle Orte auf der Karte“, Tour planen „Auf der Karte wählen“) führen zu Entdecken. */
+   (Tour planen „Auf der Karte wählen“) führen zu Entdecken. */
 { const st = document.createElement("style");
   st.textContent = `nav.tabs .in{grid-template-columns:repeat(3,1fr)}
 nav.tabs .in.five{grid-template-columns:repeat(4,1fr)}

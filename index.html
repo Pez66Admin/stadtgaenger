@@ -1647,8 +1647,7 @@ function renderHome(){
   h += `<div class="homesec"><h2>Entdecken</h2><div class="catgrid">${Object.keys(CATS).filter(k=>counts[k]).map(k=>`<button data-cat="${k}" style="--cc:var(--c-${k})"><i></i>${esc(catName(k))}<em>${counts[k]}</em></button>`).join("")}</div></div>`;
   if (window.HOOKS?.openPause) h += `<div class="homesec"><h2>Hunger oder Durst?</h2><p class="note" style="margin-top:0">Zeigt, was in deiner Nähe gerade passt, nach Entfernung sortiert. Tipps und Michelin-Empfehlungen sind markiert.</p><div class="pzq">
     ${[["cafe","☕","Kaffee"],["street","🍜","Streetfood"],["sweet,eis","🍰","Süßes & Eis"],["lokal,fein","🍽️","Essen gehen"],["bar","🍷","Wein & Bar"],["snack","🥟","Snack"]].map(([k,i,n])=>`<button type="button" data-pause="${k}"><span>${i}</span>${n}</button>`).join("")}</div></div>`;
-  h += `<div class="homefoot"><button class="btn" id="hHere">Stadt nach meinem Standort</button><button class="btn" id="hMap">Alle Orte auf der Karte</button></div>
-    <p class="note">${esc(S.city.intro||"")}</p>`;
+  h += `<p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
   $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(n) openDetail(n.p.id,true); else show("tour"); });
   $("#hPlan")?.addEventListener("click", () => show("tour", "plan"));
@@ -1657,8 +1656,6 @@ function renderHome(){
   $("#evSec")?.addEventListener("toggle", e => { S.evOpen = e.target.open ? S.city.id : null; });
   body.querySelectorAll("[data-evadd]").forEach(b => b.onclick = () => addEventToTour(+b.dataset.evadd));
   body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.cats = new Set([b.dataset.cat]); S.gemOnly=false; store.set("cats",[...S.cats]); renderChips(); renderList(); show("list"); toast("Tipp auf „Filter“, um weitere Kategorien zu zeigen"); });
-  $("#hHere").onclick = () => { openCitySheet(); setTimeout(()=>$("#cLoc")?.click(), 50); };
-  $("#hMap").onclick = () => show("map");
 }
 
 /* ---------- City switch ---------- */
@@ -5294,7 +5291,7 @@ function rgFoodOpen(k){
 /* ---------- 22. Ohne Tab „Karte“: alles auf der Karte unter Entdecken ----------
    Der Tab Karte entfällt (Pez, 2026-12-07). Was nur dort ging, kann jetzt die Entdecken-Karte:
    Startpunkt auf der Karte wählen und die Herzen ♥ für Lieblingsorte. Aufrufe von show("map")
-   (Startseite „Alle Orte auf der Karte“, Tour planen „Auf der Karte wählen“) führen zu Entdecken. */
+   (Tour planen „Auf der Karte wählen“) führen zu Entdecken. */
 { const st = document.createElement("style");
   st.textContent = `nav.tabs .in{grid-template-columns:repeat(3,1fr)}
 nav.tabs .in.five{grid-template-columns:repeat(4,1fr)}
