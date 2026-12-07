@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"at":1796587656061,"stops":[{"n":"","lat":46.55337,"lon":10.92433,"t":["bus"]},{"n":"Stazione a valle Alpe di Riposo","lat":46.55362,"lon":10.92237,"t":["cable"]}],"lines":[]}
+=======
+{"at":1796590246889,"stops":[{"n":"","lat":46.55337,"lon":10.92433,"t":["bus"]},{"n":"Stazione a valle Alpe di Riposo","lat":46.55362,"lon":10.92237,"t":["cable"]}],"lines":[]}
+>>>>>>> origin/main

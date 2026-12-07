@@ -137,12 +137,14 @@ function renderRegion(){
   const m = rgMode(), T = rgTrips(), n = T.filter(t => !rgIsWine(t)).length, nw = T.filter(rgIsWine).length;
   body.innerHTML = `<h2 class="rgh">Rund um ${esc(S.city.name)}</h2>
     <p class="note" style="margin:6px 0 0">${n} Ausflüge und ${nw} Weingüter bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab der Altstadt.</p>
-    <div class="rgmap" id="rgMap"></div>
+    <div class="bigrow" style="display:flex;justify-content:flex-end;margin:10px 0 -4px"><button type="button" class="btn small" id="rgBig">⤢ Karte groß</button></div>
+    <div class="rgmap mapbox" id="rgMap"></div>
     <div class="rgbar"><button class="btn fbtn" type="button" id="rgFilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg>Filter</button><span class="sum" id="rgSum"></span></div>
     <div class="rglist" id="rgList"></div>
     <p class="note" style="margin-top:14px">Fahrzeiten sind ca.-Werte ab der Altstadt. ${m==="car" ? "Die Route öffnet Google Maps mit der aktuellen Verkehrslage." : "Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan. Mit dem Südtirol Guest Pass (gibt es bei vielen Unterkünften) fährst du mit Bus und Bahn gratis."}</p>`;
   body.querySelectorAll("[data-rgm]").forEach(b => b.onclick = () => { store.set("rgMode", b.dataset.rgm); renderRegion(); });
   body.querySelector("#rgSeg")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; store.set("rgMode", b.dataset.v); renderRegion(); });
+  body.querySelector("#rgBig").onclick = () => body.querySelector("#rgMap > .fsbtn")?.click();
   body.querySelector("#rgFilt").onclick = rgFilterOpen;
   body.querySelector("#rgSum").onclick = rgFilterOpen;
   rgListRender(); rgMapDraw();

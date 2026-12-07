@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"at":1796582489128,"stops":[{"n":"Piog","lat":46.46779,"lon":11.54498,"t":["bus"]},{"n":"Maier","lat":46.47091,"lon":11.51757,"t":["bus"]},{"n":"Tiers, Altersheim","lat":46.46924,"lon":11.52347,"t":["bus"]},{"n":"Tiers, Laurin","lat":46.46624,"lon":11.52984,"t":["bus"]},{"n":"Blitz","lat":46.46505,"lon":11.53818,"t":["bus"]},{"n":"Tiers, Brunnenplatz","lat":46.46818,"lon":11.52724,"t":["bus"]},{"n":"Unterweg","lat":46.47316,"lon":11.50667,"t":["bus"]}],"lines":[]}
+=======
+{"at":1796581814782,"stops":[{"n":"Piog","lat":46.46779,"lon":11.54498,"t":["bus"]},{"n":"Maier","lat":46.47091,"lon":11.51757,"t":["bus"]},{"n":"Tiers, Altersheim","lat":46.46924,"lon":11.52347,"t":["bus"]},{"n":"Tiers, Laurin","lat":46.46624,"lon":11.52984,"t":["bus"]},{"n":"Blitz","lat":46.46505,"lon":11.53818,"t":["bus"]},{"n":"Tiers, Brunnenplatz","lat":46.46818,"lon":11.52724,"t":["bus"]},{"n":"Unterweg","lat":46.47316,"lon":11.50667,"t":["bus"]}],"lines":[]}
+>>>>>>> origin/main

@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"at":1796584282317,"stops":[{"n":"Pardell","lat":46.63687,"lon":11.64915,"t":["bus"]},{"n":"Sieder","lat":46.63842,"lon":11.64059,"t":["bus"]},{"n":"Mittermühl","lat":46.64419,"lon":11.63151,"t":["bus"]},{"n":"Mileins","lat":46.64462,"lon":11.62698,"t":["bus"]},{"n":"Außermühl","lat":46.64694,"lon":11.61682,"t":["bus"]},{"n":"Sankt Peter, Dorf","lat":46.60255,"lon":11.61026,"t":["bus"]},{"n":"Handwerkerzone Teis","lat":46.64892,"lon":11.62521,"t":["bus"]},{"n":"Roderer","lat":46.60401,"lon":11.61539,"t":["bus"]}],"lines":[]}
+=======
+{"at":1796583597032,"stops":[{"n":"Pardell","lat":46.63687,"lon":11.64915,"t":["bus"]},{"n":"Sieder","lat":46.63842,"lon":11.64059,"t":["bus"]},{"n":"Mittermühl","lat":46.64419,"lon":11.63151,"t":["bus"]},{"n":"Mileins","lat":46.64462,"lon":11.62698,"t":["bus"]},{"n":"Außermühl","lat":46.64694,"lon":11.61682,"t":["bus"]},{"n":"Sankt Peter, Dorf","lat":46.60255,"lon":11.61026,"t":["bus"]},{"n":"Handwerkerzone Teis","lat":46.64892,"lon":11.62521,"t":["bus"]},{"n":"Roderer","lat":46.60401,"lon":11.61539,"t":["bus"]}],"lines":[]}
+>>>>>>> origin/main
