@@ -1913,7 +1913,7 @@ function eventsHTML(){
     h += `</details>`;
   }
   const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
-  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a><a class="btn small" href="${q("events this weekend")}" target="_blank" rel="noopener">Dieses Wochenende</a></div>`;
+  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a></div>`;
   return h + `</details>`;
 }
 
