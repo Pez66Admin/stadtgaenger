@@ -1053,8 +1053,10 @@ function renderTour(){
   if (!T.stops.length){ out.innerHTML=`<div class="panel"><b>Keine Tour gefunden.</b><p class="note">Gib mehr Zeit an oder schalte mehr Kategorien ein.</p></div>`; return; }
   const visited = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length;
   let warn = [];
-  const hot = T.stops.some(x => x.arr>=12*60 && x.arr<=15*60 && ["viertel","spaziergang","streetart","aussicht"].includes(x.p.c));
-  if (hot) warn.push(`Zwischen 12 und 15 Uhr ist es in ${esc(S.city.name)} sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.`);
+  const WXI = window.HOOKS?.tourWeather?.(T);
+  if (WXI) warn.push(...WXI.warn);
+  else if (Math.abs(S.city.center[0]) < 23.5 && T.stops.some(x => x.arr>=12*60 && x.arr<=15*60 && ["viertel","spaziergang","streetart","aussicht"].includes(x.p.c)))
+    warn.push(`Zwischen 12 und 15 Uhr ist es in ${esc(S.city.name)} meist sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.`);
   T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
     if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
   { const M = typeof mustToday==="function" && mustToday(); if (M) T.stops.forEach(x => { const w = M.win[x.p.id]; if (!w) return;
@@ -1067,6 +1069,7 @@ function renderTour(){
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
     <div class="summary"><div><b>${T.stops.length}</b><span>Stopps</span></div><div><b>${fmtDur(T.total)}</b><span>${fmtClock(T.t0)} bis ${fmtClock(T.t0+T.total)}</span></div><div><b>${fmtKm(T.walkKm)}</b><span>zu Fuß${ride?", plus Fahrten":""}</span></div></div>
     <div class="prog"><i style="width:${visited/T.stops.length*100}%"></i></div>
+    ${WXI&&WXI.line?`<p class="note" style="margin:8px 0 4px">🌤️ ${esc(WXI.line)} <small>(Open-Meteo)</small></p>`:""}
     ${warn.map(w=>`<div class="warnbox">${esc(w)}</div>`).join("")}
     ${S.seenDirty ? `<div class="warnbox" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)">Du hast Orte als gesehen markiert. <button class="btn small primary" id="btnSeenReplan" style="margin-left:6px">Tour anpassen</button></div>` : ""}
     <div class="mapbox" id="mapTour"></div>
