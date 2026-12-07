@@ -113,7 +113,8 @@ function rgPass(t, m){
   if (RGF.rated && rgIsWine(t) && !(t.w||[]).length) return false;
   return true; }
 function wBadges(t, short){
-  const w = (t.w||[]).slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s));
+  let w = (t.w||[]).slice().sort((a,b) => WORDER.indexOf(a.s) - WORDER.indexOf(b.s));
+  if (short && rgWL().one) w = w.filter((g, i) => w.findIndex(x => x.s===g.s) === i);  // Liste: je Wettbewerb nur die erste (beste) Auszeichnung, wenn die Stadt wl.one setzt
   return w.map(g => { const s = WSRC[g.s]; return `<span class="wbdg" style="--gc:${s.c}">${g.s==="gr"&&/Tre Bicchieri/.test(g.l)?"🍷🍷🍷 ":""}${esc(s.n)}${g.l && !(short && g.s==="gr") ? " · "+esc(g.l) : ""}</span>`; }).join("");
 }
 function playTrip(k, long){ const t = rgByK(k); if (!t) return;

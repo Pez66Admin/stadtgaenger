@@ -17,7 +17,7 @@ const RO_BEER = "Im Bräustüberl kannst du die Biere frisch vom Fass probieren.
 const RO_DRIVE = "Wenn du Bier probierst, fahr nicht selbst. Mit Bus und Bahn oder einem Taxi bist du entspannter unterwegs.";
 
 RO.around = { max: 90,
- wl: {n:"Brauereien", sub:"🍺 Brauereien mit Bräustüberl", rated:"🍺 Nur Brauereien mit Auszeichnung", sum:"nur ausgezeichnete Brauereien", lbl:"Auszeichnungen"},
+ wl: {one:1, n:"Brauereien", sub:"🍺 Brauereien mit Bräustüberl", rated:"🍺 Nur Brauereien mit Auszeichnung", sum:"nur ausgezeichnete Brauereien", lbl:"Auszeichnungen"},
  ptNote: "Mit dem Deutschlandticket fährst du in allen Regionalzügen und Bussen, auch bis Kufstein und Salzburg Hauptbahnhof. Bergbahnen und Schiffe kosten extra.",
  trips: [
 /* ---- Chiemsee ---- */
@@ -63,7 +63,7 @@ Zum Mittag gibt es bei den Fischern geräucherte Renken und Saiblinge aus dem Se
  src:[["Kloster Seeon (Bezirk Oberbayern)","https://www.kloster-seeon.de/"],["Wikipedia: Kloster Seeon","https://de.wikipedia.org/wiki/Kloster_Seeon"],ROS.cc]},
 
 /* ---- Berge ---- */
-{k:"kampenwand", n:"Kampenwand & Aschau", c:["bahn","alm","burg"], lat:47.75889, lon:12.33889, km:25, d:2, q:"Kampenwandseilbahn, Aschau im Chiemgau",
+{k:"kampenwand", n:"Kampenwand & Aschau", c:["bahn","alm","burg"], lat:47.75289, lon:12.35199, km:25, d:2, q:"Kampenwandseilbahn, Aschau im Chiemgau",
  pt:{min:65, how:[["🚆","Zug nach Prien, ca. 15 Min."],["🚆","Chiemgaubahn von Prien nach Aschau, ca. 20 Min."],["🚶","Vom Bahnhof ca. 20 Min. zur Talstation der Kampenwandseilbahn"],["🚡","Seilbahn hinauf, Bergstation auf knapp 1.500 m"]]},
  car:{min:35, park:"Parkplatz an der Talstation in Aschau"},
  sn:"Die Seilbahn fährt fast das ganze Jahr, im Frühjahr und Spätherbst gibt es eine Pause für die Wartung. Im Winter ist oben ein kleines Skigebiet.",
@@ -128,7 +128,7 @@ Den schönsten Blick auf die Stadt hast du von der Schönen Aussicht am anderen 
  vor:["Brucktor und Innbrücke","Marienplatz mit Rathaus und Kernhaus","Stadtpfarrkirche St. Jakob","Aussichtspunkt Schöne Aussicht am anderen Innufer"],
  src:[["Stadt Wasserburg am Inn","https://www.wasserburg.de/"],["Wikipedia: Wasserburg am Inn","https://de.wikipedia.org/wiki/Wasserburg_am_Inn"],["Fahrplan RB 44","https://www.fahrplan.guru/linie/deutschland/bayern/rosenheim/rb44"]]},
 
-{k:"rott", n:"Klosterkirche Rott am Inn", c:["kloster"], lat:47.98250, lon:12.12930, km:18, d:1, rain:1, q:"Pfarrkirche St. Marinus und Anianus, Rott am Inn",
+{k:"rott", n:"Klosterkirche Rott am Inn", c:["kloster"], lat:47.98249, lon:12.12932, km:18, d:1, rain:1, q:"Pfarrkirche St. Marinus und Anianus, Rott am Inn",
  pt:{min:35, how:[["🚆","Zug RB 44 Richtung Mühldorf bis Rott (Inn), ca. 15 Min."],["🚶","Vom Bahnhof ca. 15 Min. zur Kirche"]]},
  car:{min:20, park:"Parkplätze am Kirchberg"},
  x:`Die ehemalige Klosterkirche von Rott ist ein Juwel des bayerischen Rokoko. Johann Michael Fischer baute sie um 1760, die Figuren schuf Ignaz Günther. Innen ist alles hell, weiß und gold, mit einer großen Kuppel voller Fresken. Für einen kurzen Halt auf dem Weg nach Wasserburg ideal.`,
@@ -233,7 +233,7 @@ Wer noch Zeit hat, fährt mit der Wallbergbahn auf den Wallberg oder macht eine 
 {k:"b-aying", n:"Brauerei Aying", c:["bier","dorf"], lat:47.97194, lon:11.77389, km:35, d:1, q:"Brauerei Aying",
  pt:{min:60, how:[["🚆","Zug von Rosenheim über Bad Aibling nach Kreuzstraße, ca. 35 Min."],["🚆","S7 nach Aying, ca. 5 Min."],["🚶","Vom Bahnhof ca. 10 Min. zur Brauerei"]]},
  car:{min:35, park:RO_DRIVE},
- w:[{s:"ebs", l:"Silber", wn:"Ayinger Jahrhundert Bier", y:"2026", u:ROU.ebs26},{s:"ebs", l:"Gold", wn:"Ayinger Urweisse", y:"2025", u:ROU.ebs25}],
+ w:[{s:"ebs", l:"Gold", wn:"Ayinger Urweisse", y:"2025", u:ROU.ebs25},{s:"ebs", l:"Silber", wn:"Ayinger Jahrhundert Bier", y:"2026", u:ROU.ebs26}],
  visit:RO_BEER,
  x:`Aying ist ein Bilderbuchdorf mit Maibaum, Kirche und einer der bekanntesten Familienbrauereien Bayerns. Im Bräustüberl und im Brauereigasthof gegenüber trinkst du das Bier direkt am Ort. Beim European Beer Star bekam Aying 2025 Gold für die Urweisse und 2026 Silber für das Jahrhundert Bier.`,
  src:[["European Beer Star 2026", ROU.ebs26],["European Beer Star 2025", ROU.ebs25],["Brauerei Aying","https://www.ayinger.de/"],["Wikipedia: Brauerei Aying","https://de.wikipedia.org/wiki/Brauerei_Aying"]]},
@@ -266,7 +266,7 @@ Wer noch Zeit hat, fährt mit der Wallbergbahn auf den Wallberg oder macht eine 
 /* ---- Essen & Trinken in der Umgebung (Stand 07.12.2026) ----
    Guide Michelin Deutschland 2026 (Sterne, Bib Gourmand), Slow Food Genussführer (Convivium Chiemgau-Rosenheimer Land),
    Der Feinschmecker Gastro-Awards 2026, Qualitätssiegel „Ausgezeichnete GenussKüche“ Bayern (Verleihung 2025 und 2026).
-   Gault&Millau Deutschland erscheint nicht mehr. Jede Auszeichnung gegen eine zweite Quelle geprüft. Koordinaten aus OpenStreetMap. */
+   Gault&Millau Deutschland erscheint nicht mehr. Jede Auszeichnung gegen eine zweite Quelle geprüft. Koordinaten aus OpenStreetMap (check-ro-umg*.json); Ostiner Stub'n nur Ortsmitte Gmund. */
 const ROF_U = {
   mich: "https://www.tageskarte.io/gastronomie/detail/michelin-guide-deutschland-2026-alle-sternerestaurants.html",
   ca: "https://www.chiemsee-alpenland.de/entdecken/essen-trinken/ausgezeichnete-kueche",
@@ -281,11 +281,11 @@ const ROM1 = {s:"mich", l:"Stern", y:"2026", u:ROF_U.mich}, ROM2 = {s:"mich", l:
       ROGK = {s:"gk", l:"Ausgezeichnete GenussKüche", y:"2026", u:ROF_U.gk26}, ROGKc = {s:"gk", l:"Ausgezeichnete GenussKüche", y:"", u:ROF_U.ca};
 RO.around.food = [
 /* Michelin-Sterne */
-{k:"essenz", n:"es:senz (Das Achental)", kind:"fein", a:"Grassau", lat:47.7790, lon:12.4560, near:"kampenwand", add:[40,15], g:[ROM3],
+{k:"essenz", n:"es:senz (Das Achental)", kind:"fein", a:"Grassau", lat:47.78568, lon:12.46474, near:"kampenwand", add:[40,15], g:[ROM3],
  s:"Edip Sigls Restaurant im Resort Das Achental, eines der wenigen Drei-Sterne-Restaurants in Deutschland. Er kocht mit Zutaten aus dem Chiemgau, oft von kleinen Bauern und Fischern der Gegend."},
 {k:"epicures", n:"Epicures (Residenz Heinz Winkler)", kind:"fein", a:"Aschau im Chiemgau", lat:47.77907, lon:12.32154, near:"kampenwand", g:[ROM1],
  s:"Gourmetrestaurant im Boutique Hotel Residenz Heinz Winkler mitten in Aschau, französisch-mediterrane Küche. Liegt am Fuß der Kampenwand."},
-{k:"leitenberg", n:"Michaels Leitenberg", kind:"fein", a:"Frasdorf", lat:47.8000, lon:12.2800, near:"kampenwand", add:[0,-10], g:[ROM1],
+{k:"leitenberg", n:"Michaels Leitenberg", kind:"fein", a:"Frasdorf", lat:47.80468, lon:12.30737, near:"kampenwand", add:[0,-10], g:[ROM1],
  s:"Michael Schlaipfers Sternerestaurant in Frasdorf, direkt an der Autobahnausfahrt zum Chiemsee. Kreative Küche mit Produkten aus der Region."},
 {k:"karner", n:"Restaurant Karner", kind:"fein", a:"Frasdorf", lat:47.80016, lon:12.28236, near:"kampenwand", add:[0,-10], g:[ROM1],
  s:"Gourmetrestaurant im Landgasthof Karner in Frasdorf, Küchenchef Hannes Fussel. Im gleichen Haus gibt es auch eine einfachere Gaststube."},
@@ -293,7 +293,7 @@ RO.around.food = [
  s:"Dominik Wachters Sternerestaurant in Prien, lässig wie eine Bar, mit vielen kleinen Gängen und regionalen Zutaten."},
 {k:"june", n:"June", kind:"fein", a:"Übersee", lat:47.83957, lon:12.46968, near:"herrenchiemsee", add:[5,-15], g:[ROM1],
  s:"Junges Sternerestaurant von Rico Birndt in Übersee am Südostufer des Chiemsees. Einen Stern bekam es schon ein Jahr nach der Eröffnung."},
-{k:"dichter", n:"Gourmetrestaurant Dichter", kind:"fein", a:"Rottach-Egern", lat:47.6920, lon:11.7700, near:"tegernsee", add:[10,5], g:[ROM2],
+{k:"dichter", n:"Gourmetrestaurant Dichter", kind:"fein", a:"Rottach-Egern", lat:47.69399, lon:11.75420, near:"tegernsee", add:[10,5], g:[ROM2],
  s:"Zwei-Sterne-Restaurant in Rottach-Egern am Südufer des Tegernsees, kleine Stube mit feiner, moderner Küche."},
 {k:"ueberfahrt", n:"Restaurant Überfahrt", kind:"fein", a:"Rottach-Egern", lat:47.69683, lon:11.75779, near:"tegernsee", add:[10,5], g:[ROM1, {s:"fs", l:"Restaurant des Jahres", y:"2026", u:ROF_U.fs}],
  s:"Gourmetrestaurant im Seehotel Überfahrt direkt am Tegernsee. Küchenchefin Cornelia Fischer, vom Feinschmecker 2026 zum Restaurant des Jahres gekürt."},
@@ -301,7 +301,7 @@ RO.around.food = [
  s:"Sternerestaurant in einem Holzbau direkt am Seeufer von Rottach-Egern, mit Terrasse über dem Wasser."},
 {k:"pur", n:"PUR (Kempinski Berchtesgaden)", kind:"fein", a:"Berchtesgaden", lat:47.63364, lon:13.04599, near:"koenigssee", g:[ROM2],
  s:"Ulrich Heimanns Zwei-Sterne-Restaurant im Kempinski Hotel hoch über Berchtesgaden, mit Blick auf Watzmann und Untersberg. Abends Mittwoch bis Samstag, vorher Ruhezeiten prüfen."},
-{k:"grainer", n:"Christian's Restaurant (Gasthof Grainer)", kind:"fein", a:"Kirchdorf (bei Haag)", lat:48.1500, lon:12.1000, near:"wasserburg", add:[30,15], g:[ROM1],
+{k:"grainer", n:"Christian's Restaurant (Gasthof Grainer)", kind:"fein", a:"Kirchdorf (bei Haag)", lat:48.17669, lon:12.19832, near:"wasserburg", add:[30,15], g:[ROM1],
  s:"Sternerestaurant in einem alten Dorfgasthof nördlich von Wasserburg. Klassische Küche mit Produkten aus der Region."},
 /* Bib Gourmand */
 {k:"fischer", n:"Zum Fischer am See", kind:"gast", a:"Prien am Chiemsee", lat:47.83963, lon:12.37173, near:"herrenchiemsee", add:[-20,-15], g:[ROBG, ROGK],
@@ -332,11 +332,11 @@ RO.around.food = [
 {k:"huberwirt", n:"Wirtshaus Huberwirt", kind:"gast", a:"Pleiskirchen", lat:48.30703, lon:12.59662, near:"burghausen", add:[0,-5], g:[ROSF],
  s:"Traditionell bayerisch trifft auf moderne Küche in einem Dorfwirtshaus im Landkreis Altötting."},
 /* Ausgezeichnete GenussKüche Bayern */
-{k:"sonnenalm", n:"SonnenAlm", kind:"huette", a:"Kampenwand, Bergstation", lat:47.7650, lon:12.3580, near:"kampenwand", g:[ROGK],
+{k:"sonnenalm", n:"SonnenAlm", kind:"huette", a:"Kampenwand, Bergstation", lat:47.75312, lon:12.35400, near:"kampenwand", g:[ROGK],
  s:"Berggasthaus direkt an der Bergstation der Kampenwandseilbahn, mit Sonnenterrasse und Blick auf den Chiemsee."},
 {k:"entenwirt", n:"Zum Entenwirt", kind:"gast", a:"Törwang am Samerberg", lat:47.78174, lon:12.21378, near:"hochries", add:[0,0], g:[ROGK],
  s:"Traditionsgasthaus im Dorf Törwang am Samerberg, mit bayerischer Küche aus der Region."},
-{k:"aschbacherhof", n:"Berghotel Aschbacher Hof", kind:"gast", a:"Feldkirchen-Westerham", lat:47.8700, lon:11.8700, near:"b-maxlrain", add:[10,10], g:[ROGK],
+{k:"aschbacherhof", n:"Berghotel Aschbacher Hof", kind:"gast", a:"Feldkirchen-Westerham", lat:47.91769, lon:11.81911, near:"b-maxlrain", add:[10,10], g:[ROGK],
  s:"Ausflugsgasthaus in Aschbach hoch über dem Mangfalltal mit weitem Blick auf die Berge."},
 {k:"maxlwirt", n:"Schlosswirtschaft Maxlrain", kind:"bier", a:"Tuntenhausen-Maxlrain", lat:47.89939, lon:11.98935, near:"b-maxlrain", g:[ROGKc],
  s:"Wirtshaus der Schlossbrauerei neben Schloss Maxlrain, mit großem Biergarten."},
@@ -355,6 +355,6 @@ RO.around.food = [
  s:"Hütte der Alpenvereinssektion Rosenheim, gebaut 1914, wenige Minuten über der Bergstation. Brotzeit mit Blick bis zum Chiemsee."},
 {k:"bihler", n:"Café Bihler – Villa Mina", kind:"cafe", a:"Bad Aibling, Kurpark", lat:47.86112, lon:12.01071, near:"badaibling", nl:1,
  s:"Café in einer Villa im Kurpark von Bad Aibling, 2025 wieder eröffnet. Kuchen und Torten, täglich 9 bis 18 Uhr."},
-{k:"dinzler", n:"Dinzler Kaffeerösterei", kind:"cafe", a:"Irschenberg", lat:47.8300, lon:11.9000, near:"b-maxlrain", add:[20,5], nl:1,
+{k:"dinzler", n:"Dinzler Kaffeerösterei", kind:"cafe", a:"Irschenberg", lat:47.82818, lon:11.90230, near:"b-maxlrain", add:[20,5], nl:1,
  s:"Große Kaffeerösterei mit Café und Konditorei an der Autobahn bei Irschenberg. Guter Halt auf dem Weg zum Tegernsee oder Schliersee."}
 ];
