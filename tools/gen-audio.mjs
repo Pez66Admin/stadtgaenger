@@ -89,11 +89,12 @@ function report(){
   const usd = usage.inText*0.6e-6 + usage.outAudio*20e-6 + usage.outText*2.4e-6;
   console.log(`Verbrauch: ${usage.inText} Eingabe-, ${usage.outAudio} Audio-, ${usage.outText} Text-Tokens, ca. ${usd.toFixed(2)} $ (Schätzung).`);
 }
-// Probe-Modus: denselben Text mit mehreren Stimmen sprechen (audio/proben/<stimme>.mp3)
+// Probe-Modus: denselben Text mit mehreren Stimmen sprechen (audio/proben/<stimme>.mp3, mit Realtime-Modell <stimme>-realtime.mp3,
+// damit die Stimmprobe in der App und alte Proben zum Vergleich erhalten bleiben)
 if (process.env.SAMPLES){
   fs.mkdirSync("audio/proben", {recursive:true}); const text = texts.find(t=>t.key==="1-s").text;
   for (const v of process.env.SAMPLES.split(/[ ,]+/).filter(Boolean)){
-    try { toMp3([await tts(text, v)], `audio/proben/${v}.mp3`); console.log("✓ Probe", v); }
+    try { toMp3([await tts(text, v)], `audio/proben/${v}${MODEL.startsWith("gpt-realtime") ? "-realtime" : ""}.mp3`); console.log("✓ Probe", v); }
     catch(e){ console.error(v, e.message); }
   }
   report();
