@@ -601,7 +601,7 @@ function pauseRender(){
       const ring = gRing(x);
       const mk = LEAF.marker([x.lat,x.lon], {zIndexOffset: big?500:0, icon: LEAF.divIcon({className:"", iconSize:[s,s], iconAnchor:[s/2,s/2], html:`<span class="pzpin" style="background:${PKN[k].c};width:${s}px;height:${s}px;font-size:${big?15:12}px;${ring}">${PICON[k]}</span>`})}).addTo(m.layer);
       mk.bindTooltip(esc(x.n) + (x.g?.r ? " · ★ "+x.g.r.toFixed(1).replace(".",",") : ""), {direction:"right", offset:[10,0], className:"pinlabel"});
-      mk.on("click", () => { PAUSE.sel = x.id; pauseRender(); setTimeout(() => document.querySelector(`[data-pz="${CSS.escape(x.id)}"]`)?.scrollIntoView({behavior:"smooth", block:"center"}), 60); });
+      mk.on("click", () => { const big = m.el?.classList?.contains("mfull"); if (big) m.el.querySelector(":scope > .fsbtn")?.click(); PAUSE.sel = x.id; pauseRender(); setTimeout(() => document.querySelector(`[data-pz="${CSS.escape(x.id)}"]`)?.scrollIntoView({behavior:"smooth", block:"center"}), big ? 200 : 60); });
       PAUSE.mk[x.id] = mk; pts.push([x.lat,x.lon]); });
     if (!PAUSE.keepView) m.map.fitBounds(pts, {padding:[24,24], maxZoom:17}); PAUSE.keepView = false;
   });
