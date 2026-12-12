@@ -59,6 +59,22 @@ head = '''<!doctype html>
 </head>
 <body>
 '''
+# Versionsprüfung (2026-12-12): GitHub Pages lässt Browser die Seite bis zu 10 Min. zwischenspeichern.
+# version.json wird immer frisch geholt (no-store). Beim Start lädt eine veraltete Seite sofort neu (mit ?v=<Version>),
+# kommt die App später wieder in den Vordergrund, erscheint ein Knopf „Neue Version – neu laden“.
+import hashlib
+BUILD = hashlib.sha1((head + body).encode()).hexdigest()[:10]
+json.dump({"v": BUILD}, open(f'{out}/version.json','w'))
+vcheck = """<script>(function(){var B="%s";
+function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
+function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
+chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
+var last=Date.now();document.addEventListener("visibilitychange",function(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();
+chk(function(v){if(document.getElementById("vnew"))return;var d=document.createElement("button");d.id="vnew";d.type="button";d.textContent="Neue Version \u2013 neu laden";
+d.style.cssText="position:fixed;left:50%%;transform:translateX(-50%%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99;border:0;border-radius:999px;padding:9px 16px;background:#0E6B66;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)";
+d.onclick=function(){go(v)};document.body.appendChild(d)})})})();</script>
+""" % BUILD
+head = head.replace('</head>', vcheck + '</head>', 1)
 open(f'{out}/index.html','w').write(head + body + '\n</body>\n</html>\n')
 json.dump({"name":"Stadtgänger","short_name":"Stadtgänger","lang":"de","start_url":"./","scope":"./","display":"standalone",
  "background_color":"#F2F5F1","theme_color":"#0E6B66",
