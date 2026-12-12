@@ -140,7 +140,7 @@ Der Friedhof gilt als einer der schönsten der Welt. Arkaden mit Gruften umgeben
 In den Felsen des Mönchsbergs sind Räume gehauen, die man Katakomben nennt. Über Treppen kommst du zur Gertraudenkapelle und weiter hinauf zur Maximuskapelle. Wie alt sie sind, weiß niemand genau, wohl frühchristlich oder frühmittelalterlich. Von oben blickst du über den Friedhof auf die Dächer der Stadt.
 
 Gleich neben dem Kloster liegt das Stiftskulinarium St. Peter. Schon im Jahr 803 wird hier ein Weinkeller erwähnt, darum gilt es als eines der ältesten Gasthäuser Europas.`},
-{id:10, q:"Stiftsbäckerei St. Peter", n:"Stiftsbäckerei St. Peter", c:"essen", lat:47.79695, lon:13.04590, m:10, r:1, g:1, fk:["sweet","snack"],
+{id:10, q:"Stiftsbäckerei St. Peter", n:"Stiftsbäckerei St. Peter", c:"essen", lat:47.79692, lon:13.04596, m:10, r:1, g:1, fk:["sweet","snack"],
  wp:[], o:[["Tourismus Salzburg: Stiftsbäckerei St. Peter","https://salzburg.info/de/kulinarik-shopping/traditionsbetriebe/stiftsbaeckerei-st-peter"], ["Tourismus Salzburg: Almkanal","https://www.salzburg.info/de/reiseinfos/salzburg-a-z/almkanal-historischer-wasserweg-zwischen-koenigsseeache-und-salzburg_az_7149"]],
  s:"Die älteste Bäckerei der Stadt backt ihr Sauerteigbrot noch im Holzofen. Neben der Tür dreht sich ein Wasserrad im Almkanal, der seit dem 12. Jahrhundert unter dem Mönchsberg hindurch in die Stadt fließt.",
  t:"Montag und Sonntag zu, Samstag nur vormittags. Nimm ein Stück vom Bauernbrot oder ein Vinschgerl mit auf den Weg. Oft gibt es Schlangen, aber es geht schnell.",
@@ -236,7 +236,7 @@ Hinter dem Becken sind die Wände bemalt. Die Fresken von 1732 zeigen edle Pferd
 
 ## Am Neutor
 Gleich neben der Pferdeschwemme führt das Neutor, auch Sigmundstor genannt, durch den Mönchsberg. Der Tunnel wurde 1764 bis 1767 durch den Fels gehauen, damit die Stadt einen kurzen Weg in den Westen bekam. Über dem Tor auf der Stadtseite siehst du ein Relief von Erzbischof Sigismund von Schrattenbach, darunter steht auf Latein: „Die Felsen sprechen von dir“.`},
-{id:17, q:"Museum der Moderne Mönchsberg", n:"Mönchsberg und Museum der Moderne", c:"aussicht", lat:47.80060, lon:13.03950, m:60, r:3, sc:1,
+{id:17, q:"Museum der Moderne Mönchsberg", n:"Mönchsberg und Museum der Moderne", c:"aussicht", lat:47.80081, lon:13.03846, m:60, r:3, sc:1,
  wp:["de:Museum der Moderne Salzburg","de:Mönchsberg"], o:[SB_TS, ["Museum der Moderne Salzburg","https://www.museumdermoderne.at/"]],
  s:"Der MönchsbergAufzug bringt dich in Sekunden aus der Gstättengasse hinauf. Oben stehen das Museum der Moderne und die Terrasse mit dem wohl schönsten Blick auf Altstadt und Festung.",
  t:"Der Blick ist am späten Nachmittag und zum Sonnenuntergang am schönsten. Von oben kannst du über den Waldweg zur Festung gehen, etwa 30 Minuten.",
@@ -250,7 +250,7 @@ An der Stelle des alten Café Winkler steht seit 2004 das Museum der Moderne, ei
 
 ## Der Berg
 Der Mönchsberg ist ein langer Felsrücken, oben bewaldet und ruhig. Wege führen durch den Wald, vorbei an alten Mauern und Türmen der Stadtbefestigung, bis zur Festung im Osten oder nach Mülln im Norden, wo das Augustiner Bräustübl wartet. Oben wohnen nur wenige Menschen in alten Villen. Kaum zu glauben, dass du mitten in der Stadt bist.`},
-{id:18, q:"Richterhöhe, Mönchsberg, Salzburg", n:"Richterhöhe und Bürgerwehr", c:"spaziergang", lat:47.79650, lon:13.03680, m:45, r:1, g:1, sc:1,
+{id:18, q:"Richterhöhe, Mönchsberg, Salzburg", n:"Richterhöhe und Bürgerwehr", c:"spaziergang", lat:47.79368, lon:13.04032, m:45, r:1, g:1, sc:1,
  wp:["de:Bürgerwehr (Salzburg)","de:Mönchsberg"], o:[SB_TS],
  s:"Ein stiller Waldspaziergang auf dem Mönchsberg führt zur Richterhöhe mit Blick nach Süden auf die Berge und zur Bürgerwehr, einer mittelalterlichen Mauer mit acht Türmen.",
  t:"Vom Museum der Moderne sind es etwa 15 Minuten. Nimm dir Zeit, hier oben ist kaum jemand. Im Herbst leuchten die Buchen.",
@@ -320,7 +320,7 @@ Lange hieß die Brücke Makartsteg, nach dem Salzburger Maler Hans Makart. 2021 
 Die Salzach kommt aus den Hohen Tauern und fließt bei Burghausen in den Inn. Ihr Name kommt vom Salz: Jahrhundertelang wurden hier Salzschiffe von Hallein flussabwärts gefahren. Das Salz machte die Erzbischöfe reich, und darum heißt die Stadt Salzburg.
 
 An beiden Ufern laufen Promenaden mit Bänken. Im Sommer sitzen die Salzburger auf den Böschungen in der Sonne.`},
-{id:23, q:"Sebastiansfriedhof, Salzburg", n:"Linzer Gasse und Sebastiansfriedhof", c:"tempel", lat:47.80430, lon:13.04700, m:25, r:2, g:1,
+{id:23, q:"Sebastiansfriedhof, Salzburg", n:"Linzer Gasse und Sebastiansfriedhof", c:"tempel", lat:47.80452, lon:13.04722, m:25, r:2, g:1,
  wp:["de:Friedhof St. Sebastian (Salzburg)","de:Linzer Gasse (Salzburg)"], o:[SB_TS],
  s:"In der Altstadt rechts der Salzach liegt hinter der Sebastianskirche ein Friedhof im italienischen Stil. Hier ruhen Mozarts Vater, seine Witwe Constanze, der Arzt Paracelsus und Erzbischof Wolf Dietrich.",
  t:"Der Friedhof ist ein stiller Ort, mitten in der belebten Linzer Gasse. Der Eingang liegt durch den Torbogen neben der Kirche.",
