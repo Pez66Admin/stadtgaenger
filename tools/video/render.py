@@ -47,7 +47,7 @@ S = [
  ("8 · Pause machen", "Lokale in deiner Nähe mit Bewertungen, dazu Tipps aus Restaurantführern wie Michelin.", [("pause-knopf", 1.5, 'tap'), ("pause", 1.8, 'tap'), ("pause-fuehrer", 2.0, 'still')]),
  ("9 · Umgebung", "Ausflüge bis etwa 1,5 Stunden Anfahrt, mit Bus und Bahn oder Auto.", [("umgebung", 1.8, 'still'), ("umgebung-liste", 1.5, 'tap'), ("ausflug", 2.0, 'still')]),
  ("10 · Teilen", "Schick deine Tour per Link. Freunde öffnen sie ohne Konto.", [("tour-teilen-knopf", 1.7, 'tap'), ("tour-teilen", 2.3, 'still')]),
- ("Tipp zum Schluss", "Im Browser über „Teilen“ → „Zum Home-Bildschirm“: Dann startet Stadtgänger wie eine App.", [("start", 3.6, 'outro')]),
+ ("Tipp zum Schluss", "Im Browser über „Teilen“ → „Zum Home-Bildschirm“: Dann startet Stadtgänger wie eine App. Viel Spaß beim Entdecken!", [("start", 3.6, 'outro')]),
 ]
 
 def wrap(d, text, font, maxw):
