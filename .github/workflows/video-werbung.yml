@@ -23,7 +23,8 @@ jobs:
         run: |
           SAMPLES=$(node -e 'console.log(require("./tools/video/werbung-auftrag.json").samples||"")')
           VOICE=$(node -e 'console.log(require("./tools/video/werbung-auftrag.json").voice||"")')
-          SAMPLES="$SAMPLES" VOICE="$VOICE" TEXTS=tools/video/sprechtext3.json VOICEDIR=tools/video/voice3 node tools/video/gen-voice.mjs
+          TEXTS=$(node -e 'console.log(require("./tools/video/werbung-auftrag.json").texts||"tools/video/sprechtext3.json")')
+          SAMPLES="$SAMPLES" VOICE="$VOICE" TEXTS="$TEXTS" VOICEDIR=tools/video/voice3 node tools/video/gen-voice.mjs
       - run: |
           git config user.name "Audio-Bot"
           git config user.email "actions@users.noreply.github.com"
