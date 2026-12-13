@@ -4,7 +4,7 @@ name: Video-Aufnahmen
 on:
   push:
     branches: ["claude/**"]
-    paths: ["tools/video/record.js", "tools/video/record2.js"]
+    paths: ["tools/video/record.js", "tools/video/record2.js", ".github/workflows/video-aufnahmen.yml"]
 permissions:
   contents: write
 jobs:
@@ -19,6 +19,9 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv tools/video/shots2 /tmp/shots2
+          git pull --ff-only origin "${GITHUB_REF_NAME}"
+          rm -rf tools/video/shots2 && mv /tmp/shots2 tools/video/shots2
           git add -f tools/video/shots2
           git commit -m "Video-Aufnahmen aktualisiert" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
