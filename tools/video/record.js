@@ -62,7 +62,7 @@ const meta = {}; let n = 0;
     await shot('filter'); await closeSheets();
   });
   await step('ort', async () => {
-    await shot('entdecken2', { tap: p.locator('#v-list').getByText('Lauben', { exact: true }).locator('visible=true').first(), wait: 4000 });
+    await shot('entdecken2', { tap: p.locator('#v-list').getByText('Dom Maria Himmelfahrt', { exact: true }).locator('visible=true').first(), wait: 4000 });
     await shot('ort', { tap: p.locator('button:visible', { hasText: 'Führung anhören' }).first(), wait: 2500 });
     await shot('ort-player');
     await step('stop', async () => { await p.locator('#pStop').click(); });
@@ -86,8 +86,9 @@ const meta = {}; let n = 0;
   await step('pause', async () => {
     await p.click('nav.tabs [data-v=home]'); await W(1500);
     const t = btn('#v-home', 'Pause machen'); await t.scrollIntoViewIfNeeded(); await W(500);
-    await shot('pause-knopf', { tap: t, wait: 7000 });
-    await shot('pause', { tap: p.locator('#pauseSheet button:visible', { hasText: 'Nur Führer-Tipps' }).first(), wait: 3000 });
+    await shot('pause-knopf', { tap: t, wait: 12000 });
+    await shot('pause', { tap: p.locator('#pauseSheet button:visible', { hasText: 'Nur Führer-Tipps' }).first(), wait: 5000 });
+    await p.evaluate(() => { const s = document.querySelector('#pauseSheet'); if (s) s.scrollTop = 520; }); await W(1500);
     await shot('pause-fuehrer'); await closeSheets();
   });
   await step('umgebung', async () => {
