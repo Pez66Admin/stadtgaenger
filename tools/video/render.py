@@ -51,6 +51,9 @@ S = [
  ("Tipp zum Schluss", "Im Browser über „Teilen“ → „Zum Home-Bildschirm“: Dann startet Stadtgänger wie eine App. Viel Spaß beim Entdecken!", [("start", 3.6, 'outro')]),
 ]
 
+if os.environ.get('SZENEN'):
+    S = [(a, b, [tuple(x) for x in c]) for a, b, c, *_ in json.load(open(os.environ['SZENEN']))]
+
 def wrap(d, text, font, maxw):
     out, line = [], ''
     for w in text.split():
@@ -93,13 +96,13 @@ BASE = BG.copy().convert('RGBA'); BASE.alpha_composite(shadow); BASE.alpha_compo
 
 def caption_layer(title, text, idx):
     L = Image.new('RGBA', (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
-    ft, fx = F(68, 'Bold'), F(40)
+    ft, fx = F(64 if len(S) > 12 else 68, 'Bold'), F(38 if len(text) > 95 else 40)
     y = 150
     for ln in wrap(d, title, ft, W - 140):
         d.text((70, y), ln, font=ft, fill=WHITE); y += 82
     y += 14
     for ln in wrap(d, text, fx, W - 140):
-        d.text((70, y), ln, font=fx, fill=SOFT); y += 54
+        d.text((70, y), ln, font=fx, fill=SOFT); y += 50
     return L
 
 def progress(d, idx, frac):

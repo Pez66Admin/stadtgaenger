@@ -6,7 +6,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/';
 const LOCAL = !process.env.BASE;
 const meta = {}; let n = 0;
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--lang=de-DE'], env: { ...process.env, LANG: 'de_DE.UTF-8', LANGUAGE: 'de' } });
   const c = await b.newContext({ ...devices['iPhone 13'], locale: 'de-DE', timezoneId: 'Europe/Rome',
     geolocation: { latitude: 46.4983, longitude: 11.3548 }, permissions: ['geolocation'] });
   if (LOCAL) {

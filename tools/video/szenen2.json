@@ -1,0 +1,417 @@
+[
+ [
+  "Stadtgänger ausführlich",
+  "Alle wichtigen Funktionen in zwei Minuten.",
+  [
+   [
+    "start",
+    3,
+    "still"
+   ]
+  ],
+  "Stadtgänger, etwas genauer erklärt."
+ ],
+ [
+  "1 · Stadt wählen",
+  "Fertige Städte oben, „Du bist hier“ markiert die nächste. Andere Städte über Standort oder Suche.",
+  [
+   [
+    "staedte",
+    2.4,
+    "still"
+   ],
+   [
+    "andere-stadt",
+    2.8,
+    "still"
+   ],
+   [
+    "staedte-tap",
+    1.8,
+    "tap"
+   ]
+  ],
+  "Wähle oben eine fertige Stadt. Jede andere findest du über Standort oder Suche."
+ ],
+ [
+  "2 · Die Stadt-Seite",
+  "Wetter für heute und die nächsten Tage, darunter „Tour planen“.",
+  [
+   [
+    "stadt",
+    4.5,
+    "pan"
+   ]
+  ],
+  "Die Stadt-Seite zeigt das Wetter und den Knopf „Tour planen“."
+ ],
+ [
+  "3 · Heute und Geheimtipp",
+  "„Heute in …“ aufklappen für Termine. Darunter Geheimtipp des Tages und „Nicht verpassen“.",
+  [
+   [
+    "heute",
+    1.8,
+    "tap"
+   ],
+   [
+    "heute-offen",
+    2.2,
+    "still"
+   ],
+   [
+    "geheimtipp",
+    2.3,
+    "still"
+   ]
+  ],
+  "Darunter: Termine von heute und der Geheimtipp des Tages."
+ ],
+ [
+  "4 · Über die Stadt",
+  "Sieben Themen: antippen zum Lesen, ▶ zum Anhören.",
+  [
+   [
+    "ueber",
+    2.0,
+    "tap"
+   ],
+   [
+    "ueber-offen",
+    2.6,
+    "still"
+   ]
+  ],
+  "„Über Bozen“: antippen zum Lesen, Play zum Anhören."
+ ],
+ [
+  "5 · Stadtteile",
+  "Viertel antippen: Karte, Text, beste Orte und „Tour nur hier“.",
+  [
+   [
+    "stadtteile",
+    1.8,
+    "tap"
+   ],
+   [
+    "viertel-blatt",
+    2.2,
+    "still"
+   ],
+   [
+    "viertel-unten",
+    2.4,
+    "still"
+   ]
+  ],
+  "Jedes Viertel zeigt Karte, beste Orte und „Tour nur hier“."
+ ],
+ [
+  "6 · Entdecken",
+  "Schalter für Sehenswertes, Essen und ÖPNV. Das Zahnrad filtert nach Art und Viertel.",
+  [
+   [
+    "entdecken",
+    2.2,
+    "tap"
+   ],
+   [
+    "filter",
+    2.8,
+    "still"
+   ]
+  ],
+  "Entdecken zeigt alle Orte. Schalter wählen Sehenswertes, Essen oder Nahverkehr, das Zahnrad filtert."
+ ],
+ [
+  "7 · ÖPNV und große Karte",
+  "ÖPNV einschalten zeigt Haltestellen und Linien. „Karte groß“ füllt den Bildschirm.",
+  [
+   [
+    "entdecken-oepnv",
+    1.6,
+    "tap"
+   ],
+   [
+    "oepnv-an",
+    1.8,
+    "still"
+   ],
+   [
+    "karte-gross-knopf",
+    1.5,
+    "tap"
+   ],
+   [
+    "karte-gross",
+    1.8,
+    "still"
+   ]
+  ],
+  "ÖPNV zeigt Haltestellen und Linien, „Karte groß“ den ganzen Bildschirm."
+ ],
+ [
+  "8 · Gesehen abhaken",
+  "Kreis rechts antippen. Gesehenes lässt sich ausblenden und aus Touren weglassen.",
+  [
+   [
+    "gesehen",
+    1.8,
+    "tap"
+   ],
+   [
+    "gesehen-an",
+    2.2,
+    "still"
+   ]
+  ],
+  "Mit dem Kreis hakst du Gesehenes ab. Die Tour lässt es dann weg."
+ ],
+ [
+  "9 · Ein Ort im Detail",
+  "Fotos, Kurzinfo, Dauer. ♡ = Lieblingsort, ☆ Muss dabei = fest in der Tour.",
+  [
+   [
+    "liste-ort",
+    1.5,
+    "tap"
+   ],
+   [
+    "ort",
+    1.9,
+    "tap"
+   ],
+   [
+    "ort-herz",
+    2.1,
+    "still"
+   ]
+  ],
+  "Das Herz merkt einen Lieblingsort, „Muss dabei“ setzt ihn fest in die Tour."
+ ],
+ [
+  "10 · Vorlesen und Führungen",
+  "„Vorlesen“ = Kurzinfo, „Führung anhören“ = ausführlich. Tempo 1× bis 1,2×. Lange Führungen nach Standort.",
+  [
+   [
+    "ort-hoeren",
+    1.8,
+    "tap"
+   ],
+   [
+    "ort-player",
+    2.2,
+    "still"
+   ],
+   [
+    "ort-fuehrung",
+    2.4,
+    "still"
+   ]
+  ],
+  "„Vorlesen“ liest die Kurzinfo, „Führung anhören“ erzählt ausführlich."
+ ],
+ [
+  "11 · Tour planen",
+  "Zeit, Start, Startzeit und Ende wählen. Unter „Wo?“ einzelne Viertel.",
+  [
+   [
+    "tour-planen",
+    2.6,
+    "still"
+   ],
+   [
+    "tour-wo-knopf",
+    1.4,
+    "tap"
+   ],
+   [
+    "tour-wo",
+    2.0,
+    "still"
+   ]
+  ],
+  "Bei „Tour planen“ wählst du Zeit, Start und Ende. Unter „Wo“ einzelne Viertel."
+ ],
+ [
+  "12 · Was kommt in die Tour?",
+  "Arten von Orten, Klassiker, Gemischt oder Abseits. „Muss dabei“ für feste Orte.",
+  [
+   [
+    "tour-was-knopf",
+    1.3,
+    "tap"
+   ],
+   [
+    "tour-was",
+    2.6,
+    "still"
+   ],
+   [
+    "tour-pflicht-knopf",
+    1.3,
+    "tap"
+   ],
+   [
+    "tour-pflicht",
+    2.1,
+    "still"
+   ]
+  ],
+  "Hier wählst du die Art der Orte, Klassiker oder Abseitiges, und feste Orte."
+ ],
+ [
+  "13 · Unterwegs",
+  "Tempo, nur zu Fuß oder mit Bus und Bahn, längste Laufstrecke, Google Maps oder Apple Karten.",
+  [
+   [
+    "tour-weg-knopf",
+    1.3,
+    "tap"
+   ],
+   [
+    "tour-weg",
+    3.0,
+    "still"
+   ]
+  ],
+  "„Unterwegs“ regelt Tempo, Verkehrsmittel, Laufstrecke und Navi-App."
+ ],
+ [
+  "14 · Dein Tour-Vorschlag",
+  "Stopps, Dauer, Weg und Wetterhinweise. „Anderer Vorschlag“ würfelt neu.",
+  [
+   [
+    "tour-vorschlagen",
+    1.5,
+    "tap"
+   ],
+   [
+    "tour-ergebnis",
+    3.4,
+    "pan"
+   ],
+   [
+    "tour-knoepfe",
+    2.0,
+    "still"
+   ]
+  ],
+  "Der Vorschlag zeigt Stopps, Dauer und Wetterhinweise. „Anderer Vorschlag“ plant neu."
+ ],
+ [
+  "15 · Tour starten",
+  "Der Stopp-Tab zeigt den aktuellen Ort. Google Maps führt zum Stopp oder durch die ganze Tour.",
+  [
+   [
+    "tour-starten",
+    1.5,
+    "tap"
+   ],
+   [
+    "stopp",
+    3.0,
+    "still"
+   ]
+  ],
+  "„Tour starten“ öffnet den Stopp-Tab, Google Maps führt dich weiter."
+ ],
+ [
+  "16 · Pause machen",
+  "Lust wählen, Umkreis, „Nur jetzt geöffnet“. „Feiner wählen“ für Mindestbewertung. „Nur Führer-Tipps“ für Michelin & Co.",
+  [
+   [
+    "pause-knopf",
+    1.3,
+    "tap"
+   ],
+   [
+    "pause",
+    1.9,
+    "tap"
+   ],
+   [
+    "pause-feiner",
+    2.2,
+    "still"
+   ],
+   [
+    "pause-fuehrer",
+    2.3,
+    "still"
+   ]
+  ],
+  "„Pause machen“ findet Lokale in der Nähe. Filter für Lust, Umkreis und Bewertung, dazu Führer-Tipps wie Michelin."
+ ],
+ [
+  "17 · Umgebung",
+  "Ausflüge und Weingüter bis 1,5 Std. Filter: Bus & Bahn oder Auto, maximale Fahrzeit. Anfahrt Schritt für Schritt.",
+  [
+   [
+    "umgebung",
+    2.0,
+    "still"
+   ],
+   [
+    "umgebung-filter-knopf",
+    1.3,
+    "tap"
+   ],
+   [
+    "umgebung-filter",
+    2.2,
+    "still"
+   ],
+   [
+    "umgebung-liste",
+    1.3,
+    "tap"
+   ],
+   [
+    "ausflug",
+    1.6,
+    "still"
+   ],
+   [
+    "ausflug-anfahrt",
+    2.0,
+    "still"
+   ]
+  ],
+  "„Umgebung“ zeigt Ausflüge und Weingüter, mit Bus und Bahn oder Auto, samt Anfahrt."
+ ],
+ [
+  "18 · Merken und Teilen",
+  "Lieblingsorte stehen auf der Stadt-Seite. Touren per Link teilen, ohne Konto.",
+  [
+   [
+    "lieblingsorte",
+    2.2,
+    "still"
+   ],
+   [
+    "tour-teilen-knopf",
+    1.5,
+    "tap"
+   ],
+   [
+    "tour-teilen",
+    2.2,
+    "still"
+   ]
+  ],
+  "Lieblingsorte stehen auf der Stadt-Seite. Touren teilst du per Link, ohne Konto."
+ ],
+ [
+  "Tipp zum Schluss",
+  "Im Browser über „Teilen“ → „Zum Home-Bildschirm“: Dann startet Stadtgänger wie eine App.",
+  [
+   [
+    "start",
+    3.4,
+    "outro"
+   ]
+  ],
+  "Tipp: Leg Stadtgänger auf den Home-Bildschirm. Viel Spaß beim Entdecken!"
+ ]
+]
