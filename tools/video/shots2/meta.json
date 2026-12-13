@@ -1,0 +1,174 @@
+{
+ "01-start": {},
+ "02-staedte": {},
+ "03-andere-stadt": {},
+ "04-staedte-tap": {
+  "tap": [
+   71.7265625,
+   314.6328125
+  ]
+ },
+ "05-stadt": {
+  "full": 1
+ },
+ "06-heute": {
+  "tap": [
+   195,
+   546.3359375
+  ]
+ },
+ "07-heute-offen": {},
+ "08-geheimtipp": {},
+ "09-ueber": {
+  "tap": [
+   195,
+   192.125
+  ]
+ },
+ "10-ueber-offen": {},
+ "11-stadtteile": {
+  "tap": [
+   195,
+   340.3828125
+  ]
+ },
+ "12-viertel-blatt": {},
+ "13-viertel-unten": {},
+ "14-entdecken": {
+  "tap": [
+   178.0234375,
+   98.453125
+  ]
+ },
+ "15-filter": {},
+ "16-entdecken-oepnv": {
+  "tap": [
+   70.5,
+   143.640625
+  ]
+ },
+ "17-oepnv-an": {},
+ "18-karte-gross-knopf": {
+  "tap": [
+   61.5,
+   301.765625
+  ]
+ },
+ "19-karte-gross": {},
+ "20-gesehen": {
+  "tap": [
+   352,
+   332.453125
+  ]
+ },
+ "21-gesehen-an": {},
+ "22-liste-ort": {
+  "tap": [
+   170.5,
+   230.53125
+  ]
+ },
+ "23-ort": {
+  "tap": [
+   268.4765625,
+   26.1875
+  ]
+ },
+ "24-ort-herz": {},
+ "25-ort-hoeren": {
+  "tap": [
+   193.5,
+   528.7109375
+  ]
+ },
+ "26-ort-player": {},
+ "27-ort-fuehrung": {},
+ "28-tour-planen": {},
+ "29-tour-wo-knopf": {
+  "tap": [
+   195,
+   322.1640625
+  ]
+ },
+ "30-tour-wo": {},
+ "31-tour-was-knopf": {
+  "tap": [
+   195,
+   420.734375
+  ]
+ },
+ "32-tour-was": {},
+ "33-tour-pflicht-knopf": {
+  "tap": [
+   195,
+   539.359375
+  ]
+ },
+ "34-tour-pflicht": {},
+ "35-tour-weg-knopf": {
+  "tap": [
+   195,
+   400.1875
+  ]
+ },
+ "36-tour-weg": {},
+ "37-tour-vorschlagen": {
+  "tap": [
+   111.5,
+   473.6015625
+  ]
+ },
+ "38-tour-ergebnis": {
+  "full": 1
+ },
+ "39-tour-knoepfe": {},
+ "40-tour-starten": {
+  "tap": [
+   92,
+   332.1953125
+  ]
+ },
+ "41-stopp": {
+  "full": 1
+ },
+ "42-tour-teilen-knopf": {
+  "tap": [
+   70,
+   332.8046875
+  ]
+ },
+ "43-tour-teilen": {},
+ "44-pause-knopf": {
+  "tap": [
+   195,
+   332.1953125
+  ]
+ },
+ "45-pause": {
+  "tap": [
+   176,
+   216.1015625
+  ]
+ },
+ "46-pause-feiner": {},
+ "47-pause-fuehrer": {},
+ "48-lieblingsorte": {},
+ "49-umgebung": {
+  "full": 1
+ },
+ "50-umgebung-filter-knopf": {
+  "tap": [
+   288.0234375,
+   578.9765625
+  ]
+ },
+ "51-umgebung-filter": {},
+ "52-umgebung-liste": {
+  "tap": [
+   195,
+   332.5390625
+  ]
+ },
+ "53-ausflug": {},
+ "54-ausflug-anfahrt": {}
+}
