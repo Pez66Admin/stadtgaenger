@@ -1,0 +1,35 @@
+name: Werbevideo-Stimme
+# Hörproben oder Sprachaufnahme für das Werbevideo (nur claude/-Branches).
+# Steuerung über tools/video/werbung-auftrag.json: {"samples":"marin,cedar"} oder {"voice":"marin"}
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/video/werbung-auftrag.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-save --no-package-lock ws@8
+      - env:
+          OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"
+          INSTR: "Sprich natürliches, akzentfreies Hochdeutsch. Du bist die begeisterte, strahlende Sprecherin eines Werbespots für eine Reise-App: energiegeladen, optimistisch, motivierend und mitreißend, mit einem Lächeln in der Stimme, aber natürlich und nicht übertrieben. Deine einzige Aufgabe: Lies den Text, den du bekommst, genau Wort für Wort vor. Nichts weglassen, nichts hinzufügen, keine Begrüßung, keine Kommentare."
+        run: |
+          SAMPLES=$(node -e 'console.log(require("./tools/video/werbung-auftrag.json").samples||"")')
+          VOICE=$(node -e 'console.log(require("./tools/video/werbung-auftrag.json").voice||"")')
+          SAMPLES="$SAMPLES" VOICE="$VOICE" TEXTS=tools/video/sprechtext3.json VOICEDIR=tools/video/voice3 node tools/video/gen-voice.mjs
+      - run: |
+          git config user.name "Audio-Bot"
+          git config user.email "actions@users.noreply.github.com"
+          mv tools/video/voice3 /tmp/voice3
+          git pull --ff-only origin "${GITHUB_REF_NAME}"
+          mkdir -p tools/video/voice3 && cp -r /tmp/voice3/. tools/video/voice3/
+          git add -f tools/video/voice3
+          git commit -m "Werbevideo-Stimme erzeugt" || exit 0
+          git push origin "HEAD:${GITHUB_REF_NAME}"
