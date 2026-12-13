@@ -4,7 +4,7 @@ name: Video-Aufnahmen
 on:
   push:
     branches: ["claude/**"]
-    paths: ["tools/video/record.js", ".github/workflows/video-aufnahmen.yml"]
+    paths: ["tools/video/record.js", "tools/video/record2.js"]
 permissions:
   contents: write
 jobs:
@@ -15,10 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: OUT=tools/video/shots BASE=https://pez66admin.github.io/stadtgaenger/ node tools/video/record.js
+      - run: OUT=tools/video/shots2 BASE=https://pez66admin.github.io/stadtgaenger/ node tools/video/record2.js
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/video/shots
+          git add -f tools/video/shots2
           git commit -m "Video-Aufnahmen aktualisiert" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
