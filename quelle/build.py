@@ -12,6 +12,7 @@ extra += '\n' + open('pflicht.js').read()
 extra += '\n' + open('stopptab.js').read()
 extra += '\n' + open('kartezu.js').read()
 extra += '\n' + open('erklaervideo.js').read()
+extra += '\n' + open('entwickler.js').read()
 extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
