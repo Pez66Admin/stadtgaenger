@@ -1,0 +1,24 @@
+name: Video-Aufnahmen
+# Macht Bildschirmfotos der Live-Website in iPhone-Größe für das Erklärvideo
+# und legt sie auf dem Branch ab (nur auf claude/-Branches, nie auf main).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/video/record.js", ".github/workflows/video-aufnahmen.yml"]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: OUT=tools/video/shots BASE=https://pez66admin.github.io/stadtgaenger/ node tools/video/record.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/video/shots
+          git commit -m "Video-Aufnahmen aktualisiert" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
