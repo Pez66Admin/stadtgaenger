@@ -1,4 +1,4 @@
-/* ---------- Erklärvideo (1 Minute) auf der Startseite ----------
+/* ---------- Erklärvideo (knapp 2 Minuten) auf der Startseite ----------
    Kleines Info-Symbol oben rechts im Startbild öffnet ein Fenster mit dem Video (video/erklaervideo.mp4).
    Das Video wird erst beim Öffnen geladen (preload none), kostet also nichts, solange niemand es ansieht. */
 (() => {
@@ -29,7 +29,7 @@
   function add(){
     const h = document.querySelector("#v-cities .homehero"); if (!h || h.querySelector(".helpbtn")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "helpbtn";
-    b.setAttribute("aria-label", "Erklärvideo ansehen"); b.title = "So funktioniert die App (1 Min.)"; b.innerHTML = ICON;
+    b.setAttribute("aria-label", "Erklärvideo ansehen"); b.title = "So funktioniert die App (2 Min.)"; b.innerHTML = ICON;
     b.onclick = open; h.appendChild(b);
   }
   add(); document.addEventListener("DOMContentLoaded", add); setTimeout(add, 1500);

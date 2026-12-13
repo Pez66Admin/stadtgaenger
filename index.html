@@ -38,7 +38,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="dd29188bbe";
+<script>(function(){var B="b166d12c7f";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -5507,7 +5507,7 @@ nav.tabs button[data-v="stop"].on .stn{font-weight:600}`;
   // Pause-Karte: siehe web-extra.js (Pin in großer Karte schließt sie und springt zum Eintrag)
 }
 
-/* ---------- Erklärvideo (1 Minute) auf der Startseite ----------
+/* ---------- Erklärvideo (knapp 2 Minuten) auf der Startseite ----------
    Kleines Info-Symbol oben rechts im Startbild öffnet ein Fenster mit dem Video (video/erklaervideo.mp4).
    Das Video wird erst beim Öffnen geladen (preload none), kostet also nichts, solange niemand es ansieht. */
 (() => {
@@ -5538,7 +5538,7 @@ nav.tabs button[data-v="stop"].on .stn{font-weight:600}`;
   function add(){
     const h = document.querySelector("#v-cities .homehero"); if (!h || h.querySelector(".helpbtn")) return;
     const b = document.createElement("button"); b.type = "button"; b.className = "helpbtn";
-    b.setAttribute("aria-label", "Erklärvideo ansehen"); b.title = "So funktioniert die App (1 Min.)"; b.innerHTML = ICON;
+    b.setAttribute("aria-label", "Erklärvideo ansehen"); b.title = "So funktioniert die App (2 Min.)"; b.innerHTML = ICON;
     b.onclick = open; h.appendChild(b);
   }
   add(); document.addEventListener("DOMContentLoaded", add); setTimeout(add, 1500);

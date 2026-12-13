@@ -5,7 +5,7 @@ import WebSocket from "ws";
 const KEY = process.env.OPENAI_API_KEY; if (!KEY) { console.error("OPENAI_API_KEY fehlt."); process.exit(1); }
 const MODEL = "gpt-realtime-2.1-mini", VOICE = "shimmer";
 const INSTR = "Sprich natürliches, akzentfreies Hochdeutsch. Du bist eine warme, freundliche Sprecherin eines kurzen Erklärvideos zu einer App. Zügig, klar und lebendig. Deine einzige Aufgabe: Lies den Text, den du bekommst, genau Wort für Wort vor. Nichts weglassen, nichts hinzufügen, keine Begrüßung, keine Kommentare.";
-const texts = JSON.parse(fs.readFileSync("tools/video/sprechtext.json", "utf8"));
+const texts = JSON.parse(fs.readFileSync(process.env.TEXTS || "tools/video/sprechtext.json", "utf8"));
 const usage = { inText: 0, outAudio: 0, outText: 0 };
 function once(input) {
   return new Promise((resolve, reject) => {
@@ -36,11 +36,11 @@ function once(input) {
 }
 const words = s => (s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
 const cover = (o, s) => { const w = new Set(words(s)); const a = words(o); return a.filter(x => w.has(x)).length / a.length; };
-fs.mkdirSync("tools/video/voice", { recursive: true });
+const VDIR = process.env.VOICEDIR || "tools/video/voice"; fs.mkdirSync(VDIR, { recursive: true });
 for (const [i, t] of texts.entries()) {
   let r;
   for (let a = 1; a <= 3; a++) { try { r = await once(t); if (cover(t, r.said) >= 0.9) break; console.warn("unvollständig, neuer Versuch"); } catch (e) { console.error(e.message); } }
-  const out = `tools/video/voice/${String(i).padStart(2, "0")}.mp3`, raw = out + ".pcm";
+  const out = `${VDIR}/${String(i).padStart(2, "0")}.mp3`, raw = out + ".pcm";
   fs.writeFileSync(raw, r.buf);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-b:a", "96k", out]);
   fs.unlinkSync(raw); console.log("✓", out, "|", r.said);
