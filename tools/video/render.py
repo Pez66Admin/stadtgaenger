@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Erklärvideo Stadtgänger: setzt die Bildschirmfotos aus record.js zu einem
 Hochkant-Video (1080x1920, ~55 s) mit deutschen Einblendungen zusammen.
-Aufruf: python3 render.py <shots-ordner> <ausgabe.mp4> [audio.mp3]"""
+Aufruf: python3 render.py <shots-ordner> <ausgabe.mp4> [stimmen-ordner]
+Mit Stimmen-Ordner (NN.mp3 je Szene) richtet sich die Szenenlänge nach der Sprechlänge."""
 import glob, json, math, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 SHOTS, OUT = sys.argv[1], sys.argv[2]
-AUDIO = sys.argv[3] if len(sys.argv) > 3 else None
+VOICE = sys.argv[3] if len(sys.argv) > 3 else None
 W, H, FPS = 1080, 1920, 30
 PW, PH = 720, 1226            # Bildschirm im Handy
 PX, PY = (W - PW) // 2, 590   # Lage des Bildschirms
@@ -147,12 +148,37 @@ def screen_at(scene, t):
             return img
         acc += dur
 
+def dur_of(f):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+
+LEAD = 0.25
+TEMPO = 1.04  # Stimme minimal schneller, damit das Video bei etwa 1 Minute bleibt  # Sprechbeginn nach Szenenanfang
+def fit_voice():
+    """Szenen auf Sprechlänge bringen, Tonspur bauen."""
+    starts, t = [], 0.0
+    for i, sc in enumerate(S):
+        v = dur_of(os.path.join(VOICE, f'{i:02d}.mp3')) / TEMPO
+        vis = sum(p[1] for p in sc[2])
+        want = max(v + LEAD + 0.35, 0.6 * vis, 2.6)
+        k = want / vis
+        S[i] = (sc[0], sc[1], [(n, d * k, a) for n, d, a in sc[2]])
+        starts.append(t); t += want
+    ins, flt = [], []
+    for i, st in enumerate(starts):
+        ins += ['-i', os.path.join(VOICE, f'{i:02d}.mp3')]
+        ms = int((st + LEAD) * 1000); flt.append(f'[{i}:a]atempo={TEMPO},adelay={ms}|{ms}[a{i}]')
+    mix = ';'.join(flt) + ';' + ''.join(f'[a{i}]' for i in range(len(S))) + f'amix=inputs={len(S)}:normalize=0,apad,atrim=0:{t:.2f}[out]'
+    out = '/tmp/erklaervideo-ton.m4a'
+    subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', mix, '-map', '[out]', '-ac', '2', '-c:a', 'aac', '-b:a', '160k', out])
+    return out
+
 def main():
+    AUDIO = fit_voice() if VOICE else None
     durs = [sum(p[1] for p in s[2]) for s in S]
     total = sum(durs)
     caps = [caption_layer(s[0], s[1], i) for i, s in enumerate(S)]
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
-    if AUDIO: cmd += ['-i', AUDIO, '-c:a', 'aac', '-b:a', '128k', '-shortest']
+    if AUDIO: cmd += ['-i', AUDIO, '-c:a', 'copy', '-shortest']
     cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', OUT]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     nfr = int(total * FPS); start = 0; si = 0
