@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SHOTS, OUT = sys.argv[1], sys.argv[2]
 VOICE = sys.argv[3] if len(sys.argv) > 3 else None
 W, H, FPS = 1080, 1920, 30
+STIL = os.environ.get('STIL', '')  # 'werbung' = schwungvoller Werbestil
 PW, PH = 720, 1226            # Bildschirm im Handy
 PX, PY = (W - PW) // 2, 590   # Lage des Bildschirms
 FD = '/usr/share/fonts/opentype/inter/'
@@ -54,6 +55,9 @@ S = [
 if os.environ.get('SZENEN'):
     S = [(a, b, [tuple(x) for x in c]) for a, b, c, *_ in json.load(open(os.environ['SZENEN']))]
 
+if os.environ.get('DEHNEN'):
+    k = float(os.environ['DEHNEN']); S = [(a, b, [(n, d * k, x) for n, d, x in c]) for a, b, c in S]
+
 def wrap(d, text, font, maxw):
     out, line = [], ''
     for w in text.split():
@@ -68,7 +72,13 @@ def make_bg():
     d = ImageDraw.Draw(bg)
     for y in range(H):
         a = y / H
-        d.line([(0, y), (W, y)], fill=(int(8 + 8 * a), int(16 + 26 * a), int(31 + 28 * a)))
+        if STIL == 'werbung':
+            c0, c1, c2 = (6, 40, 52), (14, 107, 102), (233, 185, 73)
+            if a < .7: b = a / .7; col = tuple(int(c0[i] + (c1[i] - c0[i]) * b) for i in range(3))
+            else: b = (a - .7) / .3; col = tuple(int(c1[i] + (c2[i] - c1[i]) * b * .55) for i in range(3))
+            d.line([(0, y), (W, y)], fill=col)
+        else:
+            d.line([(0, y), (W, y)], fill=(int(8 + 8 * a), int(16 + 26 * a), int(31 + 28 * a)))
     sk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sk)
     pts = [(0, 1830), (60, 1830), (60, 1780), (120, 1780), (120, 1830), (170, 1830), (170, 1740), (200, 1700), (230, 1740),
            (230, 1830), (300, 1830), (300, 1760), (360, 1760), (360, 1830), (420, 1830), (420, 1690), (440, 1690), (440, 1650),
@@ -94,8 +104,34 @@ shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(shadow).rounded
 shadow = shadow.filter(ImageFilter.GaussianBlur(30))
 BASE = BG.copy().convert('RGBA'); BASE.alpha_composite(shadow); BASE.alpha_composite(frame); BASE = BASE.convert('RGB')
 
+ICON = None
+def card_layer(title, text):
+    global ICON
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    ic = Image.open(os.path.join(root, 'icon-512.png')).convert('RGBA').resize((300, 300), Image.LANCZOS)
+    m = Image.new('L', (300, 300), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 299, 299], 66, fill=255)
+    L.paste(ic, ((W - 300) // 2, 560), m)
+    ft = F(104 if len(title) < 14 else 84, 'Bold'); y = 940
+    for ln in wrap(d, title, ft, W - 120):
+        d.text(((W - d.textlength(ln, font=ft)) / 2, y), ln, font=ft, fill=WHITE); y += int(ft.size * 1.15)
+    d.rounded_rectangle([W / 2 - 70, y + 20, W / 2 + 70, y + 30], 5, fill=TEAL); y += 70
+    fx = F(50, 'Medium')
+    for ln in wrap(d, text, fx, W - 160):
+        d.text(((W - d.textlength(ln, font=fx)) / 2, y), ln, font=fx, fill=(235, 245, 240)); y += 64
+    return L
+
 def caption_layer(title, text, idx):
     L = Image.new('RGBA', (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    if STIL == 'werbung':
+        ft, fx = F(78 if len(title) < 22 else 66, 'ExtraBold'), F(40, 'Medium')
+        y = 120
+        for ln in wrap(d, title, ft, W - 140):
+            d.text((70, y), ln, font=ft, fill=WHITE); y += int(ft.size * 1.12)
+        d.rounded_rectangle([70, y + 12, 190, y + 22], 5, fill=TEAL); y += 50
+        for ln in wrap(d, text, fx, W - 140):
+            d.text((70, y), ln, font=fx, fill=(222, 236, 240)); y += 52
+        return L
     ft, fx = F(64 if len(S) > 12 else 68, 'Bold'), F(38 if len(text) > 95 else 40)
     y = 150
     for ln in wrap(d, title, ft, W - 140):
@@ -179,7 +215,7 @@ def main():
     AUDIO = fit_voice() if VOICE else None
     durs = [sum(p[1] for p in s[2]) for s in S]
     total = sum(durs)
-    caps = [caption_layer(s[0], s[1], i) for i, s in enumerate(S)]
+    caps = [card_layer(s[0], s[1]) if s[2][0][2] == 'card' else caption_layer(s[0], s[1], i) for i, s in enumerate(S)]
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
     if AUDIO: cmd += ['-i', AUDIO, '-c:a', 'copy', '-shortest']
     cmd += ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', OUT]
@@ -189,16 +225,37 @@ def main():
         t = fi / FPS
         while si < len(S) - 1 and t >= start + durs[si]: start += durs[si]; si += 1
         lt = t - start; sc = S[si]
-        fr = BASE.copy()
-        scr = screen_at(sc, lt)
-        fr.paste(scr, (PX, PY), mask)
-        # Einblendung mit kurzem Einblenden
-        a = min(1, lt / 0.35)
         cap = caps[si]
-        if a < 1:
-            cap = cap.copy(); cap.putalpha(cap.getchannel('A').point(lambda v: int(v * a)))
-        fr.paste(cap, (0, int(20 * (1 - a))), cap)
-        d = ImageDraw.Draw(fr); progress(d, si, lt / durs[si])
+        if sc[2][0][2] == 'card':
+            fr = BG.copy()
+            a = min(1, lt / 0.5); e = ease(a)
+            c2 = cap.copy() if a < 1 else cap
+            if a < 1: c2.putalpha(cap.getchannel('A').point(lambda v: int(v * a)))
+            fr.paste(c2, (0, int(60 * (1 - e))), c2)
+        else:
+            fr = BASE.copy() if STIL != 'werbung' else None
+            scr = screen_at(sc, lt)
+            if STIL == 'werbung':
+                # Handy fliegt zu Szenenbeginn von rechts herein
+                e = ease(min(1, lt / 0.45)); dx = int((1 - e) * 700)
+                fr = BG.copy().convert('RGBA'); sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+                sh.paste(shadow, (dx, 0)); fr.alpha_composite(sh)
+                fm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fm.paste(frame, (dx, 0)); fr.alpha_composite(fm)
+                fr = fr.convert('RGB'); fr.paste(scr, (PX + dx, PY), mask)
+            else:
+                fr.paste(scr, (PX, PY), mask)
+            a = min(1, lt / 0.35)
+            if a < 1:
+                cap = cap.copy(); cap.putalpha(cap.getchannel('A').point(lambda v: int(v * a)))
+            if STIL == 'werbung':
+                fr.paste(cap, (int(-60 * (1 - ease(a))), 0), cap)
+            else:
+                fr.paste(cap, (0, int(20 * (1 - a))), cap)
+        d = ImageDraw.Draw(fr)
+        if STIL == 'werbung':
+            d.text((70, 70), "STADTGÄNGER", font=F(28, 'Bold'), fill=TEAL)
+        else:
+            progress(d, si, lt / durs[si])
         # Anfang und Ende weich
         if t < 0.4 or t > total - 0.5:
             k = min(t / 0.4, (total - t) / 0.5); fr = Image.blend(Image.new('RGB', (W, H)), fr, max(0, min(1, k)))
