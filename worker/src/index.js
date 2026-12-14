@@ -105,10 +105,27 @@ async function events(url, env){
   const alt = (url.searchParams.get("alt")||"").slice(0,120).split(",").map(s=>s.trim()).filter(Boolean).slice(0,4);
   if (!city || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return {error:"bad request"};
   if (!env.OPENAI_API_KEY) return {error:"no key"};
-  const mq = url.searchParams.get("model"), model = ["gpt-4.1","gpt-4.1-mini","o4-mini","gpt-5-mini","gpt-5"].includes(mq) ? mq : (env.EVENTS_MODEL || "gpt-4.1"), tool = url.searchParams.get("tool")==="web_search" ? "web_search" : "web_search_preview";
+  // Standard gpt-6-luna mit Websuche (gpt-4.1 wird am 14.01.2027 abgeschaltet). Andere Modelle nur zum Testen per ?model=
+  const mq = url.searchParams.get("model"), model = ["gpt-6-luna","gpt-6.1-terra","gpt-6.2-sol","gpt-4.1"].includes(mq) ? mq : (env.EVENTS_MODEL || "gpt-6-luna");
+  const tool = url.searchParams.get("tool") || (model==="gpt-4.1" ? "web_search_preview" : "web_search");
+  if (!["web_search","web_search_preview"].includes(tool)) return {error:"bad request"};
   const key = `ev5:${model}:${tool}:${city.toLowerCase()}:${from}:${days}`;
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
-  if (!(await count(env, "events", +env.LIMIT_EVENTS || 150))) return {error:"limit"};
+  // Läuft dieselbe Suche gerade schon (z. B. Freundin öffnet dieselbe Stadt), auf deren Ergebnis warten statt doppelt zu bezahlen
+  const pend = "pend:"+key;
+  if (await env.KV.get(pend)){
+    for (let i = 0; i < 30; i++){ await new Promise(r => setTimeout(r, 5000));
+      const h = await env.KV.get(key, "json"); if (h) return {...h, cached:true};
+      if (!(await env.KV.get(pend))) break; }
+    const h = await env.KV.get(key, "json"); if (h) return {...h, cached:true};
+    return {error:"busy"};
+  }
+  if (!(await count(env, "events", +env.LIMIT_EVENTS || 100))) return {error:"limit"};
+  await env.KV.put(pend, "1", {expirationTtl: 180});
+  try { return await eventsSearch(env, key, model, tool, city, alt, from, days, url); }
+  finally { await env.KV.delete(pend).catch(()=>{}); }
+}
+async function eventsSearch(env, key, model, tool, city, alt, from, days, url){
   const d0 = new Date(from+"T12:00:00Z"), dates = [...Array(days)].map((_,i)=>{ const d=new Date(d0); d.setUTCDate(d.getUTCDate()+i); return d.toISOString().slice(0,10); });
   const names = [city, ...alt].join(" / ");
   const prompt = `You are a local events scout for tourists. Search the web thoroughly (several searches, English and local language) for things a visitor can attend in ${names} on ${dates.join(", ")}.
@@ -131,6 +148,19 @@ List each event once per date it takes place, at most 12 entries in total, most 
   // Leere Ergebnisse nur 2 Stunden merken, damit später neu gesucht wird
   await env.KV.put(key, JSON.stringify(val), {expirationTtl: list.length ? 60*60*12 : 60*60*2});
   return val;
+}
+
+// Die Suche dauert mit gpt-6-luna 30 bis 120 Sekunden. Damit Handy und Netz die Verbindung nicht wegen Stille abbrechen,
+// schickt der Server alle 10 Sekunden ein Leerzeichen und am Ende das JSON (Leerzeichen davor stören JSON nicht).
+function eventsStream(url, env, req, ctx){
+  const {readable, writable} = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+  const job = (async () => {
+    const tick = setInterval(() => w.write(enc.encode(" ")).catch(()=>{}), 10000);
+    let r; try { r = await events(url, env); } catch(e){ r = {error:"server", detail:String(e).slice(0,200)}; }
+    clearInterval(tick); try { await w.write(enc.encode(JSON.stringify(r))); await w.close(); } catch(e){}
+  })();
+  ctx.waitUntil(job);
+  return new Response(readable, {status:200, headers:{"Content-Type":"application/json; charset=utf-8", "Cache-Control":"no-store", ...cors(req, env)}});
 }
 
 async function seen(req, url, env){
@@ -167,7 +197,7 @@ async function tips(req, url, env){
 }
 
 export default {
-  async fetch(req, env){
+  async fetch(req, env, ctx){
     if (req.method === "OPTIONS") return new Response(null, {headers:cors(req, env)});
     const url = new URL(req.url), p = url.pathname;
     try {
@@ -177,7 +207,7 @@ export default {
       if (p === "/find") { const r = await find(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p === "/resolve") { const r = await resolveLink(url); return json(r, req, env, r.error ? 400 : 200); }
       if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
-      if (p === "/events") { const r = await events(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
+      if (p === "/events") return eventsStream(url, env, req, ctx);
       if (p.startsWith("/tips/")) { const r = await tips(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
       if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
       return json({error:"not found"}, req, env, 404);

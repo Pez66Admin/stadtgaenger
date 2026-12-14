@@ -58,7 +58,8 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
     gpFields: "https://developers.google.com/maps/documentation/places/web-service/nearby-search",
     gTrial: "https://cloud.google.com/signup-faqs?hl=en",
     oaPrice: "https://developers.openai.com/api/docs/pricing",
-    oa41: "https://developers.openai.com/api/docs/models/gpt-4.1",
+    oaLuna: "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    oaDep: "https://developers.openai.com/api/docs/deprecations",
     cfWorkers: "https://developers.cloudflare.com/workers/about/pricing",
     cfKv: "https://developers.cloudflare.com/kv/platform/limits",
     ghPages: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
@@ -70,7 +71,7 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
   const a = (k, t) => `<a href="${SRC[k] || k}" target="_blank" rel="noopener">${t}</a>`;
   const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const FREE = `<span class="pill free">gratis</span>`, PAY = `<span class="pill pay">kann kosten</span>`;
-  const STAND = "13.12.2026";
+  const STAND = "14.12.2026";
   // Kostenzeilen als Karten, weil 6 Spalten auf dem iPhone nicht lesbar sind
   const costCards = rows => rows.map(([f, d, pr, lim, real, max]) => `<div class="tool"><h4>${f}</h4><dl><dt>Dienst</dt><dd>${d}</dd><dt>Preis</dt><dd>${pr}</dd><dt>Grenze</dt><dd>${lim}</dd><dt>Pro Monat</dt><dd>${real}</dd><dt>Höchstens</dt><dd>${max}</dd></dl></div>`).join("");
 
@@ -83,7 +84,7 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 ${costCards([
   ["Google-Sterne, Öffnungszeiten bei „Pause machen“", "Google Places: Nearby Search und Text Search (Stufe Enterprise)", `je Abfrageart 1.000 pro Monat gratis, danach 35 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "900 Abfragen pro Monat, alle Arten zusammen", "0 €", "0 €"],
   ["Hotel oder eigenes Tour-Ziel suchen", "Google Places: Text Search (Stufe Pro)", `5.000 pro Monat gratis, danach 32 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "zählt zu den 900", "0 €", "0 €"],
-  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-4.1 mit Websuche", `Websuche 25 $ je 1.000 Aufrufe, Modell 2 $ (Eingabe) und 8 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oa41", "gpt-4.1")})`, "150 Suchen pro Monat", "ca. 0,50 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 5 bis 23 $ <span class='est'>(Einschätzung: 3 bis 15 Cent je Suche)</span>, nie mehr als das Guthaben"],
+  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-6-luna mit Websuche (seit 14.12.2026)", `Websuche 10 $ je 1.000 Aufrufe, Modell 0,10 $ (Eingabe) und 0,50 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oaLuna", "gpt-6-luna")}). Eine Suche macht 6 bis 10 Websuchen.`, "100 Suchen pro Monat", "ca. 1 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 7 bis 15 $ <span class='est'>(Einschätzung: 7 bis 15 Cent je Suche, im Test 14.12. 7 bis 11 Cent)</span>, nie mehr als das Guthaben"],
   ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung"],
   ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>"],
 ])}
@@ -107,12 +108,12 @@ ${tbl(["Dienst", "Gratis-Grenze laut Anbieter", "Was die App braucht"], [
 <h3>Wichtige Termine</h3>
 <ul>
 <li><b>28.02.2027: Google-Testzeitraum endet.</b> Google bucht danach nicht automatisch ab. Ohne bewusstes Upgrade werden die Dienste abgeschaltet (${a("gTrial", "Google-FAQ")}). In der App fehlen dann die Google-Sterne und die Hotelsuche. Lokale kommen weiter aus OpenStreetMap, alles andere läuft normal. Nach einem Upgrade bleibt es mit der 900er-Grenze bei 0 €.</li>
-<li><b>gpt-4.1 ist bei OpenAI als „veraltet“ markiert</b>, ein Abschaltdatum steht noch nicht fest (${a("oa41", "OpenAI")}). Wird es abgeschaltet, liefert „Heute in …“ keine Live-Events mehr, bis Claude den Server auf ein neueres Modell umstellt. Kosten entstehen dadurch nicht.</li>
+<li><b>14.01.2027: OpenAI schaltet gpt-4.1 ab</b> (${a("oaDep", "OpenAI")}). Die Event-Suche nutzt darum seit 14.12.2026 gpt-6-luna und ist nicht betroffen.</li>
 </ul>
 
 <h3>Risiken</h3>
 ${tbl(["Risiko", "Was passieren könnte", "Höchster Schaden", "Wahrscheinlichkeit"], [
-  ["Fremde rufen den Server direkt auf (Adresse ist öffentlich)", "Sie verbrauchen die 900 Google- und 150 Event-Abfragen", "Google 0 €; OpenAI bis ca. 23 $, höchstens das Guthaben. Danach fehlen Bewertungen und Events bis Monatsende", "gering"],
+  ["Fremde rufen den Server direkt auf (Adresse ist öffentlich)", "Sie verbrauchen die 900 Google- und 100 Event-Abfragen", "Google 0 €; OpenAI bis ca. 15 $, höchstens das Guthaben. Danach fehlen Bewertungen und Events bis Monatsende", "gering"],
   ["OpenAI-Schlüssel wird gestohlen", "Jemand nutzt dein Guthaben für eigene Zwecke", "das aufgeladene Guthaben, nicht mehr", "gering"],
   ["Google-Schlüssel wird gestohlen, im Testzeitraum", "Nutzung von Google-Diensten ohne die 900er-Grenze", "nur das Testguthaben", "gering"],
   ["Google-Schlüssel wird gestohlen, nach einem Upgrade", "wie oben, aber auf echte Rechnung", "ohne Tageslimit bei Google nach oben offen; der Budget-Alarm warnt nur", "gering, mit Schritt 1 unten geschlossen"],
@@ -232,7 +233,7 @@ ${tool("Claude GitHub App", FREE, [
 ])}
 ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Grundsätzlich", "Kleine Server-Programme, die weltweit nah am Nutzer laufen. KV ist ein einfacher Speicher dazu."],
-  ["In der App", "Adresse stadtgaenger.pez66.workers.dev. Aufgaben: Google-Sterne holen (/places), Hotel suchen (/find), Live-Events (/events), Google-Maps-Kurzlinks auflösen (/resolve), gemeinsame Gesehen-Liste (/seen) und eigene Tipps (/tips) speichern, Monatsverbrauch zeigen (/health). Er zählt jede bezahlte Abfrage und stoppt bei 900 (Google) bzw. 150 (Events) im Monat."],
+  ["In der App", "Adresse stadtgaenger.pez66.workers.dev. Aufgaben: Google-Sterne holen (/places), Hotel suchen (/find), Live-Events (/events), Google-Maps-Kurzlinks auflösen (/resolve), gemeinsame Gesehen-Liste (/seen) und eigene Tipps (/tips) speichern, Monatsverbrauch zeigen (/health). Er zählt jede bezahlte Abfrage und stoppt bei 900 (Google) bzw. 100 (Events) im Monat. Öffnen zwei Handys gleichzeitig dieselbe Stadt, wartet das zweite auf das Ergebnis des ersten und bezahlt nicht noch einmal."],
   ["Warum", "Eine Website kann keine Schlüssel geheim halten. Ohne Server könnte jeder deine Schlüssel kopieren und auf deine Kosten nutzen."],
   ["Vorteil", "kostenlos, schnell, Zwischenspeicher spart Abfragen."],
   ["Nachteil", "ein weiteres Konto; die Adresse ist öffentlich (darum die Grenzen)."],
@@ -248,7 +249,7 @@ ${tool("Google Places API (New)", PAY, [
 ])}
 ${tool("OpenAI", PAY, [
   ["Grundsätzlich", "Anbieter von KI-Modellen, abgerechnet nach Nutzung, bei dir mit Vorauszahlung."],
-  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: gpt-4.1 sucht im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
+  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: gpt-6-luna sucht im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
   ["Warum", "Die Stimme klingt viel natürlicher als die iPhone-Stimme, und Events wären sonst nicht aktuell."],
   ["Vorteil", "Qualität."],
   ["Nachteil", "der einzige Dienst, der laufend etwas kostet; Modelle werden ab und zu abgeschaltet und müssen dann umgestellt werden."],
@@ -317,7 +318,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
     const [y, mo] = String(h.month || "").split("-"), mon = y ? new Date(+y, +mo - 1, 1).toLocaleDateString("de-DE", {month:"long", year:"numeric"}) : "";
     el.innerHTML = `<h2>Verbrauch ${mon || "diesen Monat"}</h2>
       ${m("Google-Abfragen", h.used?.places ?? 0, h.limits?.places ?? 900, "Gratis bis 1.000 je Abfrageart, darum 0 €")}
-      ${m("Live-Event-Suchen", h.used?.events ?? 0, h.limits?.events ?? 150, `ca. 3 bis 15 Cent je Suche (Einschätzung), bisher grob ${eur((h.used?.events ?? 0) * 0.03)} bis ${eur((h.used?.events ?? 0) * 0.15)}`)}
+      ${m("Live-Event-Suchen", h.used?.events ?? 0, h.limits?.events ?? 100, `ca. 7 bis 15 Cent je Suche (Einschätzung), bisher grob ${eur((h.used?.events ?? 0) * 0.07)} bis ${eur((h.used?.events ?? 0) * 0.15)}`)}
       <p class="note" style="margin:6px 0 0">Live von deinem Server. Die Zähler beginnen jeden Monat bei 0. ${h.places ? "" : "Google-Schlüssel fehlt im Server. "}${h.events ? "" : "OpenAI-Schlüssel fehlt im Server."}</p>`;
   }
   const eur = v => v.toLocaleString("de-DE", {style:"currency", currency:"USD", maximumFractionDigits:2});
