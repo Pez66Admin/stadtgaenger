@@ -37,7 +37,9 @@
   }
   // Werbevideo: dezent ganz unten auf der Startseite (Pez, 2026-12-13). Allgemeine App und Pez' Link zeigen das
   // allgemeine Werbevideo; Freunde mit eigenem Werbevideo bekommen ihres, andere Freundes-Links keins.
-  const PROMO = {"": "video/werbung", "pez-xtnau": "video/werbung"};
+  const PROMO = {"": "video/werbung", "pez-xtnau": "video/werbung", "marion-mrah8": "video/werbung-marion"};
+  // Persönliche Werbevideos auch für die Geschenk-Öffnung (gift.js) bereitstellen
+  window.PROMO_VIDEOS = {"marion-mrah8": "video/werbung-marion"};
   function addPromo(){
     const sec = document.querySelector("#v-cities"); if (!sec || sec.querySelector(".promovid")) return;
     let f = ""; try { f = (new URL(location.href).searchParams.get("f") || "").toLowerCase(); } catch(e){}

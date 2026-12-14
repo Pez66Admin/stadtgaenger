@@ -60,6 +60,11 @@ html.gift-on,html.gift-on body{overflow:hidden!important;overscroll-behavior:non
 #gift .g-card p.g-sig{margin-top:14px;color:#BDB8E0}
 #gift .g-card p.g-sig b{display:block;margin-top:2px;font-size:19px;color:#FF9CCB}
 #gift .g-btn{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:700 16px Inter,system-ui,sans-serif;color:#14141F;background:linear-gradient(90deg,#4FE3D0,#8E8BFF 55%,#FF7AB6);box-shadow:0 6px 24px rgba(255,122,182,.35);cursor:pointer}
+#gift .g-btn2{display:block;width:100%;margin-top:10px;border:1px solid rgba(142,139,255,.55);border-radius:14px;padding:12px;font:600 15px Inter,system-ui,sans-serif;color:#F4F1FF;background:rgba(255,255,255,.06);cursor:pointer}
+#gift .g-vid{position:absolute;inset:0;z-index:20;background:rgba(6,6,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+#gift .g-vid video{max-width:100%;max-height:calc(100% - 60px);aspect-ratio:9/16;border-radius:18px;background:#000}
+#gift .g-vtop{width:100%;max-width:520px;margin-bottom:10px}
+#gift .g-vtop button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 #gift .g-hap{position:absolute;left:-300px;top:0;width:1px;height:1px;overflow:hidden;opacity:0}
 #gift-fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483001;pointer-events:none}
 `; }
@@ -312,7 +317,33 @@ function giftShow(F, gf){
     card.style.opacity = "1"; card.style.transform = "translate(-50%,-50%) scale(1)"; card.classList.add("on");
     setTimeout(function(){ haptic(10); }, 700);
   }
+  // Nach der Nachricht: Auswahl Werbevideo ansehen / weiter zur App (Pez, 2026-12-14),
+  // nur wenn es für diesen Freund ein eigenes Werbevideo gibt (window.PROMO_VIDEOS aus erklaervideo.js).
+  var promo = (window.PROMO_VIDEOS || {})[G.code], choiceShown = false;
+  function showChoices(){
+    var inn = card.querySelector(".in");
+    inn.innerHTML = '<div class="g-ck">✦ Bevor es losgeht</div><h2>Magst du dir zuerst ein Video ansehen?</h2>' +
+      '<p>Ein kurzer Film zeigt dir, was dein City Guide alles kann.</p>' +
+      '<button class="g-btn" type="button" data-v="promo">▶ Werbevideo ansehen</button>' +
+      '<button class="g-btn2 g-go" type="button">Weiter zur App ✨</button>';
+    inn.querySelectorAll("[data-v]").forEach(function(b){ b.addEventListener("click", function(){ haptic(10); playVid(promo); }); });
+    inn.querySelector(".g-go").addEventListener("click", reveal);
+  }
+  function playVid(src){
+    var box = document.createElement("div"); box.className = "g-vid";
+    box.innerHTML = '<div class="g-vtop"><button type="button">‹ Zurück</button></div>' +
+      '<video src="' + src + '.mp4" poster="' + src + '.jpg" controls playsinline autoplay preload="auto"></video>';
+    var v = box.querySelector("video"), close = function(){ try { v.pause(); } catch(e){} box.remove(); cv.style.visibility = ""; };
+    cv.style.visibility = "hidden"; // kein Schnee über dem Video
+    box.querySelector("button").addEventListener("click", close); v.addEventListener("ended", close);
+    root.appendChild(box);
+  }
   card.querySelector(".g-btn").addEventListener("click", function(){
+    if (state === "gone") return;
+    if (promo && !choiceShown){ choiceShown = true; haptic(10); showChoices(); return; }
+    reveal();
+  });
+  function reveal(){
     if (state === "gone") return; state = "gone"; haptic(14); audioInit();
     var b = card.getBoundingClientRect(), ox = b.left + b.width/2, oy = b.top + b.height/2, maxR = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 4;
     burst(ox, oy, 90, 2.4, Math.max(600, H*.8));
@@ -324,7 +355,7 @@ function giftShow(F, gf){
       if (useMask){ var m = "radial-gradient(circle at " + ox + "px " + oy + "px, transparent " + r.toFixed(1) + "px, #000 " + (r + 1.5).toFixed(1) + "px)"; root.style.webkitMaskImage = m; root.style.maskImage = m; }
       else root.style.opacity = 1 - t;
     }, 120).then(function(){ root.remove(); giftEnd(); });
-  });
+  }
 
   // Hauptschleife: Schnee, Konfetti, Wackeln im Ruhezustand, Federn zurück
   var last = performance.now();
