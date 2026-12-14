@@ -39,7 +39,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="08e7389a18";
+<script>(function(){var B="e9f474e3db";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -6072,6 +6072,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
 .rppack{list-style:none;margin:6px 0 0;padding:0}.rppack li{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}.rppack .rpck{width:22px;height:22px;border-radius:6px;flex:none}.rppack .dn{text-decoration:line-through;color:var(--muted)}
 .rpphr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;color:var(--ink);font:inherit;cursor:pointer}
 .rpphr span:first-child{flex:1}.rpphr b{display:block;font-size:.95rem}.rpphr small{display:block;color:var(--muted);font-size:.78rem}.rpphr .pl{color:var(--teal)}
+.rpplay{margin:10px 0 2px}
 .rpfoot{font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.45}`;
   document.head.appendChild(css);
 
@@ -6118,6 +6119,16 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
       <div class="rplegend"><span><i style="border-color:var(--warn)"></i>Tageshöchstwert</span><span><i style="border-color:var(--teal)"></i>Tiefstwert</span><span><i style="border-color:var(--muted);border-top-width:3px;width:8px"></i>Regentage</span>${months && months.length ? `<span><i style="border-color:var(--saffron)"></i>deine Reise</span>` : ""}</div>`;
   }
 
+  // Texte zum Anhören: je Thema eine Aufnahme (Schlüssel <stadt>-trip-<thema>), Einschätzungen ohne "~"
+  const clean = x => String(x || "").replace(/^~/, "");
+  window.tripTexts = c => { const t = c.trip; if (!t) return []; const out = [], add = (k, title, parts) => { const text = parts.filter(Boolean).join("\n\n"); if (text) out.push({key: c.id + "-trip-" + k, title, text}); };
+    add("zeit", "Beste Reisezeit", [t.bestX]);
+    add("book", "Vorab buchen", t.book.map(x => x.n + ". " + x.x + (x.also ? " " + x.also : "")));
+    if (t.stay) add("stay", "Wo übernachten?", t.stay.map(x => x.n + ". Passt für: " + x.fit + ". Vorteile: " + x.pro.map(clean).join(". ") + ". Nachteile: " + x.con.map(clean).join(". ") + "." + (x.plus ? " " + clean(x.plus) : "")));
+    t.sec.forEach(sc => add(sc.k, sc.t, sc.items.map(it => it.h + ". " + clean(it.x))));
+    return out; };
+  function playTopic(k){ const it = tripTexts(S.city).find(x => x.key === S.city.id + "-trip-" + k); if (!it) return;
+    if (audioOk(it.key, it.text)) playAudio([it], "Reise planen"); else speak([{title: it.title, text: it.title + ". " + it.text}], "Reise planen"); }
   const kDates = () => "trip-" + S.city.id, kDone = () => "tripdone-" + S.city.id, kPack = () => "trippack-" + S.city.id;
   const OPEN = new Set();
   // Italienische Sätze mit der Handy-Stimme vorlesen (kostenlos)
@@ -6171,7 +6182,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     const itHTML = it => `<div class="rpit"><h4>${esc(it.h)}</h4><p>${est(it.x)}</p>${it.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(it.warn)}</div>` : ""}${it.url ? `<a class="btn small" href="${esc(it.url)}" target="_blank" rel="noopener" style="margin:0 0 6px">${esc(it.ul || "Öffnen")} ↗</a>` : ""}${srcList(it.src, t.chk)}</div>`;
     const phr = s => !s.phrases ? "" : `<div class="rpit"><h4>Wichtige Sätze</h4><p class="rpalso" style="margin:0 0 6px">Antippen zum Anhören (Handy-Stimme, kostenlos).</p>
       ${s.phrases.map((p, i) => `<button class="rpphr" type="button" data-rpsay="${i}"><span><b>${esc(p[1])}</b><small>${esc(p[0])} · ${esc(p[2])}</small></span><span class="pl">▶</span></button>`).join("")}</div>`;
-    const sec = (k, ic, title, sub, body) => `<details class="rpsec" data-rpk="${k}"${OPEN.has(k) ? " open" : ""}><summary>${ico(ic)}<span class="st"><b>${esc(title)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="ch">›</span></summary><div class="rpin">${body}</div></details>`;
+    const sec = (k, ic, title, sub, body) => `<details class="rpsec" data-rpk="${k}"${OPEN.has(k) ? " open" : ""}><summary>${ico(ic)}<span class="st"><b>${esc(title)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="ch">›</span></summary><div class="rpin">${k !== "pack" ? `<button class="btn small rpplay" type="button" data-rpplay="${k}">▶ Anhören</button>` : ""}${body}</div></details>`;
     // Packliste nach Monat
     const pm = months.length ? months : [S.packM || (new Date().getMonth() + 1)];
     const packAuto = [], c = t.clim, hi = Math.max(...pm.map(m => c.hi[m - 1])), lo = Math.min(...pm.map(m => c.lo[m - 1])), rd = Math.max(...pm.map(m => c.rd[m - 1]));
@@ -6214,6 +6225,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     sh.querySelectorAll("[data-rpm]").forEach(bt => bt.onclick = () => { S.packM = +bt.dataset.rpm; rerender(); });
     sh.querySelectorAll("[data-rppack]").forEach(bt => bt.onclick = () => { const d = store.get(kPack(), {}) || {}; d[bt.dataset.rppack] = !d[bt.dataset.rppack]; store.set(kPack(), d); rerender(); });
     sh.querySelectorAll("[data-rpsay]").forEach(bt => bt.onclick = () => { const s = t.sec.find(x => x.phrases); const p = s && s.phrases[+bt.dataset.rpsay]; if (p) sayIt(p[1]); });
+    sh.querySelectorAll("[data-rpplay]").forEach(bt => bt.onclick = () => playTopic(bt.dataset.rpplay));
     $("#rpIcs")?.addEventListener("click", () => ics(t, books, a));
     $("#rpClose").onclick = close;
     const save = () => { const v = {a: $("#rpA").value || "", b: $("#rpB").value || ""}; if (v.a && (!v.b || v.b < v.a)) v.b = v.a; store.set(kDates(), v.a ? v : {}); const y = sh.scrollTop; render(); sh.scrollTop = y; };
