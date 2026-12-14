@@ -11,4 +11,4 @@ id = "__KV_ID__"
 [vars]
 ALLOWED = "https://pez66admin.github.io,http://localhost:8765"
 LIMIT_PLACES = "900"   # Google Nearby Search pro Monat (Gratis: 1.000)
-LIMIT_EVENTS = "150"   # Live-Event-Suchen pro Monat (je ca. 1 bis 3 Cent)
+LIMIT_EVENTS = "100"   # Live-Event-Suchen pro Monat (gpt-6-luna, je ca. 7 bis 15 Cent)

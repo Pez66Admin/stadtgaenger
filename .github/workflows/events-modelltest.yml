@@ -1,8 +1,10 @@
 name: Event-Suche Modelle vergleichen
 on:
   workflow_dispatch:
-  push:
-    paths: ["tools/events-modelltest.mjs"]
+    inputs:
+      models:
+        description: "Modelle, z. B. gpt-6-luna:web_search (kostet je Stadt einige Cent)"
+        default: "gpt-6-luna:web_search"
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,3 +16,4 @@ jobs:
       - run: node tools/events-modelltest.mjs
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODELS: ${{ inputs.models }}
