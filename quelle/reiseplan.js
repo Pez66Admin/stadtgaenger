@@ -18,7 +18,8 @@
     coin: '<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a3.8 3.8 0 100 6.4M7.5 11h6M7.5 13.5h6"/>',
     shield: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
-    chk: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+    chk: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    house: '<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5"/>'
   };
   const ico = (k, s = 22) => `<svg class="rpi" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.suit}</svg>`;
 
@@ -56,6 +57,13 @@ details.rpsec{border:1px solid var(--line);border-radius:14px;background:var(--s
 details.rpsec summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}details.rpsec summary::-webkit-details-marker{display:none}
 details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}details.rpsec summary small{color:var(--muted)}
 .rpit{padding:10px 14px;border-top:1px solid var(--line)}.rpit h4{margin:0 0 4px;font-size:.95rem}
+.rpstay{padding:12px 0;border-top:1px solid var(--line)}.rpstay:first-of-type{border-top:0;padding-top:2px}
+.rpstay .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rpstay .sw{width:12px;height:12px;border-radius:4px;flex:none}
+.rpstay b{font-size:.98rem}.rpstay .fit{font-size:.84rem;color:var(--muted);margin:2px 0 6px}
+.rppc{list-style:none;margin:0 0 4px;padding:0}.rppc li{position:relative;padding-left:20px;margin:3px 0;font-size:.9rem;line-height:1.4}
+.rppc li:before{position:absolute;left:2px;top:0;font-weight:700}.rppc li.p:before{content:"+";color:var(--ok)}.rppc li.c:before{content:"–";color:var(--warn)}.rppc li.t:before{content:"›";color:var(--teal)}
+.rpest{font-size:.68rem;border:1px dashed var(--line);border-radius:999px;padding:0 6px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.rplink{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
 .rpfoot{font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.45}`;
   document.head.appendChild(css);
 
@@ -129,6 +137,13 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
       <div><b>${esc(x.n)}</b><div class="meta"><span class="rpchip${dl ? " due" : ""}">${dl ? (x.open ? "ab " : "bis ") + fmtD(dl) : esc(x.when)}</span>${x.far ? `<span class="rpchip">${esc(x.far)}</span>` : ""}${x.tip ? `<span class="rpchip tip">Tipp, ohne Quelle</span>` : ""}</div>
       <p>${esc(x.x)}</p>${x.also ? `<p class="rpalso">${esc(x.also)}</p>` : ""}${x.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(x.warn)}</div>` : ""}
       ${x.url ? `<a class="btn small primary" href="${esc(x.url)}" target="_blank" rel="noopener" style="margin:2px 0 4px">${esc(x.ul || "Buchen")} ↗</a>` : ""}${srcList(x.src, t.chk)}</div></div>`; }).join("");
+    const est = x => x.startsWith("~") ? esc(x.slice(1)) + `<span class="rpest">Einschätzung</span>` : esc(x);
+    const aC = k => ((S.city.areas || []).find(a => a.k === k) || {}).c || "var(--teal)";
+    const stayHTML = (t.stay || []).map(x => `<div class="rpstay"><div class="top"><span class="sw" style="background:${x.area ? aC(x.area) : "var(--muted)"}"></span><b>${esc(x.n)}</b>${x.far ? `<span class="rpchip">${esc(x.far)}</span>` : ""}</div>
+      <div class="fit">Passt für: ${esc(x.fit)}</div>
+      <ul class="rppc">${x.pro.map(y => `<li class="p">${est(y)}</li>`).join("")}${x.con.map(y => `<li class="c">${est(y)}</li>`).join("")}${x.plus ? `<li class="t">${est(x.plus)}</li>` : ""}</ul>
+      ${x.area && typeof arOpen === "function" ? `<button class="rplink" type="button" data-rparea="${x.area}">Viertel ansehen ›</button>` : ""}${x.poi ? `<button class="rplink" type="button" data-rppoi="${x.poi}">Seilbahn und Ritten ansehen ›</button>` : ""}
+      ${srcList(x.src, t.chk)}</div>`).join("");
     const secHTML = t.sec.map(s => `<details class="rpsec"><summary>${ico(s.i)}<b>${esc(s.t)}</b><small>${s.items.length}</small></summary>
       ${s.items.map(it => `<div class="rpit"><h4>${esc(it.h)}</h4><p>${esc(it.x)}</p>${it.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(it.warn)}</div>` : ""}${srcList(it.src, t.chk)}</div>`).join("")}</details>`).join("");
     sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="rpClose">Zurück</button></div><div class="wrap">
@@ -142,6 +157,7 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
       <div class="rpbox"><h3>${ico("sun", 20)}Beste Reisezeit</h3>${chart(t.clim, months)}
         <p style="margin:8px 0 4px;line-height:1.5;font-size:.93rem">${esc(t.bestX)}</p>
         <p class="rpalso" style="margin:0 0 4px">Grün hinterlegt: unsere Empfehlung (${esc(t.bestNote)}). Klimawerte: ${esc(t.clim.st)}.</p>${srcList(t.clim.src, t.chk)}</div>
+      ${stayHTML ? `<div class="rpbox"><h3>${ico("house", 20)}Wo übernachten?</h3>${stayHTML}<p class="rpalso" style="margin:8px 0 0">${esc(t.stayNote || "")} <span class="rpest">Einschätzung</span></p></div>` : ""}
       <div class="rpbox"><h3>${ico("ticket", 20)}Vorab buchen</h3>${bookHTML || `<p class="note">Für deinen Reisezeitraum musst du nichts vorab buchen.</p>`}</div>
       ${secHTML}
       <p class="rpfoot">Preise und Regeln ändern sich. Alles wurde im ${esc(chkTxt(t.chk))} gegen mindestens zwei Quellen geprüft. Vor der Buchung bitte die verlinkte offizielle Seite ansehen.</p></div>`;
@@ -149,6 +165,8 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
     const save = () => { const v = {a: $("#rpA").value || "", b: $("#rpB").value || ""}; if (v.a && (!v.b || v.b < v.a)) v.b = v.a; store.set(kDates(), v.a ? v : {}); const y = sh.scrollTop; render(); sh.scrollTop = y; };
     $("#rpA").onchange = save; $("#rpB").onchange = save;
     $("#rpClear")?.addEventListener("click", () => { store.set(kDates(), {}); render(); });
+    sh.querySelectorAll("[data-rparea]").forEach(bt => bt.onclick = () => arOpen(bt.dataset.rparea));
+    sh.querySelectorAll("[data-rppoi]").forEach(bt => bt.onclick = () => openDetail(+bt.dataset.rppoi));
     sh.querySelectorAll("[data-rpck]").forEach(bt => bt.onclick = () => { const d = store.get(kDone(), {}) || {}; d[bt.dataset.rpck] = !d[bt.dataset.rpck]; store.set(kDone(), d); const y = sh.scrollTop; render(); sh.scrollTop = y; });
   }
 

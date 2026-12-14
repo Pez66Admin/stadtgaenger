@@ -32,6 +32,14 @@ const Q = {
   taxB: ["sudtirol.com – Tourist tax", "https://www.sudtirol.com/en/faq/south-tyrol-tourist-tax.htm"],
   aa: ["Auswärtiges Amt – Italien", "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/italiensicherheit/211322"],
   adacE: ["ADAC – Einreise Italien", "https://www.adac.de/reise-freizeit/reiseplanung/reiseziele/italien/einreise-zoll/"],
+  wum2: ["Wikivoyage – Bozen", "https://de.wikivoyage.org/wiki/Bozen"],
+  wegde: ["weg.de – Wo in Bozen übernachten", "https://www.weg.de/hotels/bozen-did_12964"],
+  expd: ["Expedia – Where to stay in Bolzano", "https://www.expedia.com/cn/Bolzano.dx177917.Where-To-Stay"],
+  griesA: ["Südtirolerland – Gries-Quirein", "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/bozen/gries-quirein/"],
+  griesB: ["Austria-Forum (Wikipedia) – Gries-Quirein", "https://austria-forum.org/af/AustriaWiki/Gries-Quirein"],
+  rittA: ["suedtirol.info – Rittner Seilbahn", "https://www.suedtirol.info/de/de/information/mobilitaet/seilbahnen-und-aufstiegsanlagen-suedtirol/rittner-seilbahn"],
+  rittB: ["dolomiti.it – Rittner Seilbahn", "https://www.dolomiti.it/de/sehenswuerdigkeiten/rittner-seilbahn"],
+  oberb: ["Südtirolerland – Oberbozen", "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/ritten/oberbozen/"],
   eu112: ["Your Europe – Notruf 112", "https://europa.eu/youreurope/citizens/travel/safety/emergency/index_de.htm"]
 };
 
@@ -80,6 +88,28 @@ BZ.trip = {
       x: "Zum Christkindlmarkt (27.11.2026 bis 6.1.2027) ist Bozen gut besucht, besonders an Wochenenden. Früh buchen und eine Unterkunft wählen, die den Südtirol Guest Pass ausgibt.",
       when: "möglichst früh", lead: 60}
   ],
+
+  // Wo übernachten? pro/con: Texte mit "~" am Anfang sind eigene Einschätzung (ohne Quelle). area = Viertel-Schlüssel, poi = Ort-ID
+  stay: [
+    {k: "alt", n: "Altstadt", area: "alt", fit: "Erster Besuch, ohne Auto, kurzer Aufenthalt",
+      pro: ["Alles Wichtige zu Fuß: Waltherplatz, Lauben, Ötzi-Museum, Restaurants", "Im Advent wohnst du mitten im Christkindlmarkt"],
+      con: ["Verkehrsbeschränkte Zone: mit Auto nur mit Genehmigung über das Hotel", "~Meist teurer, im Advent und an Wochenenden schnell ausgebucht", "~Rund um die Märkte abends belebt und lauter"],
+      src: [Q.wegde, Q.expd, Q.evz]},
+    {k: "bhf", n: "Rund um den Bahnhof", area: "alt", fit: "Anreise mit dem Zug, viele Ausflüge mit Bus und Bahn",
+      pro: ["Der Hauptbahnhof liegt am Rand der Altstadt, zum Waltherplatz sind es wenige Minuten", "Die Rittner Seilbahn startet ein paar Schritte vom Bahnhof", "~Der Busbahnhof für die Überlandbusse liegt gleich daneben"],
+      con: ["~Weniger Flair als in den Gassen, an der Hauptstraße Verkehr"],
+      src: [Q.wum2, Q.rittA]},
+    {k: "gries", n: "Gries", area: "gries", fit: "Ruhiger wohnen, mit Auto, längerer Aufenthalt",
+      pro: ["Früher Kurort, mit dörflichem Charakter rund um den Grieser Platz und die Abtei Muri-Gries", "Weinberge und Kellereien direkt im Viertel, Guntschna-Promenade", "Über die Talferbrücke mit der Altstadt verbunden"],
+      con: ["~Zur Altstadt etwa 20 bis 25 Minuten zu Fuß oder ein paar Minuten mit dem Bus", "~Abends weniger Lokale als in der Altstadt"],
+      plus: "~Mit Auto: Hotel mit eigenem Parkplatz außerhalb der Sperrzone wählen.",
+      src: [Q.griesA, Q.griesB, Q.wegde]},
+    {k: "ritten", n: "Oberbozen am Ritten", poi: 19, far: "auf 1.200 m, außerhalb", fit: "Sommer, Wandern, Ruhe mit Stadt in Reichweite",
+      pro: ["Alte Sommerfrische der Bozner: oben ist es im Sommer deutlich kühler als im heißen Talkessel", "Seilbahn in 12 Minuten zum Bahnhof Bozen, mit Gästekarte gratis", "Wandern, Erdpyramiden und Rittner Bahn vor der Tür"],
+      con: ["Letzte Seilbahn um 22:45 Uhr, an Heiligabend und Silvester schon um 19:24 Uhr", "~Fürs Abendessen in Bozen immer die Rückfahrt einplanen"],
+      src: [Q.oberb, Q.rittA, Q.rittB]}
+  ],
+  stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder Bahnhofsnähe ohne Auto, Gries mit Auto, im Hochsommer Oberbozen.",
 
   sec: [
     {k: "anreise", i: "train", t: "Anreise", items: [
