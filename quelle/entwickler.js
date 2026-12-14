@@ -95,7 +95,7 @@ ${costCards([
 <p>Wird hier eine Grenze überschritten, gibt es Fehlermeldungen oder Wartezeiten, aber keine Rechnung.</p>
 ${tbl(["Dienst", "Gratis-Grenze laut Anbieter", "Was die App braucht"], [
   ["Cloudflare Worker (dein Server)", `100.000 Aufrufe pro Tag (${a("cfWorkers", "Cloudflare")})`, "wenige Hundert am Tag <span class='est'>(Einschätzung)</span>"],
-  ["Cloudflare KV (Speicher im Server)", `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps"],
+  ["Cloudflare KV (Speicher im Server)", `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps, Tagesübersicht (höchstens 300 Nutzungsmeldungen am Tag)"],
   ["GitHub Pages (Website)", `Website bis 1 GB, 100 GB Übertragung pro Monat als weiche Grenze (${a("ghPages", "GitHub")})`, "zurzeit ca. 240 MB, davon ca. 190 MB Sprachaufnahmen"],
   ["GitHub Actions (Automatik)", `bei öffentlichen Repos auf Standard-Rechnern kostenlos (${a("ghActions", "GitHub")})`, "Sprachaufnahmen, ÖPNV-Kacheln, Orte prüfen, Server einrichten"],
   ["Open-Meteo (Wetter)", `unter 10.000 Abfragen pro Tag, nur nicht-kommerziell (${a("meteo", "Open-Meteo")})`, "1 Abfrage je Stadtaufruf"],
@@ -233,7 +233,7 @@ ${tool("Claude GitHub App", FREE, [
 ])}
 ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Grundsätzlich", "Kleine Server-Programme, die weltweit nah am Nutzer laufen. KV ist ein einfacher Speicher dazu."],
-  ["In der App", "Adresse stadtgaenger.pez66.workers.dev. Aufgaben: Google-Sterne holen (/places), Hotel suchen (/find), Live-Events (/events), Google-Maps-Kurzlinks auflösen (/resolve), gemeinsame Gesehen-Liste (/seen) und eigene Tipps (/tips) speichern, Monatsverbrauch zeigen (/health). Er zählt jede bezahlte Abfrage und stoppt bei 900 (Google) bzw. 100 (Events) im Monat. Öffnen zwei Handys gleichzeitig dieselbe Stadt, wartet das zweite auf das Ergebnis des ersten und bezahlt nicht noch einmal."],
+  ["In der App", "Adresse stadtgaenger.pez66.workers.dev. Aufgaben: Google-Sterne holen (/places), Hotel suchen (/find), Live-Events (/events), Google-Maps-Kurzlinks auflösen (/resolve), gemeinsame Gesehen-Liste (/seen) und eigene Tipps (/tips) speichern, Monatsverbrauch zeigen (/health), Nutzung pro Link zählen (/hit, 1× pro Tag und Gerät) und die Tagesübersicht nur mit Code liefern (/stats). Er zählt jede bezahlte Abfrage und stoppt bei 900 (Google) bzw. 100 (Events) im Monat. Öffnen zwei Handys gleichzeitig dieselbe Stadt, wartet das zweite auf das Ergebnis des ersten und bezahlt nicht noch einmal."],
   ["Warum", "Eine Website kann keine Schlüssel geheim halten. Ohne Server könnte jeder deine Schlüssel kopieren und auf deine Kosten nutzen."],
   ["Vorteil", "kostenlos, schnell, Zwischenspeicher spart Abfragen."],
   ["Nachteil", "ein weiteres Konto; die Adresse ist öffentlich (darum die Grenzen)."],
@@ -296,6 +296,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
       box.dataset.done = "1";
       box.innerHTML = `<div class="devhead"><h1>Technik</h1><p>Entwickler-Infos: was im Hintergrund passiert und was es kostet. Stand ${STAND}.</p></div>
 <div class="devlive" id="devLive"><h2>Verbrauch diesen Monat</h2><p class="note" style="margin:0">Wird geladen …</p></div>
+<div class="devlive" id="devDays"><h2>Tag für Tag</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <details class="doc" id="devCost"><summary>${icCost}<span><b>Kosten und Risiken</b><small>Was Geld kosten kann, Grenzen, Risiken, Schutz</small></span>${chev}</summary><div class="dbody">${docCost}</div></details>
 <details class="doc" id="devTools"><summary>${icTools}<span><b>Tools und ihre Funktionen</b><small>Welche Dienste die App nutzt, wofür und warum</small></span>${chev}</summary><div class="dbody">${docTools}</div></details>
 <p class="hint">Diese Seite siehst nur du über deinen eigenen Link. Sie ist aber nicht geheim: Der Text steht im öffentlichen Code. Darum stehen hier keine Zahlungsdaten, Schlüssel oder Kontostände.</p>`;
@@ -306,7 +307,49 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
         requestAnimationFrame(() => d.scrollIntoView({behavior:"smooth", block:"start"}));
       }));
     }
-    loadLive();
+    loadLive(); loadDays();
+  }
+
+  /* Pez, 2026-12-14: tagesweise sehen, wann bezahlte Abfragen liefen und wer die App nutzt.
+     Daten vom Server (/stats) nur mit Code, weil dieser Link im öffentlichen Repo steht. Der Code bleibt nur auf diesem Gerät. */
+  const KIND = {pl:"Google-Sterne", fd:"Hotelsuche", ev:"Event-Suche"};
+  const dayLab = (m, d) => new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7)-1, +d)).toLocaleDateString("de-DE", {weekday:"short", day:"numeric", month:"numeric", timeZone:"UTC"});
+  const tm = t => new Date(t).toLocaleString("de-DE", {weekday:"short", day:"numeric", month:"numeric", hour:"2-digit", minute:"2-digit"});
+  async function loadDays(){
+    const el = $("#devDays"); if (!el) return;
+    const key = store.get("statsKey", "");
+    const ask = msg => { el.innerHTML = `<h2>Tag für Tag</h2><p class="note" style="margin:0 0 8px">${msg}</p>
+      <div style="display:flex;gap:8px"><input id="devKey" type="password" autocomplete="off" placeholder="Code" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:inherit;font:inherit">
+      <button id="devKeyGo" type="button" class="btn" style="padding:8px 14px">Anzeigen</button></div>`;
+      $("#devKeyGo").onclick = () => { const v = $("#devKey").value.trim(); if (!v) return; store.set("statsKey", v); loadDays(); }; };
+    if (!key) return ask("Tageswerte und Nutzung zeigt der Server nur mit deinem Code. Einmal eingeben, er bleibt nur auf diesem Gerät gespeichert.");
+    const j = await apiGet("/stats", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key})});
+    if (!j || j.error === "net" || j.error === "server"){ el.innerHTML = `<h2>Tag für Tag</h2><p class="note" style="margin:0">Server gerade nicht erreichbar.</p>`; return; }
+    if (j.error){ store.set("statsKey", ""); return ask("Der Code passt nicht. Bitte noch einmal eingeben."); }
+    const rows = [], lastC = [], lastU = [], old = [];
+    for (const [m, v] of Object.entries(j.months || {})){
+      const c = v.cost || {}, u = v.use || {}, days = new Set([...Object.keys(c.d || {}), ...Object.keys(u.d || {})]);
+      for (const d of days){ const cd = c.d?.[d] || {}, ud = u.d?.[d] || {};
+        rows.push({s:m + "-" + d, lab:dayLab(m, d), pl:cd.pl||0, fd:cd.fd||0, ev:cd.ev||0, use:ud}); }
+      lastC.push(...(c.last || [])); lastU.push(...(u.last || []));
+      if (c.old && (c.old.places || c.old.events)) old.push(`${new Date(m + "-15").toLocaleDateString("de-DE", {month:"long"})}: ${c.old.places} Google, ${c.old.events} Events vor dem 14.12. ohne Tagesangabe`);
+    }
+    rows.sort((a, b) => b.s.localeCompare(a.s)); lastC.sort((a, b) => b.t - a.t); lastU.sort((a, b) => b.t - a.t);
+    const n0 = v => v ? v : `<span style="color:var(--muted)">–</span>`;
+    const useTxt = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([w, n]) => `${esc(w)} ${n}`).join("<br>") || n0(0);
+    el.innerHTML = `<h2>Tag für Tag</h2>
+      ${rows.length ? `<div class="tbl"><table><tr><th>Tag</th><th>Google</th><th>Hotel</th><th>Events</th><th>Geöffnet</th></tr>
+      ${rows.slice(0, 40).map(r => `<tr><td style="white-space:nowrap">${r.lab}</td><td>${n0(r.pl)}</td><td>${n0(r.fd)}</td><td>${r.ev ? `${r.ev}<br><small class="note" style="white-space:nowrap">${(r.ev*0.07).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})}–${eur(r.ev*0.15)}</small>` : n0(0)}</td><td>${useTxt(r.use)}</td></tr>`).join("")}</table></div>`
+      : `<p class="note" style="margin:0">Noch keine Daten. Gezählt wird seit dem 14.12.2026.</p>`}
+      <p class="note" style="margin:4px 0 0">Google und Hotel kosten bis zur Grenze nichts. „Geöffnet“ zählt je Gerät höchstens einmal am Tag. Tage nach Weltzeit (UTC, bei uns bis 1 Uhr nachts noch der Vortag).${old.length ? " " + old.join(". ") + "." : ""}</p>
+      <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Letzte bezahlte Abfragen (${lastC.length})</summary>
+        <div class="tbl"><table><tr><th>Wann</th><th>Was</th><th>Wer</th><th>Stadt</th></tr>
+        ${lastC.slice(0, 80).map(e => `<tr><td style="white-space:nowrap">${tm(e.t)}</td><td>${KIND[e.k] || esc(e.k)}${e.n > 1 ? ` ×${e.n}` : ""}</td><td>${esc(e.w || "–")}</td><td>${esc(e.c || "")}</td></tr>`).join("") || `<tr><td colspan="4">Noch keine</td></tr>`}</table></div></details>
+      <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Letzte Öffnungen der App (${lastU.length})</summary>
+        <div class="tbl"><table><tr><th>Wann</th><th>Link</th></tr>
+        ${lastU.slice(0, 80).map(e => `<tr><td style="white-space:nowrap">${tm(e.t)}</td><td>${esc(e.w)}</td></tr>`).join("") || `<tr><td colspan="2">Noch keine</td></tr>`}</table></div></details>
+      <p class="note" style="margin:8px 0 0">Gespeichert werden nur Zeit, Art, Link-Name und bei Events die Stadt. Keine IP-Adressen, keine Standorte. <a href="#" id="devKeyOff" style="color:var(--teal)">Code auf diesem Gerät vergessen</a></p>`;
+    $("#devKeyOff").onclick = e => { e.preventDefault(); store.set("statsKey", ""); loadDays(); };
   }
 
   async function loadLive(){

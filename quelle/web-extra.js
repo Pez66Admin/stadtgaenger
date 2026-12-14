@@ -802,8 +802,19 @@ async function apiUrl(){
   try { const r = await fetch("api.json", {cache:"no-cache"}); API.url = r.ok ? ((await r.json()).url || null) : null; } catch(e){ API.url = null; }
   return API.url;
 }
+// Name des Links (Pez, Marion …, sonst „allgemein“) geht mit, damit die Tagesübersicht im Technik-Tab zeigt, wer was nutzt.
+// Keine Gerätekennung, keine IP, kein Standort.
+function apiWho(){ const c = store.get("friend", null); return S.friend?.name || (c ? "Link " + c.slice(0,8) : "allgemein"); }
 async function apiGet(path, opt){ const u = await apiUrl(); if (!u) return null;
+  if (!/^\/(seen|tips|stats|health)\b/.test(path)) path += (path.includes("?") ? "&" : "?") + "w=" + encodeURIComponent(apiWho());
   try { const r = await fetch(u + path, opt); const j = await r.json(); return j.error ? {error:j.error} : j; } catch(e){ return {error:"net"}; } }
+// Nutzung zählen: höchstens 1× pro Tag und Gerät eine kurze Meldung mit dem Link-Namen (1 Schreibvorgang im Server, gratis)
+setTimeout(() => { try {
+  if (window.claude || !/^https?:/.test(location.protocol)) return;
+  const d = new Date(), day = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`, w = apiWho(), k = day + "|" + w;
+  if (store.get("hitDay", "") === k) return;
+  apiGet("/hit").then(r => { if (r && r.ok) store.set("hitDay", k); });
+} catch(e){} }, 6000);
 // Google-Bewertungen zuerst über den Server, sonst wie bisher (Browser-Schlüssel) oder nur OpenStreetMap
 { const baseNearby = gNearby;
   gNearby = async function(c, R, groups){
