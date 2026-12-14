@@ -197,6 +197,7 @@ BZ.trip = {
   ],
   // Feiertage in Südtirol (ohne Ostern/Pfingsten, die rechnet die App selbst aus)
   hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["04-25","Tag der Befreiung"],["05-01","Tag der Arbeit"],["06-02","Tag der Republik"],["08-15","Mariä Himmelfahrt"],["11-01","Allerheiligen"],["12-08","Mariä Empfängnis"],["12-25","Weihnachten"],["12-26","Stephanstag"]],
-  holMove: ["osterm", "pfingstm"]
+  holMove: ["osterm", ["pfingstm", "Pfingstmontag (Südtirol)"]],
+  closed: [{wd: 1, notM: [7, 8], x: "Ötzi-Museum geschlossen."}]
 };
 }

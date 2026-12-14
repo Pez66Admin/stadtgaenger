@@ -97,8 +97,8 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     for (let y = a.getFullYear(); y <= b.getFullYear(); y++){
       (t.hol || []).forEach(([md, n]) => out.push([day0(y + "-" + md), n]));
       const e = easter(y);
-      if ((t.holMove || []).includes("osterm")) out.push([addD(e, 1), "Ostermontag"]);
-      if ((t.holMove || []).includes("pfingstm")) out.push([addD(e, 50), "Pfingstmontag (Südtirol)"]);
+      const MV = {karfr:[-2, "Karfreitag"], osterm:[1, "Ostermontag"], himmelf:[39, "Christi Himmelfahrt"], pfingstm:[50, "Pfingstmontag"], fronl:[60, "Fronleichnam"]};
+      (t.holMove || []).forEach(k => { const [o, n] = Array.isArray(k) ? [MV[k[0]][0], k[1]] : MV[k] || []; if (n) out.push([addD(e, o), n]); });
     }
     return out.filter(([d]) => d >= a && d <= b).sort((x, y) => x[0] - y[0]);
   }
@@ -136,11 +136,13 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
   // Italienische Sätze mit der Handy-Stimme vorlesen (kostenlos)
   function sayIt(txt){ try{ const u = new SpeechSynthesisUtterance(txt); u.lang = "it-IT"; u.rate = .9;
     const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Vorlesen geht hier leider nicht"); } }
+  // Frist: festes Datum (by) oder Tage vor Anreise (lead)
+  const dueD = (x, a) => x.by ? day0(x.by) : addD(a, -x.lead);
   // Buchungsfristen als .ics-Datei (Ganztagestermine mit Erinnerung am Morgen)
   function ics(t, books, a){
     const d8 = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
     const ex = x => String(x).replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
-    const ev = books.filter(x => x.lead).map(x => { const d = addD(a, -x.lead);
+    const ev = books.filter(x => x.lead || x.by).map(x => { const d = dueD(x, a);
       return ["BEGIN:VEVENT", "UID:" + S.city.id + "-" + x.k + "-" + d8(a) + "@stadtgaenger", "DTSTAMP:" + d8(new Date()) + "T000000Z", "DTSTART;VALUE=DATE:" + d8(d), "DTEND;VALUE=DATE:" + d8(addD(d, 1)),
         "SUMMARY:" + ex((x.open ? "Jetzt buchen: " : "Bis heute buchen: ") + x.n + " (" + S.city.name + ")"), "DESCRIPTION:" + ex(x.x + (x.url ? " " + x.url : "")), (x.url ? "URL:" + x.url : ""),
         "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + ex(x.n), "END:VALARM", "END:VEVENT"].filter(Boolean).join("\r\n"); });
@@ -162,14 +164,17 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
       const c = t.clim, li = [];
       months.forEach(m => li.push(`<b>${MONL[m - 1]}:</b> tagsüber um ${Math.round(c.hi[m - 1])} °C, nachts ${Math.round(c.lo[m - 1])} °C, an etwa ${c.rd[m - 1]} Tagen Regen.`));
       holidays(t, a, b).forEach(([d, n]) => li.push(`<b>${fmtS(d)} Feiertag:</b> ${esc(n)}. Kleinere Läden zu.`));
-      for (let d = new Date(a); d <= b; d = addD(d, 1)) if (d.getDay() === 1 && !(d.getMonth() === 6 || d.getMonth() === 7)){ li.push(`<b>Montag ${fmtS(d)}:</b> Ötzi-Museum geschlossen.`); break; }
+      (t.closed || []).filter(cl => cl.m).forEach(cl => { if (months.some(m => cl.m.includes(m))) li.push(`<b>${esc(cl.n)}:</b> ${esc(cl.x)}`); });
+      (t.closed || []).filter(cl => cl.wd != null).forEach(cl => { for (let d = new Date(a); d <= b; d = addD(d, 1)) if (d.getDay() === cl.wd && !(cl.notM || []).includes(d.getMonth() + 1)){ li.push(`<b>${["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][cl.wd]} ${fmtS(d)}:</b> ${esc(cl.x)}`); break; } });
+      { const seen = new Set((t.cal || []).map(e => e.n)), ev = []; (S.city.events || []).forEach(e => { const w = e.w; if (!w || !w.from || seen.has(e.n)) return; const f = day0(w.from), u = day0(w.to || w.from); if (f <= b && u >= a){ seen.add(e.n); ev.push(e.n); } });
+        if (ev.length) li.push(`<b>Termine in deinem Zeitraum:</b> ${ev.slice(0, 6).map(esc).join(" · ")}${ev.length > 6 ? ` und ${ev.length - 6} weitere` : ""} (Details unter „Heute in ${esc(S.city.name)}“).`); }
       (t.cal || []).forEach(e => { const f = day0(e.from), u = day0(e.to); if (f <= b && u >= a) li.push(`<b>${esc(e.n)}</b> (${fmtS(f)}–${fmtS(u)}${e.est ? ", voraussichtlich" : ""}): ${esc(e.x)}`); });
-      const due = books.filter(x => !done[x.k] && x.lead).map(x => [x, addD(a, -x.lead)]).sort((p, q) => p[1] - q[1]);
+      const due = books.filter(x => !done[x.k] && (x.lead || x.by)).map(x => [x, dueD(x, a)]).sort((p, q) => p[1] - q[1]);
       if (due.length) li.push(`<b>Zu erledigen:</b> ${due.map(([x, d]) => `${esc(x.n)} ${x.open ? "ab" : "bis"} ${fmtS(d)}`).join(" · ")}`);
       forYou = `<div class="rpbox rpfor"><h3>${ico("cal", 20)}Für deine Reise ${fmtS(a)}${+b !== +a ? "–" + fmtS(b) : ""}</h3><ul>${li.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
     }
     const bookHTML = books.map(x => {
-      const dl = a && x.lead ? addD(a, -x.lead) : null;
+      const dl = a && (x.lead || x.by) ? dueD(x, a) : null;
       return `<div class="rpbook${done[x.k] ? " done" : ""}"><button class="rpck${done[x.k] ? " on" : ""}" type="button" data-rpck="${x.k}" aria-label="Erledigt">${ico("chk", 16)}</button>
       <div><b>${esc(x.n)}</b><div class="meta"><span class="rpchip${dl ? " due" : ""}">${dl ? (x.open ? "ab " : "bis ") + fmtD(dl) : esc(x.when)}</span>${x.far ? `<span class="rpchip">${esc(x.far)}</span>` : ""}${x.tip ? `<span class="rpchip tip">Tipp, ohne Quelle</span>` : ""}</div>
       <p>${esc(x.x)}</p>${x.also ? `<p class="rpalso">${esc(x.also)}</p>` : ""}${x.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(x.warn)}</div>` : ""}
@@ -199,8 +204,8 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
       <ul class="rppack">${packList.map(x => `<li><button type="button" class="rpck${packDone[x] ? " on" : ""}" data-rppack="${esc(x)}">${ico("chk", 14)}</button><span${packDone[x] ? ' class="dn"' : ""}>${esc(x)}</span></li>`).join("")}</ul>
       <p class="rpalso" style="margin:6px 0 0">Die ersten Punkte kommen aus den Klimawerten für ${pm.map(m => MONL[m - 1]).join(" und ")}. <span class="rpest">Einschätzung</span></p>`;
     // Fristen als Kalenderdatei
-    const icsOK = a && books.some(x => x.lead);
-    const nextDue = a ? books.filter(x => !done[x.k] && x.lead).map(x => [x, addD(a, -x.lead)]).sort((p, q) => p[1] - q[1])[0] : null;
+    const icsOK = a && books.some(x => x.lead || x.by);
+    const nextDue = a ? books.filter(x => !done[x.k] && (x.lead || x.by)).map(x => [x, dueD(x, a)]).sort((p, q) => p[1] - q[1])[0] : null;
     const bestTxt = "Am schönsten: " + (t.clim.best || []).map(m => MON[m - 1]).join(", ");
     const secHTML = [
       sec("zeit", "sun", "Beste Reisezeit", esc(bestTxt), `${chart(t.clim, months)}<p style="margin:8px 0 4px;line-height:1.5;font-size:.93rem">${esc(t.bestX)}</p>
