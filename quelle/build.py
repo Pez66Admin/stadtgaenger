@@ -38,6 +38,8 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>'''
+# Freundes-Codes aus ../friends/*.json (für Manifest je persönlichem Link)
+FCODES = sorted(os.path.basename(f)[:-5] for f in glob.glob('../friends/*.json'))
 head = '''<!doctype html>
 <html lang="de">
 <head>
@@ -51,7 +53,8 @@ head = '''<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stadtgänger">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var FRIENDS=''' + json.dumps(FCODES) + ''';var f="";try{f=(new URLSearchParams(location.search).get("f")||"").toLowerCase()}catch(e){}
+var ok=FRIENDS.indexOf(f)>=0;document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -83,6 +86,14 @@ json.dump({"name":"Stadtgänger","short_name":"Stadtgänger","lang":"de","start_
  "background_color":"#F2F5F1","theme_color":"#0E6B66",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
  open(f'{out}/manifest.webmanifest','w'), ensure_ascii=False, indent=1)
+# Persönliche Links (?f=code) als Home-App (2026-12-14): eigenes statisches Manifest je Freund mit start_url ?f=code.
+# iOS liest beim „Zum Home-Bildschirm“ das Manifest aus dem HTML-Kopf, ein per JS getauschtes (Blob-)Manifest wurde ignoriert.
+os.makedirs(f'{out}/friends', exist_ok=True)
+for code in FCODES:
+    json.dump({"name":"Stadtgänger","short_name":"Stadtgänger","lang":"de","id":"./?f="+code,"start_url":"../?f="+code,"scope":"../","display":"standalone",
+     "background_color":"#F2F5F1","theme_color":"#0E6B66",
+     "icons":[{"src":"../icon-192.png","sizes":"192x192","type":"image/png"},{"src":"../icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
+     open(f'{out}/friends/{code}.webmanifest','w'), ensure_ascii=False, indent=1)
 from PIL import Image, ImageDraw
 def icon(n):
     S=n*4; im=Image.new('RGB',(S,S),'#0E6B66'); d=ImageDraw.Draw(im)
