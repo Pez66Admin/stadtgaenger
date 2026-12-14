@@ -1,5 +1,7 @@
 // Stadtgänger-Server (Cloudflare Worker)
-// /health                         Lebenszeichen und Zähler
+// /health                         Lebenszeichen und Monatszähler (öffentlich)
+// /hit?w=<Link-Name>              App meldet sich 1× pro Tag und Gerät (Nutzung pro Link)
+// /stats  POST {key}              Tageswerte, letzte bezahlte Abfragen und Nutzung, nur mit Code
 // /places?lat&lon&r&g=food|cafe|bar   Google-Bewertungen in der Nähe (Schlüssel bleibt geheim, 1 Tag Zwischenspeicher, Monatsgrenze)
 // /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
 // /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
@@ -14,10 +16,50 @@ function cors(req, env){
 }
 const json = (data, req, env, status=200, extra={}) => new Response(JSON.stringify(data), {status, headers:{"Content-Type":"application/json; charset=utf-8", ...cors(req, env), ...extra}});
 const month = () => new Date().toISOString().slice(0,7);
-async function count(env, kind, limit){
-  const k = `cnt:${month()}:${kind}`, n = +(await env.KV.get(k) || 0);
-  if (n >= limit) return false;
-  await env.KV.put(k, String(n+1), {expirationTtl: 60*60*24*40}); return true;
+const who = url => (url.searchParams.get("w")||"").replace(/[^\p{L}\p{N} '’.-]/gu,"").trim().slice(0,24) || "allgemein";
+// Bezahlte Abfragen: ein Eintrag pro Monat (log:YYYY-MM) mit Monatssumme, Tageswerten und den letzten 80 Abfragen
+// (Zeit, Art, Link-Name, bei Events die Stadt). Ersetzt den alten Zähler cnt:YYYY-MM:<art>, also keine zusätzlichen
+// Schreibvorgänge. Keine IP-Adressen, keine Standorte. Arten: pl = Google-Sterne, fd = Hotelsuche, ev = Event-Suche.
+const GROUP = {pl:"places", fd:"places", ev:"events"};
+async function loadLog(env, m){
+  const log = await env.KV.get("log:"+m, "json");
+  if (log) return log;
+  // Monat ohne neuen Eintrag: alten Zähler übernehmen (gilt nur für den Monat der Umstellung)
+  const pl = +(await env.KV.get(`cnt:${m}:places`) || 0), ev = +(await env.KV.get(`cnt:${m}:events`) || 0);
+  return {tot:{places:pl, events:ev}, old:{places:pl, events:ev}, d:{}, last:[]};
+}
+async function count(env, kind, limit, meta={}){
+  const m = month(), log = await loadLog(env, m), g = GROUP[kind];
+  if ((log.tot[g]||0) >= limit) return false;
+  const day = new Date().toISOString().slice(8,10), t = Date.now();
+  log.tot[g] = (log.tot[g]||0) + 1;
+  const dd = log.d[day] = log.d[day] || {}; dd[kind] = (dd[kind]||0) + 1;
+  // Die drei Google-Abfragen einer Suche zu einer Zeile zusammenfassen
+  const l = log.last[0];
+  if (l && l.k === kind && l.w === (meta.w||"") && l.c === (meta.c||"") && t - l.t < 90000) l.n = (l.n||1) + 1;
+  else { log.last.unshift({t, k:kind, w:meta.w||"", c:meta.c||"", n:1}); log.last.length = Math.min(log.last.length, 80); }
+  await env.KV.put("log:"+m, JSON.stringify(log), {expirationTtl: 60*60*24*100}); return true;
+}
+// Nutzung: die App meldet sich höchstens 1× pro Tag und Gerät mit dem Namen ihres Links (Pez, Marion …, sonst „allgemein“).
+// Ein Eintrag pro Monat (use:YYYY-MM). Höchstens 300 Meldungen am Tag, damit niemand die 1.000 Gratis-Schreibvorgänge aufbraucht.
+async function hit(url, env){
+  const m = month(), key = "use:"+m, u = await env.KV.get(key, "json") || {d:{}, last:[]};
+  const day = new Date().toISOString().slice(8,10), dd = u.d[day] = u.d[day] || {}, w = who(url);
+  const sum = Object.values(dd).reduce((a,b) => a+b, 0);
+  if (sum >= 300) return {ok:true, full:true};
+  dd[w] = (dd[w]||0) + 1;
+  u.last.unshift({t:Date.now(), w}); u.last.length = Math.min(u.last.length, 80);
+  await env.KV.put(key, JSON.stringify(u), {expirationTtl: 60*60*24*100}); return {ok:true};
+}
+// Tagesübersicht nur mit Code (SHA-256 davon steht als STATS_HASH in wrangler.toml, der Code selbst nirgends im Repo)
+async function stats(req, env){
+  if (req.method !== "POST" || !env.STATS_HASH) return {error:"denied"};
+  let k = ""; try { k = String((await req.json()).key || ""); } catch(e){}
+  const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k)))].map(b => b.toString(16).padStart(2,"0")).join("");
+  if (h !== env.STATS_HASH) return {error:"denied"};
+  const now = new Date(), prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth()-1, 1)).toISOString().slice(0,7), out = {};
+  for (const m of [month(), prev]) out[m] = {cost: await env.KV.get("log:"+m, "json"), use: await env.KV.get("use:"+m, "json")};
+  return {months: out, limits:{places:+env.LIMIT_PLACES, events:+env.LIMIT_EVENTS}};
 }
 async function cached(env, key, ttl, fn){
   const hit = await env.KV.get(key, "json"); if (hit) return {...hit, cached:true};
@@ -44,7 +86,7 @@ async function places(url, env){
       ["searchText", {textQuery:TEXTQ[g], pageSize:20, languageCode:"de", locationRestriction:{rectangle:{low:{latitude:cLat-d, longitude:cLon-d}, high:{latitude:cLat+d, longitude:cLon+d}}}}]);
     const all = [], seen = new Set(); let err = null;
     for (const [ep, body] of calls){
-      if (!(await count(env, "places", +env.LIMIT_PLACES || 900))) { err = err || {error:"limit"}; break; }
+      if (!(await count(env, "pl", +env.LIMIT_PLACES || 900, {w:who(url)}))) { err = err || {error:"limit"}; break; }
       const res = await fetch(`https://places.googleapis.com/v1/places:${ep}`, {method:"POST", headers:H, body: JSON.stringify(body)});
       if (!res.ok){ err = {error:"google "+res.status, detail:(await res.text()).slice(0,300)}; continue; }
       for (const p of (await res.json()).places || []) if (!seen.has(p.id)){ seen.add(p.id); all.push(p); }
@@ -65,7 +107,7 @@ async function find(url, env){
   if (!env.GOOGLE_MAPS_KEY) return {error:"no key"};
   const key = `fd:${q.toLowerCase()}:${lat.toFixed(1)},${lon.toFixed(1)}`;
   return cached(env, key, 60*60*24*7, async () => {
-    if (!(await count(env, "places", +env.LIMIT_PLACES || 900))) return {error:"limit"};
+    if (!(await count(env, "fd", +env.LIMIT_PLACES || 900, {w:who(url)}))) return {error:"limit"};
     const res = await fetch("https://places.googleapis.com/v1/places:searchText", {method:"POST",
       headers:{"Content-Type":"application/json", "X-Goog-Api-Key":env.GOOGLE_MAPS_KEY, "X-Goog-FieldMask":"places.displayName,places.location,places.formattedAddress"},
       body: JSON.stringify({textQuery:q, pageSize:6, languageCode:"de", locationBias:{circle:{center:{latitude:lat, longitude:lon}, radius:20000}}})});
@@ -120,7 +162,7 @@ async function events(url, env){
     const h = await env.KV.get(key, "json"); if (h) return {...h, cached:true};
     return {error:"busy"};
   }
-  if (!(await count(env, "events", +env.LIMIT_EVENTS || 100))) return {error:"limit"};
+  if (!(await count(env, "ev", +env.LIMIT_EVENTS || 100, {w:who(url), c:city}))) return {error:"limit"};
   await env.KV.put(pend, "1", {expirationTtl: 180});
   try { return await eventsSearch(env, key, model, tool, city, alt, from, days, url); }
   finally { await env.KV.delete(pend).catch(()=>{}); }
@@ -201,9 +243,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, {headers:cors(req, env)});
     const url = new URL(req.url), p = url.pathname;
     try {
-      if (p === "/health") return json({ok:true, places:!!env.GOOGLE_MAPS_KEY, events:!!env.OPENAI_API_KEY, month:month(),
-        used:{places:+(await env.KV.get(`cnt:${month()}:places`)||0), events:+(await env.KV.get(`cnt:${month()}:events`)||0)},
-        limits:{places:+env.LIMIT_PLACES, events:+env.LIMIT_EVENTS}}, req, env);
+      if (p === "/health"){ const log = await loadLog(env, month());
+        return json({ok:true, places:!!env.GOOGLE_MAPS_KEY, events:!!env.OPENAI_API_KEY, month:month(),
+        used:{places:log.tot.places||0, events:log.tot.events||0}, limits:{places:+env.LIMIT_PLACES, events:+env.LIMIT_EVENTS}}, req, env); }
+      if (p === "/hit") { const r = await hit(url, env); return json(r, req, env); }
+      if (p === "/stats") { const r = await stats(req, env); return json(r, req, env, r.error ? 403 : 200, {"Cache-Control":"no-store"}); }
       if (p === "/find") { const r = await find(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p === "/resolve") { const r = await resolveLink(url); return json(r, req, env, r.error ? 400 : 200); }
       if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }

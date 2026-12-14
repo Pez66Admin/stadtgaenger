@@ -12,3 +12,5 @@ id = "__KV_ID__"
 ALLOWED = "https://pez66admin.github.io,http://localhost:8765"
 LIMIT_PLACES = "900"   # Google Nearby Search pro Monat (Gratis: 1.000)
 LIMIT_EVENTS = "100"   # Live-Event-Suchen pro Monat (gpt-6-luna, je ca. 7 bis 15 Cent)
+# SHA-256 des Codes für /stats (Tagesübersicht im Technik-Tab). Der Code selbst steht nirgends im Repo.
+STATS_HASH = "cc6d5ace9b66e5e85f00f4f316cda9475610b0856ee13d30bc59153530da12d8"
