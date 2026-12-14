@@ -40,6 +40,29 @@ const Q = {
   rittA: ["suedtirol.info – Rittner Seilbahn", "https://www.suedtirol.info/de/de/information/mobilitaet/seilbahnen-und-aufstiegsanlagen-suedtirol/rittner-seilbahn"],
   rittB: ["dolomiti.it – Rittner Seilbahn", "https://www.dolomiti.it/de/sehenswuerdigkeiten/rittner-seilbahn"],
   oberb: ["Südtirolerland – Oberbozen", "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/ritten/oberbozen/"],
+  park: ["Verkehrsamt Bozen – Parken 2026 (PDF)", "https://www.bolzano-bozen.it/images/Parcheggi_Parken_Parking_2026.pdf"],
+  parkT: ["Telepass – Parken in Bozen", "https://www.telepass.com/de/consumer/services/parkings/bolzano"],
+  gep1: ["südtirolmobil – Wohin mit dem Gepäck", "https://suedtirolmobil.info/en/news/details/what-do-to-with-my-luggage"],
+  gep2: ["südtirolmobil – Ohne Gepäck in die Stadt", "https://www.suedtirolmobil.info/en/news/details/a-trip-into-town-without-luggage"],
+  tel: ["Verkehrsamt Bozen – Nützliche Nummern", "https://www.bolzano-bozen.it/en/useful-info/useful-telephone-numbers"],
+  shop: ["Verkehrsamt Bozen – Shopping und Märkte", "https://www.bolzano-bozen.it/en/anita-1081-en.htm"],
+  wumSo: ["wandernundmehr.at – Hat Bozen sonntags geöffnet?", "https://www.wandernundmehr.at/faq/hat-bozen-sonntags-geoffnet"],
+  mit: ["Verkehrsministerium Italien – Streikkalender", "https://www.mit.gov.it/index.php/calendario-scioperi"],
+  fasce: ["FIRSTonline – Bahnstreik, garantierte Zeiten", "https://www.firstonline.info/de/sciopero-treni-11-e-12-giugno-2026-coinvolte-trenitalia-italo-e-trenord-ecco-orari-e-fasce-di-garanzia/"],
+  tipA: ["ÖAMTC – Trinkgeld im Ausland", "https://www.oeamtc.at/thema/reiseplanung/trinkgeld-im-ausland-so-viel-ist-angemessen-18013306"],
+  tipB: ["Utopia – Trinkgeld in Italien", "https://utopia.de/ratgeber/trinkgeld-in-italien-so-viel-ist-ueblich_530194/"],
+  aper: ["Südtirols Süden – Aperitivo in Bozen", "https://www.suedtirols-sueden.info/en/bolzano-culture/bolzano/aperitivo-lungo.html"],
+  aperL: ["Südtirolerland – Aperitivo lungo six to nine", "https://suedtirolerland.it/en/calendar/details/aperitivo-lungo-six-to-nine"],
+  numbeo: ["Numbeo – Lebenshaltungskosten Bozen", "https://www.numbeo.com/cost-of-living/in/Bolzano-Bozen"],
+  living: ["livingcost.org – Bozen", "https://livingcost.org/cost/italy/tt/bolzano"],
+  lang1: ["Wikipedia (en) – Bolzano, Sprachgruppen", "https://en.wikipedia.org/wiki/Bolzano"],
+  lang2: ["Austria-Forum (Wikipedia) – Bozen", "https://austria-forum.org/af/AustriaWiki/Bozen"],
+  roam1: ["Europäisches Parlament – Roam like at home", "https://www.europarl.europa.eu/topics/en/article/20211015STO15005/roam-like-at-home-no-roaming-charges-for-travel-in-eu"],
+  roam2: ["Bundeskanzleramt AT – Roaming bis 2032", "https://www.bundeskanzleramt.gv.at/themen/europa-aktuell/2021/roamlikeathome-roaming-regelung-wird-bis-2032-verlaengert-und-verbessert.html"],
+  plugA: ["t-online – Steckdosen in Italien", "https://www.t-online.de/leben/reisen/europa/italien/id_100307850/steckdosen-in-italien-was-sie-vor-ihrer-reise-wissen-sollten.html"],
+  plugB: ["netzwelt – Reiseadapter Italien", "https://www.netzwelt.de/reiseadapter/italien.html"],
+  water: ["suedtirol.info – Wasser", "https://www.suedtirol.info/de/info/nuetzliche-infos/wasser"],
+  barr: ["suedtirol.info – Südtirol für alle", "https://www.suedtirol.info/de/informationen/suedtirol-apps/die-suedtirol-fur-alle-app---barrierefrei-unterwegs"],
   eu112: ["Your Europe – Notruf 112", "https://europa.eu/youreurope/citizens/travel/safety/emergency/index_de.htm"]
 };
 
@@ -112,30 +135,60 @@ BZ.trip = {
   stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder Bahnhofsnähe ohne Auto, Gries mit Auto, im Hochsommer Oberbozen.",
 
   sec: [
-    {k: "anreise", i: "train", t: "Anreise", items: [
+    {k: "anreise", i: "train", t: "Anreise, Parken, Gepäck", items: [
       {h: "Mit dem Zug", x: "Von München fährt der Railjet fünfmal am Tag direkt nach Bozen, in knapp 4 Stunden über Innsbruck und den Brenner. Sparpreise gibt es bei DB und ÖBB, früh buchen lohnt sich.", src: [Q.seat61, Q.stZug]},
       {h: "Mit dem Auto", x: "Durch Österreich brauchst du eine Vignette: 10 Tage kosten 12,80 € (2026), ab 2027 gibt es sie nur noch digital, an das Kennzeichen gebunden. Dazu kommt die Brennermaut Innsbruck–Brenner: 12,50 € pro Fahrt (2026).", src: [Q.adacVig, Q.gvVig, Q.amsMaut]},
-      {h: "Achtung Altstadt (ZTL)", x: "Die Bozner Altstadt ist eine verkehrsbeschränkte Zone. Kameras erfassen jedes Kennzeichen, eine Einfahrt ohne Genehmigung kostet rund 100 €, auch bei mehrfacher Einfahrt jedes Mal. Liegt dein Hotel drin, gib ihm vorher Kennzeichen und Ankunftszeit durch.", src: [Q.evz, Q.wum, Q.adacZtl]}
+      {h: "Achtung Altstadt (ZTL)", x: "Die Bozner Altstadt ist eine verkehrsbeschränkte Zone. Kameras erfassen jedes Kennzeichen, eine Einfahrt ohne Genehmigung kostet rund 100 €, auch bei mehrfacher Einfahrt jedes Mal. Liegt dein Hotel drin, gib ihm vorher Kennzeichen und Ankunftszeit durch.", src: [Q.evz, Q.wum, Q.adacZtl]},
+      {h: "Parken", x: "Am Rand der Altstadt: Bozen Mitte (P8, Mayr-Nusser-Straße) 2 € pro Stunde, 20 € für 24 Stunden. Waltherplatz und WaltherPark 4,50 € pro Stunde, 24 € am Tag. Günstig, aber weiter draußen: Messeparkplatz, die ersten 2 Stunden gratis (Preise Nov. 2026).", src: [Q.park, Q.parkT]},
+      {h: "Gepäck abgeben", x: "Am Bahnhof Bozen, neben dem Haupteingang an Gleis 1, gibt es eine Gepäckaufbewahrung (Basecamp Dolomites), täglich etwa 9 bis 18 Uhr, ohne Reservierung. Laut südtirolmobil 6 € pro Stück für 5 Stunden, danach 1 € pro Stunde.", warn: "Öffnungszeiten: Die zwei Seiten von südtirolmobil nennen 9–18 Uhr bzw. 8:50–18:30 Uhr.", src: [Q.gep1, Q.gep2]}
     ]},
-    {k: "vorort", i: "ticket", t: "Tickets und Gästekarten", items: [
+    {k: "vorort", i: "ticket", t: "Tickets, Gästekarten, Apps", items: [
       {h: "Südtirol Guest Pass", x: "Viele Unterkünfte geben ihn kostenlos aus, per Mail aufs Handy. Damit fährst du gratis mit Bussen und Regionalzügen in ganz Südtirol und mit den Seilbahnen auf den Ritten und nach Kohlern. Vor jeder Fahrt am blauen Gerät scannen. Fernzüge wie Railjet oder Frecciarossa sind nicht dabei.", src: [Q.guest, Q.bzCard2]},
       {h: "Bolzano Bozen Card", x: "Bekommst du gratis bei Partnerunterkünften in Bozen, in der Variante „Mobility“ mit Nahverkehr. Dazu: kostenlose Stadtführung, ein Tag Leihrad und eine Fahrt pro Tag mit der Rittner Horn Bahn. Museen sind nicht frei, das Merkantilmuseum ist ermäßigt.", src: [Q.bzCard, Q.bzCard2]},
-      {h: "Mobilcard (zum Kaufen)", x: "Ohne Gästekarte: 1 Tag 22 €, 3 Tage 32 €, 7 Tage 52 €, Kinder 6–13 die Hälfte (2026). Gilt für Busse, Regionalzüge, Rittner Bahn, Seilbahnen Ritten, Kohlern, Mölten, Vöran und die Mendelbahn. Erhältlich in der App südtirolmobil und an Bahnhöfen.", src: [Q.mobil, Q.mobil2]}
+      {h: "Mobilcard (zum Kaufen)", x: "Ohne Gästekarte: 1 Tag 22 €, 3 Tage 32 €, 7 Tage 52 €, Kinder 6–13 die Hälfte (2026). Gilt für Busse, Regionalzüge, Rittner Bahn, Seilbahnen Ritten, Kohlern, Mölten, Vöran und die Mendelbahn.", src: [Q.mobil, Q.mobil2]},
+      {h: "Nützliche Apps und Nummern", x: "südtirolmobil: Fahrplan und Tickets für ganz Südtirol. Funktaxi Bozen: 0471 981111. Tourismusbüro: 0471 307000. Parken in den großen Parkhäusern geht auch mit Telepass.", src: [Q.mobil, Q.tel, Q.parkT]}
     ]},
-    {k: "tage", i: "cal", t: "Feiertage und Schließtage", items: [
-      {h: "Feiertage", x: "Wie in ganz Italien: 1.1., 6.1., Ostermontag, 25.4., 1.5., 2.6., 15.8., 1.11., 8.12., 25. und 26.12. In Südtirol zusätzlich Pfingstmontag. Kleinere Läden sind dann meist zu, große Ketten oft offen.", src: [Q.ftInfo, Q.ftCom], hol: true},
-      {h: "Montags zu", x: "Das Archäologiemuseum mit Ötzi hat montags Ruhetag, außer im Juli, August und an Feiertagen. Plane den Montag lieber draußen, etwa auf dem Ritten.", src: [Q.iceman, Q.stl]}
+    {k: "tage", i: "cal", t: "Öffnungszeiten, Feiertage, Streiks", items: [
+      {h: "Läden und Märkte", x: "Geschäfte meist Montag bis Freitag 9–19 Uhr, manche mit Mittagspause von 13 bis 15 Uhr, samstags 10–18 Uhr. Sonntags haben vor allem Ketten offen, kleine Läden selten, außer zur Christkindlmarkt-Zeit. Der Obstmarkt ist Montag bis Freitag 7–19 Uhr und samstags bis 13 Uhr. Samstagvormittag gibt es einen großen Wochenmarkt am Siegesplatz.", src: [Q.shop, Q.wumSo]},
+      {h: "Feiertage", x: "Wie in ganz Italien: 1.1., 6.1., Ostermontag, 25.4., 1.5., 2.6., 15.8., 1.11., 8.12., 25. und 26.12. In Südtirol zusätzlich Pfingstmontag. Kleinere Läden sind dann meist zu, große Ketten oft offen.", src: [Q.ftInfo, Q.ftCom]},
+      {h: "Montags zu", x: "Das Archäologiemuseum mit Ötzi hat montags Ruhetag, außer im Juli, August und an Feiertagen. Plane den Montag lieber draußen, etwa auf dem Ritten.", src: [Q.iceman, Q.stl]},
+      {h: "Streiks", x: "Streiks bei Bahn und Bus werden in Italien vorher angekündigt und stehen im offiziellen Streikkalender des Verkehrsministeriums. Bei Regionalzügen fahren meist trotzdem Züge zwischen 6 und 9 Uhr und zwischen 18 und 21 Uhr. Vor einer Bahnfahrt kurz nachsehen.", url: "https://scioperi.mit.gov.it", ul: "Streikkalender", src: [Q.mit, Q.fasce]}
     ]},
-    {k: "geld", i: "coin", t: "Geld und Gebühren", items: [
-      {h: "Ortstaxe", x: "Pro Person und Nacht zahlst du am Ende in der Unterkunft eine Ortstaxe, je nach Sterne-Kategorie ein paar Euro. Unter 14 Jahren frei.", warn: "Höhe: suedtirol.com nennt 1,50–2,50 € (Stand 2024), sudtirol.com 2–3 € (seit 2025). Gemeinden dürfen mehr verlangen. Am besten bei der Buchung fragen.", src: [Q.taxA, Q.taxB]}
+    {k: "essen", i: "fork", t: "Essen gehen und Etikette", items: [
+      {h: "Coperto und Trinkgeld", x: "Viele Lokale berechnen ein Coperto, also Gedeck und Brot, meist 2 bis 3 € pro Person, das steht extra auf der Rechnung. Trinkgeld ist dann kein Muss. Ohne Coperto sind 5 bis 10 % üblich, in Südtirol ähnlich wie in Deutschland. An der Bar erwartet niemand Trinkgeld. Trinkgeld lieber bar geben.", src: [Q.tipA, Q.tipB]},
+      {h: "Aperitif am Abend", x: "Vor dem Abendessen trifft man sich zum Aperitif, etwa am Waltherplatz, rund um den Obstmarkt und in der Dr.-Streiter-Gasse. Im Parkhotel Laurin gibt es donnerstags den „Aperitivo lungo“ von 18 bis 21 Uhr.", src: [Q.aper, Q.aperL]},
+      {h: "Kirchen", x: "~In Kirchen Schultern und Knie bedecken und während der Messe nicht herumgehen. Ein leichtes Tuch im Tagesrucksack hilft im Sommer."}
+    ]},
+    {k: "geld", i: "coin", t: "Geld, Gebühren, Tagesbudget", items: [
+      {h: "Ortstaxe", x: "Pro Person und Nacht zahlst du am Ende in der Unterkunft eine Ortstaxe, je nach Sterne-Kategorie ein paar Euro. Unter 14 Jahren frei.", warn: "Höhe: suedtirol.com nennt 1,50–2,50 € (Stand 2024), sudtirol.com 2–3 € (seit 2025). Gemeinden dürfen mehr verlangen. Am besten bei der Buchung fragen.", src: [Q.taxA, Q.taxB]},
+      {h: "Was kostet ein Tag?", x: "Grobe Richtwerte: Cappuccino 2–2,50 €, einfaches Mittagessen 10–20 €, Abendessen für zwei im mittleren Restaurant etwa 50–80 €, Bier 0,5 l etwa 4–5 €, Busfahrt 1,50 €. Eine Taxifahrt von 8 km kostet um die 35 €.", warn: "Durchschnittswerte aus Nutzerangaben (Numbeo Mai 2025, livingcost Juni 2026), keine amtlichen Preise. Führer-Lokale liegen deutlich darüber.", src: [Q.numbeo, Q.living]}
+    ]},
+    {k: "sprache", i: "talk", t: "Sprache", items: [
+      {h: "Deutsch oder Italienisch?", x: "In der Stadt Bozen sprechen rund drei Viertel der Menschen Italienisch als Muttersprache, etwa ein Viertel Deutsch (Erhebung 2024). Straßen und Schilder sind zweisprachig. In Hotels und vielen Lokalen kommst du mit Deutsch durch, ein paar Sätze Italienisch kommen trotzdem gut an.", src: [Q.lang1, Q.lang2]}
+    ], phrases: [
+      ["Guten Tag", "Buongiorno", "bu-on-DSCHOR-no"], ["Guten Abend", "Buonasera", "bu-o-na-SE-ra"], ["Danke", "Grazie", "GRAZ-zie"], ["Bitte (gern geschehen)", "Prego", "PRE-go"],
+      ["Entschuldigung", "Scusi", "SKU-si"], ["Einen Tisch für zwei, bitte", "Un tavolo per due, per favore", "un TA-wo-lo per DU-e, per fa-WO-re"],
+      ["Die Rechnung, bitte", "Il conto, per favore", "il KON-to, per fa-WO-re"], ["Wo ist …?", "Dov'è …?", "do-WE"],
+      ["Ein Glas Rotwein", "Un bicchiere di vino rosso", "un bik-KJE-re di WI-no ROS-so"], ["Sprechen Sie Deutsch?", "Parla tedesco?", "PAR-la te-DES-ko"]
+    ]},
+    {k: "technik", i: "plug", t: "Handy, Strom, Wasser", items: [
+      {h: "Handy und Internet", x: "In der EU telefonierst und surfst du zu deinen Heimatpreisen. Die Regel gilt mindestens bis 2032. Eine eSIM brauchst du in Italien nicht.", src: [Q.roam1, Q.roam2]},
+      {h: "Steckdosen", x: "230 Volt wie zu Hause. Flache Eurostecker passen überall. Schuko-Stecker passen nicht in die italienischen Steckdosen mit drei Löchern in einer Reihe (Typ L), dafür einen kleinen Reiseadapter einpacken.", src: [Q.plugA, Q.plugB]},
+      {h: "Leitungswasser", x: "Das Leitungswasser in Südtirol ist trinkbar und wird laufend kontrolliert. Eine Trinkflasche spart Geld, an vielen Brunnen kannst du nachfüllen.", src: [Q.water, Q.aa]}
+    ]},
+    {k: "barriere", i: "access", t: "Barrierefreiheit", items: [
+      {h: "Unterwegs", x: "Das Portal „Südtirol für alle“ prüft Hotels, Lokale, Museen und Wege auf Barrierefreiheit. Das Archäologiemuseum hat Aufzüge. Für Hilfe beim Ein- und Aussteigen am Bahnhof Bozen den Mobilitätsservice mindestens 24 Stunden vorher bestellen.", src: [Q.barr, Q.icemanR]},
+      {h: "Altstadt", x: "~Die Lauben sind eben und überdacht. Auf dem Kopfsteinpflaster rund um Obstmarkt und Dom wird es mit Rollstuhl oder Kinderwagen holprig."}
     ]},
     {k: "sicher", i: "shield", t: "Einreise, Gesundheit, Notfall", items: [
       {h: "Ausweis", x: "Für Deutsche reicht der Personalausweis, ein Visum brauchst du nicht.", src: [Q.aa, Q.adacE]},
-      {h: "Krankenversicherung", x: "Die Europäische Krankenversicherungskarte (Rückseite der Gesundheitskarte) mitnehmen. Das Auswärtige Amt rät zusätzlich zu einer Auslandsreisekrankenversicherung mit Rücktransport.", src: [Q.aa, Q.adacE]},
+      {h: "Krankenversicherung", x: "Die Europäische Krankenversicherungskarte (Rückseite der Gesundheitskarte) mitnehmen. Das Auswärtige Amt rät zusätzlich zu einer Auslandsreisekrankenversicherung mit Rücktransport. Besondere Impfungen sind für Italien nicht nötig.", src: [Q.aa, Q.adacE]},
       {h: "Notruf 112", x: "Die europäische Notrufnummer 112 funktioniert auch in Italien, kostenlos und vom Handy.", src: [Q.aa, Q.eu112]},
       {h: "Taschendiebe", x: "Vor allem in Touristenzentren und an Bahnhöfen. Dokumente als Kopie aufs Handy, wenig Bargeld.", src: [Q.aa, Q.adacE]}
     ]}
   ],
+  // Packliste: Grundausstattung + automatisch nach Klima des Reisemonats (siehe reiseplan.js)
+  pack: ["Personalausweis und Krankenversicherungskarte", "Bequeme Schuhe fürs Pflaster", "Reiseadapter für italienische Steckdosen (Typ L)", "Trinkflasche (Leitungswasser ist trinkbar)", "Leichtes Tuch oder Jacke für Kirchen", "Feste Schuhe, wenn du auf den Ritten oder die Seiser Alm willst"],
 
   // Datumsbezogene Hinweise (erscheinen, wenn das Reisedatum passt)
   cal: [

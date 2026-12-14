@@ -19,6 +19,9 @@
     shield: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
     chk: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    talk: '<path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 01-11 0zM12 16.5V21"/>',
+    access: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.2 7-1.2M12 9.7V14l-3.5 7M12 14l3.5 7"/>',
     house: '<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5"/>'
   };
   const ico = (k, s = 22) => `<svg class="rpi" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.suit}</svg>`;
@@ -64,6 +67,13 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
 .rppc li:before{position:absolute;left:2px;top:0;font-weight:700}.rppc li.p:before{content:"+";color:var(--ok)}.rppc li.c:before{content:"–";color:var(--warn)}.rppc li.t:before{content:"›";color:var(--teal)}
 .rpest{font-size:.68rem;border:1px dashed var(--line);border-radius:999px;padding:0 6px;color:var(--muted);margin-left:4px;white-space:nowrap}
 .rplink{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+details.rpsec summary .st{flex:1;min-width:0}details.rpsec summary .st b{display:block}details.rpsec summary .st small{display:block;font-size:.78rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transform .2s}details.rpsec[open] summary .ch{transform:rotate(90deg)}
+.rpin{padding:4px 14px 12px;border-top:1px solid var(--line)}.rpin>.rpit{padding:10px 0}.rpin>.rpit:first-child{border-top:0}
+.rpmon{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 8px}.rpmon .rpchip{background:none;font:inherit;font-size:.75rem;cursor:pointer}
+.rppack{list-style:none;margin:6px 0 0;padding:0}.rppack li{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}.rppack .rpck{width:22px;height:22px;border-radius:6px;flex:none}.rppack .dn{text-decoration:line-through;color:var(--muted)}
+.rpphr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;color:var(--ink);font:inherit;cursor:pointer}
+.rpphr span:first-child{flex:1}.rpphr b{display:block;font-size:.95rem}.rpphr small{display:block;color:var(--muted);font-size:.78rem}.rpphr .pl{color:var(--teal)}
 .rpfoot{font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.45}`;
   document.head.appendChild(css);
 
@@ -110,7 +120,23 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
       <div class="rplegend"><span><i style="border-color:var(--warn)"></i>Tageshöchstwert</span><span><i style="border-color:var(--teal)"></i>Tiefstwert</span><span><i style="border-color:var(--muted);border-top-width:3px;width:8px"></i>Regentage</span>${months && months.length ? `<span><i style="border-color:var(--saffron)"></i>deine Reise</span>` : ""}</div>`;
   }
 
-  const kDates = () => "trip-" + S.city.id, kDone = () => "tripdone-" + S.city.id;
+  const kDates = () => "trip-" + S.city.id, kDone = () => "tripdone-" + S.city.id, kPack = () => "trippack-" + S.city.id;
+  const OPEN = new Set();
+  // Italienische Sätze mit der Handy-Stimme vorlesen (kostenlos)
+  function sayIt(txt){ try{ const u = new SpeechSynthesisUtterance(txt); u.lang = "it-IT"; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Vorlesen geht hier leider nicht"); } }
+  // Buchungsfristen als .ics-Datei (Ganztagestermine mit Erinnerung am Morgen)
+  function ics(t, books, a){
+    const d8 = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const ex = x => String(x).replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+    const ev = books.filter(x => x.lead).map(x => { const d = addD(a, -x.lead);
+      return ["BEGIN:VEVENT", "UID:" + S.city.id + "-" + x.k + "-" + d8(a) + "@stadtgaenger", "DTSTAMP:" + d8(new Date()) + "T000000Z", "DTSTART;VALUE=DATE:" + d8(d), "DTEND;VALUE=DATE:" + d8(addD(d, 1)),
+        "SUMMARY:" + ex((x.open ? "Jetzt buchen: " : "Bis heute buchen: ") + x.n + " (" + S.city.name + ")"), "DESCRIPTION:" + ex(x.x + (x.url ? " " + x.url : "")), (x.url ? "URL:" + x.url : ""),
+        "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + ex(x.n), "END:VALARM", "END:VEVENT"].filter(Boolean).join("\r\n"); });
+    const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stadtgaenger//Reise planen//DE", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([txt], {type: "text/calendar"})), el = document.createElement("a");
+    el.href = url; el.download = "reise-" + S.city.id + ".ics"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("Kalenderdatei erstellt, zum Übernehmen öffnen"); }
 
   function render(){
     const sh = $("#tripSheet"), t = T(); if (!sh || !t) return;
@@ -144,8 +170,36 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
       <ul class="rppc">${x.pro.map(y => `<li class="p">${est(y)}</li>`).join("")}${x.con.map(y => `<li class="c">${est(y)}</li>`).join("")}${x.plus ? `<li class="t">${est(x.plus)}</li>` : ""}</ul>
       ${x.area && typeof arOpen === "function" ? `<button class="rplink" type="button" data-rparea="${x.area}">Viertel ansehen ›</button>` : ""}${x.poi ? `<button class="rplink" type="button" data-rppoi="${x.poi}">Seilbahn und Ritten ansehen ›</button>` : ""}
       ${srcList(x.src, t.chk)}</div>`).join("");
-    const secHTML = t.sec.map(s => `<details class="rpsec"><summary>${ico(s.i)}<b>${esc(s.t)}</b><small>${s.items.length}</small></summary>
-      ${s.items.map(it => `<div class="rpit"><h4>${esc(it.h)}</h4><p>${esc(it.x)}</p>${it.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(it.warn)}</div>` : ""}${srcList(it.src, t.chk)}</div>`).join("")}</details>`).join("");
+    const itHTML = it => `<div class="rpit"><h4>${esc(it.h)}</h4><p>${est(it.x)}</p>${it.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(it.warn)}</div>` : ""}${it.url ? `<a class="btn small" href="${esc(it.url)}" target="_blank" rel="noopener" style="margin:0 0 6px">${esc(it.ul || "Öffnen")} ↗</a>` : ""}${srcList(it.src, t.chk)}</div>`;
+    const phr = s => !s.phrases ? "" : `<div class="rpit"><h4>Wichtige Sätze</h4><p class="rpalso" style="margin:0 0 6px">Antippen zum Anhören (Handy-Stimme, kostenlos).</p>
+      ${s.phrases.map((p, i) => `<button class="rpphr" type="button" data-rpsay="${i}"><span><b>${esc(p[1])}</b><small>${esc(p[0])} · ${esc(p[2])}</small></span><span class="pl">▶</span></button>`).join("")}</div>`;
+    const sec = (k, ic, title, sub, body) => `<details class="rpsec" data-rpk="${k}"${OPEN.has(k) ? " open" : ""}><summary>${ico(ic)}<span class="st"><b>${esc(title)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="ch">›</span></summary><div class="rpin">${body}</div></details>`;
+    // Packliste nach Monat
+    const pm = months.length ? months : [S.packM || (new Date().getMonth() + 1)];
+    const packAuto = [], c = t.clim, hi = Math.max(...pm.map(m => c.hi[m - 1])), lo = Math.min(...pm.map(m => c.lo[m - 1])), rd = Math.max(...pm.map(m => c.rd[m - 1]));
+    if (hi >= 26) packAuto.push("Sonnenhut, Sonnenbrille und Sonnencreme", "Leichte, luftige Kleidung");
+    if (lo <= 0) packAuto.push("Warme Jacke, Mütze und Handschuhe", "Schuhe mit gutem Profil gegen Glätte");
+    else if (lo <= 8) packAuto.push("Warme Jacke oder Pulli für morgens und abends");
+    else if (hi < 26) packAuto.push("Leichte Jacke für den Abend");
+    if (rd >= 7) packAuto.push("Regenjacke oder kleiner Schirm");
+    const packDone = store.get(kPack(), {}) || {};
+    const packList = [...packAuto, ...(t.pack || [])];
+    const packHTML = `${months.length ? "" : `<div class="rpmon">${MON.map((m, i) => `<button type="button" class="rpchip${pm[0] === i + 1 ? " due" : ""}" data-rpm="${i + 1}">${m}</button>`).join("")}</div>`}
+      <ul class="rppack">${packList.map(x => `<li><button type="button" class="rpck${packDone[x] ? " on" : ""}" data-rppack="${esc(x)}">${ico("chk", 14)}</button><span${packDone[x] ? ' class="dn"' : ""}>${esc(x)}</span></li>`).join("")}</ul>
+      <p class="rpalso" style="margin:6px 0 0">Die ersten Punkte kommen aus den Klimawerten für ${pm.map(m => MONL[m - 1]).join(" und ")}. <span class="rpest">Einschätzung</span></p>`;
+    // Fristen als Kalenderdatei
+    const icsOK = a && books.some(x => x.lead);
+    const nextDue = a ? books.filter(x => !done[x.k] && x.lead).map(x => [x, addD(a, -x.lead)]).sort((p, q) => p[1] - q[1])[0] : null;
+    const bestTxt = "Am schönsten: " + (t.clim.best || []).map(m => MON[m - 1]).join(", ");
+    const secHTML = [
+      sec("zeit", "sun", "Beste Reisezeit", esc(bestTxt), `${chart(t.clim, months)}<p style="margin:8px 0 4px;line-height:1.5;font-size:.93rem">${esc(t.bestX)}</p>
+        <p class="rpalso" style="margin:0 0 4px">Grün hinterlegt: unsere Empfehlung (${esc(t.bestNote)}). Klimawerte: ${esc(t.clim.st)}.</p>${srcList(t.clim.src, t.chk)}`),
+      sec("pack", "suit", "Packliste", months.length ? "passend zu deinem Reisedatum" : "nach Reisemonat", packHTML),
+      sec("book", "ticket", "Vorab buchen", `${books.length} ${books.length === 1 ? "Sache" : "Sachen"}${nextDue ? " · nächste Frist " + fmtS(nextDue[1]) : ""}`,
+        (bookHTML || `<p class="note">Für deinen Reisezeitraum musst du nichts vorab buchen.</p>`) + (icsOK ? `<button class="btn small" type="button" id="rpIcs" style="margin-top:8px">${ico("cal", 16)} Fristen in den Handy-Kalender</button>` : `<p class="rpalso" style="margin:8px 0 0">Mit Reisedatum kannst du die Fristen in deinen Handy-Kalender übernehmen.</p>`)),
+      stayHTML ? sec("stay", "house", "Wo übernachten?", `${t.stay.length} Gegenden mit Vor- und Nachteilen`, `${stayHTML}<p class="rpalso" style="margin:8px 0 0">${esc(t.stayNote || "")} <span class="rpest">Einschätzung</span></p>`) : "",
+      ...t.sec.map(s => sec(s.k, s.i, s.t, esc(s.items.map(i => i.h).slice(0, 3).join(" · ")), s.items.map(itHTML).join("") + phr(s)))
+    ].join("");
     sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="rpClose">Zurück</button></div><div class="wrap">
       <div class="rph">${ico("suit", 26)}<h2>Reise planen</h2></div>
       <p class="rpsub">${esc(S.city.name)} · Stand ${esc(chkTxt(t.chk))} · jede Angabe mit Quellen</p>
@@ -154,20 +208,22 @@ details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}deta
         ${D.a ? `<button class="btn small" type="button" id="rpClear">Löschen</button>` : ""}</div>
         <p class="note" style="margin:6px 0 0">Dann zeigt die Seite Wetter, Feiertage, Termine und Fristen für genau diese Tage. Bleibt nur auf deinem Handy.</p></div>
       ${forYou}
-      <div class="rpbox"><h3>${ico("sun", 20)}Beste Reisezeit</h3>${chart(t.clim, months)}
-        <p style="margin:8px 0 4px;line-height:1.5;font-size:.93rem">${esc(t.bestX)}</p>
-        <p class="rpalso" style="margin:0 0 4px">Grün hinterlegt: unsere Empfehlung (${esc(t.bestNote)}). Klimawerte: ${esc(t.clim.st)}.</p>${srcList(t.clim.src, t.chk)}</div>
-      ${stayHTML ? `<div class="rpbox"><h3>${ico("house", 20)}Wo übernachten?</h3>${stayHTML}<p class="rpalso" style="margin:8px 0 0">${esc(t.stayNote || "")} <span class="rpest">Einschätzung</span></p></div>` : ""}
-      <div class="rpbox"><h3>${ico("ticket", 20)}Vorab buchen</h3>${bookHTML || `<p class="note">Für deinen Reisezeitraum musst du nichts vorab buchen.</p>`}</div>
+      <p class="rpsub" style="margin:16px 0 4px">Themen zum Aufklappen</p>
       ${secHTML}
       <p class="rpfoot">Preise und Regeln ändern sich. Alles wurde im ${esc(chkTxt(t.chk))} gegen mindestens zwei Quellen geprüft. Vor der Buchung bitte die verlinkte offizielle Seite ansehen.</p></div>`;
+    const rerender = () => { const y = sh.scrollTop; render(); sh.scrollTop = y; };
+    sh.querySelectorAll("details.rpsec").forEach(d => d.addEventListener("toggle", () => { if (d.open) OPEN.add(d.dataset.rpk); else OPEN.delete(d.dataset.rpk); }));
+    sh.querySelectorAll("[data-rpm]").forEach(bt => bt.onclick = () => { S.packM = +bt.dataset.rpm; rerender(); });
+    sh.querySelectorAll("[data-rppack]").forEach(bt => bt.onclick = () => { const d = store.get(kPack(), {}) || {}; d[bt.dataset.rppack] = !d[bt.dataset.rppack]; store.set(kPack(), d); rerender(); });
+    sh.querySelectorAll("[data-rpsay]").forEach(bt => bt.onclick = () => { const s = t.sec.find(x => x.phrases); const p = s && s.phrases[+bt.dataset.rpsay]; if (p) sayIt(p[1]); });
+    $("#rpIcs")?.addEventListener("click", () => ics(t, books, a));
     $("#rpClose").onclick = close;
     const save = () => { const v = {a: $("#rpA").value || "", b: $("#rpB").value || ""}; if (v.a && (!v.b || v.b < v.a)) v.b = v.a; store.set(kDates(), v.a ? v : {}); const y = sh.scrollTop; render(); sh.scrollTop = y; };
     $("#rpA").onchange = save; $("#rpB").onchange = save;
     $("#rpClear")?.addEventListener("click", () => { store.set(kDates(), {}); render(); });
     sh.querySelectorAll("[data-rparea]").forEach(bt => bt.onclick = () => arOpen(bt.dataset.rparea));
     sh.querySelectorAll("[data-rppoi]").forEach(bt => bt.onclick = () => openDetail(+bt.dataset.rppoi));
-    sh.querySelectorAll("[data-rpck]").forEach(bt => bt.onclick = () => { const d = store.get(kDone(), {}) || {}; d[bt.dataset.rpck] = !d[bt.dataset.rpck]; store.set(kDone(), d); const y = sh.scrollTop; render(); sh.scrollTop = y; });
+    sh.querySelectorAll("[data-rpck]").forEach(bt => bt.onclick = () => { const d = store.get(kDone(), {}) || {}; d[bt.dataset.rpck] = !d[bt.dataset.rpck]; store.set(kDone(), d); rerender(); });
   }
 
   function open(){
