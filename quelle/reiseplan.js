@@ -95,7 +95,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
   function holidays(t, a, b){
     const out = [];
     for (let y = a.getFullYear(); y <= b.getFullYear(); y++){
-      (t.hol || []).forEach(([md, n]) => out.push([day0(y + "-" + md), n]));
+      (t.hol || []).forEach(([md, n]) => { if (md.length > 5){ if (md.startsWith(y + "-")) out.push([day0(md), n]); } else out.push([day0(y + "-" + md), n]); });
       const e = easter(y);
       const MV = {karfr:[-2, "Karfreitag"], osterm:[1, "Ostermontag"], himmelf:[39, "Christi Himmelfahrt"], pfingstm:[50, "Pfingstmontag"], fronl:[60, "Fronleichnam"]};
       (t.holMove || []).forEach(k => { const [o, n] = Array.isArray(k) ? [MV[k[0]][0], k[1]] : MV[k] || []; if (n) out.push([addD(e, o), n]); });
@@ -134,7 +134,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
   const kDates = () => "trip-" + S.city.id, kDone = () => "tripdone-" + S.city.id, kPack = () => "trippack-" + S.city.id;
   const OPEN = new Set();
   // Italienische Sätze mit der Handy-Stimme vorlesen (kostenlos)
-  function sayIt(txt){ try{ const u = new SpeechSynthesisUtterance(txt); u.lang = "it-IT"; u.rate = .9;
+  function sayIt(txt, lang){ try{ const u = new SpeechSynthesisUtterance(txt); u.lang = lang || "it-IT"; u.rate = .9;
     const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Vorlesen geht hier leider nicht"); } }
   // Frist: festes Datum (by) oder Tage vor Anreise (lead)
   const dueD = (x, a) => x.by ? day0(x.by) : addD(a, -x.lead);
@@ -231,7 +231,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     sh.querySelectorAll("details.rpsec").forEach(d => d.addEventListener("toggle", () => { if (d.open) OPEN.add(d.dataset.rpk); else OPEN.delete(d.dataset.rpk); }));
     sh.querySelectorAll("[data-rpm]").forEach(bt => bt.onclick = () => { S.packM = +bt.dataset.rpm; rerender(); });
     sh.querySelectorAll("[data-rppack]").forEach(bt => bt.onclick = () => { const d = store.get(kPack(), {}) || {}; d[bt.dataset.rppack] = !d[bt.dataset.rppack]; store.set(kPack(), d); rerender(); });
-    sh.querySelectorAll("[data-rpsay]").forEach(bt => bt.onclick = () => { const s = t.sec.find(x => x.phrases); const p = s && s.phrases[+bt.dataset.rpsay]; if (p) sayIt(p[1]); });
+    sh.querySelectorAll("[data-rpsay]").forEach(bt => bt.onclick = () => { const s = t.sec.find(x => x.phrases); const p = s && s.phrases[+bt.dataset.rpsay]; if (p) sayIt(p[1], s.lang); });
     sh.querySelectorAll("[data-rpplay]").forEach(bt => bt.onclick = () => playTopic(bt.dataset.rpplay));
     $("#rpIcs")?.addEventListener("click", () => ics(t, books, a));
     $("#rpClose").onclick = close;
