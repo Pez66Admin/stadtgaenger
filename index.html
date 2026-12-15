@@ -40,7 +40,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="ab88219710";
+<script>(function(){var B="43290de931";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -6781,6 +6781,43 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
 { const bE = fillEndSel; fillEndSel = function(){ bE.apply(this, arguments); szRender(); }; }
 { const bT = setTmpEnd; setTmpEnd = function(c, name){ bT.apply(this, arguments); if (name && !/^Hier \(/.test(name)) szRemember({lat:c.lat, lon:c.lon, label:name}); szRender(); }; }
 szLayout();
+
+/* ---------- Entdecken: Umschalter Liste | Karte (Audit B5) ----------
+   Ersetzt „Karte groß“ und „Ausblenden“. Liste (Standard): keine Karte, die Orte stehen direkt unter der Suche.
+   Karte: die Karte füllt den freien Bildschirm bis zur unteren Leiste, die Liste folgt darunter.
+   Intern bleibt S.listMap der Schalter, den renderListMap() und show("map") (ohnekarte.js) schon kennen;
+   gemerkt wird die Wahl unter „lmView“, damit alle zunächst mit der Liste starten. */
+{ const st = document.createElement("style"); st.textContent = `
+#lmSeg button{padding:6px 14px;font-size:.88rem}
+#lmToggle,#lmBig{display:none!important}`; document.head.appendChild(st); }
+
+S.listMap = store.get("lmView", "list") === "map";
+function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();
+  if (S.listMap) setTimeout(() => $("#mapList")?.scrollIntoView({block:"nearest", behavior:"smooth"}), 80); }
+function lmLayout(){
+  const t = $("#lmToggle"); if (!t || $("#lmSeg")) return;
+  const seg = document.createElement("div"); seg.className = "seg"; seg.id = "lmSeg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Ansicht");
+  seg.innerHTML = `<button type="button" data-v="list">☰ Liste</button><button type="button" data-v="map">🗺️ Karte</button>`;
+  ($("#lmBig")?.parentElement || t).insertAdjacentElement("beforebegin", seg);
+  seg.onclick = e => { const b = e.target.closest("button"); if (b) lmSet(b.dataset.v); };
+}
+// Kartenhöhe: im Kartenmodus der freie Platz bis zur unteren Leiste (mindestens 300 px)
+function lmSize(){
+  const box = $("#mapList"); if (!box) return;
+  if (!S.listMap){ box.style.height = ""; return; }
+  const nav = document.querySelector("nav.tabs"), navH = nav ? nav.getBoundingClientRect().height : 64;
+  const top = box.getBoundingClientRect().top + (document.body.scrollTop || 0) + (window.scrollY || 0);
+  box.style.height = Math.max(300, Math.round(window.innerHeight - navH - top - 16)) + "px";
+}
+{ const base = renderListMap; renderListMap = function(){
+    lmLayout();
+    const box = $("#mapList"); if (box){ box.hidden = !S.listMap; lmSize(); }
+    const r = base.apply(this, arguments);
+    $("#lmSeg")?.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.v === "map") === !!S.listMap)));
+    if (S.listMap) setTimeout(() => { try { mapList?.map?.invalidateSize(); } catch(e){} }, 50);
+    return r; }; }
+addEventListener("resize", () => { if (S.listMap && S.view === "list"){ lmSize(); try { mapList?.map?.invalidateSize(); } catch(e){} } });
+lmLayout();
 
 /* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------
    Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Islamische Feiertage richten sich nach
