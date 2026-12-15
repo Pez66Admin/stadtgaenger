@@ -26,6 +26,8 @@ jobs:
           cmp web/index.html ../index.html || { echo "::error::index.html ist nicht aus quelle/ gebaut. Bitte in quelle/ 'python3 build.py' ausführen und web/index.html sowie web/version.json ins Hauptverzeichnis kopieren."; exit 1; }
       - name: Playwright installieren
         run: |
+          # Die Microsoft-Paketquelle des Runners liefert zeitweise 403 und bricht apt ab; Chromium braucht sie nicht
+          grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
           npm i --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Smoketest
