@@ -4,7 +4,7 @@
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15" };
+const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15" };
 const OH = {
   mu: {
     3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
@@ -45,6 +45,38 @@ const OH = {
     27: ["Mo-Su 09:00-17:00", "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/haus-der-natur_az_15117"],
     31: ["Mo-Sa 09:00-22:00; Su 09:00-17:00", "https://www.falter.at/location/4309/red-bull-hangar-7"],
     32: ["Mo-Su 10:00-18:00", "https://www.brauwelt.at/en/oeffnungszeiten-museum/"],
+  },
+  ib: {
+    3:  ["Mo-Su 10:00-17:00; Jun-Sep 10:00-20:00; Nov 15-Dec 23 10:00-20:00; Dec 31 10:00-20:00", "https://www.innsbruck.info/sehenswuerdigkeiten/i/stadtturm.html"],
+    // Winterschließung 11.1.–7.2.2027
+    7:  ["Mo-Su 09:00-17:00; Jan 11-Feb 07 off", "https://burghauptmannschaft.at/en/Businesses/Imperial-Palace-Innsbruck/Museum.html"],
+    8:  ["Mo-Sa 09:00-17:00; Su 12:30-17:00", "https://www.innsbruck.info/en/sightseeing/i/court-church.html"],
+    9:  ["Mo-Su 09:00-17:00", "https://www.innsbruck.info/sehenswuerdigkeiten/i/tiroler-volkskunstmuseum.html"],
+    // Markthalle: Ende wochentags 18:00 oder 18:30 je nach Quelle, hier das frühere
+    16: ["Mo-Fr 07:00-18:00; Sa 07:00-13:00; Su off", "https://www.innsbruck.info/shopping/i/markthalle-innsbruck.html"],
+    22: ["Mo-Su 10:00-17:00; Nov off", "https://schlossambras-innsbruck.at/en/visit-tickets"],
+    23: ["Jun-Oct 09:00-18:00; Nov-May We-Mo 09:00-17:00; Nov-May Tu off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/bergisel-sprungschanze.html"],
+    24: ["We-Mo 09:00-17:00; Tu off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/das-tirol-panorama-mit-kaiserjaegermuseum.html"],
+    29: ["Tu-Su 09:00-17:00; Mo off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/zeughaus.html"],
+  },
+  bz: {
+    5:  ["Tu-Su 10:00-18:00; Mo off; Jul-Aug Mo 10:00-18:00; Dec Mo 10:00-18:00", "https://www.iceman.it/en/opening-times-and-fees-2/"],
+    // Merkantilmuseum: Winter 2026/27 laut neuester Angabe nur vormittags; Samstag unklar (= keine Regel)
+    8:  ["Mo-Fr 10:00-12:30; Su off", "https://www.suedtirolerland.it/de/highlights/museen-ausstellungen/merkantilmuseum-bozen/"],
+    9:  ["Tu-Su 10:00-18:00; Mo off", "https://www.natura.museum/de/museumsbesuch-planen/oeffnungszeiten-preise/"],
+    12: ["Tu-Su 10:00-18:00; Th 10:00-22:00; Mo off", "https://www.museion.it/en/pages/5355-visit"],
+    14: ["Tu-Su 10:00-18:00; Nov 03-Mar 14 Tu-Su 10:00-17:00; Mo off", "https://www.runkelstein.info/en/runkelstein-castle-hours-and-prices"],
+    19: ["Mo-Sa 06:30-22:45; Su 07:10-22:45", "https://maps.adac.de/poi/rittner-seilbahn-bozen"],
+    // MMM Firmian: Saison 2026 vom 15.3. bis 8.11., Start 2027 am dritten Sonntag im März (21.3.)
+    24: ["Mo-Su off; Mar 21-Nov 08 Fr-We 10:00-18:00", "https://www.messner-mountain-museum.it/en/firmian/visit/"],
+  },
+  gt: {
+    1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],
+    // Blaue Villa: Einlass nur mit Buchung, höchstens 10 Gäste pro Stunde
+    10: ["Mo-Su 11:00-18:00", "https://www.cheongfatttzemansion.com/discover/daily-tours/"],
+    // Quellen nennen 17:00 oder 17:30 als Ende, hier das frühere
+    11: ["Mo-Su 09:30-17:00", "https://timeout.com/penang/museums/pinang-peranakan-mansion"],
+    37: ["Mo-Su 08:30-17:30", "https://www.malaysia-traveller.com/kek-lok-si.html"],
   },
 };
 function ohOf(p, cid){ cid = cid || S.city?.id; const e = p && OH[cid]?.[p.id]; return e ? {oh:e[0], src:e[1], at:OH_AT[cid]} : null; }
