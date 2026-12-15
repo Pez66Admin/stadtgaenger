@@ -40,7 +40,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="c2bf0b8d20";
+<script>(function(){var B="747df5f7fe";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -6444,6 +6444,29 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     draw(); };
   // Liste der Führungen kommt erst nach dem Start: dann den Abschnitt einmal neu zeichnen
   let tries = 0; const t = setInterval(() => { if (AU.man || ++tries > 20){ clearInterval(t); draw(); } }, 500);
+})();
+
+/* ---------- iOS 26: Leiste unten rutscht beim Scrollen nach oben ----------
+   Bekannter WebKit-Fehler (bugs.webkit.org/show_bug.cgi?id=297779, developer.apple.com/forums/thread/800125):
+   Fest verankerte Elemente mit bottom:0 sitzen nach dem Scrollen oder nach dem Schließen der Tastatur zu hoch.
+   Abhilfe: Lage der Tab-Leiste mit dem sichtbaren Bereich (visualViewport) vergleichen und sie bei Abweichung zurückschieben.
+   In Browsern ohne den Fehler ist die Abweichung 0, dann passiert nichts. */
+(function(){
+  const vv = window.visualViewport, nav = document.querySelector("nav.tabs"); if (!vv || !nav) return;
+  const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && a.type !== "range"; };
+  let raf = 0, shift = 0;
+  const fix = () => { raf = 0;
+    let d = 0;
+    if (!typing()){ const want = vv.offsetTop + vv.height, have = nav.getBoundingClientRect().bottom - shift; d = Math.round(want - have); if (Math.abs(d) <= 2) d = 0; }
+    if (d === shift) return; shift = d;
+    const t = d ? `translateY(${d}px)` : "";
+    nav.style.transform = t; const pl = document.querySelector(".player"); if (pl) pl.style.transform = t;
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(fix); };
+  vv.addEventListener("resize", q); vv.addEventListener("scroll", q);
+  addEventListener("scroll", q, {passive:true}); addEventListener("resize", q);
+  document.addEventListener("focusout", () => { setTimeout(q, 100); setTimeout(q, 500); });
+  document.addEventListener("visibilitychange", q);
 })();
 
 /* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------
