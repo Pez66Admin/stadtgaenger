@@ -4,7 +4,7 @@
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { mu: "2026-12-15" };
+const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15" };
 const OH = {
   mu: {
     3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
@@ -27,6 +27,24 @@ const OH = {
     41: ["Tu-Su 11:00-18:00; We 11:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/villa-stuck"],
     42: ["Mo-Su 11:00-24:00", "https://orte.muenchen.de/121350.html"],
     44: ["Mo-Th,Sa 09:30-19:00; Fr 09:30-19:30; Su off", "https://www.dallmayr.com/deen/opening-hours/delicatessen/"],
+  },
+  ro: {
+    6:  ["Tu-Su 12:00-17:00; Mo off", "https://www.alpen-guide.de/reisefuehrer/poi/holztechnisches-museum-rosenheim"],
+    // Ausstellung „Römer – Gesichter eines Weltreiches“ bis 1.8.2027, danach neu prüfen
+    8:  ["Mo-Su 10:00-17:00", "https://www.lokschuppen.de/fileadmin/filedownloads/Lok_Downloads/02_Ausstellung/Hauptflyer_Roemer_Internet.pdf"],
+    19: ["Mo-Su off; Apr-Oct Sa,Su 10:00-16:00", "https://www.wwa-ro.bayern.de/wir/presse/doc/pm_saisonstartinn-museum2025.pdf"],
+  },
+  sb: {
+    2:  ["Mo-Su 09:00-17:30", "https://salzburg.info/de/sehenswertes/top10/mozarts-geburtshaus"],
+    6:  ["Mo,We-Su 10:00-17:00; Tu off; Jul-Aug 10:00-18:00", "https://www.domquartier.at/en/visit/ticket-prices-hours"],
+    // Stiftsbäckerei: Mittwoch und Sonntag ohne belastbare Angabe, daher dort keine Regel (= unbekannt)
+    10: ["Mo,Tu,Th,Fr 07:00-17:30; Sa 07:00-13:00", "https://www.salzburg-altstadt.at/en/business-directory/stiftsbackerei-st.peter_c_7908"],
+    12: ["Jan-Apr 09:30-17:00; May-Sep 08:30-20:00; Oct-Dec 09:30-17:00", "https://salzburg-burgen.at/en/hohensalzburg-castle/plan-visit/openinghours"],
+    21: ["Mo-Su 09:00-17:30", "https://salzburg.info/de/sehenswertes/museen/mozart-wohnhaus"],
+    26: ["Mo-Fr 15:00-23:00; Sa,Su 14:30-23:00", "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/augustiner-braeu-kloster-muelln_az_10811"],
+    27: ["Mo-Su 09:00-17:00", "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/haus-der-natur_az_15117"],
+    31: ["Mo-Sa 09:00-22:00; Su 09:00-17:00", "https://www.falter.at/location/4309/red-bull-hangar-7"],
+    32: ["Mo-Su 10:00-18:00", "https://www.brauwelt.at/en/oeffnungszeiten-museum/"],
   },
 };
 function ohOf(p, cid){ cid = cid || S.city?.id; const e = p && OH[cid]?.[p.id]; return e ? {oh:e[0], src:e[1], at:OH_AT[cid]} : null; }
@@ -90,14 +108,15 @@ function ohText(oh){
     .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, d => DE[d]).replace(/(?<!\d)-|-(?!\d)/g, "–")
     .replace(/(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/g, (_, a, b) => `${tm(a)}–${tm(b)}`)
     .replace(/(\d)(,|$)/g, "$1 Uhr$2").replace(/\b(off|closed)\b/, "geschlossen").replace(/,(\S)/g, ", $1")
-  ).join(" · ");
+  ).reduce((acc, t, i, arr) => i===0 && t==="täglich geschlossen" && arr.length>1 ? acc : acc.concat(t), [])
+   .join(" · ") + (/^Mo-Su (off|closed)\b/.test(oh.trim()) && oh.includes(";") ? " · sonst geschlossen" : "");
 }
 // Kasten in der Ortsansicht
 function ohHTML(p){
   const o = ohOf(p); if (!o) return "";
-  const [d, m] = ohAt(new Date().getHours()*60 + new Date().getMinutes()), sp = ohSpans(o.oh, d) || [];
+  const [d, m] = ohAt(new Date().getHours()*60 + new Date().getMinutes()), sp0 = ohSpans(o.oh, d), sp = sp0 || [];
   const cur = sp.find(([a,b]) => m >= a && m < b), next = sp.find(([a]) => a > m), hh = x => x === 1440 ? "24:00" : fmtClock(x % 1440);
-  const now = cur ? `<b style="color:var(--teal)">Jetzt geöffnet</b> bis ${hh(cur[1])} Uhr` : next ? `<b>Jetzt geschlossen</b>, öffnet heute um ${hh(next[0])} Uhr` : `<b>Heute geschlossen</b>`;
+  const now = sp0 === null ? `<b>Für heute keine Angabe</b>` : cur ? `<b style="color:var(--teal)">Jetzt geöffnet</b> bis ${hh(cur[1])} Uhr` : next ? `<b>Jetzt geschlossen</b>, öffnet heute um ${hh(next[0])} Uhr` : `<b>Heute geschlossen</b>`;
   const at = o.at ? new Date(o.at).toLocaleDateString("de-DE", {month:"2-digit", year:"numeric"}) : "";
   let host = ""; try { host = new URL(o.src).hostname.replace(/^www\./, ""); } catch(e){}
   return `<div class="note ohbox" style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px">🕒 ${now}<br>${esc(ohText(o.oh))}

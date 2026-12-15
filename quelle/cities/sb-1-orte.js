@@ -68,10 +68,10 @@ Im Westen siehst du die Residenz, wo die Erzbischöfe wohnten und regierten. Im 
 Der Brunnen entstand zwischen 1656 und 1661, der Bildhauer Tommaso di Garona kam aus Italien. Schau dir die Figuren an: Unten springen vier Pferde aus dem Felsen, darüber tragen Atlanten eine Schale, darauf spucken Delfine, und ganz oben bläst ein Triton Wasser in die Luft. Er gilt als einer der schönsten Barockbrunnen nördlich der Alpen.
 
 Im Film „The Sound of Music“ läuft Maria hier singend vorbei und spritzt die Pferde mit Wasser an. Im Advent steht rund um den Brunnen der Christkindlmarkt, einer der ältesten im deutschsprachigen Raum.`},
-{id:5, q:"Salzburg Museum, Neue Residenz", n:"Glockenspiel und Salzburg Museum", c:"museum", lat:47.79855, lon:13.04765, m:60, r:2,
+{id:5, q:"Salzburg Museum, Neue Residenz", n:"Glockenspiel und Salzburg Museum", c:"museum", lat:47.79855, lon:13.04765, m:15, r:2,
  wp:["de:Salzburg Museum","de:Salzburger Glockenspiel"], o:[SB_TS, ["Salzburg Museum","https://www.salzburgmuseum.at/"]],
- s:"Im Turm der Neuen Residenz hängt das Glockenspiel mit 35 Glocken aus Antwerpen. Darunter erzählt das Salzburg Museum die Geschichte der Stadt, von den Kelten bis zu den Festspielen.",
- t:"Das Glockenspiel spielt um 7, 11 und 18 Uhr, je nach Monat eine andere Melodie, oft von Mozart. Montags ist das Museum meist geschlossen.",
+ s:"Im Turm der Neuen Residenz hängt das Glockenspiel mit 35 Glocken aus Antwerpen. Das Salzburg Museum im Gebäude ist wegen Umbau geschlossen, die Wiedereröffnung ist für 2027 angekündigt.",
+ t:"Das Glockenspiel spielt um 7, 11 und 18 Uhr, je nach Monat eine andere Melodie, oft von Mozart. Das Salzburg Museum in der Neuen Residenz ist seit Ende Oktober 2023 geschlossen (Stand Dez. 2026), Wiedereröffnung voraussichtlich 2027.",
  l:`## Das Glockenspiel
 Schau hinauf zum Turm der Neuen Residenz. Dort hängen 35 Glocken, gegossen 1688 und 1689 von Melchior de Haze in Antwerpen. Erzbischof Johann Ernst von Thun kaufte sie, und Anfang des 18. Jahrhunderts wurde das Spielwerk eingebaut. Eine große Walze mit Stiften schlägt die Glocken an, ähnlich wie bei einer Spieldose.
 
