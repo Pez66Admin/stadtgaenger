@@ -429,7 +429,7 @@ ${linkBox}
     S.view = "dev"; document.body.classList.remove("home");
     document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-dev"));
     document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-    hidePause(); closeDetail(); $("#citySheet").hidden = true; window.scrollTo(0, 0);
+    hidePause(); closeDetail(); $("#citySheet").hidden = true; scrollTop0();
     renderDev(); navPush();
   }
   b.onclick = openDev;
