@@ -29,7 +29,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
 (async () => {
   const srv = await serve(); const base = `http://127.0.0.1:${srv.address().port}/`;
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], locale: "de-DE" });
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], locale: "de-DE", serviceWorkers: "block" });
   await ctx.route("**/*", r => {
     const u = r.request().url();
     if (u.startsWith(base) || u.startsWith("data:") || u.startsWith("blob:")) return r.continue();

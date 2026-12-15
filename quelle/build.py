@@ -14,6 +14,7 @@ extra += '\n' + open('kartezu.js').read()
 extra += '\n' + open('erklaervideo.js').read()
 extra += '\n' + open('entwickler.js').read()
 extra += '\n' + open('reiseplan.js').read()
+extra += '\n' + open('offline.js').read()
 extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
@@ -83,6 +84,8 @@ d.onclick=function(){go(v)};document.body.appendChild(d)})})})();</script>
 """ % BUILD
 head = head.replace('</head>', vcheck + '</head>', 1)
 open(f'{out}/index.html','w').write(head + body + '\n</body>\n</html>\n')
+# Service Worker für Offline-Betrieb (Audit B2/B4): liegt neben index.html
+import shutil; shutil.copy('sw.js', f'{out}/sw.js')
 json.dump({"name":"Stadtgänger","short_name":"Stadtgänger","lang":"de","start_url":"./","scope":"./","display":"standalone",
  "background_color":"#F2F5F1","theme_color":"#0E6B66",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},

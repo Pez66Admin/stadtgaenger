@@ -4,10 +4,10 @@ name: App testen
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["index.html", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "sw.js", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
   push:
     branches: [main]
-    paths: ["index.html", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "sw.js", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -22,6 +22,7 @@ jobs:
         run: |
           pip install -q pillow
           cd quelle && python build.py
+          cmp web/sw.js ../sw.js || { echo "::error::sw.js ist nicht aus quelle/ gebaut. Bitte web/sw.js ins Hauptverzeichnis kopieren."; exit 1; }
           cmp web/index.html ../index.html || { echo "::error::index.html ist nicht aus quelle/ gebaut. Bitte in quelle/ 'python3 build.py' ausführen und web/index.html sowie web/version.json ins Hauptverzeichnis kopieren."; exit 1; }
       - name: Playwright installieren
         run: |
