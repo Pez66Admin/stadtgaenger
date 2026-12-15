@@ -40,7 +40,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="a5722258b3";
+<script>(function(){var B="ba7227af7e";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -74,7 +74,7 @@ d.onclick=function(){go(v)};document.body.appendChild(d)})})})();</script>
   --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
   color-scheme:dark }
 *{box-sizing:border-box}
-html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html{height:100%;overflow:hidden;overscroll-behavior:none}body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
@@ -6453,13 +6453,18 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
    Fest verankerte Elemente mit bottom:0 verrutschen, wenn das Dokument scrollt oder die Tastatur geschlossen wird.
    Abhilfe laut Apple-Forum: Nicht das Dokument scrollt, sondern body (CSS in stadtgaenger.html: html overflow:hidden,
    body overflow-y:auto). Das Dokument selbst bleibt immer oben. Nach dem Schließen der Tastatur schiebt iOS es manchmal
-   trotzdem ein Stück; das wird hier zurückgesetzt. */
+   trotzdem ein Stück, ebenso nach einem Ziehen am Rand; das wird hier zurückgesetzt.
+   Das Federn des ganzen Bildschirms verhindert außerdem overscroll-behavior im CSS. */
 (function(){
   const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|range|button)$/.test(a.type); };
   const reset = () => { if (typing()) return; if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); };
   document.addEventListener("focusout", () => { setTimeout(reset, 50); setTimeout(reset, 400); });
   window.visualViewport?.addEventListener("resize", () => setTimeout(reset, 50));
   addEventListener("scroll", reset, {passive:true});
+  // Ziehen am Rand (z. B. auf dem Suchfeld): iOS lässt manchmal den ganzen Bildschirm federn und bleibt versetzt stehen
+  const vvReset = () => { const v = window.visualViewport; if (!typing() && v && Math.abs(v.offsetTop) > 1 && v.scale === 1) window.scrollTo(0, 0); reset(); };
+  document.addEventListener("touchend", () => { setTimeout(vvReset, 60); setTimeout(vvReset, 600); }, {passive:true});
+  window.visualViewport?.addEventListener("scroll", () => setTimeout(vvReset, 100));
 })();
 
 /* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------
