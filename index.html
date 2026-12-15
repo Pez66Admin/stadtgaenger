@@ -39,7 +39,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="ecf139c465";
+<script>(function(){var B="eee996a935";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -5650,6 +5650,14 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 #v-dev .tool dd{margin:0}
 #v-dev .hint{background:var(--surface2);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:10px 0}
 #v-dev .est{color:var(--muted);font-style:italic}
+#v-dev .go{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap}
+#v-dev .go::after{content:"↗";font-size:.85em}
+#v-dev .golinks{display:grid;gap:10px;margin:0}
+#v-dev .golinks .svc{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;align-items:start}
+#v-dev .golinks .svc>b{font-size:.9rem;padding-top:5px}
+#v-dev .golinks .chips{display:flex;flex-wrap:wrap;gap:6px}
+#v-dev .golinks .chips a{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:5px 11px;font-size:.84rem;font-weight:600;color:var(--teal);text-decoration:none}
+#v-dev .golinks .chips a::after{content:"↗";font-size:.85em}
 #v-dev svg.flow{width:100%;height:auto;max-width:520px;display:block;margin:8px auto}
 #v-dev svg.flow text{font:500 10.5px Inter,system-ui,sans-serif;fill:currentColor}
 #v-dev svg.flow text.t{font-weight:700;font-size:11.5px}`;
@@ -5670,12 +5678,46 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
     nomi: "https://operations.osmfoundation.org/policies/nominatim/",
     tiles: "https://operations.osmfoundation.org/policies/tiles/",
   };
+  /* Pez, 2026-12-15: direkte Links in die Konten, um dort etwas zu ändern */
+  const REPO = "https://github.com/Pez66Admin/stadtgaenger";
+  const GO = {
+    ghRepo: REPO,
+    ghActions: REPO + "/actions",
+    ghSecrets: REPO + "/settings/secrets/actions",
+    ghPages: REPO + "/settings/pages",
+    ghPulls: REPO + "/pulls",
+    ghApps: "https://github.com/settings/installations",
+    ghSec: "https://github.com/settings/security",
+    cfWorkers: "https://dash.cloudflare.com/?to=/:account/workers-and-pages",
+    cfKv: "https://dash.cloudflare.com/?to=/:account/workers/kv/namespaces",
+    cfSec: "https://dash.cloudflare.com/profile/authentication",
+    srvHealth: "https://stadtgaenger.pez66.workers.dev/health",
+    gPlaces: "https://console.cloud.google.com/apis/library/places.googleapis.com",
+    gQuota: "https://console.cloud.google.com/google/maps-apis/quotas",
+    gKeys: "https://console.cloud.google.com/google/maps-apis/credentials",
+    gBill: "https://console.cloud.google.com/billing",
+    gSec: "https://myaccount.google.com/signinoptions/twosv",
+    oaUsage: "https://platform.openai.com/settings/organization/usage",
+    oaBill: "https://platform.openai.com/settings/organization/billing",
+    oaLimits: "https://platform.openai.com/settings/organization/limits",
+    oaKeys: "https://platform.openai.com/api-keys",
+  };
+  const go = (k, t) => `<a class="go" href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`;
+  const gos = (...p) => p.map(([k, t]) => go(k, t)).join(" · ");
+  const LINKS = [
+    ["GitHub", [["ghRepo", "Repo"], ["ghActions", "Actions"], ["ghSecrets", "Secrets"], ["ghPages", "Pages"], ["ghPulls", "Pull Requests"], ["ghApps", "Apps"]]],
+    ["Cloudflare", [["cfWorkers", "Worker"], ["cfKv", "KV-Speicher"], ["srvHealth", "Server-Status"]]],
+    ["Google Cloud", [["gPlaces", "Places API"], ["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"]]],
+    ["OpenAI", [["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"], ["oaKeys", "Schlüssel"]]],
+    ["Zwei-Faktor", [["ghSec", "GitHub"], ["gSec", "Google"], ["cfSec", "Cloudflare"]]],
+  ];
+  const linkBox = `<div class="devlive" id="devLinks"><h2>Direkt zu deinen Diensten</h2><div class="golinks">${LINKS.map(([n, l]) => `<div class="svc"><b>${n}</b><div class="chips">${l.map(([k, t]) => `<a href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>`).join("")}</div><p class="note" style="margin:8px 0 0">Öffnet die Seite des Anbieters. Dort musst du ggf. angemeldet sein; bei Google erst dein Projekt wählen.</p></div>`;
   const a = (k, t) => `<a href="${SRC[k] || k}" target="_blank" rel="noopener">${t}</a>`;
   const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const FREE = `<span class="pill free">gratis</span>`, PAY = `<span class="pill pay">kann kosten</span>`;
-  const STAND = "14.12.2026";
+  const STAND = "15.12.2026";
   // Kostenzeilen als Karten, weil 6 Spalten auf dem iPhone nicht lesbar sind
-  const costCards = rows => rows.map(([f, d, pr, lim, real, max]) => `<div class="tool"><h4>${f}</h4><dl><dt>Dienst</dt><dd>${d}</dd><dt>Preis</dt><dd>${pr}</dd><dt>Grenze</dt><dd>${lim}</dd><dt>Pro Monat</dt><dd>${real}</dd><dt>Höchstens</dt><dd>${max}</dd></dl></div>`).join("");
+  const costCards = rows => rows.map(([f, d, pr, lim, real, max, chg]) => `<div class="tool"><h4>${f}</h4><dl><dt>Dienst</dt><dd>${d}</dd><dt>Preis</dt><dd>${pr}</dd><dt>Grenze</dt><dd>${lim}</dd><dt>Pro Monat</dt><dd>${real}</dd><dt>Höchstens</dt><dd>${max}</dd>${chg ? `<dt>Ändern</dt><dd>${chg}</dd>` : ""}</dl></div>`).join("");
 
   /* ---- Dokument 1: Kosten und Risiken ---- */
   const docCost = `
@@ -5684,11 +5726,11 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 
 <h3>Wofür Kosten entstehen</h3>
 ${costCards([
-  ["Google-Sterne, Öffnungszeiten bei „Pause machen“", "Google Places: Nearby Search und Text Search (Stufe Enterprise)", `je Abfrageart 1.000 pro Monat gratis, danach 35 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "900 Abfragen pro Monat, alle Arten zusammen", "0 €", "0 €"],
-  ["Hotel oder eigenes Tour-Ziel suchen", "Google Places: Text Search (Stufe Pro)", `5.000 pro Monat gratis, danach 32 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "zählt zu den 900", "0 €", "0 €"],
-  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-6-luna mit Websuche (seit 14.12.2026)", `Websuche 10 $ je 1.000 Aufrufe, Modell 0,10 $ (Eingabe) und 0,50 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oaLuna", "gpt-6-luna")}). Eine Suche macht 6 bis 10 Websuchen.`, "100 Suchen pro Monat", "ca. 1 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 7 bis 15 $ <span class='est'>(Einschätzung: 7 bis 15 Cent je Suche, im Test 14.12. 7 bis 11 Cent)</span>, nie mehr als das Guthaben"],
-  ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung"],
-  ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>"],
+  ["Google-Sterne, Öffnungszeiten bei „Pause machen“", "Google Places: Nearby Search und Text Search (Stufe Enterprise)", `je Abfrageart 1.000 pro Monat gratis, danach 35 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "900 Abfragen pro Monat, alle Arten zusammen", "0 €", "0 €", gos(["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"])],
+  ["Hotel oder eigenes Tour-Ziel suchen", "Google Places: Text Search (Stufe Pro)", `5.000 pro Monat gratis, danach 32 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "zählt zu den 900", "0 €", "0 €", gos(["gQuota", "Kontingente"], ["gBill", "Abrechnung"])],
+  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-6-luna mit Websuche (seit 14.12.2026)", `Websuche 10 $ je 1.000 Aufrufe, Modell 0,10 $ (Eingabe) und 0,50 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oaLuna", "gpt-6-luna")}). Eine Suche macht 6 bis 10 Websuchen.`, "100 Suchen pro Monat", "ca. 1 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 7 bis 15 $ <span class='est'>(Einschätzung: 7 bis 15 Cent je Suche, im Test 14.12. 7 bis 11 Cent)</span>, nie mehr als das Guthaben", gos(["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"])],
+  ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung", gos(["oaUsage", "OpenAI-Verbrauch"], ["ghActions", "GitHub Actions"])],
+  ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>", go("oaUsage", "OpenAI-Verbrauch")],
 ])}
 <p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Öffnest du „Heute in …“ mehrmals am selben Tag, kostet das nichts extra, weil der Server das Ergebnis 12 Stunden speichert. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
 <p>Warum Google bei 0 € bleibt: Die App fragt bei Google Sterne, Anzahl der Bewertungen, Preisniveau, Webseite und Öffnungszeiten ab. Diese Felder gehören zur Stufe „Enterprise“ (${a("gpFields", "Google-Feldliste")}). Dafür gibt es je Abfrageart 1.000 Gratis-Abfragen im Monat. Der Server stoppt alle Google-Abfragen zusammen schon bei 900.</p>
@@ -5696,10 +5738,10 @@ ${costCards([
 <h3>Kostenlose Dienste und ihre Grenzen</h3>
 <p>Wird hier eine Grenze überschritten, gibt es Fehlermeldungen oder Wartezeiten, aber keine Rechnung.</p>
 ${tbl(["Dienst", "Gratis-Grenze laut Anbieter", "Was die App braucht"], [
-  ["Cloudflare Worker (dein Server)", `100.000 Aufrufe pro Tag (${a("cfWorkers", "Cloudflare")})`, "wenige Hundert am Tag <span class='est'>(Einschätzung)</span>"],
-  ["Cloudflare KV (Speicher im Server)", `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps, Tagesübersicht (höchstens 300 Nutzungsmeldungen am Tag)"],
-  ["GitHub Pages (Website)", `Website bis 1 GB, 100 GB Übertragung pro Monat als weiche Grenze (${a("ghPages", "GitHub")})`, "zurzeit ca. 240 MB, davon ca. 190 MB Sprachaufnahmen"],
-  ["GitHub Actions (Automatik)", `bei öffentlichen Repos auf Standard-Rechnern kostenlos (${a("ghActions", "GitHub")})`, "Sprachaufnahmen, ÖPNV-Kacheln, Orte prüfen, Server einrichten"],
+  [`Cloudflare Worker (dein Server)<br>${go("cfWorkers", "öffnen")}`, `100.000 Aufrufe pro Tag (${a("cfWorkers", "Cloudflare")})`, "wenige Hundert am Tag <span class='est'>(Einschätzung)</span>"],
+  [`Cloudflare KV (Speicher im Server)<br>${go("cfKv", "öffnen")}`, `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps, Tagesübersicht (höchstens 300 Nutzungsmeldungen am Tag)"],
+  [`GitHub Pages (Website)<br>${go("ghPages", "öffnen")}`, `Website bis 1 GB, 100 GB Übertragung pro Monat als weiche Grenze (${a("ghPages", "GitHub")})`, "zurzeit ca. 240 MB, davon ca. 190 MB Sprachaufnahmen"],
+  [`GitHub Actions (Automatik)<br>${go("ghActions", "öffnen")}`, `bei öffentlichen Repos auf Standard-Rechnern kostenlos (${a("ghActions", "GitHub")})`, "Sprachaufnahmen, ÖPNV-Kacheln, Orte prüfen, Server einrichten"],
   ["Open-Meteo (Wetter)", `unter 10.000 Abfragen pro Tag, nur nicht-kommerziell (${a("meteo", "Open-Meteo")})`, "1 Abfrage je Stadtaufruf"],
   ["OpenStreetMap: Nominatim (Adresssuche)", `höchstens 1 Anfrage pro Sekunde (${a("nomi", "OSM-Regeln")})`, "nur bei Suche nach einer neuen Stadt"],
   ["OpenStreetMap: Kartenbilder", `${a("tiles", "Nutzungsregeln")} mit Quellenangabe`, "Kartenansicht"],
@@ -5725,10 +5767,10 @@ ${tbl(["Risiko", "Was passieren könnte", "Höchster Schaden", "Wahrscheinlichke
 
 <h3>Schutz: empfohlene Schritte</h3>
 <ol>
-<li><b>Google-Tageslimit setzen:</b> Google Cloud Console → APIs und Dienste → Places API (New) → Kontingente. Bei Nearby Search und Text Search „pro Tag“ je etwa 60 eintragen. Dann stoppt Google selbst, auch mit gestohlenem Schlüssel.</li>
-<li><b>Google-Schlüssel einschränken:</b> APIs und Dienste → Anmeldedaten → Schlüssel → nur „Places API (New)“ erlauben.</li>
-<li><b>OpenAI-Guthaben klein halten:</b> höchstens etwa 10 $ aufladen, Auto-Reload aus lassen, unter Limits eine Warn-Mail einstellen.</li>
-<li><b>Zwei-Faktor-Anmeldung</b> bei GitHub, Google, OpenAI und Cloudflare.</li>
+<li><b>Google-Tageslimit setzen:</b> ${go("gQuota", "Google Cloud → Kontingente")} (Google Maps Platform → Kontingente) → Places API (New) wählen. Bei Nearby Search und Text Search „pro Tag“ je etwa 60 eintragen. Dann stoppt Google selbst, auch mit gestohlenem Schlüssel.</li>
+<li><b>Google-Schlüssel einschränken:</b> ${go("gKeys", "Google Cloud → Schlüssel")} → Schlüssel antippen → nur „Places API (New)“ erlauben.</li>
+<li><b>OpenAI-Guthaben klein halten:</b> höchstens etwa 10 $ aufladen, Auto-Reload aus lassen (${go("oaBill", "Guthaben")}), unter ${go("oaLimits", "Limits")} eine Warn-Mail einstellen.</li>
+<li><b>Zwei-Faktor-Anmeldung</b> bei ${go("ghSec", "GitHub")}, ${go("gSec", "Google")}, OpenAI (Profil → Security) und ${go("cfSec", "Cloudflare")}.</li>
 </ol>
 <p class="note">Ob diese Schritte bei dir schon erledigt sind, steht bewusst nicht hier, weil die Seite öffentlich ist.</p>
 
@@ -5736,16 +5778,16 @@ ${tbl(["Risiko", "Was passieren könnte", "Höchster Schaden", "Wahrscheinlichke
 ${tbl(["Was", "So geht's", "Folge in der App", "Rückgängig?"], [
   ["Event-Suche pausieren", "Claude bitten, die Grenze auf 0 zu setzen", "„Heute in …“ zeigt keine Live-Events", "ja, jederzeit"],
   ["Google pausieren", "Claude bitten, die Grenze auf 0 zu setzen", "keine Google-Sterne und keine Hotelsuche; Lokale weiter aus OpenStreetMap", "ja, jederzeit"],
-  ["Event-Suche endgültig stoppen", "OpenAI-Konto → API keys → Schlüssel widerrufen", "wie oben; neue Städte bekommen nur noch die iPhone-Stimme", "mit neuem Schlüssel"],
-  ["Google endgültig stoppen", "Google Cloud Console → Places API (New) deaktivieren", "wie „Google pausieren“", "ja, API wieder aktivieren"],
+  ["Event-Suche endgültig stoppen", `${go("oaKeys", "OpenAI → API keys")} → Schlüssel widerrufen`, "wie oben; neue Städte bekommen nur noch die iPhone-Stimme", "mit neuem Schlüssel"],
+  ["Google endgültig stoppen", `${go("gPlaces", "Google Cloud → Places API (New)")} → Deaktivieren`, "wie „Google pausieren“", "ja, API wieder aktivieren"],
   ["Nach dem 28.02.2027 nichts zahlen", "nichts tun, kein Upgrade", "wie „Google pausieren“", "Upgrade jederzeit möglich"],
 ])}
 
 <h3>Wo du deine echten Kosten siehst</h3>
 <ul>
 <li><b>Verbrauch diesen Monat:</b> der Kasten oben auf dieser Seite (kommt live vom Server).</li>
-<li><b>OpenAI:</b> platform.openai.com → Usage. Kosten pro Tag, geteilt durch die Event-Suchen ergibt den echten Preis je Suche.</li>
-<li><b>Google:</b> console.cloud.google.com → Abrechnung → Berichte.</li>
+<li><b>OpenAI:</b> ${go("oaUsage", "Verbrauch öffnen")}. Kosten pro Tag, geteilt durch die Event-Suchen ergibt den echten Preis je Suche.</li>
+<li><b>Google:</b> ${go("gBill", "Abrechnung öffnen")} → Konto wählen → Berichte.</li>
 <li><b>Ausführliche Fassung mit deinen Konto-Einstellungen:</b> <a href="https://claude.ai/artifact/76GGD7JLAx5ZhRudq6QfPj" target="_blank" rel="noopener">Claude-Dokument „Kosten, Zahlungsdaten und Risiken“</a> (öffnet nur mit deinem Claude-Konto).</li>
 </ul>`;
 
@@ -5816,6 +5858,7 @@ ${tool("GitHub", FREE, [
   ["Vorteil", "kostenlos, stabil, jede Änderung lässt sich zurückdrehen (Pull Requests)."],
   ["Nachteil", "Das Repo ist öffentlich: Code und Texte kann jeder sehen. Darum keine Schlüssel und keine echten Personenfotos im Code."],
   ["Kosten", "0 €."],
+  ["Öffnen", gos(["ghRepo", "Repo"], ["ghSecrets", "Secrets"], ["ghPages", "Pages-Einstellungen"], ["ghPulls", "Pull Requests"])],
 ])}
 ${tool("GitHub Actions (Automatik-Abläufe)", FREE, [
   ["Grundsätzlich", "Kleine Programme, die GitHub auf Knopfdruck oder bei Änderungen ausführt."],
@@ -5828,10 +5871,12 @@ ${tool("GitHub Actions (Automatik-Abläufe)", FREE, [
   ])],
   ["Warum", "Claudes Arbeitsumgebung erreicht OpenStreetMap, Wikipedia und OpenAI nicht direkt. GitHub schon."],
   ["Kosten", "0 € (öffentliches Repo). OpenAI-Kosten der Stimme siehe Kosten-Dokument."],
+  ["Öffnen", go("ghActions", "Actions: Abläufe starten und Protokolle")],
 ])}
 ${tool("Claude GitHub App", FREE, [
   ["In der App", "gibt Claude Zugriff auf genau dieses Repo, damit Claude Änderungen als Pull Request hochladen kann."],
   ["Kosten", "0 €, läuft über dein Claude-Abo. Die App selbst braucht Claude im Betrieb nicht."],
+  ["Öffnen", go("ghApps", "Installierte GitHub-Apps (Zugriff ändern)")],
 ])}
 ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Grundsätzlich", "Kleine Server-Programme, die weltweit nah am Nutzer laufen. KV ist ein einfacher Speicher dazu."],
@@ -5840,6 +5885,7 @@ ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Vorteil", "kostenlos, schnell, Zwischenspeicher spart Abfragen."],
   ["Nachteil", "ein weiteres Konto; die Adresse ist öffentlich (darum die Grenzen)."],
   ["Kosten", "0 € im Gratis-Tarif."],
+  ["Öffnen", gos(["cfWorkers", "Worker"], ["cfKv", "KV-Speicher"], ["srvHealth", "Server-Status"])],
 ])}
 ${tool("Google Places API (New)", PAY, [
   ["Grundsätzlich", "Die Daten hinter Google Maps zum Abfragen für Programme."],
@@ -5848,6 +5894,7 @@ ${tool("Google Places API (New)", PAY, [
   ["Vorteil", "die besten Bewertungsdaten."],
   ["Nachteil", "kostenpflichtig über der Gratis-Menge; Testzeitraum endet am 28.02.2027."],
   ["Kosten", "0 € dank 900er-Grenze, Details im Kosten-Dokument."],
+  ["Öffnen", gos(["gPlaces", "Places API"], ["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"])],
 ])}
 ${tool("OpenAI", PAY, [
   ["Grundsätzlich", "Anbieter von KI-Modellen, abgerechnet nach Nutzung, bei dir mit Vorauszahlung."],
@@ -5856,6 +5903,7 @@ ${tool("OpenAI", PAY, [
   ["Vorteil", "Qualität."],
   ["Nachteil", "der einzige Dienst, der laufend etwas kostet; Modelle werden ab und zu abgeschaltet und müssen dann umgestellt werden."],
   ["Kosten", "realistisch 1 bis 4 € im Monat plus ca. 1,50 bis 2 € je neue Stadt; gedeckelt durch dein Guthaben."],
+  ["Öffnen", gos(["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"], ["oaKeys", "Schlüssel"])],
 ])}
 ${tool("OpenStreetMap (Karte, Overpass, Nominatim)", FREE, [
   ["Grundsätzlich", "Freie Weltkarte, von Freiwilligen gepflegt, ohne Konto."],
@@ -5881,10 +5929,10 @@ ${tool("Kleinere Bausteine", FREE, [
 
 <h3>Konten, die du für die App angelegt hast</h3>
 ${tbl(["Konto", "Wofür", "Kosten"], [
-  ["GitHub", "Code, Website, Automatik, Secrets", "0 €"],
-  ["Cloudflare", "dein Server mit Speicher", "0 €"],
-  ["Google Cloud", "Google-Sterne und Hotelsuche", "0 € (Grenze 900)"],
-  ["OpenAI", "Live-Events und Stimme", "nach Nutzung, gedeckelt durch Guthaben"],
+  [go("ghRepo", "GitHub"), "Code, Website, Automatik, Secrets", "0 €"],
+  [go("cfWorkers", "Cloudflare"), "dein Server mit Speicher", "0 €"],
+  [go("gPlaces", "Google Cloud"), "Google-Sterne und Hotelsuche", "0 € (Grenze 900)"],
+  [go("oaUsage", "OpenAI"), "Live-Events und Stimme", "nach Nutzung, gedeckelt durch Guthaben"],
 ])}
 <p class="note">Ohne Konto: OpenStreetMap, Wikipedia, Open-Meteo, Leaflet, Google-Maps-Links.</p>`;
 
@@ -5897,6 +5945,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
     if (!box.dataset.done){
       box.dataset.done = "1";
       box.innerHTML = `<div class="devhead"><h1>Technik</h1><p>Entwickler-Infos: was im Hintergrund passiert und was es kostet. Stand ${STAND}.</p></div>
+${linkBox}
 <div class="devlive" id="devLive"><h2>Verbrauch diesen Monat</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <div class="devlive" id="devDays"><h2>Tag für Tag</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <details class="doc" id="devCost"><summary>${icCost}<span><b>Kosten und Risiken</b><small>Was Geld kosten kann, Grenzen, Risiken, Schutz</small></span>${chev}</summary><div class="dbody">${docCost}</div></details>
@@ -5995,6 +6044,322 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
   applyFriend = function(){ const r = baseAF.apply(this, arguments); devSync(); return r; };
   devSync();
 }
+
+/* ---------- Reise planen: eigene Seite je fertiger Stadt (city.trip) ----------
+   Knopf auf der Stadtseite direkt vor „Über <Stadt>“. Die Seite zeigt Reisezeit (Klima-Linien),
+   was man vorab buchen muss (abhakbare Checkliste mit Frist), Anreise, Tickets, Feiertage, Geld, Sicherheit.
+   Mit Reisedatum (nur auf dem Gerät gespeichert) passt sich die Seite an: Klima des Monats, Feiertage,
+   Termine und konkrete Buchungsfristen. Jede Angabe hat Quellen und Prüfdatum. */
+(() => {
+  const MON = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+  const MONL = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  const IC = {
+    suit: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5.5v2M3.5 12.5h17M8 7.5v12M16 7.5v12"/>',
+    museum: '<path d="M3 9.5L12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+    car: '<path d="M4 16.5V12l2-5h12l2 5v4.5M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+    fork: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7h3"/>',
+    bed: '<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>',
+    train: '<rect x="5.5" y="3.5" width="13" height="14" rx="3"/><path d="M5.5 11h13M9 21l1.5-3.5M15 21l-1.5-3.5"/><circle cx="9" cy="14.2" r=".9"/><circle cx="15" cy="14.2" r=".9"/>',
+    ticket: '<path d="M3.5 8a2 2 0 002-2h13a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2h-13a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10" stroke-dasharray="1.6 1.8"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    coin: '<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a3.8 3.8 0 100 6.4M7.5 11h6M7.5 13.5h6"/>',
+    shield: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    chk: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    talk: '<path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 01-11 0zM12 16.5V21"/>',
+    access: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.2 7-1.2M12 9.7V14l-3.5 7M12 14l3.5 7"/>',
+    house: '<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5"/>'
+  };
+  const ico = (k, s = 22) => `<svg class="rpi" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.suit}</svg>`;
+
+  const css = document.createElement("style");
+  css.textContent = `
+.rpbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 4px;font:inherit;cursor:pointer}
+.rpbtn .rpi{color:var(--teal);flex:none}
+.rpbtn b{display:block;font-size:1rem}.rpbtn small{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
+.rpbtn .ch{margin-left:auto;color:var(--muted);font-size:1.2rem}
+#tripSheet .wrap{padding-bottom:40px}
+.rph{display:flex;align-items:center;gap:10px;margin:4px 0 2px}.rph .rpi{color:var(--teal)}.rph h2{margin:0}
+.rpsub{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+.rpbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.rpbox h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.02rem}.rpbox h3 .rpi{color:var(--teal)}
+.rpdates{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.rpdates label{flex:1;min-width:130px;font-size:.8rem;color:var(--muted)}
+.rpdates input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.rpfor{border-color:var(--teal)}.rpfor ul{margin:6px 0 0;padding-left:18px}.rpfor li{margin:4px 0;line-height:1.4}
+.rpchart{width:100%;height:auto;display:block;margin-top:4px}
+.rpchart text{font:10px Inter,system-ui,sans-serif;fill:var(--muted)}
+.rplegend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);margin-top:4px}.rplegend i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+.rpbook{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}.rpbook:first-of-type{border-top:0;padding-top:2px}
+.rpck{width:26px;height:26px;border-radius:8px;border:1.6px solid var(--line);background:none;color:var(--teal-ink);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rpck.on{background:var(--teal);border-color:var(--teal)}.rpck svg{opacity:0}.rpck.on svg{opacity:1}
+.rpbook.done b{text-decoration:line-through;color:var(--muted)}
+.rpbook b{font-size:.98rem}.rpbook .meta{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0 5px}
+.rpchip{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.rpchip.due{border-color:var(--saffron);color:var(--ink);background:color-mix(in srgb,var(--saffron) 16%,transparent)}
+.rpchip.tip{border-style:dashed}
+.rpbook p,.rpit p{margin:0 0 6px;line-height:1.5;font-size:.93rem}
+.rpwarn{border-left:3px solid var(--saffron);padding:4px 8px;margin:6px 0;font-size:.82rem;color:var(--ink);background:color-mix(in srgb,var(--saffron) 9%,transparent);border-radius:0 8px 8px 0}
+.rpalso{font-size:.84rem;color:var(--muted)}
+.rpsrc{font-size:.75rem;color:var(--muted);margin-top:2px}.rpsrc summary{cursor:pointer;color:var(--teal);list-style:none}.rpsrc summary::-webkit-details-marker{display:none}
+.rpsrc ul{margin:4px 0 0;padding-left:16px}.rpsrc a{color:var(--teal)}
+details.rpsec{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:10px 0;overflow:hidden}
+details.rpsec summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}details.rpsec summary::-webkit-details-marker{display:none}
+details.rpsec summary .rpi{color:var(--teal)}details.rpsec summary b{flex:1}details.rpsec summary small{color:var(--muted)}
+.rpit{padding:10px 14px;border-top:1px solid var(--line)}.rpit h4{margin:0 0 4px;font-size:.95rem}
+.rpstay{padding:12px 0;border-top:1px solid var(--line)}.rpstay:first-of-type{border-top:0;padding-top:2px}
+.rpstay .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rpstay .sw{width:12px;height:12px;border-radius:4px;flex:none}
+.rpstay b{font-size:.98rem}.rpstay .fit{font-size:.84rem;color:var(--muted);margin:2px 0 6px}
+.rppc{list-style:none;margin:0 0 4px;padding:0}.rppc li{position:relative;padding-left:20px;margin:3px 0;font-size:.9rem;line-height:1.4}
+.rppc li:before{position:absolute;left:2px;top:0;font-weight:700}.rppc li.p:before{content:"+";color:var(--ok)}.rppc li.c:before{content:"–";color:var(--warn)}.rppc li.t:before{content:"›";color:var(--teal)}
+.rpest{font-size:.68rem;border:1px dashed var(--line);border-radius:999px;padding:0 6px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.rplink{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+details.rpsec summary .st{flex:1;min-width:0}details.rpsec summary .st b{display:block}details.rpsec summary .st small{display:block;font-size:.78rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transform .2s}details.rpsec[open] summary .ch{transform:rotate(90deg)}
+.rpin{padding:4px 14px 12px;border-top:1px solid var(--line)}.rpin>.rpit{padding:10px 0}.rpin>.rpit:first-child{border-top:0}
+.rpmon{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 8px}.rpmon .rpchip{background:none;font:inherit;font-size:.75rem;cursor:pointer}
+.rppack{list-style:none;margin:6px 0 0;padding:0}.rppack li{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}.rppack .rpck{width:22px;height:22px;border-radius:6px;flex:none}.rppack .dn{text-decoration:line-through;color:var(--muted)}
+.rpphr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;color:var(--ink);font:inherit;cursor:pointer}
+.rpphr span:first-child{flex:1}.rpphr b{display:block;font-size:.95rem}.rpphr small{display:block;color:var(--muted);font-size:.78rem}.rpphr .pl{color:var(--teal)}
+.rpplay{margin:10px 0 2px}
+.rpfoot{font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.45}`;
+  document.head.appendChild(css);
+
+  const T = () => S.city && S.city.trip;
+  const fmtD = d => d.toLocaleDateString("de-DE", {day: "numeric", month: "numeric", year: "numeric"});
+  const fmtS = d => d.toLocaleDateString("de-DE", {day: "numeric", month: "numeric"});
+  const chkTxt = c => { const p = (c || "").split("-"); return p.length === 2 ? MONL[+p[1] - 1] + " " + p[0] : ""; };
+  const iso = d => d.toISOString().slice(0, 10);
+  const day0 = s => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? null : d; };
+  const addD = (d, n) => new Date(d.getTime() + n * 864e5);
+  const srcList = (src, chk) => !src || !src.length ? "" :
+    `<details class="rpsrc"><summary>Quellen (${src.length}) · geprüft ${esc(chkTxt(chk))}</summary><ul>${src.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
+
+  // Ostersonntag (gregorianisch)
+  function easter(y){ const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da, 12); }
+  function holidays(t, a, b){
+    const out = [];
+    for (let y = a.getFullYear(); y <= b.getFullYear(); y++){
+      (t.hol || []).forEach(([md, n]) => { if (md.length > 5){ if (md.startsWith(y + "-")) out.push([day0(md), n]); } else out.push([day0(y + "-" + md), n]); });
+      const e = easter(y);
+      const MV = {karfr:[-2, "Karfreitag"], osterm:[1, "Ostermontag"], himmelf:[39, "Christi Himmelfahrt"], pfingstm:[50, "Pfingstmontag"], fronl:[60, "Fronleichnam"]};
+      (t.holMove || []).forEach(k => { const [o, n] = Array.isArray(k) ? [MV[k[0]][0], k[1]] : MV[k] || []; if (n) out.push([addD(e, o), n]); });
+    }
+    return out.filter(([d]) => d >= a && d <= b).sort((x, y) => x[0] - y[0]);
+  }
+
+  // Klima als Linien: Höchst- und Tiefstwerte, Regentage als feine Balken, Reisemonate hervorgehoben
+  function chart(c, months){
+    const W = 340, H = 150, L = 26, R = 8, TOP = 12, B = 30, n = 12, x = i => L + (W - L - R) * (i + .5) / n;
+    const lo = Math.floor(Math.min(...c.lo) / 5) * 5, hi = Math.ceil(Math.max(...c.hi) / 5) * 5, y = v => TOP + (H - TOP - B) * (1 - (v - lo) / (hi - lo));
+    const path = a => a.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+    const bw = (W - L - R) / n;
+    let g = "";
+    (c.best || []).forEach(m => g += `<rect x="${(L + bw * (m - 1)).toFixed(1)}" y="${TOP - 6}" width="${bw.toFixed(1)}" height="${H - TOP - B + 6}" fill="var(--teal)" opacity=".08" rx="4"/>`);
+    (months || []).forEach(m => g += `<rect x="${(L + bw * (m - 1) + 1).toFixed(1)}" y="${TOP - 6}" width="${(bw - 2).toFixed(1)}" height="${H - TOP - B + 6}" fill="none" stroke="var(--saffron)" stroke-width="1.5" rx="4"/>`);
+    for (let v = lo; v <= hi; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${v}°</text>`;
+    c.rd.forEach((r, i) => g += `<line x1="${x(i)}" x2="${x(i)}" y1="${H - B + 14}" y2="${H - B + 14 - r * 1.1}" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`);
+    g += `<path d="${path(c.hi)}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round"/><path d="${path(c.lo)}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/>`;
+    c.hi.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="2.2" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>`);
+    MON.forEach((m, i) => g += `<text x="${x(i)}" y="${H - 2}" text-anchor="middle">${m}</text>`);
+    return `<svg class="rpchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Klima ${esc(c.st)}">${g}</svg>
+      <div class="rplegend"><span><i style="border-color:var(--warn)"></i>Tageshöchstwert</span><span><i style="border-color:var(--teal)"></i>Tiefstwert</span><span><i style="border-color:var(--muted);border-top-width:3px;width:8px"></i>Regentage</span>${months && months.length ? `<span><i style="border-color:var(--saffron)"></i>deine Reise</span>` : ""}</div>`;
+  }
+
+  // Texte zum Anhören: je Thema eine Aufnahme (Schlüssel <stadt>-trip-<thema>), Einschätzungen ohne "~"
+  const clean = x => String(x || "").replace(/^~/, "");
+  window.tripTexts = c => { const t = c.trip; if (!t) return []; const out = [], add = (k, title, parts) => { const text = parts.filter(Boolean).join("\n\n"); if (text) out.push({key: c.id + "-trip-" + k, title, text}); };
+    add("zeit", "Beste Reisezeit", [t.bestX]);
+    add("book", "Vorab buchen", t.book.map(x => x.n + ". " + x.x + (x.also ? " " + x.also : "")));
+    if (t.stay) add("stay", "Wo übernachten?", t.stay.map(x => x.n + ". Passt für: " + x.fit + ". Vorteile: " + x.pro.map(clean).join(". ") + ". Nachteile: " + x.con.map(clean).join(". ") + "." + (x.plus ? " " + clean(x.plus) : "")));
+    t.sec.forEach(sc => add(sc.k, sc.t, sc.items.map(it => it.h + ". " + clean(it.x))));
+    return out; };
+  function playTopic(k){ const it = tripTexts(S.city).find(x => x.key === S.city.id + "-trip-" + k); if (!it) return;
+    if (audioOk(it.key, it.text)) playAudio([it], "Reise planen"); else speak([{title: it.title, text: it.title + ". " + it.text}], "Reise planen"); }
+  const kDates = () => "trip-" + S.city.id, kDone = () => "tripdone-" + S.city.id, kPack = () => "trippack-" + S.city.id;
+  const OPEN = new Set();
+  // Italienische Sätze mit der Handy-Stimme vorlesen (kostenlos)
+  function sayIt(txt, lang){ try{ const u = new SpeechSynthesisUtterance(txt); u.lang = lang || "it-IT"; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Vorlesen geht hier leider nicht"); } }
+  // Frist: festes Datum (by) oder Tage vor Anreise (lead)
+  const dueD = (x, a) => x.by ? day0(x.by) : addD(a, -x.lead);
+  // Buchungsfristen als .ics-Datei (Ganztagestermine mit Erinnerung am Morgen)
+  function ics(t, books, a){
+    const d8 = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const ex = x => String(x).replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+    const ev = books.filter(x => x.lead || x.by).map(x => { const d = dueD(x, a);
+      return ["BEGIN:VEVENT", "UID:" + S.city.id + "-" + x.k + "-" + d8(a) + "@stadtgaenger", "DTSTAMP:" + d8(new Date()) + "T000000Z", "DTSTART;VALUE=DATE:" + d8(d), "DTEND;VALUE=DATE:" + d8(addD(d, 1)),
+        "SUMMARY:" + ex((x.open ? "Jetzt buchen: " : "Bis heute buchen: ") + x.n + " (" + S.city.name + ")"), "DESCRIPTION:" + ex(x.x + (x.url ? " " + x.url : "")), (x.url ? "URL:" + x.url : ""),
+        "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY", "DESCRIPTION:" + ex(x.n), "END:VALARM", "END:VEVENT"].filter(Boolean).join("\r\n"); });
+    const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stadtgaenger//Reise planen//DE", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([txt], {type: "text/calendar"})), el = document.createElement("a");
+    el.href = url; el.download = "reise-" + S.city.id + ".ics"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("Kalenderdatei erstellt, zum Übernehmen öffnen"); }
+
+  function render(){
+    const sh = $("#tripSheet"), t = T(); if (!sh || !t) return;
+    const D = store.get(kDates(), {}) || {}, a = D.a ? day0(D.a) : null, b = D.b ? day0(D.b) : (a || null);
+    const done = store.get(kDone(), {}) || {};
+    const months = []; if (a && b && b >= a){ for (let d = new Date(a.getFullYear(), a.getMonth(), 1, 12); d <= b; d.setMonth(d.getMonth() + 1)) if (!months.includes(d.getMonth() + 1)) months.push(d.getMonth() + 1); }
+    const fits = it => !it.m || !months.length || it.m.some(m => months.includes(m));
+    const books = t.book.filter(fits);
+    // Für deine Reise
+    let forYou = "";
+    if (a && b && b >= a){
+      const c = t.clim, li = [];
+      months.forEach(m => li.push(`<b>${MONL[m - 1]}:</b> tagsüber um ${Math.round(c.hi[m - 1])} °C, nachts ${Math.round(c.lo[m - 1])} °C, an etwa ${c.rd[m - 1]} Tagen Regen.`));
+      holidays(t, a, b).forEach(([d, n]) => li.push(`<b>${fmtS(d)} Feiertag:</b> ${esc(n)}. Kleinere Läden zu.`));
+      (t.closed || []).filter(cl => cl.m).forEach(cl => { if (months.some(m => cl.m.includes(m))) li.push(`<b>${esc(cl.n)}:</b> ${esc(cl.x)}`); });
+      (t.closed || []).filter(cl => cl.wd != null).forEach(cl => { for (let d = new Date(a); d <= b; d = addD(d, 1)) if (d.getDay() === cl.wd && !(cl.notM || []).includes(d.getMonth() + 1)){ li.push(`<b>${["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][cl.wd]} ${fmtS(d)}:</b> ${esc(cl.x)}`); break; } });
+      { const seen = new Set((t.cal || []).map(e => e.n)), ev = []; (S.city.events || []).forEach(e => { const w = e.w; if (!w || !w.from || seen.has(e.n)) return; const f = day0(w.from), u = day0(w.to || w.from); if (f <= b && u >= a){ seen.add(e.n); ev.push(e.n); } });
+        if (ev.length) li.push(`<b>Termine in deinem Zeitraum:</b> ${ev.slice(0, 6).map(esc).join(" · ")}${ev.length > 6 ? ` und ${ev.length - 6} weitere` : ""} (Details unter „Heute in ${esc(S.city.name)}“).`); }
+      (t.cal || []).forEach(e => { const f = day0(e.from), u = day0(e.to); if (f <= b && u >= a) li.push(`<b>${esc(e.n)}</b> (${fmtS(f)}–${fmtS(u)}${e.est ? ", voraussichtlich" : ""}): ${esc(e.x)}`); });
+      const due = books.filter(x => !done[x.k] && (x.lead || x.by)).map(x => [x, dueD(x, a)]).sort((p, q) => p[1] - q[1]);
+      if (due.length) li.push(`<b>Zu erledigen:</b> ${due.map(([x, d]) => `${esc(x.n)} ${x.open ? "ab" : "bis"} ${fmtS(d)}`).join(" · ")}`);
+      forYou = `<div class="rpbox rpfor"><h3>${ico("cal", 20)}Für deine Reise ${fmtS(a)}${+b !== +a ? "–" + fmtS(b) : ""}</h3><ul>${li.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+    }
+    const bookHTML = books.map(x => {
+      const dl = a && (x.lead || x.by) ? dueD(x, a) : null;
+      return `<div class="rpbook${done[x.k] ? " done" : ""}"><button class="rpck${done[x.k] ? " on" : ""}" type="button" data-rpck="${x.k}" aria-label="Erledigt">${ico("chk", 16)}</button>
+      <div><b>${esc(x.n)}</b><div class="meta"><span class="rpchip${dl ? " due" : ""}">${dl ? (x.open ? "ab " : "bis ") + fmtD(dl) : esc(x.when)}</span>${x.far ? `<span class="rpchip">${esc(x.far)}</span>` : ""}${x.tip ? `<span class="rpchip tip">Tipp, ohne Quelle</span>` : ""}</div>
+      <p>${esc(x.x)}</p>${x.also ? `<p class="rpalso">${esc(x.also)}</p>` : ""}${x.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(x.warn)}</div>` : ""}
+      ${x.url ? `<a class="btn small primary" href="${esc(x.url)}" target="_blank" rel="noopener" style="margin:2px 0 4px">${esc(x.ul || "Buchen")} ↗</a>` : ""}${srcList(x.src, t.chk)}</div></div>`; }).join("");
+    const est = x => x.startsWith("~") ? esc(x.slice(1)) + `<span class="rpest">Einschätzung</span>` : esc(x);
+    const aC = k => ((S.city.areas || []).find(a => a.k === k) || {}).c || "var(--teal)";
+    const stayHTML = (t.stay || []).map(x => `<div class="rpstay"><div class="top"><span class="sw" style="background:${x.area ? aC(x.area) : "var(--muted)"}"></span><b>${esc(x.n)}</b>${x.far ? `<span class="rpchip">${esc(x.far)}</span>` : ""}</div>
+      <div class="fit">Passt für: ${esc(x.fit)}</div>
+      <ul class="rppc">${x.pro.map(y => `<li class="p">${est(y)}</li>`).join("")}${x.con.map(y => `<li class="c">${est(y)}</li>`).join("")}${x.plus ? `<li class="t">${est(x.plus)}</li>` : ""}</ul>
+      ${x.area && typeof arOpen === "function" ? `<button class="rplink" type="button" data-rparea="${x.area}">Viertel ansehen ›</button>` : ""}${x.poi ? `<button class="rplink" type="button" data-rppoi="${x.poi}">Seilbahn und Ritten ansehen ›</button>` : ""}
+      ${srcList(x.src, t.chk)}</div>`).join("");
+    const itHTML = it => `<div class="rpit"><h4>${esc(it.h)}</h4><p>${est(it.x)}</p>${it.warn ? `<div class="rpwarn">Quellen uneinig: ${esc(it.warn)}</div>` : ""}${it.url ? `<a class="btn small" href="${esc(it.url)}" target="_blank" rel="noopener" style="margin:0 0 6px">${esc(it.ul || "Öffnen")} ↗</a>` : ""}${srcList(it.src, t.chk)}</div>`;
+    const phr = s => !s.phrases ? "" : `<div class="rpit"><h4>Wichtige Sätze</h4><p class="rpalso" style="margin:0 0 6px">Antippen zum Anhören (Handy-Stimme, kostenlos).</p>
+      ${s.phrases.map((p, i) => `<button class="rpphr" type="button" data-rpsay="${i}"><span><b>${esc(p[1])}</b><small>${esc(p[0])} · ${esc(p[2])}</small></span><span class="pl">▶</span></button>`).join("")}</div>`;
+    const sec = (k, ic, title, sub, body) => `<details class="rpsec" data-rpk="${k}"${OPEN.has(k) ? " open" : ""}><summary>${ico(ic)}<span class="st"><b>${esc(title)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="ch">›</span></summary><div class="rpin">${k !== "pack" ? `<button class="btn small rpplay" type="button" data-rpplay="${k}">▶ Anhören</button>` : ""}${body}</div></details>`;
+    // Packliste nach Monat
+    const pm = months.length ? months : [S.packM || (new Date().getMonth() + 1)];
+    const packAuto = [], c = t.clim, hi = Math.max(...pm.map(m => c.hi[m - 1])), lo = Math.min(...pm.map(m => c.lo[m - 1])), rd = Math.max(...pm.map(m => c.rd[m - 1]));
+    if (hi >= 26) packAuto.push("Sonnenhut, Sonnenbrille und Sonnencreme", "Leichte, luftige Kleidung");
+    if (lo <= 0) packAuto.push("Warme Jacke, Mütze und Handschuhe", "Schuhe mit gutem Profil gegen Glätte");
+    else if (lo <= 8) packAuto.push("Warme Jacke oder Pulli für morgens und abends");
+    else if (hi < 26) packAuto.push("Leichte Jacke für den Abend");
+    if (rd >= 7) packAuto.push("Regenjacke oder kleiner Schirm");
+    const packDone = store.get(kPack(), {}) || {};
+    const packList = [...packAuto, ...(t.pack || [])];
+    const packHTML = `${months.length ? "" : `<div class="rpmon">${MON.map((m, i) => `<button type="button" class="rpchip${pm[0] === i + 1 ? " due" : ""}" data-rpm="${i + 1}">${m}</button>`).join("")}</div>`}
+      <ul class="rppack">${packList.map(x => `<li><button type="button" class="rpck${packDone[x] ? " on" : ""}" data-rppack="${esc(x)}">${ico("chk", 14)}</button><span${packDone[x] ? ' class="dn"' : ""}>${esc(x)}</span></li>`).join("")}</ul>
+      <p class="rpalso" style="margin:6px 0 0">Die ersten Punkte kommen aus den Klimawerten für ${pm.map(m => MONL[m - 1]).join(" und ")}. <span class="rpest">Einschätzung</span></p>`;
+    // Fristen als Kalenderdatei
+    const icsOK = a && books.some(x => x.lead || x.by);
+    const nextDue = a ? books.filter(x => !done[x.k] && (x.lead || x.by)).map(x => [x, dueD(x, a)]).sort((p, q) => p[1] - q[1])[0] : null;
+    const bestTxt = "Am schönsten: " + (t.clim.best || []).map(m => MON[m - 1]).join(", ");
+    const secHTML = [
+      sec("zeit", "sun", "Beste Reisezeit", esc(bestTxt), `${chart(t.clim, months)}<p style="margin:8px 0 4px;line-height:1.5;font-size:.93rem">${esc(t.bestX)}</p>
+        <p class="rpalso" style="margin:0 0 4px">Grün hinterlegt: unsere Empfehlung (${esc(t.bestNote)}). Klimawerte: ${esc(t.clim.st)}.</p>${srcList(t.clim.src, t.chk)}`),
+      sec("pack", "suit", "Packliste", months.length ? "passend zu deinem Reisedatum" : "nach Reisemonat", packHTML),
+      sec("book", "ticket", "Vorab buchen", `${books.length} ${books.length === 1 ? "Sache" : "Sachen"}${nextDue ? " · nächste Frist " + fmtS(nextDue[1]) : ""}`,
+        (bookHTML || `<p class="note">Für deinen Reisezeitraum musst du nichts vorab buchen.</p>`) + (icsOK ? `<button class="btn small" type="button" id="rpIcs" style="margin-top:8px">${ico("cal", 16)} Fristen in den Handy-Kalender</button>` : `<p class="rpalso" style="margin:8px 0 0">Mit Reisedatum kannst du die Fristen in deinen Handy-Kalender übernehmen.</p>`)),
+      stayHTML ? sec("stay", "house", "Wo übernachten?", `${t.stay.length} Gegenden mit Vor- und Nachteilen`, `${stayHTML}<p class="rpalso" style="margin:8px 0 0">${esc(t.stayNote || "")} <span class="rpest">Einschätzung</span></p>`) : "",
+      ...t.sec.map(s => sec(s.k, s.i, s.t, esc(s.items.map(i => i.h).slice(0, 3).join(" · ")), s.items.map(itHTML).join("") + phr(s)))
+    ].join("");
+    sh.innerHTML = `<div class="bar wrap"><button class="btn small" id="rpClose">Zurück</button></div><div class="wrap">
+      <div class="rph">${ico("suit", 26)}<h2>Reise planen</h2></div>
+      <p class="rpsub">${esc(S.city.name)} · Stand ${esc(chkTxt(t.chk))} · jede Angabe mit Quellen</p>
+      <div class="rpbox"><h3>${ico("cal", 20)}Wann reist du?</h3>
+        <div class="rpdates"><label>Anreise<input type="date" id="rpA" value="${esc(D.a || "")}"></label><label>Abreise<input type="date" id="rpB" value="${esc(D.b || "")}"></label>
+        ${D.a ? `<button class="btn small" type="button" id="rpClear">Löschen</button>` : ""}</div>
+        <p class="note" style="margin:6px 0 0">Dann zeigt die Seite Wetter, Feiertage, Termine und Fristen für genau diese Tage. Bleibt nur auf deinem Handy.</p></div>
+      ${forYou}
+      <p class="rpsub" style="margin:16px 0 4px">Themen zum Aufklappen</p>
+      ${secHTML}
+      <p class="rpfoot">Preise und Regeln ändern sich. Alles wurde im ${esc(chkTxt(t.chk))} gegen mindestens zwei Quellen geprüft. Vor der Buchung bitte die verlinkte offizielle Seite ansehen.</p></div>`;
+    const rerender = () => { const y = sh.scrollTop; render(); sh.scrollTop = y; };
+    sh.querySelectorAll("details.rpsec").forEach(d => d.addEventListener("toggle", () => { if (d.open) OPEN.add(d.dataset.rpk); else OPEN.delete(d.dataset.rpk); }));
+    sh.querySelectorAll("[data-rpm]").forEach(bt => bt.onclick = () => { S.packM = +bt.dataset.rpm; rerender(); });
+    sh.querySelectorAll("[data-rppack]").forEach(bt => bt.onclick = () => { const d = store.get(kPack(), {}) || {}; d[bt.dataset.rppack] = !d[bt.dataset.rppack]; store.set(kPack(), d); rerender(); });
+    sh.querySelectorAll("[data-rpsay]").forEach(bt => bt.onclick = () => { const s = t.sec.find(x => x.phrases); const p = s && s.phrases[+bt.dataset.rpsay]; if (p) sayIt(p[1], s.lang); });
+    sh.querySelectorAll("[data-rpplay]").forEach(bt => bt.onclick = () => playTopic(bt.dataset.rpplay));
+    $("#rpIcs")?.addEventListener("click", () => ics(t, books, a));
+    $("#rpClose").onclick = close;
+    const save = () => { const v = {a: $("#rpA").value || "", b: $("#rpB").value || ""}; if (v.a && (!v.b || v.b < v.a)) v.b = v.a; store.set(kDates(), v.a ? v : {}); const y = sh.scrollTop; render(); sh.scrollTop = y; };
+    $("#rpA").onchange = save; $("#rpB").onchange = save;
+    $("#rpClear")?.addEventListener("click", () => { store.set(kDates(), {}); render(); });
+    sh.querySelectorAll("[data-rparea]").forEach(bt => bt.onclick = () => arOpen(bt.dataset.rparea));
+    sh.querySelectorAll("[data-rppoi]").forEach(bt => bt.onclick = () => openDetail(+bt.dataset.rppoi));
+    sh.querySelectorAll("[data-rpck]").forEach(bt => bt.onclick = () => { const d = store.get(kDone(), {}) || {}; d[bt.dataset.rpck] = !d[bt.dataset.rpck]; store.set(kDone(), d); rerender(); });
+  }
+
+  function open(){
+    let sh = $("#tripSheet");
+    if (!sh){ sh = document.createElement("div"); sh.className = "sheet citysheet"; sh.id = "tripSheet"; sh.hidden = true; document.body.appendChild(sh); }
+    render(); const was = !sh.hidden; sh.hidden = false; sh.scrollTop = 0; navPush(was);
+  }
+  function hide(){ const sh = $("#tripSheet"); if (sh) sh.hidden = true; }
+  function close(){ const cur = history.state; if (NAV.ready && cur && cur.sheet === "r") history.back(); else { hide(); navPush(true); } }
+  window.HOOKS = window.HOOKS || {}; HOOKS.openTrip = open;
+
+  // Browserverlauf: eigenes Blatt "r"
+  { const base = navState; navState = function(){ const st = base.apply(this, arguments); const sh = $("#tripSheet"); if (sh && !sh.hidden) st.sheet = "r"; return st; }; }
+  window.addEventListener("popstate", e => { const st = e.state; if (!st || !st.v) return; if (st.sheet === "r"){ if (!$("#tripSheet") || $("#tripSheet").hidden) open(); } else hide(); });
+  { const base = show; show = function(){ hide(); return base.apply(this, arguments); }; }
+
+  // Knopf auf der Stadtseite, direkt vor „Über <Stadt>“
+  { const base = renderHome; renderHome = function(){ base.apply(this, arguments); const body = $("#homeBody"); if (!body || !T()) return;
+      const html = `<button class="rpbtn" type="button" id="hTrip">${ico("suit", 26)}<span><b>Reise planen</b><small>Reisezeit, vorab buchen, Anreise, Tickets, Feiertage</small></span><span class="ch">›</span></button>`;
+      const anchor = body.querySelector(".aboutsec");
+      if (anchor) anchor.insertAdjacentHTML("beforebegin", html); else body.insertAdjacentHTML("beforeend", html);
+      $("#hTrip").onclick = open; }; }
+})();
+
+/* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Islamische Feiertage richten sich nach
+   der Mondsichtung und können sich um einen Tag verschieben. */
+const MYQ = {
+  aa: ["Auswärtiges Amt – Malaysia", "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/malaysiasicherheit/223616"],
+  adac: ["ADAC – Einreise und Zoll Malaysia", "https://www.adac.de/reise-freizeit/reiseplanung/reiseziele/malaysia/einreise-zoll/"],
+  mdacW: ["Wikipedia – Malaysia Digital Arrival Card", "https://en.wikipedia.org/wiki/Malaysia_Digital_Arrival_Card"],
+  ttS: ["The Star – Tourist taxes in Malaysia (Nov. 2026)", "https://www.thestar.com.my/lifestyle/travel/2026/11/18/travellers-be-more-awareof-various-tourist-taxes-added-on-to-your-bills"],
+  ttE: ["The Edge – Foreigners pay RM10 tourism tax", "https://theedgemalaysia.com/article/malaysians-exempted-tourism-tax-foreigners-pay-rm10-flat-rate"],
+  lpTip: ["Lonely Planet – Tipping customs in Asia", "https://www.lonelyplanet.com/articles/tipping-customs-asia"],
+  starSC: ["The Star – 10 % service charge is not a government tax", "https://thestar.com.my/news/nation/2018/07/18/10-service-charge-is-not-govt-tax-hotels-and-restaurants-to-continue-imposing-fee-when-sst-returns"],
+  plugA: ["AirAsia – Malaysia plug type and voltage", "https://www.airasia.com/blog/malaysia/malaysia-travel-plug-adapter-guide/"],
+  plugB: ["Holafly – Steckdosen in Malaysia", "https://esim.holafly.com/de/reisetipps/malaysia-steckdose/"],
+  tz1: ["zeitverschiebung.net – Kuala Lumpur (UTC+8)", "https://www.zeitverschiebung.net/de/timezone/asia--kuala_lumpur"],
+  tz2: ["24timezones – Malaysia und Deutschland", "https://24timezones.com/difference/malaysia/germany"],
+  hoAA: ["AirAsia – Malaysia Public Holidays 2027", "https://www.airasia.com/blog/malaysia/public-holidays-long-weekends/"],
+  hoP: ["Office Holidays – Penang 2027", "https://www.officeholidays.com/countries/malaysia/penang/2027"],
+  hoM: ["Office Holidays – Melaka 2027", "https://www.officeholidays.com/countries/malaysia/melaka/2027"]
+};
+
+// Abschnitte, die für beide Städte gleich sind (Einreise, Gesundheit, Strom, Zeit, Geld, Etikette)
+const MY_SEC = [
+  {k: "sicher", i: "shield", t: "Einreise, Gesundheit, Sicherheit", items: [
+    {h: "Reisepass und MDAC", x: "Du brauchst einen Reisepass, der bei der Einreise noch mindestens sechs Monate gültig ist, der Personalausweis reicht nicht. Bis drei Monate ohne Visum. Pflicht: die Malaysia Digital Arrival Card online ausfüllen, höchstens drei Tage vor der Ankunft. Bei der Einreise werden die Fingerabdrücke genommen.", src: [MYQ.aa, MYQ.adac, MYQ.mdacW]},
+    {h: "Impfungen und Mücken", x: "Vorgeschrieben ist aus Deutschland keine Impfung. Das Auswärtige Amt empfiehlt aktuelle Standardimpfungen und rät zu Hepatitis A, je nach Reise auch Typhus. Es gibt Dengue-Fieber: Mückenschutz auch tagsüber. Am besten vorher in eine reisemedizinische Beratung.", src: [MYQ.aa, MYQ.adac]},
+    {h: "Leitungswasser", x: "Leitungswasser nicht trinken, möglichst auch nicht zum Zähneputzen. Wasser in Flaschen kaufen.", src: [MYQ.aa, MYQ.adac]},
+    {h: "Taschen und Wertsachen", x: "Motorradfahrer reißen Fußgängern Handtaschen weg, teils mit Gewalt. Tasche auf der von der Straße abgewandten Seite tragen und festhalten.", src: [MYQ.aa, MYQ.adac]},
+    {h: "Drogen", x: "Schon kleine Mengen werden sehr hart bestraft, bei Handel droht die Todesstrafe. Nie Gepäck für andere mitnehmen.", src: [MYQ.aa, MYQ.adac]}
+  ]},
+  {k: "technik", i: "plug", t: "Zeit, Strom, Handy", items: [
+    {h: "Zeitverschiebung", x: "Malaysia ist UTC+8 und hat keine Sommerzeit: im deutschen Winter 7 Stunden, im Sommer 6 Stunden später als bei uns.", src: [MYQ.tz1, MYQ.tz2]},
+    {h: "Steckdosen", x: "Britische Steckdosen mit drei eckigen Stiften (Typ G), 240 Volt. Du brauchst einen Adapter.", src: [MYQ.plugA, MYQ.plugB]},
+    {h: "Handy und Internet", x: "~Malaysia gehört nicht zur EU, Roaming kann teuer werden. Eine eSIM oder eine lokale SIM-Karte am Flughafen ist meist deutlich günstiger. Vorher beim eigenen Anbieter nach Malaysia-Tarifen fragen."}
+  ]},
+  {k: "geld", i: "coin", t: "Geld, Steuern, Trinkgeld", items: [
+    {h: "Tourismussteuer", x: "Ausländer zahlen im Hotel 10 Ringgit pro Zimmer und Nacht Tourismussteuer. Dazu kommt je nach Stadt eine kleine Gebühr der Stadt.", src: [MYQ.ttS, MYQ.ttE]},
+    {h: "Trinkgeld und Servicegebühr", x: "Trinkgeld wird außerhalb touristischer Orte kaum erwartet, Aufrunden reicht. Viele Restaurants und Hotels schlagen 10 % Servicegebühr auf die Rechnung, das ist keine Steuer.", src: [MYQ.lpTip, MYQ.starSC]}
+  ]},
+  {k: "essen", i: "fork", t: "Etikette und Kleidung", items: [
+    {h: "Moscheen und Tempel", x: "Malaysia ist vielfältig, aber stark islamisch geprägt. Achte bei Kleidung und Verhalten auf die örtlichen Gepflogenheiten.", src: [MYQ.aa, MYQ.adac]},
+    {h: "Schuhe aus", x: "~In Moscheen, Tempeln und oft auch in Gästehäusern und Wohnungen zieht man die Schuhe aus. Schuhe zum Reinschlüpfen sind praktisch."}
+  ]}
+];
+const MY_PHRASES = [
+  ["Guten Morgen", "Selamat pagi", "se-LA-mat PA-gi"], ["Danke", "Terima kasih", "te-RI-ma KA-sih"], ["Bitte (gern geschehen)", "Sama-sama", "SA-ma SA-ma"],
+  ["Entschuldigung", "Maaf", "MA-af"], ["Wie viel kostet das?", "Berapa harga?", "be-RA-pa HAR-ga"], ["Lecker!", "Sedap!", "se-DAP"],
+  ["Nicht scharf, bitte", "Tak pedas, ya", "tak pe-DAS ja"], ["Die Rechnung, bitte", "Kira, ya", "KI-ra ja"]
+];
 
 /* ---------- Bozen: Orte (fertig vorbereitete Stadt, Audio-Präfix "bz-") ----------
    Recherche Dez. 2026: Fakten gegen mindestens zwei Quellen (Wikipedia + offizielle Seite von Stadt, Tourismusverein oder Betreiber).
@@ -7139,6 +7504,293 @@ BZ.around.food = [
  s:"Almhütte auf der Seiser Alm, bekannt für kreative Almküche mit Kräutern und Käse aus der Umgebung. Von Compatsch zu Fuß oder mit dem Almbus erreichbar. Reservieren lohnt sich."}
 ];
 
+/* ---------- Bozen: Reise planen (Reisezeit, vorab buchen, Anreise, Tickets, Feiertage, Geld, Sicherheit) ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Widersprechen sich Quellen, steht das dabei (warn). */
+{
+const Q = {
+  iceman: ["Südtiroler Archäologiemuseum (FAQ)", "https://iceman.it/en/faqs"],
+  icemanR: ["Südtiroler Archäologiemuseum – Reservierung", "https://www.iceman.it/en/reservations"],
+  stl: ["Südtirolerland – Archäologiemuseum", "https://www.suedtirolerland.it/de/highlights/museen-ausstellungen/suedtiroler-archaeologiemuseum/"],
+  seisO: ["Seiser Alm Marketing – Zufahrt", "https://www.seiseralm.it/de/info/mobilitaet/zufahrt-seiser-alm.html"],
+  seisS: ["suedtirol.com – Anfahrt Seiser Alm", "https://www.suedtirol.com/nuetzliche-informationen/anfahrt-seiser-alm"],
+  pragsO: ["Tourismusverein Prags", "https://www.prags.bz/en"],
+  pragsS: ["suedtirol.com – Anfahrt Pragser Wildsee", "https://www.suedtirol.com/nuetzliche-informationen/anfahrt-pragser-wildsee"],
+  wikiEn: ["Wikipedia (en) – Bolzano, Klimatabelle 1991–2020", "https://en.wikipedia.org/wiki/Bolzano"],
+  wikiDe: ["Wikipedia (de) – Bozen, Klima", "https://de.wikipedia.org/wiki/Bozen"],
+  seat61: ["Seat61 – München–Italien über den Brenner", "https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm"],
+  stZug: ["suedtirol.com – Mit dem Zug nach Südtirol", "https://www.suedtirol.com/nuetzliche-informationen/anreise/zug"],
+  adacVig: ["ADAC – Vignette und Maut Österreich", "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"],
+  gvVig: ["oesterreich.gv.at – Vignette", "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3%2C5-t"],
+  amsMaut: ["auto motor und sport – Streckenmaut 2026", "https://www.auto-motor-und-sport.de/verkehr/brenner-und-tauern-autobahn-und-co-ab-2026-hoehere-streckenmaut/"],
+  evz: ["Europäisches Verbraucherzentrum – ZTL Italien", "https://www.evz.de/de/themen/verkehr/auto/bussgeld-ausland/ztl-italien/"],
+  adacZtl: ["ADAC – ZTL in Italien", "https://www.adac.de/verkehr/recht/bussgeld-punkte/ausland/italien-ztl/"],
+  wum: ["wandernundmehr.at – ZTL in Bozen", "https://www.wandernundmehr.at/faq/gibt-es-in-bozen-ztl-zonen"],
+  guest: ["Südtirol Guest Pass (offiziell)", "https://guestpass.suedtirol.info/de"],
+  bzCard: ["Verkehrsamt Bozen – Bolzano Bozen Card", "https://bolzano-bozen.it/en/bolzano-bozen-card/"],
+  bzCard2: ["Verkehrsamt Bozen – Card und Card Mobility", "https://www.bolzano-bozen.it/en/blog/bolzano-bozen-card-and-bolzano-bozen-card-mobility.html"],
+  mobil: ["südtirolmobil – Mobilcard", "https://www.suedtirolmobil.info/en/tickets/ticket-finder/mobilcard"],
+  mobil2: ["Südtirolerland – Mobilcard 2026", "https://www.suedtirolerland.it/de/service/oeffentlicher-nahverkehr/mobilcard-suedtirol/"],
+  ftInfo: ["suedtirol.info – Feiertage", "https://www.suedtirol.info/de/de/information/feiertage-kalender"],
+  ftCom: ["suedtirol.com – Feiertage", "https://www.suedtirol.com/nuetzliche-informationen/feiertage"],
+  ckm1: ["dolomiti.it – Bozner Christkindlmarkt", "https://www.dolomiti.it/de/bozen/veranstaltungen/bozner-christkindlmarkt"],
+  ckm2: ["sudtirol.com – Weihnachtsmärkte 2026/27", "https://www.sudtirol.com/de/weihnachtsmaerkte-suedtirol.htm"],
+  taxA: ["suedtirol.com – Ortstaxe", "https://www.suedtirol.com/nuetzliche-informationen/ortstaxe"],
+  taxB: ["sudtirol.com – Tourist tax", "https://www.sudtirol.com/en/faq/south-tyrol-tourist-tax.htm"],
+  aa: ["Auswärtiges Amt – Italien", "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/italiensicherheit/211322"],
+  adacE: ["ADAC – Einreise Italien", "https://www.adac.de/reise-freizeit/reiseplanung/reiseziele/italien/einreise-zoll/"],
+  wum2: ["Wikivoyage – Bozen", "https://de.wikivoyage.org/wiki/Bozen"],
+  wegde: ["weg.de – Wo in Bozen übernachten", "https://www.weg.de/hotels/bozen-did_12964"],
+  expd: ["Expedia – Where to stay in Bolzano", "https://www.expedia.com/cn/Bolzano.dx177917.Where-To-Stay"],
+  griesA: ["Südtirolerland – Gries-Quirein", "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/bozen/gries-quirein/"],
+  griesB: ["Austria-Forum (Wikipedia) – Gries-Quirein", "https://austria-forum.org/af/AustriaWiki/Gries-Quirein"],
+  rittA: ["suedtirol.info – Rittner Seilbahn", "https://www.suedtirol.info/de/de/information/mobilitaet/seilbahnen-und-aufstiegsanlagen-suedtirol/rittner-seilbahn"],
+  rittB: ["dolomiti.it – Rittner Seilbahn", "https://www.dolomiti.it/de/sehenswuerdigkeiten/rittner-seilbahn"],
+  oberb: ["Südtirolerland – Oberbozen", "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/ritten/oberbozen/"],
+  park: ["Verkehrsamt Bozen – Parken 2026 (PDF)", "https://www.bolzano-bozen.it/images/Parcheggi_Parken_Parking_2026.pdf"],
+  parkT: ["Telepass – Parken in Bozen", "https://www.telepass.com/de/consumer/services/parkings/bolzano"],
+  gep1: ["südtirolmobil – Wohin mit dem Gepäck", "https://suedtirolmobil.info/en/news/details/what-do-to-with-my-luggage"],
+  gep2: ["südtirolmobil – Ohne Gepäck in die Stadt", "https://www.suedtirolmobil.info/en/news/details/a-trip-into-town-without-luggage"],
+  tel: ["Verkehrsamt Bozen – Nützliche Nummern", "https://www.bolzano-bozen.it/en/useful-info/useful-telephone-numbers"],
+  shop: ["Verkehrsamt Bozen – Shopping und Märkte", "https://www.bolzano-bozen.it/en/anita-1081-en.htm"],
+  wumSo: ["wandernundmehr.at – Hat Bozen sonntags geöffnet?", "https://www.wandernundmehr.at/faq/hat-bozen-sonntags-geoffnet"],
+  mit: ["Verkehrsministerium Italien – Streikkalender", "https://www.mit.gov.it/index.php/calendario-scioperi"],
+  fasce: ["FIRSTonline – Bahnstreik, garantierte Zeiten", "https://www.firstonline.info/de/sciopero-treni-11-e-12-giugno-2026-coinvolte-trenitalia-italo-e-trenord-ecco-orari-e-fasce-di-garanzia/"],
+  tipA: ["ÖAMTC – Trinkgeld im Ausland", "https://www.oeamtc.at/thema/reiseplanung/trinkgeld-im-ausland-so-viel-ist-angemessen-18013306"],
+  tipB: ["Utopia – Trinkgeld in Italien", "https://utopia.de/ratgeber/trinkgeld-in-italien-so-viel-ist-ueblich_530194/"],
+  aper: ["Südtirols Süden – Aperitivo in Bozen", "https://www.suedtirols-sueden.info/en/bolzano-culture/bolzano/aperitivo-lungo.html"],
+  aperL: ["Südtirolerland – Aperitivo lungo six to nine", "https://suedtirolerland.it/en/calendar/details/aperitivo-lungo-six-to-nine"],
+  numbeo: ["Numbeo – Lebenshaltungskosten Bozen", "https://www.numbeo.com/cost-of-living/in/Bolzano-Bozen"],
+  living: ["livingcost.org – Bozen", "https://livingcost.org/cost/italy/tt/bolzano"],
+  lang1: ["Wikipedia (en) – Bolzano, Sprachgruppen", "https://en.wikipedia.org/wiki/Bolzano"],
+  lang2: ["Austria-Forum (Wikipedia) – Bozen", "https://austria-forum.org/af/AustriaWiki/Bozen"],
+  roam1: ["Europäisches Parlament – Roam like at home", "https://www.europarl.europa.eu/topics/en/article/20211015STO15005/roam-like-at-home-no-roaming-charges-for-travel-in-eu"],
+  roam2: ["Bundeskanzleramt AT – Roaming bis 2032", "https://www.bundeskanzleramt.gv.at/themen/europa-aktuell/2021/roamlikeathome-roaming-regelung-wird-bis-2032-verlaengert-und-verbessert.html"],
+  plugA: ["t-online – Steckdosen in Italien", "https://www.t-online.de/leben/reisen/europa/italien/id_100307850/steckdosen-in-italien-was-sie-vor-ihrer-reise-wissen-sollten.html"],
+  plugB: ["netzwelt – Reiseadapter Italien", "https://www.netzwelt.de/reiseadapter/italien.html"],
+  water: ["suedtirol.info – Wasser", "https://www.suedtirol.info/de/info/nuetzliche-infos/wasser"],
+  barr: ["suedtirol.info – Südtirol für alle", "https://www.suedtirol.info/de/informationen/suedtirol-apps/die-suedtirol-fur-alle-app---barrierefrei-unterwegs"],
+  eu112: ["Your Europe – Notruf 112", "https://europa.eu/youreurope/citizens/travel/safety/emergency/index_de.htm"]
+};
+
+BZ.trip = {
+  chk: "2026-12",
+  // Klima Bozen, Mittel 1991–2020: Höchst-/Tiefstwerte °C, Regentage (≥1 mm), Sonnenstunden pro Monat
+  clim: {
+    st: "Bozen, Mittel 1991–2020",
+    hi: [6.7, 10.1, 15.6, 19.4, 23.7, 27.7, 29.8, 29.3, 24.0, 17.9, 11.2, 6.6],
+    lo: [-2.7, -0.7, 3.9, 7.9, 12.1, 15.6, 17.1, 16.9, 12.9, 8.1, 2.5, -2.1],
+    rd: [3, 3, 5, 7, 9, 9, 9, 9, 7, 7, 7, 4],
+    sun: [102, 122, 149, 159, 177, 201, 233, 214, 180, 152, 102, 96],
+    best: [4, 5, 9, 10],          // Monate 1–12, die wir empfehlen
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Am angenehmsten zum Laufen sind April und Mai sowie September und Oktober: 18 bis 24 Grad, viel Sonne, im Herbst Weinlese und Törggelen. Juli und August sind heiß, um 30 Grad im Talkessel, dafür ist es in den Bergen rundherum angenehm. Im Advent lockt der Christkindlmarkt, Januar und Februar sind kalt, aber sonnig und trocken.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  // Vorab buchen oder reservieren. lead = Tage Vorlauf (für die Checkliste), m = Monate, in denen es gilt (leer = immer)
+  book: [
+    {k: "oetzi", i: "museum", n: "Ötzi im Archäologiemuseum",
+      x: "Zeitfenster online reservieren, sonst stehst du an vollen Tagen lange an. Bezahlt wird an der Kasse, Eintritt 13 €. Reservierung nur auf der Website, nicht änderbar. Wer zu spät kommt, verliert sie, wenn eine Schlange da ist.",
+      when: "frühestens 6 Tage vorher", lead: 6, open: true,
+      url: "https://www.iceman.it/en/reservations", ul: "Zeitfenster reservieren",
+      also: "Montag Ruhetag, außer im Juli, August und an Feiertagen. 25.12. und 1.1. zu.",
+      src: [Q.iceman, Q.stl, Q.icemanR]},
+    {k: "seis", i: "car", n: "Seiser Alm mit dem Auto",
+      x: "Die Straße von Seis nach Compatsch ist zwischen 9 und 17 Uhr für Autos gesperrt. Davor oder danach geht es nur mit gebuchtem Parkplatz: P1 Spitzbühl 15 €, P2 Compatsch 30 € pro Tag. Ohne Buchung: Seiser Alm Bahn ab Seis, Parkplatz an der Talstation kostenlos.",
+      when: "wenige Tage vorher", lead: 3, open: true, warn: "Vorlauf: Die offizielle Seite nennt 3 Tage, suedtirol.com 6 Tage. Buchungsseite prüfen.",
+      url: "https://www.seiseralm.it/parking", ul: "Parkplatz buchen",
+      also: "Gilt nicht, wenn die Seiser Alm Bahn Pause hat (etwa Mitte April bis Mitte Mai und November). Dann ist die Straße meist offen.",
+      src: [Q.seisO, Q.seisS]},
+    {k: "prags", i: "car", n: "Pragser Wildsee (Sommer)", far: "rund 2 Std. von Bozen",
+      x: "Vom 1. Juli bis 15. September ist das Tal zwischen 9 und 16 Uhr gesperrt. Mit dem Auto nur mit Online-Reservierung (2026: 44 € inkl. Parkplatz und 22 € Gutschein). Auch die Busse 442 und 439 musst du dann vorab buchen, Gästekarten gelten nicht.",
+      when: "Buchung öffnet Anfang Juni", lead: 30, m: [7, 8, 9],
+      url: "https://www.prags.bz/en", ul: "Zur Reservierung",
+      also: "Regeln für 2027 erscheinen laut Tourismusverein im Frühjahr 2027.",
+      src: [Q.pragsO, Q.pragsS]},
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Die Lokale mit Michelin-, Gambero-Rosso- oder Slow-Food-Abzeichen in „Pause machen“ sind abends oft voll. Reservier ein paar Tage vorher.",
+      when: "einige Tage vorher", lead: 7},
+    {k: "toerggelen", i: "fork", n: "Törggelen auf dem Hof", tip: true, m: [10, 11],
+      x: "Von Anfang Oktober bis zum Advent gibt es auf den Höfen neuen Wein, Kastanien und Hausmannskost. Bei bekannten Höfen vorher reservieren, am Wochenende besonders früh.",
+      when: "1–2 Wochen vorher", lead: 14},
+    {k: "bett", i: "bed", n: "Unterkunft im Advent", tip: true, m: [11, 12, 1],
+      x: "Zum Christkindlmarkt (27.11.2026 bis 6.1.2027) ist Bozen gut besucht, besonders an Wochenenden. Früh buchen und eine Unterkunft wählen, die den Südtirol Guest Pass ausgibt.",
+      when: "möglichst früh", lead: 60}
+  ],
+
+  // Wo übernachten? pro/con: Texte mit "~" am Anfang sind eigene Einschätzung (ohne Quelle). area = Viertel-Schlüssel, poi = Ort-ID
+  stay: [
+    {k: "alt", n: "Altstadt", area: "alt", fit: "Erster Besuch, ohne Auto, kurzer Aufenthalt",
+      pro: ["Alles Wichtige zu Fuß: Waltherplatz, Lauben, Ötzi-Museum, Restaurants", "Im Advent wohnst du mitten im Christkindlmarkt"],
+      con: ["Verkehrsbeschränkte Zone: mit Auto nur mit Genehmigung über das Hotel", "~Meist teurer, im Advent und an Wochenenden schnell ausgebucht", "~Rund um die Märkte abends belebt und lauter"],
+      src: [Q.wegde, Q.expd, Q.evz]},
+    {k: "bhf", n: "Rund um den Bahnhof", area: "alt", fit: "Anreise mit dem Zug, viele Ausflüge mit Bus und Bahn",
+      pro: ["Der Hauptbahnhof liegt am Rand der Altstadt, zum Waltherplatz sind es wenige Minuten", "Die Rittner Seilbahn startet ein paar Schritte vom Bahnhof", "~Der Busbahnhof für die Überlandbusse liegt gleich daneben"],
+      con: ["~Weniger Flair als in den Gassen, an der Hauptstraße Verkehr"],
+      src: [Q.wum2, Q.rittA]},
+    {k: "gries", n: "Gries", area: "gries", fit: "Ruhiger wohnen, mit Auto, längerer Aufenthalt",
+      pro: ["Früher Kurort, mit dörflichem Charakter rund um den Grieser Platz und die Abtei Muri-Gries", "Weinberge und Kellereien direkt im Viertel, Guntschna-Promenade", "Über die Talferbrücke mit der Altstadt verbunden"],
+      con: ["~Zur Altstadt etwa 20 bis 25 Minuten zu Fuß oder ein paar Minuten mit dem Bus", "~Abends weniger Lokale als in der Altstadt"],
+      plus: "~Mit Auto: Hotel mit eigenem Parkplatz außerhalb der Sperrzone wählen.",
+      src: [Q.griesA, Q.griesB, Q.wegde]},
+    {k: "ritten", n: "Oberbozen am Ritten", poi: 19, far: "auf 1.200 m, außerhalb", fit: "Sommer, Wandern, Ruhe mit Stadt in Reichweite",
+      pro: ["Alte Sommerfrische der Bozner: oben ist es im Sommer deutlich kühler als im heißen Talkessel", "Seilbahn in 12 Minuten zum Bahnhof Bozen, mit Gästekarte gratis", "Wandern, Erdpyramiden und Rittner Bahn vor der Tür"],
+      con: ["Letzte Seilbahn um 22:45 Uhr, an Heiligabend und Silvester schon um 19:24 Uhr", "~Fürs Abendessen in Bozen immer die Rückfahrt einplanen"],
+      src: [Q.oberb, Q.rittA, Q.rittB]}
+  ],
+  stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder Bahnhofsnähe ohne Auto, Gries mit Auto, im Hochsommer Oberbozen.",
+
+  sec: [
+    {k: "anreise", i: "train", t: "Anreise, Parken, Gepäck", items: [
+      {h: "Mit dem Zug", x: "Von München fährt der Railjet fünfmal am Tag direkt nach Bozen, in knapp 4 Stunden über Innsbruck und den Brenner. Sparpreise gibt es bei DB und ÖBB, früh buchen lohnt sich.", src: [Q.seat61, Q.stZug]},
+      {h: "Mit dem Auto", x: "Durch Österreich brauchst du eine Vignette: 10 Tage kosten 12,80 € (2026), ab 2027 gibt es sie nur noch digital, an das Kennzeichen gebunden. Dazu kommt die Brennermaut Innsbruck–Brenner: 12,50 € pro Fahrt (2026).", src: [Q.adacVig, Q.gvVig, Q.amsMaut]},
+      {h: "Achtung Altstadt (ZTL)", x: "Die Bozner Altstadt ist eine verkehrsbeschränkte Zone. Kameras erfassen jedes Kennzeichen, eine Einfahrt ohne Genehmigung kostet rund 100 €, auch bei mehrfacher Einfahrt jedes Mal. Liegt dein Hotel drin, gib ihm vorher Kennzeichen und Ankunftszeit durch.", src: [Q.evz, Q.wum, Q.adacZtl]},
+      {h: "Parken", x: "Am Rand der Altstadt: Bozen Mitte (P8, Mayr-Nusser-Straße) 2 € pro Stunde, 20 € für 24 Stunden. Waltherplatz und WaltherPark 4,50 € pro Stunde, 24 € am Tag. Günstig, aber weiter draußen: Messeparkplatz, die ersten 2 Stunden gratis (Preise Nov. 2026).", src: [Q.park, Q.parkT]},
+      {h: "Gepäck abgeben", x: "Am Bahnhof Bozen, neben dem Haupteingang an Gleis 1, gibt es eine Gepäckaufbewahrung (Basecamp Dolomites), täglich etwa 9 bis 18 Uhr, ohne Reservierung. Laut südtirolmobil 6 € pro Stück für 5 Stunden, danach 1 € pro Stunde.", warn: "Öffnungszeiten: Die zwei Seiten von südtirolmobil nennen 9–18 Uhr bzw. 8:50–18:30 Uhr.", src: [Q.gep1, Q.gep2]}
+    ]},
+    {k: "vorort", i: "ticket", t: "Tickets, Gästekarten, Apps", items: [
+      {h: "Südtirol Guest Pass", x: "Viele Unterkünfte geben ihn kostenlos aus, per Mail aufs Handy. Damit fährst du gratis mit Bussen und Regionalzügen in ganz Südtirol und mit den Seilbahnen auf den Ritten und nach Kohlern. Vor jeder Fahrt am blauen Gerät scannen. Fernzüge wie Railjet oder Frecciarossa sind nicht dabei.", src: [Q.guest, Q.bzCard2]},
+      {h: "Bolzano Bozen Card", x: "Bekommst du gratis bei Partnerunterkünften in Bozen, in der Variante „Mobility“ mit Nahverkehr. Dazu: kostenlose Stadtführung, ein Tag Leihrad und eine Fahrt pro Tag mit der Rittner Horn Bahn. Museen sind nicht frei, das Merkantilmuseum ist ermäßigt.", src: [Q.bzCard, Q.bzCard2]},
+      {h: "Mobilcard (zum Kaufen)", x: "Ohne Gästekarte: 1 Tag 22 €, 3 Tage 32 €, 7 Tage 52 €, Kinder 6–13 die Hälfte (2026). Gilt für Busse, Regionalzüge, Rittner Bahn, Seilbahnen Ritten, Kohlern, Mölten, Vöran und die Mendelbahn.", src: [Q.mobil, Q.mobil2]},
+      {h: "Nützliche Apps und Nummern", x: "südtirolmobil: Fahrplan und Tickets für ganz Südtirol. Funktaxi Bozen: 0471 981111. Tourismusbüro: 0471 307000. Parken in den großen Parkhäusern geht auch mit Telepass.", src: [Q.mobil, Q.tel, Q.parkT]}
+    ]},
+    {k: "tage", i: "cal", t: "Öffnungszeiten, Feiertage, Streiks", items: [
+      {h: "Läden und Märkte", x: "Geschäfte meist Montag bis Freitag 9–19 Uhr, manche mit Mittagspause von 13 bis 15 Uhr, samstags 10–18 Uhr. Sonntags haben vor allem Ketten offen, kleine Läden selten, außer zur Christkindlmarkt-Zeit. Der Obstmarkt ist Montag bis Freitag 7–19 Uhr und samstags bis 13 Uhr. Samstagvormittag gibt es einen großen Wochenmarkt am Siegesplatz.", src: [Q.shop, Q.wumSo]},
+      {h: "Feiertage", x: "Wie in ganz Italien: 1.1., 6.1., Ostermontag, 25.4., 1.5., 2.6., 15.8., 1.11., 8.12., 25. und 26.12. In Südtirol zusätzlich Pfingstmontag. Kleinere Läden sind dann meist zu, große Ketten oft offen.", src: [Q.ftInfo, Q.ftCom]},
+      {h: "Montags zu", x: "Das Archäologiemuseum mit Ötzi hat montags Ruhetag, außer im Juli, August und an Feiertagen. Plane den Montag lieber draußen, etwa auf dem Ritten.", src: [Q.iceman, Q.stl]},
+      {h: "Streiks", x: "Streiks bei Bahn und Bus werden in Italien vorher angekündigt und stehen im offiziellen Streikkalender des Verkehrsministeriums. Bei Regionalzügen fahren meist trotzdem Züge zwischen 6 und 9 Uhr und zwischen 18 und 21 Uhr. Vor einer Bahnfahrt kurz nachsehen.", url: "https://scioperi.mit.gov.it", ul: "Streikkalender", src: [Q.mit, Q.fasce]}
+    ]},
+    {k: "essen", i: "fork", t: "Essen gehen und Etikette", items: [
+      {h: "Coperto und Trinkgeld", x: "Viele Lokale berechnen ein Coperto, also Gedeck und Brot, meist 2 bis 3 € pro Person, das steht extra auf der Rechnung. Trinkgeld ist dann kein Muss. Ohne Coperto sind 5 bis 10 % üblich, in Südtirol ähnlich wie in Deutschland. An der Bar erwartet niemand Trinkgeld. Trinkgeld lieber bar geben.", src: [Q.tipA, Q.tipB]},
+      {h: "Aperitif am Abend", x: "Vor dem Abendessen trifft man sich zum Aperitif, etwa am Waltherplatz, rund um den Obstmarkt und in der Dr.-Streiter-Gasse. Im Parkhotel Laurin gibt es donnerstags den „Aperitivo lungo“ von 18 bis 21 Uhr.", src: [Q.aper, Q.aperL]},
+      {h: "Kirchen", x: "~In Kirchen Schultern und Knie bedecken und während der Messe nicht herumgehen. Ein leichtes Tuch im Tagesrucksack hilft im Sommer."}
+    ]},
+    {k: "geld", i: "coin", t: "Geld, Gebühren, Tagesbudget", items: [
+      {h: "Ortstaxe", x: "Pro Person und Nacht zahlst du am Ende in der Unterkunft eine Ortstaxe, je nach Sterne-Kategorie ein paar Euro. Unter 14 Jahren frei.", warn: "Höhe: suedtirol.com nennt 1,50–2,50 € (Stand 2024), sudtirol.com 2–3 € (seit 2025). Gemeinden dürfen mehr verlangen. Am besten bei der Buchung fragen.", src: [Q.taxA, Q.taxB]},
+      {h: "Was kostet ein Tag?", x: "Grobe Richtwerte: Cappuccino 2–2,50 €, einfaches Mittagessen 10–20 €, Abendessen für zwei im mittleren Restaurant etwa 50–80 €, Bier 0,5 l etwa 4–5 €, Busfahrt 1,50 €. Eine Taxifahrt von 8 km kostet um die 35 €.", warn: "Durchschnittswerte aus Nutzerangaben (Numbeo Mai 2025, livingcost Juni 2026), keine amtlichen Preise. Führer-Lokale liegen deutlich darüber.", src: [Q.numbeo, Q.living]}
+    ]},
+    {k: "sprache", i: "talk", t: "Sprache", items: [
+      {h: "Deutsch oder Italienisch?", x: "In der Stadt Bozen sprechen rund drei Viertel der Menschen Italienisch als Muttersprache, etwa ein Viertel Deutsch (Erhebung 2024). Straßen und Schilder sind zweisprachig. In Hotels und vielen Lokalen kommst du mit Deutsch durch, ein paar Sätze Italienisch kommen trotzdem gut an.", src: [Q.lang1, Q.lang2]}
+    ], phrases: [
+      ["Guten Tag", "Buongiorno", "bu-on-DSCHOR-no"], ["Guten Abend", "Buonasera", "bu-o-na-SE-ra"], ["Danke", "Grazie", "GRAZ-zie"], ["Bitte (gern geschehen)", "Prego", "PRE-go"],
+      ["Entschuldigung", "Scusi", "SKU-si"], ["Einen Tisch für zwei, bitte", "Un tavolo per due, per favore", "un TA-wo-lo per DU-e, per fa-WO-re"],
+      ["Die Rechnung, bitte", "Il conto, per favore", "il KON-to, per fa-WO-re"], ["Wo ist …?", "Dov'è …?", "do-WE"],
+      ["Ein Glas Rotwein", "Un bicchiere di vino rosso", "un bik-KJE-re di WI-no ROS-so"], ["Sprechen Sie Deutsch?", "Parla tedesco?", "PAR-la te-DES-ko"]
+    ]},
+    {k: "technik", i: "plug", t: "Handy, Strom, Wasser", items: [
+      {h: "Handy und Internet", x: "In der EU telefonierst und surfst du zu deinen Heimatpreisen. Die Regel gilt mindestens bis 2032. Eine eSIM brauchst du in Italien nicht.", src: [Q.roam1, Q.roam2]},
+      {h: "Steckdosen", x: "230 Volt wie zu Hause. Flache Eurostecker passen überall. Schuko-Stecker passen nicht in die italienischen Steckdosen mit drei Löchern in einer Reihe (Typ L), dafür einen kleinen Reiseadapter einpacken.", src: [Q.plugA, Q.plugB]},
+      {h: "Leitungswasser", x: "Das Leitungswasser in Südtirol ist trinkbar und wird laufend kontrolliert. Eine Trinkflasche spart Geld, an vielen Brunnen kannst du nachfüllen.", src: [Q.water, Q.aa]}
+    ]},
+    {k: "barriere", i: "access", t: "Barrierefreiheit", items: [
+      {h: "Unterwegs", x: "Das Portal „Südtirol für alle“ prüft Hotels, Lokale, Museen und Wege auf Barrierefreiheit. Das Archäologiemuseum hat Aufzüge. Für Hilfe beim Ein- und Aussteigen am Bahnhof Bozen den Mobilitätsservice mindestens 24 Stunden vorher bestellen.", src: [Q.barr, Q.icemanR]},
+      {h: "Altstadt", x: "~Die Lauben sind eben und überdacht. Auf dem Kopfsteinpflaster rund um Obstmarkt und Dom wird es mit Rollstuhl oder Kinderwagen holprig."}
+    ]},
+    {k: "sicher", i: "shield", t: "Einreise, Gesundheit, Notfall", items: [
+      {h: "Ausweis", x: "Für Deutsche reicht der Personalausweis, ein Visum brauchst du nicht.", src: [Q.aa, Q.adacE]},
+      {h: "Krankenversicherung", x: "Die Europäische Krankenversicherungskarte (Rückseite der Gesundheitskarte) mitnehmen. Das Auswärtige Amt rät zusätzlich zu einer Auslandsreisekrankenversicherung mit Rücktransport. Besondere Impfungen sind für Italien nicht nötig.", src: [Q.aa, Q.adacE]},
+      {h: "Notruf 112", x: "Die europäische Notrufnummer 112 funktioniert auch in Italien, kostenlos und vom Handy.", src: [Q.aa, Q.eu112]},
+      {h: "Taschendiebe", x: "Vor allem in Touristenzentren und an Bahnhöfen. Dokumente als Kopie aufs Handy, wenig Bargeld.", src: [Q.aa, Q.adacE]}
+    ]}
+  ],
+  // Packliste: Grundausstattung + automatisch nach Klima des Reisemonats (siehe reiseplan.js)
+  pack: ["Personalausweis und Krankenversicherungskarte", "Bequeme Schuhe fürs Pflaster", "Reiseadapter für italienische Steckdosen (Typ L)", "Trinkflasche (Leitungswasser ist trinkbar)", "Leichtes Tuch oder Jacke für Kirchen", "Feste Schuhe, wenn du auf den Ritten oder die Seiser Alm willst"],
+
+  // Datumsbezogene Hinweise (erscheinen, wenn das Reisedatum passt)
+  cal: [
+    {from: "2026-11-27", to: "2027-01-06", n: "Bozner Christkindlmarkt", x: "Waltherplatz, täglich 10–19 Uhr, am 25.12. geschlossen, 24.12. nur bis 16 Uhr.", src: [Q.ckm1, Q.ckm2]},
+    {from: "2027-07-01", to: "2027-09-15", n: "Pragser Wildsee nur mit Reservierung", x: "Zeitraum wie 2026 angenommen, Regeln für 2027 folgen im Frühjahr.", src: [Q.pragsO, Q.pragsS], est: true}
+  ],
+  // Feiertage in Südtirol (ohne Ostern/Pfingsten, die rechnet die App selbst aus)
+  hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["04-25","Tag der Befreiung"],["05-01","Tag der Arbeit"],["06-02","Tag der Republik"],["08-15","Mariä Himmelfahrt"],["11-01","Allerheiligen"],["12-08","Mariä Empfängnis"],["12-25","Weihnachten"],["12-26","Stephanstag"]],
+  holMove: ["osterm", ["pfingstm", "Pfingstmontag (Südtirol)"]],
+  closed: [{wd: 1, notM: [7, 8], x: "Ötzi-Museum geschlossen."}]
+};
+}
+
+/* ---------- George Town (Penang): Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Gemeinsame Malaysia-Infos in 0-my-reise.js.
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. */
+{
+const Q = Object.assign({}, MYQ, {
+  wikiEn: ["Wikipedia (en) – George Town, Penang, Klimatabelle (Flughafen 1991–2020)", "https://en.wikipedia.org/wiki/George_Town,_Penang"],
+  wikiDe: ["Wikipedia (de) – George Town (Penang), Klima", "https://de.wikipedia.org/wiki/George_Town_(Penang)"],
+  aa: MYQ.aa,
+  bus: ["Trip.com – Rapid Penang Bus Guide (geprüft Nov. 2026)", "https://my.trip.com/guide/transport/rapid-penang-bus-guide.html"],
+  busW: ["Wikipedia – Bus routes in Penang", "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Penang"],
+  ptt: ["Penang Travel Tips – George Town oder Batu Ferringhi", "https://www.penang-traveltips.com/malaysia/penang/george-town-batu-ferringhi-where-best-to-stay.htm"],
+  aaStay: ["AirAsia – Where to stay in Penang", "https://www.airasia.com/blog/malaysia/penang/where-to-stay-in-penang/"]
+});
+
+GT.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "Penang (Flughafen), Mittel 1991–2020",
+    hi: [31.9, 32.4, 32.6, 32.3, 32.1, 32.0, 31.6, 31.4, 31.1, 31.0, 31.1, 31.3],
+    lo: [24.6, 24.7, 25.0, 25.2, 25.3, 25.2, 24.9, 24.7, 24.4, 24.3, 24.4, 24.5],
+    rd: [7, 6, 10, 14, 13, 10, 10, 13, 16, 18, 16, 11],
+    sun: [191, 204, 201, 191, 178, 171, 172, 169, 167, 161, 164, 169],
+    best: [12, 1, 2],
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Heiß und feucht ist es das ganze Jahr, um 31 bis 32 Grad am Tag und 24 bis 25 in der Nacht. Am trockensten sind Dezember bis Februar, am meisten regnet es von September bis November, meist als kräftiger Schauer am Nachmittag. Zum Chinesischen Neujahr (2027: 6. und 7. Februar) ist die Stadt besonders festlich und voll.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "mdac", i: "shield", n: "Malaysia Digital Arrival Card",
+      x: "Pflicht für die Einreise: online ausfüllen, frühestens drei Tage vor der Ankunft.",
+      when: "höchstens 3 Tage vorher", lead: 3, open: true,
+      url: "https://imigresen-online.imi.gov.my/mdac/main", ul: "MDAC ausfüllen",
+      src: [Q.aa, Q.adac, Q.mdacW]},
+    {k: "impf", i: "shield", n: "Reisemedizinische Beratung",
+      x: "Das Auswärtige Amt rät zu Hepatitis A und je nach Reise Typhus. Impfschutz braucht Vorlauf, darum früh zum Arzt.",
+      when: "einige Wochen vorher (Einschätzung)", lead: 42,
+      src: [Q.aa, Q.adac]},
+    {k: "bett", i: "bed", n: "Unterkunft zum Chinesischen Neujahr", tip: true, m: [1, 2],
+      x: "Rund um das Chinesische Neujahr reisen viele Malaysier nach Penang. Früh buchen.",
+      when: "möglichst früh", lead: 60},
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Restaurants mit Michelin-Abzeichen in „Pause machen“ sind abends gefragt. Bei Hawker-Ständen gibt es keine Reservierung, dort einfach früh kommen.",
+      when: "einige Tage vorher", lead: 5}
+  ],
+
+  stay: [
+    {k: "heritage", n: "Altstadt (UNESCO-Welterbe)", area: "kolonial", fit: "Erster Besuch, Essen, Geschichte",
+      pro: ["Welterbe-Gassen, Cafés und Garküchen zu Fuß", "Viele günstige und kleine Hotels", "Gute Busverbindungen"],
+      con: ["Wenig Grün, kein Strand", "Zu Stoßzeiten viel Verkehr"],
+      src: [Q.aaStay, Q.ptt]},
+    {k: "gurney", n: "Gurney Drive", fit: "Shopping, Abendessen am Meer",
+      pro: ["Malls und Restaurants, zwischen Altstadt und Nordküste"],
+      con: ["Zu Stoßzeiten dauert es länger in die Altstadt oder nach Batu Ferringhi"],
+      src: [Q.aaStay, Q.ptt]},
+    {k: "batu", n: "Batu Ferringhi", far: "ca. 16 km, 30–45 Min.", fit: "Strandurlaub, Erholung",
+      pro: ["Hotels direkt am Strand, Nachtmarkt", "Busse 101 und 102 fahren in die Stadt"],
+      con: ["Weit zu den Sehenswürdigkeiten", "Weniger Lokale, Busse seltener, oft Taxi oder Grab nötig"],
+      src: [Q.aaStay, Q.ptt]}
+  ],
+  stayNote: "Unsere Empfehlung: Für eine Städtereise wohnst du in der Altstadt, für ein paar Strandtage zusätzlich Batu Ferringhi.",
+
+  sec: [
+    {k: "vorort", i: "ticket", t: "Bus, Flughafen, Grab", items: [
+      {h: "Gratis-Shuttle CAT", x: "Der kostenlose CAT-Bus fährt eine Runde durch die Altstadt zwischen Weld Quay und Komtar, täglich etwa 6 bis 23:45 Uhr, alle 10 bis 15 Minuten.", src: [Q.bus, Q.busW]},
+      {h: "Rapid Penang", x: "Passend bar beim Fahrer zahlen, es gibt kein Wechselgeld. Bus 101 nach Batu Ferringhi alle 10 bis 12 Minuten, Bus 204 zur Talstation der Penang-Hill-Bahn.", src: [Q.bus, Q.busW]},
+      {h: "Vom Flughafen", x: "Bus 401E fährt vom Flughafen über Komtar bis Weld Quay, etwa alle 15 bis 20 Minuten, von 5:30 bis gegen 23:30 Uhr.", src: [Q.bus, Q.busW]},
+      {h: "Grab", x: "~Die App Grab ist in Malaysia das übliche Taxi: Preis vorher fest, Zahlung per Karte. Vor der Reise installieren."}
+    ]},
+    {k: "tage", i: "cal", t: "Feiertage 2027", items: [
+      {h: "Feiertage in Penang", x: "Neujahr, Thaipusam 22.1., Chinesisches Neujahr 6. und 7.2., Fastenbrechen (Hari Raya Aidilfitri) 10. und 11.3., Tag der Arbeit, Hari Raya Haji 17.5., Wesak 20.5., George-Town-Welterbetag 7.7., Nationalfeiertag 31.8., Malaysia-Tag 16.9., Deepavali Ende Oktober, Weihnachten. Islamische Feiertage richten sich nach dem Mond und können sich um einen Tag verschieben.", warn: "Deepavali: Office Holidays nennt den 29.10., AirAsia den 28.10.", src: [Q.hoP, Q.hoAA]}
+    ]},
+    ...MY_SEC,
+    {k: "sprache", i: "talk", t: "Sprache", items: [
+      {h: "Welche Sprache?", x: "~In George Town hörst du Malaiisch, Hokkien, Tamil und viel Englisch. Mit Englisch kommst du überall durch, ein paar Worte Malaiisch freuen die Leute."}
+    ], phrases: MY_PHRASES, lang: "ms-MY"}
+  ],
+  pack: ["Reisepass (mind. 6 Monate gültig)", "Reiseadapter Typ G (britisch)", "Mückenschutz für den Tag", "Leichte lange Kleidung für Tempel und Moscheen", "Schuhe zum Reinschlüpfen", "Dünne Jacke gegen kalte Klimaanlagen"],
+
+  hol: [["2027-01-01","Neujahr"],["2027-01-22","Thaipusam"],["2027-02-06","Chinesisches Neujahr"],["2027-02-07","Chinesisches Neujahr (2. Tag)"],["2027-02-24","Nuzul Al-Quran"],["2027-03-10","Hari Raya Aidilfitri (Fastenbrechen)"],["2027-03-11","Hari Raya Aidilfitri (2. Tag)"],["2027-05-01","Tag der Arbeit"],["2027-05-17","Hari Raya Haji"],["2027-05-20","Wesak"],["2027-06-06","Awal Muharram"],["2027-06-07","Geburtstag des Königs"],["2027-07-07","George-Town-Welterbetag"],["2027-07-10","Geburtstag des Gouverneurs"],["2027-08-15","Maulidur Rasul"],["2027-08-31","Nationalfeiertag"],["2027-09-16","Malaysia-Tag"],["2027-10-29","Deepavali (laut AirAsia 28.10.)"],["2027-12-25","Weihnachten"]]
+};
+}
+
 /* ---------- Innsbruck: Orte (fertig vorbereitete Stadt, Audio-Präfix "ib-") ----------
    Recherche Dez. 2026 mit dem festen Quellen-Mix: Innsbruck Tourismus (innsbruck.info), Tirol Werbung (tirol.at),
    Betreiber und Museen (Tiroler Landesmuseen, KHM Schloss Ambras, Nordkettenbahnen, Alpenzoo, Grassmayr), Wikipedia,
@@ -7754,6 +8406,166 @@ IB.guides = [
    s:"Kleine Kaffeebar für Spezialitätenkaffee.", g:[ibC()]}
 ];
 
+/* ---------- Innsbruck: Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Widersprechen sich Quellen, steht das dabei (warn).
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. */
+{
+const Q = {
+  wikiEn: ["Wikipedia (en) – Innsbruck, Klimatabelle 1991–2020", "https://en.wikipedia.org/wiki/Innsbruck"],
+  wikiDe: ["Wikipedia (de) – Innsbruck, Klima", "https://de.wikipedia.org/wiki/Innsbruck"],
+  card: ["Innsbruck Tourismus – Innsbruck Card, Leistungen und Preise", "https://www.innsbruck.info/sehenswuerdigkeiten/innsbruck-card/attraktionen-und-preise.html"],
+  cardO: ["ÖBB – Innsbruck Card", "https://www.oebb.at/de/tickets-kundenkarten/freizeit-urlaub/oebb-plus/tirol/innsbruck-card-neu"],
+  wel: ["Innsbruck Tourismus – Welcome Card", "https://www.innsbruck.info/destination/unterkuenfte/welcome-card.html"],
+  welE: ["Innsbruck Tourismus – Welcome Card (en)", "https://www.innsbruck.info/en/destinations/accommodation/welcome-card.html"],
+  swa: ["Swarovski Kristallwelten – FAQ", "https://www.kristallwelten.swarovski.com/en/faq"],
+  swaT: ["Innsbruck Tourismus – Swarovski Kristallwelten", "https://www.innsbruck.info/sehenswuerdigkeiten/i/swarovski-kristallwelten-wattens.html"],
+  v4P: ["pixidia – Vierschanzentournee Innsbruck 2027", "https://pixidia.com/de/vierschanzentournee-innsbruck-2027/"],
+  v4O: ["Vierschanzentournee – Tickets", "https://www.vierschanzentournee.com/news/tickets-for-the-anniversary-and-premiere-four-hills-tour"],
+  v4Z: ["ZDFheute – Frauen-Vierschanzentournee 2026/27", "https://www.zdfheute.de/sport/wintersport/skispringen-vierschanzentournee-frauen-saison-2026-2027-100.html"],
+  ambT: ["Innsbruck Tourismus – Schloss Ambras", "https://www.innsbruck.info/sehenswuerdigkeiten/i/schloss-ambras-innsbruck.html"],
+  ambA: ["tirol.at – Schloss Ambras", "https://www.tirol.at/aktivitaeten/ausflugsziele/pois/schloss-ambras"],
+  rail1: ["everyrail – München–Innsbruck mit dem Zug", "https://everyrail.com/trains/munich-to-innsbruck/"],
+  rail2: ["Deutsche Bahn – Fahrplan 2027 (Bayern)", "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Fahrplan-2027-stabile-Preise-neue-Sprinter-mehr-europaeische-Verbindungen-14065312"],
+  adacVig: ["ADAC – Vignette und Maut Österreich", "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"],
+  gvVig: ["oesterreich.gv.at – Vignette", "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3%2C5-t"],
+  park: ["Stadt Innsbruck – Parken", "https://www.innsbruck.gv.at/en/mobil/auto-fahrzeuge/parken"],
+  parkO: ["ÖAMTC – Neue Parkregelung Innsbruck (Nov. 2026)", "https://www.oeamtc.at/news/tirol/innsbruck-neue-parkregelung-in-kraft-90243667"],
+  gepO: ["ÖBB – Gepäckaufbewahrung am Bahnhof", "https://www.oebb.at/de/reiseplanung-services/am-bahnhof/gepaeckaufbewahrung"],
+  gepB: ["ÖBB – Innsbruck Hauptbahnhof", "https://bahnhof.oebb.at/en/tirol/innsbruck-hauptbahnhof"],
+  ftA: ["advantageaustria – Feiertage in Österreich", "https://www.advantageaustria.org/de/zentral/business-guide/reisen-nach-oesterreich/gut-zu-wissen/feiertage-und-ferientermine/feiertage-und-ferientermine.de.html"],
+  ftB: ["absentify – Feiertage Österreich 2027", "https://absentify.com/public-holidays/austria/2027"],
+  wko: ["WKO – Öffnungszeiten im Handel", "https://www.wko.at/handel/oeffnungszeiten-handel-und-abweichende-regelungen"],
+  bmw: ["Wirtschaftsministerium – Öffnungszeiten", "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Oeffnungszeiten.html"],
+  wko8: ["WKO Kärnten – Öffnungszeiten 8. Dezember 2026", "https://www.wko.at/ktn/handel/oeffnungszeiten-8.-dezember-2026"],
+  we8: ["weekend.at – Geschäfte am 8. Dezember", "https://www.weekend.at/chronik/8-dezember-feiertag-geschafte-offen"],
+  tipT: ["Stiftung Warentest – Trinkgeld im Ausland", "https://www.test.de/Urlaub-So-viel-Trinkgeld-ist-im-Ausland-ueblich-5493141-0/"],
+  tipTT: ["Tiroler Tageszeitung – So viel Trinkgeld ist angemessen", "https://www.tt.com/artikel/30854917/gut-zu-wissen-so-viel-trinkgeld-ist-in-anderen-laendern-angemessen"],
+  numbeo: ["Numbeo – Lebenshaltungskosten Innsbruck", "https://www.numbeo.com/cost-of-living/in/Innsbruck"],
+  living: ["livingcost.org – Innsbruck", "https://livingcost.org/cost/austria/innsbruck"],
+  roam1: ["Europäisches Parlament – Roam like at home", "https://www.europarl.europa.eu/topics/en/article/20211015STO15005/roam-like-at-home-no-roaming-charges-for-travel-in-eu"],
+  roam2: ["Bundeskanzleramt AT – Roaming bis 2032", "https://www.bundeskanzleramt.gv.at/themen/europa-aktuell/2021/roamlikeathome-roaming-regelung-wird-bis-2032-verlaengert-und-verbessert.html"],
+  plugA: ["netzwelt – Reiseadapter Österreich", "https://www.netzwelt.de/reiseadapter/oesterreich.html"],
+  plugB: ["netzwelt – Technik im Urlaub: Österreich", "https://www.netzwelt.de/technik-im-urlaub/oesterreich.html"],
+  water: ["Innsbruck Tourismus – Wasser", "https://www.innsbruck.info/destination/reisetipps/wasser.html"],
+  waterB: ["Innsbruck Tourismus – Vom Gipfel ins Glas", "https://www.innsbruck.info/blog/de/essen-trinken/vom-gipfel-ins-glas-der-weg-des-innsbrucker-wassers/"],
+  barr: ["Innsbruck Tourismus – Barrierefreie Stadtrunde", "https://www.innsbruck.info/sehenswuerdigkeiten/m/barrierefreie-stadtrunde.html"],
+  barrH: ["Innsbruck Tourismus – Barrierefreiheit Hofburg", "https://www.innsbruck.info/en/top-topics/accessible-innsbruck/accessible-sights-and-attractions/detail/infrastruktur/accessibility-at-the-imperial-palace-innsbruck.html"],
+  aa: ["Auswärtiges Amt – Österreich", "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/oesterreichsicherheit/210962"],
+  gvAus: ["oesterreich.gv.at – Personalausweis als Reisedokument", "https://www.oesterreich.gv.at/de/themen/persoenliche_dokumente_und_bestaetigungen/personalausweis/Seite.030700"],
+  not: ["oesterreich.gv.at – Notrufnummern", "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern"],
+  notG: ["gesundheit.gv.at – Notrufnummern", "https://www.gesundheit.gv.at/service/notruf/notrufnummern.html"],
+  vt: ["voyagetips – Wo in Innsbruck übernachten", "https://www.voyagetips.com/de/innsbruck-unterkunft/"],
+  ej: ["easyJet – Where to stay in Innsbruck", "https://www.easyjet.com/en/traveller/where-to-stay/innsbruck/"]
+};
+
+IB.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "Innsbruck, Mittel 1991–2020",
+    hi: [3.9, 7.2, 11.7, 16.5, 20.2, 24.0, 24.7, 24.3, 20.6, 15.5, 9.3, 4.1],
+    lo: [-4.5, -3.6, 0.4, 4.2, 8.2, 12.0, 13.1, 13.0, 9.6, 5.2, 0.5, -3.4],
+    rd: [8, 7, 9, 9, 12, 13, 14, 13, 10, 9, 8, 9],
+    sun: [100, 123, 165, 183, 206, 198, 231, 212, 183, 163, 101, 83],
+    best: [5, 6, 9, 10],
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Zum Laufen in der Stadt und für Ausflüge auf die Nordkette passen Mai, Juni, September und Oktober: angenehm warm und oft klare Sicht. Juli und August sind die wärmsten, aber auch die regenreichsten Monate, mit Gewittern am Nachmittag. Im Advent locken die Christkindlmärkte, im Januar und Februar ist es kalt, dafür liegt oben auf den Bergen Schnee.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "swa", i: "museum", n: "Swarovski Kristallwelten", far: "in Wattens, ca. 20 km",
+      x: "Vorab buchen musst du nicht. Mit dem Online-Ticket gehst du aber an der Kassenschlange vorbei und zahlst etwas weniger. In Schulferien und am Wochenende kann es trotzdem warten heißen.",
+      when: "ein paar Tage vorher", lead: 3,
+      url: "https://kristallwelten.swarovski.com/en/tickets", ul: "Tickets online",
+      also: "Täglich 9–19 Uhr, letzter Einlass 18 Uhr. Der Shuttlebus ist in der Welcome Card nicht enthalten, in der Innsbruck Card schon.",
+      src: [Q.swa, Q.swaT, Q.wel, Q.cardO]},
+    {k: "v4", i: "ticket", n: "Vierschanzentournee am Bergisel", m: [12, 1],
+      x: "Skispringen am Bergisel: 2. Januar 2027 erstmals die Frauen, 3. Januar die Männer. Tickets nur im offiziellen Online-Shop, im Stadion gibt es nur Stehplätze. Wiederverkaufsseiten sind nicht offiziell und oft teurer.",
+      when: "möglichst früh", lead: 30,
+      url: "https://www.vierschanzentournee.com", ul: "Zum Ticketshop",
+      warn: "Preise nennt nur pixidia (14,45–109 €), die Termine beruhen auf dem FIS-Kalender.",
+      src: [Q.v4P, Q.v4O, Q.v4Z]},
+    {k: "card", i: "ticket", n: "Innsbruck Card (wenn keine Welcome Card)",
+      x: "24 Stunden 69 €, 48 Stunden 79 €, 72 Stunden 89 €, Kinder ab 6 die Hälfte. Enthalten: Busse und Straßenbahnen in Innsbruck, der Hop-on-Hop-off-Bus Sightseer und einmal Nordkettenbahn hinauf und hinunter. Lohnt sich vor allem an Tagen mit Nordkette und mehreren Museen.",
+      when: "vor Ort oder online", tip: false,
+      url: "https://www.innsbruck.info/sehenswuerdigkeiten/innsbruck-card/innsbruck-card-kaufen.html", ul: "Innsbruck Card kaufen",
+      warn: "Die ÖBB nennen für die 48-Stunden-Karte ab 1.5.2027 einen höheren Preis (91 €).",
+      src: [Q.card, Q.cardO]},
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Die Lokale mit Michelin-, Gault&Millau- oder Falstaff-Abzeichen in „Pause machen“ sind abends oft voll. Reservier ein paar Tage vorher.",
+      when: "einige Tage vorher", lead: 7},
+    {k: "bett", i: "bed", n: "Unterkunft zur Advents- und Neujahrszeit", tip: true, m: [11, 12, 1],
+      x: "Christkindlmärkte, Silvester und die Vierschanzentournee füllen die Stadt. Früh buchen, und am besten eine Unterkunft wählen, die die Welcome Card ausgibt.",
+      when: "möglichst früh", lead: 60}
+  ],
+
+  stay: [
+    {k: "alt", n: "Altstadt", area: "alt", fit: "Erster Besuch, kurzer Aufenthalt, Kultur",
+      pro: ["Goldenes Dachl, Hofburg und Hofkirche zu Fuß", "Fußgängerzone mit Geschäften und Restaurants, im Winter mitten im Christkindlmarkt"],
+      con: ["Zimmer oft klein, manche Häuser ohne Aufzug", "Fußgängerzone: das letzte Stück mit Gepäck zu Fuß", "Teurer: Hotels laut voyagetips ab etwa 130 € pro Nacht"],
+      src: [Q.vt, Q.ej]},
+    {k: "inn", n: "Mariahilf, St. Nikolaus und Hötting", area: "inn", fit: "Ruhiger wohnen, trotzdem zentral",
+      pro: ["Ruhiger und wohnlicher, nur über den Inn zur Altstadt", "Nahe an der Hungerburgbahn zur Nordkette, Blick auf Altstadt und Berge"],
+      con: ["Weiter oben in Hötting steile Straßen und wenige Hotels"],
+      src: [Q.vt, Q.ej]},
+    {k: "wilten", n: "Wilten und rund um den Hauptbahnhof", area: "wilten", fit: "Anreise mit Zug, kleineres Budget",
+      pro: ["Günstigere Hotels und Pensionen nahe am Hauptbahnhof", "Lebendiges Viertel mit eigenen Läden und Lokalen"],
+      con: ["Zur Altstadt 15 bis 20 Minuten zu Fuß oder mit der Straßenbahn", "Zimmer an den Gleisen und an den Viaduktbögen können laut sein, dort ist am Wochenende lange Nachtleben"],
+      src: [Q.vt, Q.ej]},
+    {k: "igls", n: "Igls", far: "am Mittelgebirge, ca. 20 Min. mit dem Bus", fit: "Ruhe, Wellness, Wandern am Patscherkofel",
+      pro: ["Ruhig, Wellnesshotels und Blick über die Stadt", "Patscherkofel vor der Tür"],
+      con: ["Rund 20 Minuten mit dem Bus ins Zentrum", "Für Ausflüge in die Täler hilft ein Auto"],
+      src: [Q.ej, Q.vt]}
+  ],
+  stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder Mariahilf, mit Zug und kleinerem Budget Wilten, für Ruhe und Natur Igls.",
+
+  sec: [
+    {k: "anreise", i: "train", t: "Anreise, Parken, Gepäck", items: [
+      {h: "Mit dem Zug", x: "Von München fährt der Railjet etwa alle zwei Stunden direkt nach Innsbruck. Seit dem Fahrplanwechsel am 13. Dezember 2026 dauert die Fahrt rund 1 Stunde 45 Minuten. Dazu kommen einzelne ICE-Verbindungen. Sparpreise der ÖBB gibt es bis zu sechs Monate vorher.", src: [Q.rail1, Q.rail2]},
+      {h: "Mit dem Auto", x: "Auf Österreichs Autobahnen brauchst du eine Vignette: 10 Tage kosten 12,80 € (2026), ab 2027 gibt es sie nur noch digital, an das Kennzeichen gebunden.", src: [Q.adacVig, Q.gvVig]},
+      {h: "Parken", x: "Die Innenstadt ist Kurzparkzone (90 oder 180 Minuten) und kostet Montag bis Freitag 8–21 Uhr, Samstag 8–18 Uhr. In Parkstraßen mit grünem „P“ darfst du ohne Zeitlimit parken. Bezahlt wird mit Münzen am Automaten oder per Handy-Parken. In den neuen grünen Zonen kosten 30 Minuten 1,10 €, der ganze Tag 9 € (seit 2.11.2026). Am entspanntesten: Parkhaus oder Park & Ride an einem ÖBB-Bahnhof, dort ist das Parken im Zugticket enthalten.", src: [Q.park, Q.parkO]},
+      {h: "Gepäck abgeben", x: "Am Innsbrucker Hauptbahnhof gibt es Schließfächer der ÖBB. Die Preise siehst du bei der Buchung am Fach. Der Bahnhof hat Aufzüge und Rolltreppen.", src: [Q.gepO, Q.gepB]}
+    ]},
+    {k: "vorort", i: "ticket", t: "Tickets und Gästekarten", items: [
+      {h: "Welcome Card (gratis)", x: "Ab zwei Nächten in einer Partnerunterkunft bekommst du sie kostenlos. Damit fährst du gratis mit allen Bussen und Straßenbahnen in Innsbruck und mit den Regionalzügen in der Region Innsbruck. Nicht dabei sind der Sightseer-Bus, die Hungerburgbahn und der Shuttle zu den Swarovski Kristallwelten. Ab drei Nächten gibt es die Welcome Card Plus mit Fahrten bei teilnehmenden Bergbahnen.", src: [Q.wel, Q.welE]},
+      {h: "Innsbruck Card", x: "Zum Kaufen, 24/48/72 Stunden für 69/79/89 €. Mit Nahverkehr, Sightseer und einer Berg- und Talfahrt mit der Nordkettenbahn. Lohnt sich an vollen Sightseeing-Tagen.", src: [Q.card, Q.cardO]},
+      {h: "Welche Karte wann?", x: "~Wohnst du zwei Nächte oder länger, reicht oft die Welcome Card. Für den Tag mit Nordkette, Hofburg und Ambras rechnet sich zusätzlich die Innsbruck Card für 24 Stunden."}
+    ]},
+    {k: "tage", i: "cal", t: "Öffnungszeiten und Feiertage", items: [
+      {h: "Läden", x: "Geschäfte dürfen Montag bis Freitag 6–21 Uhr und Samstag 6–18 Uhr öffnen. Sonntags und an Feiertagen ist grundsätzlich zu, Ausnahmen gibt es etwa an Bahnhöfen.", src: [Q.wko, Q.bmw]},
+      {h: "Feiertage", x: "1.1., 6.1., Ostermontag, 1.5., Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 15.8., 26.10., 1.11., 8.12., 25. und 26.12. Am 8. Dezember dürfen Geschäfte trotzdem von 10 bis 18 Uhr öffnen, viele tun das.", src: [Q.ftA, Q.ftB, Q.wko8, Q.we8]},
+      {h: "Schloss Ambras", x: "Täglich 10–17 Uhr, im November aber ganz geschlossen.", src: [Q.ambT, Q.ambA]}
+    ]},
+    {k: "essen", i: "fork", t: "Essen gehen und Trinkgeld", items: [
+      {h: "Trinkgeld", x: "Im Restaurant ist ein Trinkgeld von etwa 10 % üblich. Beim Bezahlen sagst du gleich den aufgerundeten Betrag.", warn: "Stiftung Warentest nennt 10–15 %, die Tiroler Tageszeitung als Faustregel für Europa etwa 10 %.", src: [Q.tipT, Q.tipTT]}
+    ]},
+    {k: "geld", i: "coin", t: "Geld und Tagesbudget", items: [
+      {h: "Was kostet ein Tag?", x: "Grobe Richtwerte: Cappuccino 3,50–4,50 €, Mittagsmenü oder einfaches Essen um 15 €, Abendessen für zwei im mittleren Restaurant 60–75 €, Bier 0,5 l 4,50–5 €, Einzelfahrt mit Bus oder Tram um 3 €.", warn: "Durchschnittswerte aus Nutzerangaben (Numbeo, livingcost), keine amtlichen Preise. livingcost nennt Dollar, umgerechnet.", src: [Q.numbeo, Q.living]}
+    ]},
+    {k: "technik", i: "plug", t: "Handy, Strom, Wasser", items: [
+      {h: "Handy und Internet", x: "In der EU telefonierst und surfst du zu deinen Heimatpreisen, mindestens bis 2032.", src: [Q.roam1, Q.roam2]},
+      {h: "Steckdosen", x: "Gleiche Steckdosen und 230 Volt wie in Deutschland, du brauchst keinen Adapter.", src: [Q.plugA, Q.plugB]},
+      {h: "Leitungswasser", x: "Innsbrucks Leitungswasser ist Quellwasser aus den Bergen und bestens trinkbar, auch an den öffentlichen Trinkbrunnen. Ist ein Brunnen nicht trinkbar, steht ein Schild dran.", src: [Q.water, Q.waterB]}
+    ]},
+    {k: "barriere", i: "access", t: "Barrierefreiheit", items: [
+      {h: "Barrierefreie Stadtrunde", x: "Innsbruck Tourismus beschreibt eine rollstuhltaugliche Runde von 1,6 km (etwa 30 Minuten) ab der Hofburg. Die Museen an der Strecke sind barrierefrei. Die zentralsten Behindertenparkplätze liegen am Rennweg bei der Hofburg.", src: [Q.barr, Q.barrH]}
+    ]},
+    {k: "sicher", i: "shield", t: "Einreise und Notfall", items: [
+      {h: "Ausweis", x: "Für Deutsche reicht der Personalausweis.", src: [Q.aa, Q.gvAus]},
+      {h: "Notrufnummern", x: "112 Euro-Notruf, 144 Rettung, 133 Polizei, 122 Feuerwehr, 140 Bergrettung, 141 Ärztenotdienst.", src: [Q.not, Q.notG]}
+    ]}
+  ],
+  pack: ["Personalausweis und Krankenversicherungskarte", "Bequeme Schuhe, für die Nordkette mit gutem Profil", "Trinkflasche (Leitungswasser ist Quellwasser)", "Warme Schicht für oben am Berg, dort ist es deutlich kühler"],
+
+  closed: [{m: [11], n: "Schloss Ambras", x: "Im November geschlossen."}],
+  cal: [
+    {from: "2027-01-02", to: "2027-01-03", n: "Vierschanzentournee am Bergisel", x: "2.1. Frauen, 3.1. Männer. Stadt und Hotels sind voll.", src: [Q.v4P, Q.v4Z]}
+  ],
+  hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["05-01","Staatsfeiertag"],["08-15","Mariä Himmelfahrt"],["10-26","Nationalfeiertag"],["11-01","Allerheiligen"],["12-08","Mariä Empfängnis (Läden 10–18 Uhr offen)"],["12-25","Christtag"],["12-26","Stephanitag"]],
+  holMove: ["osterm", "himmelf", "pfingstm", "fronl"]
+};
+}
+
 /* ---------- Innsbruck: Umgebung (Tab „Umgebung“, Format quelle/umgebung.js) ----------
    Stand 13.12.2026, recherchiert von Claude mit dem festen Quellen-Mix (Tirol Werbung, Innsbruck Tourismus, Tourismusverbände
    Silberregion Karwendel, Achensee, Seefeld, Stubai, Ötztal, Kufstein, Brixen, Betreiber von Bahnen, Burgen und Museen, Wikipedia).
@@ -8103,6 +8915,87 @@ IB.around.food = [
 {k:"wildmoos", n:"Wildmoosalm", kind:"huette", a:"Seefeld", lat:47.33900, lon:11.14800, near:"seefeld", add:[30,10], nl:1, tip:1,
  s:"Alm auf einem Hochplateau über Seefeld, ein beliebtes Ziel für eine Wanderung mit Einkehr."}
 ];
+
+/* ---------- Malakka (Melaka): Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Gemeinsame Malaysia-Infos in 0-my-reise.js.
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. */
+{
+const Q = Object.assign({}, MYQ, {
+  wikiEn: ["Wikipedia (en) – Malacca City, Klimatabelle (1991–2020)", "https://en.wikipedia.org/wiki/Malacca_City"],
+  wikiDe: ["Wikipedia (de) – Malakka (Stadt), Klima", "https://de.wikipedia.org/wiki/Malakka_(Stadt)"],
+  lbh: ["Letsbookhotel – Melaka Guide", "https://www.letsbookhotel.com/en/malaysia/melaka/guide.aspx"],
+  lm: ["lastminute.com – Where to stay in Melaka", "https://us.lastminute.com/hotels/my_malaysia/melaka-d1336258721"],
+  busP: ["Penang Travel Tips – Bus fahren in Malakka", "https://www.penang-traveltips.com/malaysia/malacca/taking-the-bus.htm"],
+  busR: ["Rome2rio – Melaka Sentral nach Jonker Walk", "https://www.rome2rio.com/s/Sentral-Melaka-Terminal/Jonker-Walk"]
+});
+
+MK.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "Malakka, Mittel 1991–2020",
+    hi: [31.8, 32.9, 33.2, 33.0, 32.6, 32.1, 31.6, 31.6, 31.8, 32.1, 31.7, 31.3],
+    lo: [23.7, 23.9, 24.3, 24.5, 24.6, 24.4, 23.9, 23.9, 23.9, 24.0, 23.9, 23.8],
+    rd: [8, 7, 10, 12, 11, 9, 12, 12, 11, 12, 16, 13],
+    sun: [166, 185, 183, 179, 171, 164, 163, 166, 174, 171, 157, 152],
+    best: [1, 2, 6],
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Das ganze Jahr heiß und feucht, um 32 Grad am Tag. Am wenigsten Regentage haben Januar, Februar und Juni, am meisten November. Zum Laufen durch die Altstadt sind Vormittag und später Nachmittag am angenehmsten. Am Wochenende kommen viele Besucher aus Kuala Lumpur und Singapur, unter der Woche ist es ruhiger.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "mdac", i: "shield", n: "Malaysia Digital Arrival Card",
+      x: "Pflicht für die Einreise: online ausfüllen, frühestens drei Tage vor der Ankunft.",
+      when: "höchstens 3 Tage vorher", lead: 3, open: true,
+      url: "https://imigresen-online.imi.gov.my/mdac/main", ul: "MDAC ausfüllen",
+      src: [Q.aa, Q.adac, Q.mdacW]},
+    {k: "impf", i: "shield", n: "Reisemedizinische Beratung",
+      x: "Das Auswärtige Amt rät zu Hepatitis A und je nach Reise Typhus. Impfschutz braucht Vorlauf, darum früh zum Arzt.",
+      when: "einige Wochen vorher (Einschätzung)", lead: 42,
+      src: [Q.aa, Q.adac]},
+    {k: "bett", i: "bed", n: "Unterkunft fürs Wochenende", tip: true,
+      x: "Freitag und Samstag sind die Hotels rund um die Jonker Street am vollsten. Fürs Wochenende früh buchen oder unter der Woche kommen.",
+      when: "möglichst früh", lead: 30}
+  ],
+
+  stay: [
+    {k: "jonker", n: "Jonker Street und Chinatown", area: "jonker", fit: "Erster Besuch, Essen, Abendstimmung",
+      pro: ["Sehenswürdigkeiten, Essen und Abendstimmung zu Fuß", "Boutique-Hotels in alten Häusern"],
+      con: ["Freitag und Samstag nachts laut vom Nachtmarkt", "Alte Häuser: oft kleine Zimmer und Treppen, kaum Parkplätze"],
+      src: [Q.lbh, Q.lm]},
+    {k: "heeren", n: "Heeren Street und Seitengassen", area: "jonker", fit: "Altstadt, aber ruhiger",
+      pro: ["Ruhigere Seitengassen hinter der Jonker Street, trotzdem mitten im Welterbe"],
+      con: ["Wohnviertel-Charakter, etwas weiter vom Trubel"],
+      src: [Q.lbh, Q.lm]},
+    {k: "dutch", n: "Rund um den Holländischen Platz", area: "hollaendisch", fit: "Kurzer Aufenthalt, Hauptsehenswürdigkeiten",
+      pro: ["Stadthuys, Christ Church und Fluss vor der Tür, abends zu Fuß zur Jonker Street"],
+      con: ["Tagsüber viele Reisegruppen", "Hotels eher praktisch als charmant"],
+      src: [Q.lbh, Q.lm]},
+    {k: "raya", n: "Melaka Raya", fit: "Mit Auto, moderne Hotels",
+      pro: ["Moderne Hotels, leichter parken, Einkaufszentren"],
+      con: ["Wenig Flair", "In die Altstadt mit Taxi, Grab oder längerem Fußweg"],
+      src: [Q.lbh, Q.lm]}
+  ],
+  stayNote: "Unsere Empfehlung: in der Altstadt, aber ein paar Gassen weg von der Jonker Street, dann ist es am Wochenende nachts ruhiger.",
+
+  sec: [
+    {k: "vorort", i: "ticket", t: "Bus und Grab", items: [
+      {h: "Vom Busbahnhof in die Altstadt", x: "Fernbusse kommen in Melaka Sentral an. In die Altstadt fahren die Stadtbusse M100 und M101, eine kurze Fahrt kostet um 1,50 Ringgit. Die Busse fahren unregelmäßig, aktuelle Zeiten zeigt die App LUGO. Bar zahlen geht, aber die Fahrer haben oft kein Wechselgeld.", src: [Q.busP, Q.busR]},
+      {h: "Grab", x: "Grab ist oft bequemer als der Bus und gut als Plan B, wenn es eilt.", src: [Q.busP, Q.busR]}
+    ]},
+    {k: "tage", i: "cal", t: "Feiertage 2027", items: [
+      {h: "Feiertage in Malakka", x: "Neujahr, Chinesisches Neujahr 6. und 7.2., Unabhängigkeitserklärungstag 20.2., Fastenbrechen (Hari Raya Aidilfitri) 10. bis 12.3., Tag der Welterbe-Stadt 15.4., Tag der Arbeit, Hari Raya Haji 17.5., Wesak 20.5., Geburtstag des Gouverneurs 24.8., Nationalfeiertag 31.8., Malaysia-Tag 16.9., Deepavali Ende Oktober, Weihnachten. Islamische Feiertage richten sich nach dem Mond und können sich um einen Tag verschieben.", warn: "Deepavali: Office Holidays nennt den 29.10., AirAsia den 28.10.", src: [Q.hoM, Q.hoAA]}
+    ]},
+    ...MY_SEC,
+    {k: "sprache", i: "talk", t: "Sprache", items: [
+      {h: "Welche Sprache?", x: "~In Malakka hörst du Malaiisch, chinesische Dialekte, Tamil und viel Englisch. Mit Englisch kommst du überall durch, ein paar Worte Malaiisch freuen die Leute."}
+    ], phrases: MY_PHRASES, lang: "ms-MY"}
+  ],
+  pack: ["Reisepass (mind. 6 Monate gültig)", "Reiseadapter Typ G (britisch)", "Mückenschutz für den Tag", "Leichte lange Kleidung für Tempel und Moscheen", "Schuhe zum Reinschlüpfen", "Sonnenhut, die Altstadt hat wenig Schatten"],
+
+  hol: [["2027-01-01","Neujahr"],["2027-02-06","Chinesisches Neujahr"],["2027-02-07","Chinesisches Neujahr (2. Tag)"],["2027-02-20","Unabhängigkeitserklärungstag (Malakka)"],["2027-03-10","Hari Raya Aidilfitri (Fastenbrechen)"],["2027-03-11","Hari Raya Aidilfitri (2. Tag)"],["2027-03-12","Hari Raya Aidilfitri (3. Tag, Malakka)"],["2027-04-15","Tag der Welterbe-Stadt Malakka"],["2027-05-01","Tag der Arbeit"],["2027-05-17","Hari Raya Haji"],["2027-05-20","Wesak"],["2027-06-06","Awal Muharram"],["2027-06-07","Geburtstag des Königs"],["2027-08-15","Maulidur Rasul"],["2027-08-24","Geburtstag des Gouverneurs"],["2027-08-31","Nationalfeiertag"],["2027-09-16","Malaysia-Tag"],["2027-10-29","Deepavali (laut AirAsia 28.10.)"],["2027-12-25","Weihnachten"]]
+};
+}
 
 /* ---------- München: Orte (fertig vorbereitete Stadt, Audio-Präfix "mu-") ----------
    Recherche Dez. 2026: Fakten gegen mindestens zwei Quellen (Wikipedia + offizielle Seite der Stadt bzw. des Betreibers).
@@ -8780,6 +9673,120 @@ SKY.mu = { name:"München", c:["#7FC8F8","#E8F1FF","#FFD166"], d:
 
 PREPARED.push({wp: "Munich", c: () => MU, img: "linear-gradient(135deg,#1F4E8C,#3E7CC0 55%,#E9C46A)", tag: "Bayern, Deutschland", info: () => `${MU.pois.length} Orte · Führungen zum Anhören · Geheimtipps`});
 
+/* ---------- München: Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Widersprechen sich Quellen, steht das dabei (warn).
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. Für Inlandsreisen ohne Einreise, Roaming und Stecker. */
+{
+const Q = {
+  wikiEn: ["Wikipedia (en) – Munich, Klimatabelle 1991–2020", "https://en.wikipedia.org/wiki/Munich"],
+  wikiDe: ["Wikipedia (de) – München, Klima", "https://de.wikipedia.org/wiki/M%C3%BCnchen"],
+  wiesn: ["muenchen.de – Oktoberfest 2027", "https://www.muenchen.de/veranstaltungen/oktoberfest.html"],
+  wiesnP: ["muenchen.de – Wiesn-Programm und Termine", "https://www.muenchen.de/veranstaltungen/oktoberfest/programm-termine.html"],
+  mvv27: ["MVV – Neue Fahrpreise zum 1.1.2027", "https://www.mvv-muenchen.de/mvv-im-ueberblick/die-gesellschaft/presse/pressemeldung/neue-fahrpreise-im-mvv-zum-01012027/"],
+  mvvMu: ["muenchen.de – MVV-Fahrpreise", "https://www.muenchen.de/verkehr/aktuell/mvv-tickets-aktuelle-preise-fuer-fahrkarten-muenchen"],
+  uz: ["Stadt München – Umweltzone", "https://stadt.muenchen.de/infos/umweltzone-muenchen"],
+  uzM: ["muenchen.de – Umweltzone und Diesel-Fahrverbot", "https://www.muenchen.de/verkehr/autos/umweltzone-und-diesel-fahrverbot-muenchen-alle-infos"],
+  pr: ["muenchen.de – Park + Ride", "https://www.muenchen.de/verkehr/autos/parken/parkride-muenchen-parkplaetze-und-preise"],
+  prG: ["P+R Park & Ride GmbH – Preise 2026 (PDF)", "https://www.parkundride.de/images/Preise%20%20Tickets/PR%20Flyer%202026.pdf"],
+  gepB: ["DB – Schließfächer München Hbf", "https://www.bahnhof.de/muenchen-hbf/schliessfaecher"],
+  gepM: ["MVV – Gepäckaufbewahrung", "https://www.mvv-muenchen.de/service-hilfe/gepaeckaufbewahrung/"],
+  lad: ["Stadt München – Ladenschluss- und Feiertagsgesetz", "https://stadt.muenchen.de/infos/ladenschluss-feiertagsesetz.html"],
+  ihk: ["IHK München – Ladenschluss", "https://www.ihk-muenchen.de/de/Service/Recht-und-Steuern/Gewerberecht/ladenschluss/"],
+  ft: ["muenchen.de – Feiertage in Bayern 2026 und 2027", "https://www.muenchen.de/aktuell/feiertage-bayern-2026-und-2027"],
+  mus1: ["muenchen.de – Günstige und kostenlose Museen", "https://muenchen.de/sehenswuerdigkeiten/museen/guenstige-und-kostenlose-museen-muenchen"],
+  mus2: ["Pinakotheken – Besuch", "https://www.pinakothek.de/en/visit"],
+  numbeo: ["Numbeo – Lebenshaltungskosten München (Jan. 2026)", "https://www.numbeo.com/cost-of-living/in/Munich"],
+  expat: ["Expatistan – Preise München", "https://expatistan.com/price/daily-menu/munich/EUR"],
+  swm: ["Stadtwerke München – Fragen zum Wasser", "https://www.swm.de/wasser/faqs"],
+  swmM: ["muenchen.de – Münchner Trinkwasser", "https://www.muenchen.de/leben/strom-erdgas-fernwaerme-wasser/wasser-fuer-muenchen"],
+  rg: ["Rough Guides – Where to stay in Munich", "https://www.roughguides.com/articles/where-to-stay-in-munich/"],
+  lp: ["Lonely Planet – Best neighborhoods in Munich", "https://www.lonelyplanet.com/articles/best-neighborhoods-in-munich"]
+};
+
+MU.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "München-Stadt, Mittel 1991–2020",
+    hi: [4.0, 5.6, 10.1, 15.2, 19.4, 22.9, 24.9, 24.7, 19.6, 14.5, 8.2, 4.8],
+    lo: [-1.8, -1.4, 1.7, 5.3, 9.3, 12.9, 14.7, 14.5, 10.4, 6.5, 2.1, -0.8],
+    rd: [15, 14, 16, 14, 16, 17, 16, 15, 14, 14, 15, 17],
+    sun: [75, 95, 145, 186, 213, 224, 241, 232, 170, 123, 74, 66],
+    best: [5, 6, 7, 9],
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Von Mai bis September ist Biergarten-Zeit, der Englische Garten ist dann am schönsten. Juli und August sind am wärmsten, Regen gibt es übers Jahr verteilt fast gleich oft, oft als kurze Schauer. Ende September bis Anfang Oktober ist Wiesn: dann sind Hotels sehr teuer. Im Advent locken die Christkindlmärkte.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "wiesn", i: "fork", n: "Oktoberfest-Tisch", m: [9, 10],
+      x: "Die Wiesn 2027 läuft vom 18. September bis 3. Oktober. Tische reservierst du direkt bei den Festzelten. Nötig ist das nicht, es gibt Bereiche ohne Reservierung. Abends, am Wochenende und an Feiertagen werden die Zelte aber zeitweise wegen Überfüllung geschlossen.",
+      when: "direkt beim Festzelt", lead: 90,
+      url: "https://www.muenchen.de/veranstaltungen/oktoberfest.html", ul: "Infos zur Wiesn",
+      src: [Q.wiesn, Q.wiesnP]},
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Die Lokale mit Michelin- oder Slow-Food-Abzeichen in „Pause machen“ sind abends oft voll. Reservier ein paar Tage vorher.",
+      when: "einige Tage vorher", lead: 7},
+    {k: "bett", i: "bed", n: "Unterkunft zur Wiesn und zu Messen", tip: true, m: [9, 10],
+      x: "Zur Wiesn steigen die Hotelpreise stark. Wer nicht zur Wiesn will, reist besser davor oder danach. Sonst sehr früh buchen.",
+      when: "möglichst früh", lead: 120}
+  ],
+
+  stay: [
+    {k: "alt", n: "Altstadt und Lehel", area: "alt", fit: "Erster Besuch, kurzer Aufenthalt",
+      pro: ["Marienplatz, Residenz, Viktualienmarkt und Geschäfte zu Fuß", "Viele zentrale Hotels"],
+      con: ["Einer der belebtesten und touristischsten Teile der Stadt", "~Meist die teuersten Zimmer"],
+      src: [Q.lp, Q.rg]},
+    {k: "max", n: "Maxvorstadt", area: "max", fit: "Museen, Cafés, längerer Aufenthalt",
+      pro: ["Pinakotheken, Lenbachhaus und Königsplatz vor der Tür", "Universitätsviertel mit Cafés und Läden"],
+      con: ["~Abends ruhiger als die Altstadt"],
+      src: [Q.lp, Q.rg]},
+    {k: "glo", n: "Glockenbach und Gärtnerplatz", area: "glo", fit: "Ausgehen, Brunch, Szene",
+      pro: ["Cafés, Brunch und Cocktailbars, zu Fuß zur Altstadt", "Lebendige Szene, auch LGBTQ+"],
+      con: ["Bars und Clubs: nachts kann es laut werden"],
+      src: [Q.lp, Q.rg]},
+    {k: "hai", n: "Haidhausen", area: "hai", fit: "Ruhig wohnen, Familien",
+      pro: ["Ruhiges Wohnviertel mit Parks und Wochenmarkt", "Gut angebunden ins Zentrum"],
+      con: ["Weniger Nachtleben"],
+      src: [Q.rg, Q.lp]},
+    {k: "hbf", n: "Rund um den Hauptbahnhof", fit: "Anreise mit Zug, Wiesn",
+      pro: ["Ideal für Zugreisen", "Nah an der Theresienwiese"],
+      con: ["Lonely Planet nennt die Gegend Richtung Westend rauer", "~Wenig Flair, viel Verkehr"],
+      src: [Q.rg, Q.lp]}
+  ],
+  stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder Maxvorstadt, zum Ausgehen Glockenbach, ruhig Haidhausen.",
+
+  sec: [
+    {k: "anreise", i: "car", t: "Anreise mit Auto, Parken, Gepäck", items: [
+      {h: "Umweltzone", x: "Innerhalb des Mittleren Rings und auf dem Ring selbst brauchst du die grüne Plakette. Diesel mit Euro 4 oder schlechter dürfen dort bis auf Weiteres nicht fahren. Bußgeld: 100 € plus Gebühren.", src: [Q.uz, Q.uzM]},
+      {h: "Parken", x: "Am entspanntesten: Park + Ride an einem S- oder U-Bahnhof am Stadtrand, dann mit der Bahn ins Zentrum. Preise und Standorte stehen bei der P+R GmbH.", src: [Q.pr, Q.prG]},
+      {h: "Gepäck abgeben", x: "Am Hauptbahnhof gibt es Schließfächer und Gepäckaufbewahrung. Wo genau, steht aktuell auf der Bahnhofsseite der DB.", src: [Q.gepB, Q.gepM]}
+    ]},
+    {k: "vorort", i: "ticket", t: "Tickets", items: [
+      {h: "Einzelfahrt und Tageskarte", x: "Einzelfahrt Zone M 4,20 €, bleibt 2027 gleich. Single-Tageskarte Zone M ab 1.1.2027 10,80 €. Gruppen-Tageskarte (bis 5 Personen, Zonen M bis 5) 33,90 €. Kurzstrecke 2,10 €.", src: [Q.mvv27, Q.mvvMu]},
+      {h: "Deutschlandticket", x: "Hast du ein Deutschlandticket, fährst du damit in allen Bussen, Trams, U- und S-Bahnen im MVV.", src: [Q.mvvMu, Q.mvv27]}
+    ]},
+    {k: "tage", i: "cal", t: "Öffnungszeiten, Feiertage, Museen", items: [
+      {h: "Läden", x: "Geschäfte dürfen Montag bis Samstag 6–20 Uhr öffnen. Sonntags und an Feiertagen ist zu, nur Bäckereien, Blumenläden und Tankstellen dürfen eingeschränkt verkaufen. Einzelne Läden dürfen bis zu viermal im Jahr bis Mitternacht öffnen.", src: [Q.lad, Q.ihk]},
+      {h: "Feiertage", x: "1.1., 6.1., Karfreitag, Ostermontag, 1.5., Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 15.8. (Mariä Himmelfahrt), 3.10., 1.11., 25. und 26.12.", src: [Q.lad, Q.ft]},
+      {h: "Museen für 1 € am Sonntag", x: "Sonntags kostet der Eintritt in viele staatliche Museen nur 1 €, etwa Alte Pinakothek, Pinakothek der Moderne, Museum Brandhorst, Glyptothek und Bayerisches Nationalmuseum. Sonderausstellungen oft ausgenommen. Die Neue Pinakothek ist wegen Sanierung zu.", src: [Q.mus1, Q.mus2]}
+    ]},
+    {k: "geld", i: "coin", t: "Geld und Tagesbudget", items: [
+      {h: "Was kostet ein Tag?", x: "Grobe Richtwerte: Cappuccino 4–4,50 €, einfaches Mittagessen 18–19 €, Abendessen für zwei im mittleren Restaurant um 80 €, Bier um 5 €.", warn: "Durchschnittswerte aus Nutzerangaben (Numbeo Jan. 2026, Expatistan), keine amtlichen Preise.", src: [Q.numbeo, Q.expat]}
+    ]},
+    {k: "technik", i: "plug", t: "Wasser", items: [
+      {h: "Leitungswasser", x: "Münchner Leitungswasser ist quellfrisch und kommt meist ganz ohne Aufbereitung aus der Leitung. Trinkflasche mitnehmen lohnt sich.", src: [Q.swm, Q.swmM]}
+    ]}
+  ],
+  pack: ["Bequeme Schuhe, die Wege zwischen den Vierteln sind lang", "Regenschirm, Schauer kommen übers ganze Jahr", "Trinkflasche (Leitungswasser ist Quellwasser)"],
+
+  cal: [
+    {from: "2027-09-18", to: "2027-10-03", n: "Oktoberfest", x: "Hotels teuer und voll, Zelte abends oft geschlossen.", src: [Q.wiesn, Q.wiesnP]}
+  ],
+  hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["05-01","Tag der Arbeit"],["08-15","Mariä Himmelfahrt"],["10-03","Tag der Deutschen Einheit"],["11-01","Allerheiligen"],["12-25","1. Weihnachtstag"],["12-26","2. Weihnachtstag"]],
+  holMove: ["karfr", "osterm", "himmelf", "pfingstm", "fronl"]
+};
+}
+
 /* ---------- Rosenheim: fertig vorbereitete Stadt (wie George Town und Malakka) ----------
    Recherche Dezember 2026: Stadt Rosenheim (Altstadtrundgang, rosenheim.jetzt), Stadtarchiv Rosenheim (Schauplätze),
    Wikipedia, Wikivoyage, Bayern Tourismus. Fakten gegen mindestens zwei Quellen geprüft. Koordinaten mit OpenStreetMap
@@ -9167,6 +10174,72 @@ SKY.ro = { name:"Rosenheim", c:["#7FD1FF","#FFD166","#FF8FA3"], d:
   // Berge (Wendelstein und Chiemgauer Alpen) nur über den Dächern
   x:"M72 60 L72 52 M158 24 L158 12 M154 18 L162 18 M244 64 L244 58 " +
     "M0 98 L18 84 L32 90 L54 70 M90 84 L102 70 L118 80 M196 88 L212 74 L222 80 M250 96 L268 80 L282 88 L300 72 L312 84 M346 104 L362 76 L376 88 L392 66 L400 72" };
+
+/* ---------- Rosenheim: Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Widersprechen sich Quellen, steht das dabei (warn).
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. Datei heißt ro_reise.js, damit sie nach ro.js geladen wird. */
+{
+const Q = {
+  wd: ["wetterdienst.de – Klima Station Rosenheim (2019–2024)", "https://www.wetterdienst.de/Deutschlandwetter/Rosenheim_Oberbayern/Klima/"],
+  ko: ["klima.org – Klima Rosenheim", "https://klima.org/deutschland/klima-rosenheim/"],
+  bahn: ["bahn.de – Verbindung München–Rosenheim", "https://www.bahn.de/reisen/view/verbindung/muenchen/rosenheim.shtml"],
+  kombo: ["Kombo – Zugfahrplan München–Rosenheim", "https://www.kombo.co/de/zug-fahrplan-Munchen-Rosenheim"],
+  dbS: ["Deutsche Bahn – Korridorsanierung Rosenheim–Salzburg", "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Korridorsanierung-Rosenheim-Salzburg-Fahrgaeste-bleiben-dank-eines-umfassenden-Verkehrskonzepts-mobil-14067012"],
+  adacS: ["ADAC Südbayern – Sperrung Rosenheim–Salzburg 2027", "https://www.adac.de/der-adac/regionalclubs/suedbayern/news/sperrung-zugstrecke-rosenheim-salzburg/"],
+  lad: ["Stadt München – Ladenschluss- und Feiertagsgesetz (gilt in ganz Bayern)", "https://stadt.muenchen.de/infos/ladenschluss-feiertagsesetz.html"],
+  ihk: ["IHK München – Ladenschluss", "https://www.ihk-muenchen.de/de/Service/Recht-und-Steuern/Gewerberecht/ladenschluss/"],
+  ft: ["absentify – Feiertage Bayern 2027", "https://absentify.com/de/feiertage/deutschland/bayern/2027"],
+  wp: ["Wikipedia: Rosenheim", "https://de.wikipedia.org/wiki/Rosenheim"],
+  fly: ["Stadt Rosenheim: Altstadtrundgang (Faltblatt 2025)", "https://rosenheim.jetzt/_Resources/Persistent/a/f/5/c/af5cea7a368048e7ef7d4020fdea74011229ec6e/RosenheimTourismus_Flyer_Rundgang_Altstadt_DL_PRINT.pdf"],
+  lok: ["Museen in Bayern: Lokschuppen, Ausstellung RÖMER", "https://museen-in-bayern.de/en/exhibitions/exhibition/lokschuppen-rosenheim/exhibition/15905"],
+  bt: ["Bayern Tourismus: Citycheck Rosenheim", "https://bavaria.travel/stories/citycheck-rosenheim"]
+};
+
+RO.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "Rosenheim, Mittel aus zwei Quellen (uneinig, siehe Quellen)",
+    hi: [3.7, 6.9, 10.2, 14.5, 17.9, 23.3, 25.1, 23.4, 20.3, 15.6, 8.1, 4.5],
+    lo: [-3.8, -2.2, -0.6, 2.8, 7.1, 11.2, 12.8, 12.6, 9.2, 4.7, 0.6, -3.2],
+    rd: [16, 14, 13, 13, 16, 14, 16, 16, 13, 13, 15, 16],
+    sun: [93, 84, 124, 150, 186, 210, 248, 217, 210, 124, 60, 62],
+    best: [5, 6, 9],
+    src: [Q.wd, Q.ko]
+  },
+  bestX: "Für Stadtbummel und Ausflüge an Inn, Chiemsee und in die Berge passen Mai, Juni und September am besten. Ende August bis Mitte September ist Herbstfest, dann ist die Stadt voll. Im Advent gibt es den Christkindlmarkt am Max-Josefs-Platz. Die Klimawerte der beiden Quellen weichen voneinander ab, darum sind es nur grobe Werte.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Die Lokale mit Abzeichen in „Pause machen“ sind abends oft voll, am Wochenende besonders. Reservier ein paar Tage vorher.",
+      when: "einige Tage vorher", lead: 7},
+    {k: "herbst", i: "fork", n: "Tisch im Herbstfest-Zelt", tip: true, m: [8, 9],
+      x: "Das Herbstfest beginnt am letzten Samstag im August und dauert 16 Tage. Wer abends oder am Wochenende mit mehreren Leuten ins Bierzelt will, reserviert besser direkt beim Festwirt.",
+      when: "einige Wochen vorher", lead: 30},
+    {k: "lok", i: "museum", n: "Ausstellung im Lokschuppen", tip: true,
+      x: "Bis 1. August 2027 läuft RÖMER, Gesichter eines Weltreiches. An Wochenenden und in den Ferien ist es voll, Tickets lieber vorher online kaufen.",
+      when: "ein paar Tage vorher", lead: 3}
+  ],
+
+  sec: [
+    {k: "anreise", i: "train", t: "Anreise mit dem Zug", items: [
+      {h: "Von München", x: "Rosenheim ist von München in 35 bis 50 Minuten erreichbar, mit rund 45 bis 56 direkten Zügen am Tag (Regionalzüge der BRB, dazu Railjet, EuroCity und ICE). Der Bahnhof liegt am Rand der Altstadt.", src: [Q.bahn, Q.kombo]},
+      {h: "Von Salzburg: Sperre 2027", x: "Vom 7. Februar bis 9. Juli 2027 ist die Strecke Rosenheim–Salzburg voll gesperrt. Im Nahverkehr fahren Ersatzbusse, Fernzüge werden umgeleitet. Plane 20 bis 60 Minuten mehr ein.", src: [Q.dbS, Q.adacS]}
+    ]},
+    {k: "tage", i: "cal", t: "Öffnungszeiten und Feiertage", items: [
+      {h: "Läden", x: "Geschäfte dürfen in Bayern Montag bis Samstag 6–20 Uhr öffnen. Sonntags und an Feiertagen ist zu, nur Bäckereien, Blumenläden und Tankstellen dürfen eingeschränkt verkaufen.", src: [Q.lad, Q.ihk]},
+      {h: "Feiertage", x: "1.1., 6.1., Karfreitag, Ostermontag, 1.5., Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 15.8., 3.10., 1.11., 25. und 26.12.", src: [Q.lad, Q.ft]}
+    ]}
+  ],
+  pack: ["Bequeme Schuhe fürs Kopfsteinpflaster in der Altstadt", "Regenschirm, Regen gibt es übers ganze Jahr", "Für Ausflüge in die Berge: feste Schuhe und eine warme Schicht"],
+
+  cal: [
+    {from: "2027-02-07", to: "2027-07-09", n: "Bahnstrecke Rosenheim–Salzburg gesperrt", x: "Ersatzbusse Richtung Salzburg, mehr Zeit einplanen.", src: [Q.dbS, Q.adacS]}
+  ],
+  hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["05-01","Tag der Arbeit"],["08-15","Mariä Himmelfahrt"],["10-03","Tag der Deutschen Einheit"],["11-01","Allerheiligen"],["12-25","1. Weihnachtstag"],["12-26","2. Weihnachtstag"]],
+  holMove: ["karfr", "osterm", "himmelf", "pfingstm", "fronl"]
+};
+}
 
 /* ---------- Rosenheim: Umgebung (Tab „Umgebung“, Format quelle/umgebung.js) ----------
    Stand 07.12.2026, recherchiert von Claude mit dem festen Quellen-Mix (Chiemsee-Alpenland Tourismus, Bayerische Schlösserverwaltung,
@@ -10290,6 +11363,158 @@ SB.guides = [
    s:"Kleine Weinbar in der Steingasse mit österreichischen Winzern und günstiger, oft wechselnder Karte. Donnerstag bis Samstag abends.",
    g:[{s:"fal", l:"Weinbar 90 Punkte", y:"2027", u:FA_SB.koechel}]}
 ];
+
+/* ---------- Salzburg: Reise planen ----------
+   Jede Angabe mit mindestens zwei Quellen geprüft (Stand Dez. 2026). Widersprechen sich Quellen, steht das dabei (warn).
+   Texte mit "~" am Anfang sind eigene Einschätzung ohne Quelle. */
+{
+const Q = {
+  wikiEn: ["Wikipedia (en) – Salzburg, Klimatabelle", "https://en.wikipedia.org/wiki/Salzburg"],
+  wikiDe: ["Wikipedia (de) – Salzburg, Klima", "https://de.wikipedia.org/wiki/Salzburg"],
+  card: ["Tourismus Salzburg – Salzburg Card Preise", "https://salzburg.info/de/hotels-angebote/salzburg-card/preise"],
+  cardO: ["ÖBB – Salzburg Card", "https://www.oebb.at/de/tickets-kundenkarten/freizeit-urlaub/oebb-plus/salzburg/salzburg-card"],
+  gmt: ["Tourismus Salzburg – Guest Mobility Ticket", "https://salzburg.info/de/reiseinfos/anreise-verkehr/guest_mobility_ticket"],
+  gmtL: ["SalzburgerLand – Öffi-Ticket für alle Gäste", "https://www.salzburgerland.com/de/oeffi-ticket-fuer-alle-gaeste-im-salzburgerland"],
+  fsO: ["Salzburger Festspiele – Karteninformation", "https://www.salzburgerfestspiele.at/en/ticketing-information"],
+  fsS: ["Salzburg24 – Festspiele 2027", "https://www.salzburg24.at/news/salzburg/tickets-ab-5-euro-das-bieten-die-salzburger-festspiele-2027-art-346573"],
+  hbO: ["Schloss Hellbrunn – Öffnungszeiten und Preise", "https://www.hellbrunn.at/en/info/opening-hours-prices-arrival"],
+  hbS: ["Salzkammergut – Schloss Hellbrunn Wasserspiele", "https://www.salzkammergut.at/oesterreich-poi/detail/430003951/schloss-hellbrunn-wasserspiele.html?type=2026"],
+  dbS: ["Deutsche Bahn – Korridorsanierung Rosenheim–Salzburg", "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Korridorsanierung-Rosenheim-Salzburg-Fahrgaeste-bleiben-dank-eines-umfassenden-Verkehrskonzepts-mobil-14067012"],
+  adacS: ["ADAC Südbayern – Sperrung Rosenheim–Salzburg 2027", "https://www.adac.de/der-adac/regionalclubs/suedbayern/news/sperrung-zugstrecke-rosenheim-salzburg/"],
+  db27: ["Deutsche Bahn – Fahrplan 2027 (Bayern)", "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Fahrplan-2027-stabile-Preise-neue-Sprinter-mehr-europaeische-Verbindungen-14065312"],
+  adacVig: ["ADAC – Vignette und Maut Österreich", "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"],
+  gvVig: ["oesterreich.gv.at – Vignette", "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3%2C5-t"],
+  park: ["Tourismus Salzburg – Parken", "https://salzburg.info/de/reiseinfos/anreise-verkehr/auto/parken"],
+  parkPR: ["Tourismus Salzburg – Park & Ride", "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride"],
+  park27: ["Salzburg24 – Parken und Öffis ab 2027", "https://www.salzburg24.at/news/salzburg/stadt/parken-und-oeffis-werden-teurer-das-aendert-sich-ab-2027-in-der-stadt-salzburg-art-338039"],
+  gepO: ["ÖBB – Gepäckaufbewahrung am Bahnhof", "https://www.oebb.at/de/reiseplanung-services/am-bahnhof/gepaeckaufbewahrung"],
+  gepB: ["ÖBB – Salzburg Hauptbahnhof", "https://bahnhof.oebb.at/de/salzburg/salzburg-hauptbahnhof"],
+  ftA: ["advantageaustria – Feiertage in Österreich", "https://www.advantageaustria.org/de/zentral/business-guide/reisen-nach-oesterreich/gut-zu-wissen/feiertage-und-ferientermine/feiertage-und-ferientermine.de.html"],
+  ftB: ["absentify – Feiertage Österreich 2027", "https://absentify.com/public-holidays/austria/2027"],
+  wko: ["WKO – Öffnungszeiten im Handel", "https://www.wko.at/handel/oeffnungszeiten-handel-und-abweichende-regelungen"],
+  bmw: ["Wirtschaftsministerium – Öffnungszeiten", "https://www.bmwet.gv.at/Themen/Unternehmen/Gewerbe/Oeffnungszeiten.html"],
+  wko8: ["WKO Kärnten – Öffnungszeiten 8. Dezember 2026", "https://www.wko.at/ktn/handel/oeffnungszeiten-8.-dezember-2026"],
+  we8: ["weekend.at – Geschäfte am 8. Dezember", "https://www.weekend.at/chronik/8-dezember-feiertag-geschafte-offen"],
+  tipT: ["Stiftung Warentest – Trinkgeld im Ausland", "https://www.test.de/Urlaub-So-viel-Trinkgeld-ist-im-Ausland-ueblich-5493141-0/"],
+  tipTT: ["Tiroler Tageszeitung – So viel Trinkgeld ist angemessen", "https://www.tt.com/artikel/30854917/gut-zu-wissen-so-viel-trinkgeld-ist-in-anderen-laendern-angemessen"],
+  numbeo: ["Numbeo – Lebenshaltungskosten Salzburg", "https://www.numbeo.com/cost-of-living/in/Salzburg"],
+  living: ["livingcost.org – Salzburg", "https://livingcost.org/cost/austria/salzburg"],
+  roam1: ["Europäisches Parlament – Roam like at home", "https://www.europarl.europa.eu/topics/en/article/20211015STO15005/roam-like-at-home-no-roaming-charges-for-travel-in-eu"],
+  roam2: ["Bundeskanzleramt AT – Roaming bis 2032", "https://www.bundeskanzleramt.gv.at/themen/europa-aktuell/2021/roamlikeathome-roaming-regelung-wird-bis-2032-verlaengert-und-verbessert.html"],
+  plugA: ["netzwelt – Reiseadapter Österreich", "https://www.netzwelt.de/reiseadapter/oesterreich.html"],
+  plugB: ["netzwelt – Technik im Urlaub: Österreich", "https://www.netzwelt.de/technik-im-urlaub/oesterreich.html"],
+  wat1: ["Tourismus Salzburg – Die Trinkbrunnen", "https://www.salzburg.info/de/magazin/schauplaetze/Die-Trinkbrunnen-in-Salzburg_a_276014"],
+  wat2: ["Salzburg24 – Trinkbrunnen wieder in Betrieb", "https://www.salzburg24.at/news/salzburg/stadt/wasser-marsch-trinkbrunnen-in-der-stadt-salzburg-wieder-in-betrieb-art-322339"],
+  aa: ["Auswärtiges Amt – Österreich", "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/oesterreichsicherheit/210962"],
+  gvAus: ["oesterreich.gv.at – Personalausweis als Reisedokument", "https://www.oesterreich.gv.at/de/themen/persoenliche_dokumente_und_bestaetigungen/personalausweis/Seite.030700"],
+  not: ["oesterreich.gv.at – Notrufnummern", "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern"],
+  notG: ["gesundheit.gv.at – Notrufnummern", "https://www.gesundheit.gv.at/service/notruf/notrufnummern.html"],
+  lp: ["Lonely Planet – Best neighborhoods in Salzburg", "https://www.lonelyplanet.com/articles/best-neighborhoods-in-salzburg"],
+  tl: ["Travel Lemming – Where to stay in Salzburg", "https://travellemming.com/where-to-stay-in-salzburg/"]
+};
+
+SB.trip = {
+  chk: "2026-12",
+  clim: {
+    st: "Salzburg-Flughafen, Temperatur und Sonne 1991–2020, Regentage 1961–1990",
+    hi: [3.4, 6.2, 10.2, 15.7, 19.3, 23.2, 24.3, 24.0, 19.9, 14.4, 8.5, 4.0],
+    lo: [-3.6, -2.8, 0.7, 4.3, 8.3, 12.5, 13.8, 13.6, 10.1, 5.6, 0.9, -2.5],
+    rd: [11, 10, 11, 12, 13, 15, 15, 14, 10, 9, 10, 12],
+    sun: [67, 92, 130, 153, 196, 194, 221, 203, 168, 130, 81, 63],
+    best: [5, 6, 9, 10],
+    src: [Q.wikiEn, Q.wikiDe]
+  },
+  bestX: "Salzburg ist eine der regenreicheren Städte Österreichs, ein Schirm gehört immer ins Gepäck. Am angenehmsten zum Laufen sind Mai, Juni, September und Oktober. Im Juli und August ist Festspielzeit: dann ist die Stadt voll und Hotels teuer. Im Advent lockt der Christkindlmarkt am Domplatz, Januar bis März sind kalt und ruhig.",
+  bestNote: "Einschätzung aus den Klimawerten, keine Quellenangabe",
+
+  book: [
+    {k: "fest", i: "ticket", n: "Salzburger Festspiele (Sommer)", m: [7, 8],
+      x: "Festspiele 2027 vom 16. Juli bis 29. August. Karten bestellst du schriftlich (online oder per Post) bis 19. Januar 2027. Danach wird zugeteilt, Bescheid kommt bis Ende März. Der freie Verkauf der Restkarten startet am 24. März 2027. Über 100.000 Karten kosten 5 bis 115 €.",
+      when: "Bestellung bis 19.1.2027", by: "2027-01-19",
+      url: "https://www.salzburgerfestspiele.at/en/ticketing-information", ul: "Karten bestellen",
+      warn: "Die Bestellfrist steht nur auf der offiziellen Festspielseite, Salzburg24 bestätigt Termine und Preise.",
+      src: [Q.fsO, Q.fsS]},
+    {k: "hell", i: "museum", n: "Wasserspiele Hellbrunn", m: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      x: "Online-Tickets kommen aufs Handy, damit sparst du dir die Schlange an der Kasse. Erwachsene 16,50 €, Kinder 4–18 6,50 € (2026). Die Wasserspiele laufen bei jedem Wetter.",
+      when: "ein paar Tage vorher", lead: 3,
+      url: "https://www.hellbrunn.at/en/info/opening-hours-prices-arrival", ul: "Tickets und Zeiten",
+      also: "Saison 2027 ab 25. März bis Anfang November. Im Winter geschlossen, der Park bleibt offen.",
+      src: [Q.hbO, Q.hbS]},
+    {k: "card", i: "ticket", n: "Salzburg Card",
+      x: "Freier Eintritt in die Sehenswürdigkeiten der Stadt und freie Fahrt mit den Öffis. 24/48/72 Stunden: Januar bis März und November bis Dezember 35/41/44 €, April bis Oktober 38/45/49 €. Kinder 6–15 die Hälfte.",
+      when: "vor Ort oder online",
+      url: "https://salzburg.info/de/hotels-angebote/salzburg-card/preise", ul: "Salzburg Card",
+      src: [Q.card, Q.cardO]},
+    {k: "tisch", i: "fork", n: "Führer-Lokale reservieren", tip: true,
+      x: "Die Lokale mit Michelin-, Gault&Millau- oder Falstaff-Abzeichen in „Pause machen“ sind abends oft voll, in der Festspielzeit besonders. Reservier ein paar Tage vorher.",
+      when: "einige Tage vorher", lead: 7},
+    {k: "bett", i: "bed", n: "Unterkunft zu Festspielen und Advent", tip: true, m: [7, 8, 11, 12],
+      x: "Zur Festspielzeit und im Advent sind die zentralen Hotels früh ausgebucht und teurer. Früh buchen oder mit dem Bus von außerhalb kommen, die Fahrt ist für Übernachtungsgäste gratis.",
+      when: "möglichst früh", lead: 90}
+  ],
+
+  stay: [
+    {k: "alt", n: "Altstadt", area: "alt", fit: "Erster Besuch, Kultur, kurzer Aufenthalt",
+      pro: ["Die meisten Sehenswürdigkeiten liegen wenige Schritte auseinander", "Altstadt-Flair mit traditioneller Küche"],
+      con: ["Teuerste Gegend der Stadt, Hotels und Restaurants", "Das ganze Jahr voll, abends oft Wartezeiten in Lokalen"],
+      src: [Q.lp, Q.tl]},
+    {k: "rechts", n: "Rechte Altstadt, Linzergasse und Mirabell", area: "rechts", fit: "Zentral, aber etwas günstiger",
+      pro: ["Zentral, aber entspannter als die Altstadt, kurze Wege zu allem", "In der Linzergasse historische Gasthöfe und Pensionen, oft günstiger als links der Salzach"],
+      con: ["Weniger berühmte Hotels und weniger historischer Charme"],
+      src: [Q.lp, Q.tl]},
+    {k: "bhf", n: "Rund um den Hauptbahnhof (Elisabeth-Vorstadt)", fit: "Anreise mit Zug, kleineres Budget",
+      pro: ["Beste Lage für Bahn und Bus", "Günstigere Unterkünfte, die Altstadt ist trotzdem zu Fuß erreichbar"],
+      con: ["Wenig Charme, kaum historisch", "Weniger Lokale und Nachtleben"],
+      src: [Q.tl, Q.lp]},
+    {k: "nonntal", n: "Nonntal", area: "festung", fit: "Ruhig wohnen, nah an der Altstadt",
+      pro: ["Nah an der Altstadt, aber ruhiger", "Günstiger essen, junges Studentenviertel, Natur und Spazierwege nah"],
+      con: ["Wenige Hotels", "Abends weniger Lokale"],
+      src: [Q.lp, Q.tl]}
+  ],
+  stayNote: "Unsere Empfehlung beim ersten Besuch: Altstadt oder rechte Altstadt rund um die Linzergasse, mit Zug und kleinerem Budget rund um den Hauptbahnhof.",
+
+  sec: [
+    {k: "anreise", i: "train", t: "Anreise, Parken, Gepäck", items: [
+      {h: "Mit dem Zug: Sperre 2027 beachten", x: "Vom 7. Februar bis 9. Juli 2027 ist die Bahnstrecke Rosenheim–Salzburg wegen Sanierung voll gesperrt. Ersatz-EC-Züge fahren von München über Mühldorf nach Salzburg, die Railjets München–Wien fahren dann über Passau, ohne Halt in Salzburg. Im Nahverkehr fahren Busse. Plane deutlich mehr Zeit ein.", warn: "Beginn: Die DB nennt den 7. Februar abends, ihre Fahrplanmeldung den 8. Februar.", src: [Q.dbS, Q.adacS, Q.db27]},
+      {h: "Mit dem Auto", x: "Für Österreichs Autobahnen brauchst du eine Vignette: 10 Tage kosten 12,80 € (2026), ab 2027 gibt es sie nur noch digital, an das Kennzeichen gebunden.", src: [Q.adacVig, Q.gvVig]},
+      {h: "Parken", x: "Das ganze Zentrum ist Kurzparkzone, höchstens 3 Stunden. Montag bis Freitag 9–19 Uhr kostet es, ab 2027 1,25 € pro halbe Stunde. Samstag 9–16 Uhr gratis, aber mit Parkuhr. Am günstigsten: Park & Ride (Messe, Süd, Designer Outlet, Flughafen) für 15 € inklusive Tageskarte für bis zu fünf Personen, im Juli und August 7,50 €. Das Neutor ist wegen Bauarbeiten gesperrt, Zufahrt zu den Altstadtgaragen nur über die Neutorstraße.", src: [Q.park, Q.parkPR, Q.park27]},
+      {h: "Gepäck abgeben", x: "Am Salzburger Hauptbahnhof gibt es Schließfächer der ÖBB, die Preise siehst du bei der Buchung am Fach.", src: [Q.gepO, Q.gepB]}
+    ]},
+    {k: "vorort", i: "ticket", t: "Tickets und Gästekarten", items: [
+      {h: "Guest Mobility Ticket (gratis)", x: "Wer im Bundesland Salzburg übernachtet, bekommt beim Check-in ein Ticket aufs Handy. Es gilt für die ganze Aufenthaltsdauer in allen Bussen, S-Bahnen und Zügen im Bundesland, auch für die Anreise innerhalb des Landes. Dafür zahlst du pro Nacht eine kleine Abgabe (0,50 €, ab 1. Mai 2027 1,10 €).", src: [Q.gmt, Q.gmtL]},
+      {h: "Salzburg Card", x: "Zum Kaufen: freier Eintritt in die Sehenswürdigkeiten und Öffis. Lohnt sich an vollen Museumstagen.", src: [Q.card, Q.cardO]},
+    ]},
+    {k: "tage", i: "cal", t: "Öffnungszeiten und Feiertage", items: [
+      {h: "Läden", x: "Geschäfte dürfen Montag bis Freitag 6–21 Uhr und Samstag 6–18 Uhr öffnen. Sonntags und an Feiertagen ist grundsätzlich zu.", src: [Q.wko, Q.bmw]},
+      {h: "Feiertage", x: "1.1., 6.1., Ostermontag, 1.5., Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 15.8., 26.10., 1.11., 8.12., 25. und 26.12. Am 8. Dezember dürfen Geschäfte von 10 bis 18 Uhr öffnen.", src: [Q.ftA, Q.ftB, Q.wko8, Q.we8]}
+    ]},
+    {k: "essen", i: "fork", t: "Essen gehen und Trinkgeld", items: [
+      {h: "Trinkgeld", x: "Im Restaurant ist ein Trinkgeld von etwa 10 % üblich. Beim Bezahlen sagst du gleich den aufgerundeten Betrag.", warn: "Stiftung Warentest nennt 10–15 %, die Tiroler Tageszeitung als Faustregel für Europa etwa 10 %.", src: [Q.tipT, Q.tipTT]}
+    ]},
+    {k: "geld", i: "coin", t: "Geld und Tagesbudget", items: [
+      {h: "Was kostet ein Tag?", x: "Grobe Richtwerte: Cappuccino 4–4,50 €, einfaches Mittagessen um 16 €, Abendessen für zwei im mittleren Restaurant 60–70 €, Bier um 5 €.", warn: "Durchschnittswerte aus Nutzerangaben (Numbeo Dez. 2025, livingcost Juni 2026), keine amtlichen Preise.", src: [Q.numbeo, Q.living]}
+    ]},
+    {k: "technik", i: "plug", t: "Handy, Strom, Wasser", items: [
+      {h: "Handy und Internet", x: "In der EU telefonierst und surfst du zu deinen Heimatpreisen, mindestens bis 2032.", src: [Q.roam1, Q.roam2]},
+      {h: "Steckdosen", x: "Gleiche Steckdosen und 230 Volt wie in Deutschland, du brauchst keinen Adapter.", src: [Q.plugA, Q.plugB]},
+      {h: "Trinkbrunnen", x: "Rund 30 öffentliche Trinkbrunnen in der Stadt liefern Gebirgswasser vom Untersberg, kostenlos zum Nachfüllen. Im Winter sind sie abgestellt, ab etwa April laufen sie wieder.", src: [Q.wat1, Q.wat2]}
+    ]},
+    {k: "sicher", i: "shield", t: "Einreise und Notfall", items: [
+      {h: "Ausweis", x: "Für Deutsche reicht der Personalausweis.", src: [Q.aa, Q.gvAus]},
+      {h: "Notrufnummern", x: "112 Euro-Notruf, 144 Rettung, 133 Polizei, 122 Feuerwehr, 140 Bergrettung, 141 Ärztenotdienst.", src: [Q.not, Q.notG]}
+    ]}
+  ],
+  pack: ["Personalausweis und Krankenversicherungskarte", "Regenschirm oder Regenjacke, Salzburg ist regenreich", "Bequeme Schuhe für Kopfsteinpflaster und den Weg zur Festung", "Trinkflasche für die Trinkbrunnen"],
+
+  closed: [{m: [11, 12, 1, 2], n: "Wasserspiele Hellbrunn", x: "Winterpause, wieder offen ab 25. März 2027. Der Schlosspark ist offen."}],
+  cal: [
+    {from: "2027-02-07", to: "2027-07-09", n: "Bahnstrecke Rosenheim–Salzburg gesperrt", x: "Mit dem Zug aus München über Mühldorf, mehr Zeit einplanen.", src: [Q.dbS, Q.adacS]},
+    {from: "2027-07-16", to: "2027-08-29", n: "Salzburger Festspiele", x: "Stadt voll, Hotels teuer, früh buchen.", src: [Q.fsO, Q.fsS]}
+  ],
+  hol: [["01-01","Neujahr"],["01-06","Heilige Drei Könige"],["05-01","Staatsfeiertag"],["08-15","Mariä Himmelfahrt"],["10-26","Nationalfeiertag"],["11-01","Allerheiligen"],["12-08","Mariä Empfängnis (Läden 10–18 Uhr offen)"],["12-25","Christtag"],["12-26","Stephanitag"]],
+  holMove: ["osterm", "himmelf", "pfingstm", "fronl"]
+};
+}
 
 /* ---------- Salzburg: Umgebung (Tab „Umgebung“, Format quelle/umgebung.js) ----------
    Stand 12.12.2026, recherchiert von Claude mit dem festen Quellen-Mix (SalzburgerLand Tourismus, Salzkammergut Tourismus,
