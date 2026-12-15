@@ -2,10 +2,23 @@
    Ersetzt „Karte groß“ und „Ausblenden“. Liste (Standard): keine Karte, die Orte stehen direkt unter der Suche.
    Karte: die Karte füllt den freien Bildschirm bis zur unteren Leiste, die Liste folgt darunter.
    Intern bleibt S.listMap der Schalter, den renderListMap() und show("map") (ohnekarte.js) schon kennen;
-   gemerkt wird die Wahl unter „lmView“, damit alle zunächst mit der Liste starten. */
+   gemerkt wird die Wahl unter „lmView“, damit alle zunächst mit der Liste starten.
+   Dazu: Die Schalterzeile (kartenlagen.js, #dsRow) bleibt einzeilig und lässt sich seitlich wischen;
+   „an“ ist farbig gefüllt statt mit Schiebeschalter. */
 { const st = document.createElement("style"); st.textContent = `
 #lmSeg button{padding:6px 14px;font-size:.88rem}
-#lmToggle,#lmBig{display:none!important}`; document.head.appendChild(st); }
+#lmToggle,#lmBig{display:none!important}
+/* Schalter Sehenswert, Essen, ÖPNV und Geheimtipps in einer wischbaren Zeile statt bis zu drei Zeilen */
+#dsRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-16px;margin-right:-16px;padding:2px 16px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#dsRow::-webkit-scrollbar{display:none}
+#dsRow > *{flex:none}
+#dsRow .mltg button.sw::after{display:none}
+#dsRow .mltg button.sw{padding:7px 10px}
+#dsRow .mltg.on{background:var(--teal);border-color:var(--teal)}
+#dsRow .mltg.on button{color:var(--teal-ink)}
+#dsRow .mltg.on button.fi{border-left-color:color-mix(in srgb,var(--teal-ink) 35%,transparent)}
+#dsRow::after{content:"";flex:none;width:12px}`; document.head.appendChild(st); }
 
 S.listMap = store.get("lmView", "list") === "map";
 function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();
