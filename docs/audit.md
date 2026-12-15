@@ -223,3 +223,20 @@ Nach Nielsen deckt schon ein Test mit 5 Personen den Großteil der Probleme auf 
 - `index.html` 1.316.517 Bytes, 1.725 DOM-Knoten auf der Startseite.
 - Gedrosselte Ladezeit 7,2 s (DOMContentLoaded).
 - Barrierefreiheit (axe): keine kritischen Verstöße, 3 schwerwiegende Regeln verletzt (Kontrast, Markernamen, verschachtelte Bedienelemente).
+
+## 8. Umsetzungsstand
+
+| Befund | Stand (15.12.2026) |
+|---|---|
+| B20 Smoketest | Erledigt: `tests/smoke.cjs` und Workflow „App testen“ (`.github/workflows/smoke.yml`). Der Test spielt in allen fertigen Städten Stadt, Entdecken, Ort, Tour planen und Tour starten durch. Er schlägt fehl bei JavaScript-Fehlern und wenn `index.html` nicht aus `quelle/` gebaut ist. |
+| B1 Stufe 1 | Erledigt: Bei Ankunft vor 9 oder ab 18 Uhr zeigt die Tour einen Hinweis und markiert Kirchen und Museen als „vermutlich geschlossen“. Stufe 2 (Öffnungszeiten als Daten) ist offen. |
+| B3 | Erledigt: Wurde eine Stadt in den letzten 3 Tagen genutzt, startet die App direkt dort. |
+| B6 | Erledigt: Der Knopf heißt „Alle Städte“. |
+| B7 | Erledigt: Die Tab-Leiste verteilt die Spalten automatisch, ohne Lücke. |
+| B8 | Erledigt: Neutrales Suchbeispiel. Eine Stadt kann mit `searchHint` eigene Beispiele setzen (George Town tut das). |
+| B9 | Bewusst nicht geändert: Die Buchstaben A, B, C entsprechen der Beschriftung in Google Maps, wenn die Route dorthin übergeben wird. Eine Umstellung auf Zahlen würde dort einen neuen Widerspruch erzeugen. |
+| B12 | Erledigt: Neutraler Hinweis. Wer über den persönlichen Link die Reisewunsch-Box hat, sieht keinen Hinweis. |
+| B13 | Erledigt: Etikett „Geheimtipp“ in Dunkelgold (5,1 : 1), Videolink ohne Transparenz. Ausgegraute Tabs sind als deaktiviert gekennzeichnet. |
+| B14 | Erledigt: Kartenmarker tragen den Ortsnamen. |
+| B15 | Erledigt: Der Anhören-Knopf liegt neben dem aufklappbaren Titel, nicht darin. |
+| Nachprüfung | axe-core auf Start, Stadt und Entdecken: 0 Verstöße. Smoketest: 7 Städte, 0 JavaScript-Fehler. |

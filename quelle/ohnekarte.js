@@ -3,9 +3,7 @@
    Startpunkt auf der Karte wählen und die Herzen ♥ für Lieblingsorte. Aufrufe von show("map")
    (Tour planen „Auf der Karte wählen“) führen zu Entdecken. */
 { const st = document.createElement("style");
-  st.textContent = `nav.tabs .in{grid-template-columns:repeat(3,1fr)}
-nav.tabs .in.five{grid-template-columns:repeat(4,1fr)}
-#mapList.picking{outline:3px solid var(--saffron);outline-offset:2px}`;
+  st.textContent = `#mapList.picking{outline:3px solid var(--saffron);outline-offset:2px}`;
   document.head.appendChild(st);
   $('nav.tabs button[data-v="map"]')?.remove();
 

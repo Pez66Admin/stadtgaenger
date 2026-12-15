@@ -6,8 +6,7 @@
    Darum hier keine Zahlungsdaten, Schlüssel, Kontonamen oder Kontostände.
    Oben zeigt die Seite live den Verbrauch des Monats vom eigenen Server (/health, ohnehin öffentlich). */
 { const st = document.createElement("style");
-  st.textContent = `nav.tabs .in.dev{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-body.nocity nav.tabs button[data-v="dev"]{opacity:1}
+  st.textContent = `body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 #v-dev .devhead{padding:18px 0 6px}
 #v-dev .devhead h1{font-size:1.5rem}
 #v-dev .devhead p{margin:4px 0 0;color:var(--muted);font-size:.88rem}

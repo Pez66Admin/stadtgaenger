@@ -9,7 +9,7 @@
 .vidbox{position:fixed;inset:0;z-index:3000;background:rgba(4,10,20,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .vidbox video{max-width:100%;max-height:calc(100% - 64px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .vidbox .vtop{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 15px Inter,system-ui,sans-serif;margin-bottom:10px}
-.promovid{display:block;margin:26px auto 8px;padding:6px 12px;border:0;background:none;color:var(--muted);font:500 13px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.promovid{display:block;margin:26px auto 8px;padding:6px 12px;border:0;background:none;color:var(--muted);font:500 13px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .vidbox .vtop button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}`;
   document.head.appendChild(css);
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
