@@ -36,10 +36,11 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .livebtn.on{color:#1a73e8}
 .livebar{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:.9rem;line-height:1.25}
 .livebar small{color:var(--muted)}
+.livebar .lbx{border:0;background:none;color:var(--muted);font-size:1rem;padding:4px 2px 4px 6px;cursor:pointer;line-height:1}
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="7d2d4fd1af";
+<script>(function(){var B="747df5f7fe";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1397,14 +1398,14 @@ function openDetail(id, inTour){
       <p class="note" style="margin:6px 0 0">Google Maps führt dich dann von Stopp zu Stopp weiter. Bis zu 10 Stopps passen in eine Route.${idx>0?` Google zählt diese Route neu ab A (dein Standort): Dieser Stopp ist dort B, die folgenden C, D und so weiter.`:""}</p></div>` : ""}
     <div class="label">Kurz gesagt</div>
     <div class="prose"><p>${esc(p.s)}</p></div>
-    <div class="speak"><button class="btn primary" id="dSpeakShort">Vorlesen</button>${long?`<button class="btn" id="dSpeakLong">Führung anhören</button>`:""}
-      <label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[1,1.1,1.2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>
-      ${hasNat(p) ? `<span class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme: <b style="color:var(--ink)">Natürlich (Shimmer)</b></span><button class="btn small ghost" id="dNatTry" type="button">Probe</button>` : ""}</div>
-    ${hasNat(p) ? `<details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Gerätestimme für Orte ohne Aufnahme</summary>
-      <p style="margin:6px 0">Dieser Ort ist mit einer natürlichen Stimme aufgenommen. Die Gerätestimme liest nur Texte ohne Aufnahme vor, zum Beispiel in automatisch erstellten Städten.</p>
-      <div class="row" style="gap:8px"><label class="row" style="gap:6px;font-size:.85rem">Gerätestimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe Gerätestimme</button></div>${voiceHelpHTML()}</details>`
-    : `<div class="row" style="gap:8px;margin:4px 0"><label class="row" style="gap:6px;font-size:.85rem;color:var(--muted)">Stimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
-    <details class="note" style="margin:4px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Tipp: Natürlichere Stimme</summary>${voiceHelpHTML()}</details>`}
+    <div class="speak"><button class="btn primary" id="dSpeakShort">Vorlesen</button>${long?`<button class="btn" id="dSpeakLong">Führung anhören</button>`:""}</div>
+    <!-- Audit B11 (2026-12-15): Stimme und Tempo eingeklappt, damit oben nur die beiden Hauptknöpfe stehen. Das Tempo lässt sich auch im Player ändern. -->
+    <details class="note voiceset" style="margin:2px 0 12px"><summary style="cursor:pointer;color:var(--teal);font-weight:600">Stimme und Tempo</summary>
+      <div class="row" style="gap:8px;margin:8px 0 4px;flex-wrap:wrap"><label class="row" style="gap:6px;font-size:.85rem">Tempo <select id="dRate" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px">${[1,1.1,1.2].map(r=>`<option value="${r}" ${r===SP.rate?"selected":""}>${String(r).replace(".",",")}×</option>`).join("")}</select></label>
+      ${hasNat(p) ? `<span class="row" style="gap:6px;font-size:.85rem">Stimme: <b style="color:var(--ink)">Natürlich (Shimmer)</b></span><button class="btn small ghost" id="dNatTry" type="button">Probe</button>` : ""}</div>
+      ${hasNat(p) ? `<p style="margin:6px 0">Dieser Ort ist mit einer natürlichen Stimme aufgenommen. Die Gerätestimme liest nur Texte ohne Aufnahme vor, zum Beispiel in automatisch erstellten Städten.</p>` : ""}
+      <div class="row" style="gap:8px;margin:4px 0"><label class="row" style="gap:6px;font-size:.85rem">Gerätestimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
+      ${hasNat(p) ? "" : `<p style="margin:8px 0 4px;font-weight:600">Tipp: Natürlichere Stimme</p>`}${voiceHelpHTML()}</details>
     ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
     <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? renderLong(long) : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
     <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
@@ -2343,13 +2344,15 @@ function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findI
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
   if (!LIVE.pos){
-    if (!LIVE.status){ m.bar.hidden = true; return; }
+    // Kompakt und wegklickbar (Audit, 2026-12-15): Die Leiste verdeckte sonst einen Großteil der kleineren Entdecken-Karte.
+    if (!LIVE.status || LIVE.barOff === LIVE.status){ m.bar.hidden = true; return; }
     m.bar.hidden = false;
-    m.bar.innerHTML = LIVE.status==="denied"
-      ? `<span><b>Standort nicht freigegeben</b><br><small>Ohne Freigabe kann ich deine Position nicht zeigen.</small></span><button class="btn small" type="button">Hilfe</button>`
-      : LIVE.status==="nofix" ? `<span><b>Kein GPS-Signal</b><br><small>Ich versuche es weiter …</small></span><button class="btn small" type="button">Neu</button>`
-      : `<span><b>Suche deinen Standort …</b></span>`;
-    const b = m.bar.querySelector("button");
+    m.bar.innerHTML = (LIVE.status==="denied"
+      ? `<span>📍 <b>Standort nicht freigegeben</b></span><button class="btn small" type="button">Hilfe</button>`
+      : LIVE.status==="nofix" ? `<span>📍 <b>Kein GPS-Signal</b> <small>· ich suche weiter</small></span><button class="btn small" type="button">Neu</button>`
+      : `<span>📍 <b>Suche deinen Standort …</b></span>`) + `<button class="lbx" type="button" aria-label="Hinweis schließen">✕</button>`;
+    m.bar.querySelector(".lbx").onclick = () => { LIVE.barOff = LIVE.status; LIVE.maps.forEach(x => x.bar && (x.bar.hidden = true)); };
+    const b = m.bar.querySelector("button.btn");
     if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour","plan"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
     return; }
   if (!n){ m.bar.hidden = true; return; }
@@ -6441,6 +6444,29 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
     draw(); };
   // Liste der Führungen kommt erst nach dem Start: dann den Abschnitt einmal neu zeichnen
   let tries = 0; const t = setInterval(() => { if (AU.man || ++tries > 20){ clearInterval(t); draw(); } }, 500);
+})();
+
+/* ---------- iOS 26: Leiste unten rutscht beim Scrollen nach oben ----------
+   Bekannter WebKit-Fehler (bugs.webkit.org/show_bug.cgi?id=297779, developer.apple.com/forums/thread/800125):
+   Fest verankerte Elemente mit bottom:0 sitzen nach dem Scrollen oder nach dem Schließen der Tastatur zu hoch.
+   Abhilfe: Lage der Tab-Leiste mit dem sichtbaren Bereich (visualViewport) vergleichen und sie bei Abweichung zurückschieben.
+   In Browsern ohne den Fehler ist die Abweichung 0, dann passiert nichts. */
+(function(){
+  const vv = window.visualViewport, nav = document.querySelector("nav.tabs"); if (!vv || !nav) return;
+  const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && a.type !== "range"; };
+  let raf = 0, shift = 0;
+  const fix = () => { raf = 0;
+    let d = 0;
+    if (!typing()){ const want = vv.offsetTop + vv.height, have = nav.getBoundingClientRect().bottom - shift; d = Math.round(want - have); if (Math.abs(d) <= 2) d = 0; }
+    if (d === shift) return; shift = d;
+    const t = d ? `translateY(${d}px)` : "";
+    nav.style.transform = t; const pl = document.querySelector(".player"); if (pl) pl.style.transform = t;
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(fix); };
+  vv.addEventListener("resize", q); vv.addEventListener("scroll", q);
+  addEventListener("scroll", q, {passive:true}); addEventListener("resize", q);
+  document.addEventListener("focusout", () => { setTimeout(q, 100); setTimeout(q, 500); });
+  document.addEventListener("visibilitychange", q);
 })();
 
 /* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------

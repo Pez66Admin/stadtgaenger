@@ -344,13 +344,15 @@ function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findI
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
   if (!LIVE.pos){
-    if (!LIVE.status){ m.bar.hidden = true; return; }
+    // Kompakt und wegklickbar (Audit, 2026-12-15): Die Leiste verdeckte sonst einen Großteil der kleineren Entdecken-Karte.
+    if (!LIVE.status || LIVE.barOff === LIVE.status){ m.bar.hidden = true; return; }
     m.bar.hidden = false;
-    m.bar.innerHTML = LIVE.status==="denied"
-      ? `<span><b>Standort nicht freigegeben</b><br><small>Ohne Freigabe kann ich deine Position nicht zeigen.</small></span><button class="btn small" type="button">Hilfe</button>`
-      : LIVE.status==="nofix" ? `<span><b>Kein GPS-Signal</b><br><small>Ich versuche es weiter …</small></span><button class="btn small" type="button">Neu</button>`
-      : `<span><b>Suche deinen Standort …</b></span>`;
-    const b = m.bar.querySelector("button");
+    m.bar.innerHTML = (LIVE.status==="denied"
+      ? `<span>📍 <b>Standort nicht freigegeben</b></span><button class="btn small" type="button">Hilfe</button>`
+      : LIVE.status==="nofix" ? `<span>📍 <b>Kein GPS-Signal</b> <small>· ich suche weiter</small></span><button class="btn small" type="button">Neu</button>`
+      : `<span>📍 <b>Suche deinen Standort …</b></span>`) + `<button class="lbx" type="button" aria-label="Hinweis schließen">✕</button>`;
+    m.bar.querySelector(".lbx").onclick = () => { LIVE.barOff = LIVE.status; LIVE.maps.forEach(x => x.bar && (x.bar.hidden = true)); };
+    const b = m.bar.querySelector("button.btn");
     if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour","plan"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
     return; }
   if (!n){ m.bar.hidden = true; return; }

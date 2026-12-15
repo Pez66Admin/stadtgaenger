@@ -15,6 +15,7 @@ extra += '\n' + open('erklaervideo.js').read()
 extra += '\n' + open('entwickler.js').read()
 extra += '\n' + open('reiseplan.js').read()
 extra += '\n' + open('offline.js').read()
+extra += '\n' + open('iosfix.js').read()
 extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
@@ -37,6 +38,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .livebtn.on{color:#1a73e8}
 .livebar{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:.9rem;line-height:1.25}
 .livebar small{color:var(--muted)}
+.livebar .lbx{border:0;background:none;color:var(--muted);font-size:1rem;padding:4px 2px 4px 6px;cursor:pointer;line-height:1}
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>'''

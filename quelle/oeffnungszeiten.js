@@ -1,0 +1,105 @@
+/* ---------- Öffnungszeiten (Audit B1 Stufe 2) ----------
+   Daten je Stadt und Ort-ID: [Zeiten im OSM-Format, Quelle]. Nur Orte, deren Besuch wirklich drinnen stattfindet
+   (Museen, Kirchen, Türme, Lokale). Plätze, Parks und Fassaden bekommen keine Zeiten.
+   Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
+   Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
+   Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
+const OH_AT = { mu: "2026-12-15" };
+const OH = {
+  mu: {
+    3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
+    4:  ["Apr-Oct 09:00-19:30; Nov-Mar Mo-Fr 09:00-18:30; Nov-Mar Sa,Su 09:00-19:30", "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter"],
+    5:  ["Mo-Sa 08:00-20:00; Su off", "https://www.muenchen.de/sehenswuerdigkeiten/viktualienmarkt"],
+    7:  ["Mo-Su 11:00-24:00", "https://www.muenchen.de/sehenswuerdigkeiten/bauwerke-und-denkmaeler/hofbraeuhaus"],
+    9:  ["Mo,Fr 09:30-19:00; Tu-Th,Sa 07:30-19:00; Su 07:30-22:00", "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-michael"],
+    10: ["Apr 01-Oct 18 09:00-18:00; Oct 19-Mar 31 10:00-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/residenz"],
+    18: ["Tu,We 10:00-20:00; Th-Su 10:00-18:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/alte-pinakothek"],
+    19: ["Tu-Su 10:00-18:00; Th 10:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/pinakothek-der-moderne"],
+    20: ["Tu-Su 10:00-18:00; Th 10:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-brandhorst"],
+    21: ["Tu-Su 10:00-18:00; Th 10:00-20:00; Mo off", "https://www.lenbachhaus.de/en/visit/plan-your-visit"],
+    22: ["Tu-Su 10:00-19:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/ns-dokumentationszentrum"],
+    23: ["Mo-Su 09:00-17:00", "https://www.deutsches-museum.de/en/museum-island/visit/opening-hours"],
+    24: ["Apr 01-Oct 15 09:00-18:00; Oct 16-Mar 31 10:00-16:00", "https://www.schloss.bayern.de/deutsch/service/infomat/screen-pdf/nymphenburg_dt.pdf"],
+    26: ["Tu-Su 10:00-18:00; Mo off", "https://www.bmw-welt.com/en/experience/exhibitions/exhibition_museum.html"],
+    34: ["Mo-Fr 10:30-16:30; Sa 11:30-16:00; Su off", "https://www.weisse-rose-stiftung.de/white-rose-memorial-exhibition/directions-and-opening-hours/"],
+    36: ["Tu-Su 10:00-18:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/juedisches-museum-muenchen"],
+    40: ["Tu-Su 10:00-17:00; Th 10:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/bayerisches-nationalmuseum"],
+    41: ["Tu-Su 11:00-18:00; We 11:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/villa-stuck"],
+    42: ["Mo-Su 11:00-24:00", "https://orte.muenchen.de/121350.html"],
+    44: ["Mo-Th,Sa 09:30-19:00; Fr 09:30-19:30; Su off", "https://www.dallmayr.com/deen/opening-hours/delicatessen/"],
+  },
+};
+function ohOf(p, cid){ cid = cid || S.city?.id; const e = p && OH[cid]?.[p.id]; return e ? {oh:e[0], src:e[1], at:OH_AT[cid]} : null; }
+
+const OH_DAYS = ["Su","Mo","Tu","We","Th","Fr","Sa"], OH_MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// Zeitspannen des Tages d als [[von,bis],…] in Minuten (bis kann über 1440 liegen), [] = geschlossen, null = keine Regel passt
+function ohSpans(oh, d){
+  if (!oh) return null; if (/^\s*24\/7\s*$/.test(oh)) return [[0,1440]];
+  const md = d.getMonth()*100 + d.getDate(), day = OH_DAYS[d.getDay()];
+  const inRange = (sel) => { // „Apr-Oct“, „Oct 19-Mar 31“, „Dec“
+    const m = sel.match(/^([A-Z][a-z]{2})(?: (\d{1,2}))?(?:-([A-Z][a-z]{2})(?: (\d{1,2}))?)?$/); if (!m) return null;
+    const a = OH_MON.indexOf(m[1])*100 + (m[2] ? +m[2] : 1), bm = m[3] || m[1], b = OH_MON.indexOf(bm)*100 + (m[4] ? +m[4] : 31);
+    return a <= b ? (md >= a && md <= b) : (md >= a || md <= b); };
+  const inDays = (spec) => spec.split(",").some(part => { const [a,b] = part.split("-");
+    if (!b) return a === day; const ia = OH_DAYS.indexOf(a), ib = OH_DAYS.indexOf(b), id = OH_DAYS.indexOf(day);
+    return ia <= ib ? (id >= ia && id <= ib) : (id >= ia || id <= ib); });
+  let res = null;
+  for (let rule of oh.split(";")){
+    rule = rule.trim(); if (!rule) continue;
+    const m = rule.match(/^(?:((?:[A-Z][a-z]{2})(?: \d{1,2})?(?:-[A-Z][a-z]{2}(?: \d{1,2})?)?) )?(?:((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:[-,](?:Mo|Tu|We|Th|Fr|Sa|Su))*) )?(off|closed|[\d:,\- ]+)$/);
+    if (!m) continue;
+    if (m[1] && !inRange(m[1])) continue;
+    if (m[2] && !inDays(m[2])) continue;
+    if (/off|closed/.test(m[3])){ res = []; continue; }
+    res = m[3].split(",").map(s => s.trim().match(/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/)).filter(Boolean)
+      .map(t => { const a = +t[1]*60 + +t[2]; let b = +t[3]*60 + +t[4]; if (b <= a) b += 1440; return [a,b]; });
+  }
+  return res;
+}
+// Datum + Minute eines Tour-Zeitpunkts (Minuten ab Mitternacht des Planungstags, auch über 1440)
+function ohAt(min, base){ const d = new Date(base || Date.now()); d.setHours(0,0,0,0); d.setDate(d.getDate() + Math.floor(min/1440)); return [d, ((min%1440)+1440)%1440]; }
+// Ist Ort p bei Ankunft arr (Tour-Minute) offen und bleibt es noch mindestens need Minuten? true/false, null = keine Daten
+function ohOpenAt(p, arr, need){
+  const o = ohOf(p); if (!o) return null;
+  const [d, m] = ohAt(arr), sp = ohSpans(o.oh, d); if (sp === null) return null;
+  need = need ?? Math.min(visitMin(p), 45);
+  return sp.some(([a,b]) => m >= a && m + need <= b);
+}
+// Ist p irgendwann zwischen t0 und t1 (Tour-Minuten) offen? false = den ganzen Zeitraum zu
+function ohOpenBetween(p, t0, t1){
+  const o = ohOf(p); if (!o) return null;
+  for (let day = Math.floor(t0/1440); day <= Math.floor(t1/1440); day++){
+    const [d] = ohAt(day*1440), sp = ohSpans(o.oh, d); if (sp === null) return null;
+    if (sp.some(([a,b]) => day*1440 + b > t0 + 30 && day*1440 + a < t1)) return true; }
+  return false;
+}
+// Prüft eine geplante Reihenfolge: keine Station mit bekannten Zeiten darf bei Ankunft geschlossen sein (außer ausgenommene)
+function ohFits(start, order, t0, skip){
+  if (!order.some(p => ohOf(p))) return true;
+  let t = t0, prev = start;
+  for (const p of order){ t += leg(prev, p).min; if (!(skip && skip.has(p.id)) && ohOpenAt(p, t) === false) return false; t += visitMin(p); prev = p; }
+  return true;
+}
+// Lesbare Fassung: „Di–So 10–18 Uhr · Do 10–20 Uhr · Mo geschlossen“
+function ohText(oh){
+  const DE = {Mo:"Mo",Tu:"Di",We:"Mi",Th:"Do",Fr:"Fr",Sa:"Sa",Su:"So"}, MON = {Jan:"Jan.",Feb:"Feb.",Mar:"März",Apr:"Apr.",May:"Mai",Jun:"Juni",Jul:"Juli",Aug:"Aug.",Sep:"Sept.",Oct:"Okt.",Nov:"Nov.",Dec:"Dez."};
+  const tm = s => s.replace(/^0(?=\d)/, "").replace(/:00$/, "").replace(":", ".");
+  return oh.split(";").map(r => r.trim()).filter(Boolean).map(r => r
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{1,2})(?![\d:]))?/g, (_, m, d) => d ? `${+d}. ${MON[m]}` : MON[m])
+    .replace(/^(.*?)\b(Mo-Su) /, "$1täglich ")
+    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, d => DE[d]).replace(/(?<!\d)-|-(?!\d)/g, "–")
+    .replace(/(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/g, (_, a, b) => `${tm(a)}–${tm(b)}`)
+    .replace(/(\d)(,|$)/g, "$1 Uhr$2").replace(/\b(off|closed)\b/, "geschlossen").replace(/,(\S)/g, ", $1")
+  ).join(" · ");
+}
+// Kasten in der Ortsansicht
+function ohHTML(p){
+  const o = ohOf(p); if (!o) return "";
+  const [d, m] = ohAt(new Date().getHours()*60 + new Date().getMinutes()), sp = ohSpans(o.oh, d) || [];
+  const cur = sp.find(([a,b]) => m >= a && m < b), next = sp.find(([a]) => a > m), hh = x => x === 1440 ? "24:00" : fmtClock(x % 1440);
+  const now = cur ? `<b style="color:var(--teal)">Jetzt geöffnet</b> bis ${hh(cur[1])} Uhr` : next ? `<b>Jetzt geschlossen</b>, öffnet heute um ${hh(next[0])} Uhr` : `<b>Heute geschlossen</b>`;
+  const at = o.at ? new Date(o.at).toLocaleDateString("de-DE", {month:"2-digit", year:"numeric"}) : "";
+  let host = ""; try { host = new URL(o.src).hostname.replace(/^www\./, ""); } catch(e){}
+  return `<div class="note ohbox" style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px">🕒 ${now}<br>${esc(ohText(o.oh))}
+    <br><span style="font-size:.85em">Richtwert, Stand ${at}, Feiertage abweichend · Quelle: <a href="${esc(o.src)}" target="_blank" rel="noopener">${esc(host)}</a></span></div>`;
+}
