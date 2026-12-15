@@ -4,7 +4,7 @@
 // /stats  POST {key}              Tageswerte, letzte bezahlte Abfragen und Nutzung, nur mit Code
 // /places?lat&lon&r&g=food|cafe|bar   Google-Bewertungen in der Nähe (Schlüssel bleibt geheim, 1 Tag Zwischenspeicher, Monatsgrenze)
 // /events?city&from&days          Live-Veranstaltungen per Websuche (OpenAI), 12 Std. Zwischenspeicher, Monatsgrenze
-// /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde
+// /seen/<gruppe>  GET/POST        Gemeinsame Gesehen-Liste für Freunde ("stadt:id" gemeinsam, "stadt:id@name" nur für eine Person)
 // /tips/<gruppe>  GET/POST        Eigene Restaurant-Empfehlungen der Freundesgruppe (nur KV, keine Kosten)
 const GTYPES = {food:["restaurant","fast_food_restaurant","food_court"], cafe:["cafe","coffee_shop","bakery","ice_cream_shop","dessert_shop"], bar:["bar","wine_bar","pub","night_club","cocktail_bar","lounge_bar","bar_and_grill","sports_bar","brewpub","beer_garden","irish_pub"]};
 const TEXTQ = {food:"restaurant", cafe:"cafe", bar:"bar"};
@@ -223,7 +223,7 @@ async function seen(req, url, env){
   if (!(await groupOk(req, g, env))) return {error:"key"};
   let body; try { body = await req.json(); } catch(e){ return {error:"bad json"}; }
   const inc = body?.items || {}; let n = 0;
-  for (const [k, v] of Object.entries(inc)){ if (n++ > 500 || !/^[a-z0-9-]{1,20}:\d{1,4}$/.test(k) || typeof v?.t!=="number") continue;
+  for (const [k, v] of Object.entries(inc)){ if (n++ > 500 || !/^[a-z0-9-]{1,20}:\d{1,4}(@[a-z0-9-]{1,20})?$/.test(k) || typeof v?.t!=="number") continue;
     if (!cur[k] || cur[k].t < v.t) cur[k] = {v: v.v ? 1 : 0, t: v.t}; }
   await env.KV.put(key, JSON.stringify(cur)); return {items:cur};
 }
