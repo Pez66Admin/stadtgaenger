@@ -39,7 +39,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="082cb3bf88";
+<script>(function(){var B="a91100e676";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -2855,7 +2855,6 @@ async function loadLiveEvents(){
 window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
 { const baseRH = renderHome; renderHome = function(){ baseRH(); loadLiveEvents(); }; }
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
-const SEEN = {t: store.get("doneT", {}), snap: JSON.stringify(S.done||{}), busy:false};
 function seenGroup(){ return S.friend?.group || null; }
 // Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.
 // Er kommt per Link (?k=…, wird sofort aus der Adresse entfernt) oder wird einmal abgefragt und bleibt auf dem Gerät.
@@ -2868,30 +2867,83 @@ function groupPost(items){ const k = groupKey();
 function groupKeyAsk(){ const g = seenGroup(); if (!g || GK.asked) return false; GK.asked = true;
   const v = (prompt(`Eure gemeinsamen Listen sind geschützt. Bitte gib den Gruppen-Code ein, den du von ${S.friend?.owner || "deinem Gastgeber"} bekommen hast:`) || "").trim().toLowerCase();
   if (!v) return false; store.set("gk-"+g, v); return true; }
+// Gesehen-Liste mit „Gemeinsam unterwegs“ (2026-12-15): Jeder Eintrag weiß, für wen er gilt.
+// Schlüssel "stadt:id" = gemeinsam (für alle in der Gruppe), "stadt:id@name" = nur für diese Person.
+// S.done bleibt, was für MICH gilt (gemeinsam oder von mir); alle anderen Programmteile lesen weiter nur S.done.
+// SEEN.raw hält alle Einträge {v, t}, auch die der anderen; beim Abgleich gewinnt der neuere Zeitstempel.
+// Abhaken: gemeinsam → "stadt:id", allein → "stadt:id@ich". Haken entfernen löscht beides (gemeinsam und meins).
+const meSlug = () => (S.friend?.name || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9-]/g, "").slice(0, 20);
+const SEEN = {raw: store.get("seenRaw", null), dirty: store.get("seenDirtyKeys", {}), busy:false};
+if (!SEEN.raw){ const t = store.get("doneT", {}), d = store.get("done", {}); SEEN.raw = {};   // Umstieg: bisherige Häkchen gelten als gemeinsam
+  for (const k of new Set([...Object.keys(t), ...Object.keys(d)])){ SEEN.raw[k] = {v: d[k] ? 1 : 0, t: t[k] || 1}; SEEN.dirty[k] = 1; }
+  store.set("seenRaw", SEEN.raw); store.set("seenDirtyKeys", SEEN.dirty); }
+SEEN.snap = JSON.stringify(S.done || {});
+const seenTogether = () => !seenGroup() || !meSlug() || store.get("together", true);
+function seenEffective(){ const me = meSlug(), out = {};
+  for (const [k, e] of Object.entries(SEEN.raw)){ if (!e.v) continue; const i = k.indexOf("@");
+    if (i < 0) out[k] = 1; else if (me && k.slice(i+1) === me) out[k.slice(0, i)] = 1; }
+  return out; }
+function seenByOthers(key){ const me = meSlug(), out = [];
+  for (const [k, e] of Object.entries(SEEN.raw)){ const i = k.indexOf("@"); if (i < 0 || !e.v || k.slice(0, i) !== key) continue;
+    const w = k.slice(i+1); if (w && w !== me) out.push(w.charAt(0).toUpperCase() + w.slice(1)); }
+  return out; }
+function seenApply(){ const eff = seenEffective(); if (JSON.stringify(eff) === JSON.stringify(S.done)) return false;
+  for (const k of Object.keys(S.done)) delete S.done[k]; Object.assign(S.done, eff);
+  SEEN.snap = JSON.stringify(S.done); baseStoreSet("done", S.done); return true; }
 async function seenSync(push){
   const g = seenGroup(); if (!g || !(await apiUrl()) || SEEN.busy) return; SEEN.busy = true;
   try {
-    const items = {}; if (push) for (const [k, t] of Object.entries(SEEN.t)) items[k] = {v: S.done[k] ? 1 : 0, t};
-    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? groupPost(items) : undefined);
+    const items = {}; if (push) for (const k of Object.keys(SEEN.dirty)) if (SEEN.raw[k]) items[k] = SEEN.raw[k];
+    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push && Object.keys(items).length ? groupPost(items) : undefined);
     if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
-    if (j && j.items){ let changed = false;
-      for (const [k, v] of Object.entries(j.items)){ if ((SEEN.t[k]||0) >= v.t) continue; SEEN.t[k] = v.t;
-        if (v.v && !S.done[k]){ S.done[k] = 1; changed = true; } else if (!v.v && S.done[k]){ delete S.done[k]; changed = true; } }
-      store.set("doneT", SEEN.t);
-      if (changed){ SEEN.snap = JSON.stringify(S.done); baseStoreSet("done", S.done); renderList(); if (S.tour) renderTour(); if (S.view==="home") renderHome(); }
+    if (j && j.items){
+      if (push){ for (const k of Object.keys(items)) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
+      let got = false;
+      for (const [k, v] of Object.entries(j.items)) if (!SEEN.raw[k] || SEEN.raw[k].t < v.t){ SEEN.raw[k] = {v: v.v ? 1 : 0, t: v.t}; got = true; }
+      baseStoreSet("seenRaw", SEEN.raw);
+      if (seenApply()){ renderList(); if (S.tour) renderTour(); if (S.view==="home") renderHome(); }
+      else if (got) renderList();   // „… war hier“ kann sich geändert haben
     }
   } finally { SEEN.busy = false; }
 }
 const baseStoreSet = store.set.bind(store);
 store.set = function(k, v){ baseStoreSet(k, v);
   if (k !== "done") return;
-  const old = JSON.parse(SEEN.snap || "{}"), now = Date.now(); let diff = false;
-  for (const key of new Set([...Object.keys(old), ...Object.keys(v||{})])) if (!!old[key] !== !!v[key]){ SEEN.t[key] = now; diff = true; }
-  SEEN.snap = JSON.stringify(v||{}); if (diff){ baseStoreSet("doneT", SEEN.t); clearTimeout(SEEN.tm); SEEN.tm = setTimeout(() => seenSync(true), 800); }
+  const old = JSON.parse(SEEN.snap || "{}"), now = Date.now(), me = meSlug(), tog = seenTogether(); let diff = false;
+  const put = key => { SEEN.raw[key] = {v: SEEN.raw[key]?.v ?? 0, t: now}; SEEN.dirty[key] = 1; };
+  for (const key of new Set([...Object.keys(old), ...Object.keys(v||{})])){ if (!!old[key] === !!v[key]) continue; diff = true;
+    if (v[key]){ const rk = tog ? key : key + "@" + me; put(rk); SEEN.raw[rk].v = 1; }
+    else { put(key); SEEN.raw[key].v = 0; if (me && SEEN.raw[key + "@" + me]){ put(key + "@" + me); SEEN.raw[key + "@" + me].v = 0; } } }
+  SEEN.snap = JSON.stringify(v||{});
+  if (diff){ baseStoreSet("seenRaw", SEEN.raw); baseStoreSet("seenDirtyKeys", SEEN.dirty); clearTimeout(SEEN.tm); SEEN.tm = setTimeout(() => seenSync(true), 800); }
 };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) seenSync(false); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) seenSync(Object.keys(SEEN.dirty).length > 0); });
 setTimeout(() => seenSync(true), 2500);
-{ const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenSync(true); }; }
+{ const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenApply(); renderList(); seenSync(true); }; }
+
+// Schalter „Gemeinsam unterwegs“ und Hinweis „… war hier“ (nur mit Freundes-Gruppe sichtbar)
+{ const st = document.createElement("style");
+  st.textContent = `.togw{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.togw input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.togw small{color:var(--muted);margin-left:auto;text-align:right}
+.washere{display:block;font-size:.8rem;font-weight:600;color:var(--teal);margin-top:2px}`;
+  document.head.appendChild(st); }
+function togHTML(){ const on = seenTogether();
+  return `<label class="togw"><input type="checkbox" class="togInp" ${on?"checked":""}> <span>👥 Gemeinsam unterwegs</span><small>${on ? "Häkchen gelten für euch alle" : "Häkchen nur für dich"}</small></label>`; }
+function togWire(root){ root.querySelectorAll(".togInp").forEach(i => i.onchange = () => { store.set("together", i.checked);
+  document.querySelectorAll(".togw").forEach(w => { w.outerHTML = togHTML(); }); togWire(document);
+  toast(i.checked ? "Gemeinsam unterwegs: Häkchen gelten für euch alle" : "Allein unterwegs: Häkchen gelten nur für dich"); }); }
+{ const baseLR = HOOKS.listRendered;
+  HOOKS.listRendered = box => { baseLR?.(box); if (!seenGroup() || !meSlug()) return;
+    const row = $("#seenCount")?.closest(".row"); if (row && !$("#v-list .togw")){ row.insertAdjacentHTML("beforebegin", togHTML()); togWire($("#v-list")); }
+    box.querySelectorAll(".itemrow[data-pid]").forEach(r => { const key = S.city.id + ":" + r.dataset.pid; if (S.done[key]) return;
+      const w = seenByOthers(key); if (w.length) r.querySelector(".item .tx b")?.insertAdjacentHTML("afterend", `<span class="washere">${esc(w.join(" und "))} war hier</span>`); }); }; }
+{ const baseOD = openDetail;
+  openDetail = function(){ const r = baseOD.apply(this, arguments); const lab = $("#dDone")?.closest("label");
+    if (lab && seenGroup() && meSlug() && S.detail){ const key = S.city.id + ":" + S.detail.id, w = seenByOthers(key);
+      lab.insertAdjacentHTML("afterend", togHTML() + (w.length && !S.done[key] ? `<p class="note" style="margin:6px 0 0">${esc(w.join(" und "))} war schon hier. Hak den Ort ab, wenn du ihn auch gesehen hast.</p>` : ""));
+      togWire($("#sheet")); }
+    return r; }; }
 
 /* ---------- 13. Kleine Karten groß machen (Vollbild-Knopf) ---------- */
 {
