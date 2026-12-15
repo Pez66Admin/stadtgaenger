@@ -16,6 +16,7 @@ extra += '\n' + open('entwickler.js').read()
 extra += '\n' + open('reiseplan.js').read()
 extra += '\n' + open('offline.js').read()
 extra += '\n' + open('iosfix.js').read()
+extra += '\n' + open('oeffnungszeiten.js').read()
 extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
 assert '/* ---------- Boot ---------- */' in body
 body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)

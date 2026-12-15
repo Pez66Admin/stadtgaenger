@@ -948,6 +948,9 @@ function planCore(){
   let cands = S.city.pois.filter(p => fav.has(p.c));
   const end = t0 + B;
   cands = cands.filter(p => !(p.open==="abends" && end < 18*60) && !(p.open==="morgens" && t0 > 11*60));
+  // Öffnungszeiten (oeffnungszeiten.js): Orte, die im ganzen Tourzeitraum zu haben, gar nicht erst einplanen
+  const OHON = typeof ohFits==="function"; let ohSkip = new Set();
+  if (OHON) cands = cands.filter(p => ohOpenBetween(p, t0, end) !== false);
   if ($("#skipDone").checked) cands = cands.filter(p => !S.done[S.city.id+":"+p.id]);
   if (ret && ret.id) cands = cands.filter(p => p.id !== ret.id);
   const F = S.focus || "mix";
@@ -966,15 +969,16 @@ function planCore(){
     const base = tourTime(start, order, ret);
     for (const p of pool){ if (order.includes(p)) continue;
       for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)]; const t=tourTime(start,o,ret);
-        if (t > B) continue; const add=t-base; const score = val(p)/Math.max(add,15);
+        if (t > B) continue; if (OHON && !ohFits(start,o,t0,ohSkip)) continue; const add=t-base; const score = val(p)/Math.max(add,15);
         if(!best || score>best.score) best={score,o}; } }
     if (best){ order=best.o; return true; } return false;
   };
   const twoOpt = () => { let improved=true, n=0; while(improved && n++<50){ improved=false;
     for(let i=0;i<order.length-1;i++) for(let j=i+1;j<order.length;j++){ const o=[...order.slice(0,i),...order.slice(i,j+1).reverse(),...order.slice(j+1)];
-      if (tourTime(start,o,ret) < tourTime(start,order,ret)-0.5){ order=o; improved=true; } } } };
+      if (tourTime(start,o,ret) < tourTime(start,order,ret)-0.5 && (!OHON || ohFits(start,o,t0,ohSkip))){ order=o; improved=true; } } } };
   // Pflicht-Orte („Muss dabei sein“): zuerst an der günstigsten Stelle einplanen, auch wenn ihre Art abgewählt ist oder die Zeit knapp wird
   const PF = typeof pflichtPois==="function" ? pflichtPois(start, ret) : [];
+  ohSkip = new Set(PF.map(p => p.id)); // Pflicht-Orte bleiben drin, auch wenn sie zu haben (dann Hinweis)
   for (const p of PF){ if (order.includes(p)) continue; let best=null;
     for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)], t=tourTime(start,o,ret); if (!best || t<best.t) best={t,o}; } order=best.o; }
   if (PF.length > 2) twoOpt();
@@ -994,6 +998,12 @@ function planCore(){
       if (w && w[0] >= 16*60){ order.push(p); continue; }
       let best = null; for (let i=0;i<=order.length;i++){ const o=[...order.slice(0,i),p,...order.slice(i)], t=tourTime(start,o,ret); if (!best || t<best.t) best={t,o}; } order = best.o; }
     if (M) while (order.length > 1 && tourTime(start,order,ret) > B*1.15){ const drop = [...order].reverse().find(q => !M.ids.includes(q.id) && !PF.includes(q)); if (!drop) break; order = order.filter(q => q!==drop); } }
+  // Öffnungszeiten: Orte, die bei der Ankunft zu haben, wieder herausnehmen und die Lücke neu füllen (Pflicht und Termine bleiben)
+  if (OHON){ const M2 = typeof mustToday==="function" && mustToday(); if (M2) M2.ids.forEach(id => ohSkip.add(id));
+    for (let k=0; k<20; k++){ let t=t0, prev=start, bad=null;
+      for (const p of order){ t += leg(prev,p).min; if (!ohSkip.has(p.id) && ohOpenAt(p,t) === false){ bad = p; break; } t += visitMin(p); prev = p; }
+      if (!bad) break; order = order.filter(q => q !== bad); cands = cands.filter(q => q !== bad); }
+    while (insertBest()) {} }
   // time windows: keep evening food late in the order where possible
   const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
   for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
@@ -1032,7 +1042,10 @@ const appleNav = (a,b,m) => navLink(b,m);
 // Buchstaben wie in Google Maps: A = Start bzw. dein Standort, B = 1. Stopp, C = 2. Stopp ...
 const L = i => String.fromCharCode(66 + i);
 // Innenräume (Kirchen, Museen) mit geplanter Ankunft vor 9 oder ab 18 Uhr: vermutlich geschlossen (Audit B1)
-const lateClosed = x => ["tempel","museum"].includes(x.p.c) && x.p.open!=="abends" && (x.arr%1440 >= 18*60 || x.arr%1440 < 9*60);
+// Sind Öffnungszeiten hinterlegt (oeffnungszeiten.js), zählen diese.
+const ohKnown = p => typeof ohOf==="function" && !!ohOf(p);
+const lateClosed = x => { if (ohKnown(x.p)){ const k = ohOpenAt(x.p, x.arr); if (k !== null) return !k; }
+  return ["tempel","museum"].includes(x.p.c) && x.p.open!=="abends" && (x.arr%1440 >= 18*60 || x.arr%1440 < 9*60); };
 function googleRest(T, i){
   const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); const E=endOf(T.start,T.ret); if (E) pts.push(E);
   if (!pts.length) return null;
@@ -1060,9 +1073,11 @@ function renderTour(){
     warn.push(`Zwischen 12 und 15 Uhr ist es in ${esc(S.city.name)} meist sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.`);
   T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
     if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
-  // Audit B1 (2026-12-15): Öffnungszeiten der Orte sind nicht hinterlegt. Kirchen und Museen schließen meist am frühen Abend,
+  // Audit B1 (2026-12-15): Wo Öffnungszeiten hinterlegt sind, gelten sie (siehe oben). Sonst: Kirchen und Museen schließen meist am frühen Abend,
   // darum ein Hinweis, wenn die geplante Ankunft vor 9 oder ab 18 Uhr liegt.
-  { const late = T.stops.filter(lateClosed).map(x => x.p.n);
+  { const shut = T.stops.filter(x => ohKnown(x.p) && lateClosed(x)).map(x => x.p.n);
+    if (shut.length) warn.push(`${shut.join(", ")} ${shut.length===1?"hat":"haben"} bei der geplanten Ankunft laut Öffnungszeiten geschlossen (Richtwert). Starte zu einer anderen Zeit, plane neu oder nimm ${shut.length===1?"den Ort":"die Orte"} aus „Muss dabei“ heraus.`);
+    const late = T.stops.filter(x => !ohKnown(x.p) && lateClosed(x)).map(x => x.p.n);
     if (late.length) warn.push(`Ankunft vor 9 oder nach 18 Uhr: ${late.join(", ")} ${late.length===1?"ist":"sind"} dann vermutlich geschlossen. Prüfe die Öffnungszeiten, starte früher oder schalte Kirchen und Museen bei „Einstellungen ändern“ ab.`); }
   { const M = typeof mustToday==="function" && mustToday(); if (M) T.stops.forEach(x => { const w = M.win[x.p.id]; if (!w) return;
     if (x.arr < w[0]) warn.push(`${x.p.n}: Der Termin beginnt erst um ${fmtClock(w[0])}. Plane dort etwas Wartezeit ein oder starte später.`);
@@ -1089,7 +1104,7 @@ function renderTour(){
     const lg=x.leg; const done=S.done[S.city.id+":"+x.p.id];
     if (lg.km >= 0.03) h += `<li class="stop"><span class="rail"></span><div class="leg ${lg.mode}">${lg.mode==="walk"?`Zu Fuß ${lg.min} Min. · ${fmtKm(lg.km)}`:`${esc(lg.label)}, ca. ${lg.min} Min. · ${fmtKm(lg.km)}`}
       ${x.via?`<span class="via">über ${esc(x.via.n)}</span>`:""}<a href="${esc(appleNav(prev,x.p,lg))}" target="_blank" rel="noopener">Navi</a></div></li>
-      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort${lateClosed(x)?` · <span style="color:var(--warn);font-weight:600">vermutlich geschlossen</span>`:""}</div></button></li>`;
+      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort${lateClosed(x)?` · <span style="color:var(--warn);font-weight:600">${ohKnown(x.p)?"laut Öffnungszeiten geschlossen":"vermutlich geschlossen"}</span>`:""}</div></button></li>`;
     prev=x.p;
   });
   const TE = endOf(T.start, T.ret), toStart = TE === T.start;
@@ -1359,6 +1374,7 @@ function openDetail(id, inTour){
       ${hasNat(p) ? `<p style="margin:6px 0">Dieser Ort ist mit einer natürlichen Stimme aufgenommen. Die Gerätestimme liest nur Texte ohne Aufnahme vor, zum Beispiel in automatisch erstellten Städten.</p>` : ""}
       <div class="row" style="gap:8px;margin:4px 0"><label class="row" style="gap:6px;font-size:.85rem">Gerätestimme <select id="dVoice" style="max-width:180px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 6px"></select></label><button class="btn small ghost" id="dVoiceTry" type="button">Probe</button></div>
       ${hasNat(p) ? "" : `<p style="margin:8px 0 4px;font-weight:600">Tipp: Natürlichere Stimme</p>`}${voiceHelpHTML()}</details>
+    ${typeof ohHTML==="function"?ohHTML(p):""}
     ${p.t?`<div class="tip"><b>Tipp:</b> ${esc(p.t)}</div>`:""}
     <div class="sec"><h3>Ausführliche Führung</h3><div id="dLong" class="prose">${long ? renderLong(long) : `<p class="note" data-noai>Für diesen Ort gibt es noch keine ausführliche Führung.</p><button class="btn" id="dGen" data-ai ${sample?"":"hidden"}>Führung von Claude erstellen lassen</button>`}</div></div>
     <div class="sec" data-ai ${sample?"":"hidden"}><h3>Frag den Guide</h3><p class="note" style="margin-top:0">Zum Beispiel: Was soll ich hier essen? Wann ist es am ruhigsten?</p>
