@@ -17,4 +17,4 @@ STATS_HASH = "cc6d5ace9b66e5e85f00f4f316cda9475610b0856ee13d30bc59153530da12d8"
 # Schreibschutz für gemeinsame Listen (/seen, /tips) je Freundesgruppe, als JSON: {"<gruppe>": "<SHA-256 des Codes>"}.
 # Leer = alle Gruppen offen wie bisher. Code erzeugen und Hash bilden: printf %s meincode | sha256sum
 # Den Code selbst nur den Freunden geben (die App fragt einmal danach), nie ins Repo schreiben. Kleinbuchstaben verwenden.
-GROUP_KEYS = "{}"
+GROUP_KEYS = '{"pm-zd6ewqy9": "664ee4bc311683ae3dbc81deaa1af3f7e352d21771712eb5d4b485ef73b6961e"}'
