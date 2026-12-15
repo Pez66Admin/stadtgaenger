@@ -1,0 +1,92 @@
+// Smoketest: Startet die App im Handy-Format und spielt für jede fertige Stadt die Hauptaufgaben durch
+// (Stadt öffnen, Entdecken, Ort öffnen, Tour planen, Tour starten). Schlägt fehl bei JavaScript-Fehlern
+// oder wenn ein Schritt nicht klappt. Aufruf aus dem Repo-Ordner: node tests/smoke.cjs
+// Externe Anfragen werden blockiert (Server, Wikipedia, Karten), damit der Test nicht vom Netz abhängt.
+// Nur Leaflet wird geladen: vom CDN oder, wenn LEAFLET_DIR gesetzt ist, aus diesem Ordner (…/leaflet/dist).
+const http = require("http"), fs = require("fs"), path = require("path");
+const { chromium, devices } = require("playwright");
+
+const ROOT = path.resolve(__dirname, "..");
+const LEAFLET_DIR = process.env.LEAFLET_DIR || "";
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css",
+  ".png": "image/png", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".mp3": "audio/mpeg", ".mp4": "video/mp4" };
+
+function serve(){
+  const srv = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    if (p.endsWith("/")) p += "index.html";
+    const f = path.join(ROOT, p);
+    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" });
+    fs.createReadStream(f).pipe(res);
+  });
+  return new Promise(r => srv.listen(0, "127.0.0.1", () => r(srv)));
+}
+
+const fails = [];
+const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok   " : "  FEHLER ") + msg); };
+
+(async () => {
+  const srv = await serve(); const base = `http://127.0.0.1:${srv.address().port}/`;
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], locale: "de-DE" });
+  await ctx.route("**/*", r => {
+    const u = r.request().url();
+    if (u.startsWith(base) || u.startsWith("data:") || u.startsWith("blob:")) return r.continue();
+    if (u.includes("/ajax/libs/leaflet/")){
+      if (!LEAFLET_DIR) return r.continue();
+      const f = u.split("/").pop().split("?")[0].replace(".min.", ".");
+      return r.fulfill({ path: path.join(LEAFLET_DIR, f.startsWith("leaflet") ? f : "images/" + f) });
+    }
+    return r.abort();
+  });
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+
+  await page.goto(base); await page.waitForSelector(".ctile");
+  const n = await page.locator(".ctile").count();
+  check(n >= 7, `Startseite zeigt ${n} fertige Städte`);
+  const names = await page.locator(".ctile b").allInnerTexts();
+
+  for (let i = 0; i < n; i++){
+    const name = names[i];
+    console.log(`\n${name}`);
+    try {
+      await page.goto(base); await page.waitForSelector(".ctile");
+      await page.locator(".ctile").nth(i).click();
+      await page.waitForSelector("#v-home.on");
+      check((await page.locator("#hName").innerText()).trim() === name, "Stadt geöffnet");
+
+      await page.locator('nav.tabs button[data-v="list"]').click();
+      await page.waitForSelector("#v-list.on #list button.item");
+      const items = await page.locator("#list button.item").count();
+      check(items >= 10, `Entdecken: ${items} Orte`);
+
+      await page.locator("#list button.item").first().click();
+      await page.waitForSelector("#sheet:not([hidden]) h2");
+      check((await page.locator("#sheet h2").first().innerText()).length > 2, "Ort geöffnet");
+      await page.locator("#dClose").click();
+      await page.waitForSelector("#sheet", { state: "hidden" });
+
+      await page.locator('nav.tabs button[data-v="tour"]').click();
+      await page.locator("#btnPlan").click();
+      await page.waitForSelector("#btnGo");
+      const stops = await page.locator("li.stop").count();
+      check(stops >= 2, `Tour geplant: ${stops} Stopps`);
+      await page.locator("#btnGo").click();
+      await page.waitForSelector("#sheet:not([hidden]) #dNext");
+      check(true, "Tour gestartet, erster Stopp offen");
+      await page.locator("#dClose").click();
+    } catch (e) {
+      check(false, `${name}: ${e.message.split("\n")[0]}`);
+    }
+    // Tour für die nächste Stadt zurücksetzen
+    await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
+  }
+
+  check(errors.length === 0, `JavaScript-Fehler: ${errors.length}` + (errors.length ? "\n    " + [...new Set(errors)].slice(0, 5).join("\n    ") : ""));
+  await browser.close(); srv.close();
+  console.log(fails.length ? `\n${fails.length} Fehler` : "\nAlles in Ordnung");
+  process.exit(fails.length ? 1 : 0);
+})();
