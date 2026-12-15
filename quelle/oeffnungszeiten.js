@@ -85,7 +85,7 @@ function ohText(oh){
   const DE = {Mo:"Mo",Tu:"Di",We:"Mi",Th:"Do",Fr:"Fr",Sa:"Sa",Su:"So"}, MON = {Jan:"Jan.",Feb:"Feb.",Mar:"März",Apr:"Apr.",May:"Mai",Jun:"Juni",Jul:"Juli",Aug:"Aug.",Sep:"Sept.",Oct:"Okt.",Nov:"Nov.",Dec:"Dez."};
   const tm = s => s.replace(/^0(?=\d)/, "").replace(/:00$/, "").replace(":", ".");
   return oh.split(";").map(r => r.trim()).filter(Boolean).map(r => r
-    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{1,2})(?!:))?/g, (_, m, d) => d ? `${+d}. ${MON[m]}` : MON[m])
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{1,2})(?![\d:]))?/g, (_, m, d) => d ? `${+d}. ${MON[m]}` : MON[m])
     .replace(/^(.*?)\b(Mo-Su) /, "$1täglich ")
     .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, d => DE[d]).replace(/(?<!\d)-|-(?!\d)/g, "–")
     .replace(/(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/g, (_, a, b) => `${tm(a)}–${tm(b)}`)
