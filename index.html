@@ -40,7 +40,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="747df5f7fe";
+<script>(function(){var B="a5722258b3";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -74,7 +74,7 @@ d.onclick=function(){go(v)};document.body.appendChild(d)})})})();</script>
   --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
   color-scheme:dark }
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
@@ -720,6 +720,8 @@ function leg(a,b){
 }
 const fmtKm = km => km < 1 ? Math.round(km*100)*10+" m" : km.toFixed(1).replace(".",",")+" km";
 const fmtDur = m => m < 60 ? m+" Min." : Math.floor(m/60)+" Std."+(m%60 ? " "+(m%60)+" Min." : "");
+// Seite nach oben: gescrollt wird body, nicht das Dokument (iOS-26-Fehler mit fester Leiste, siehe iosfix.js)
+function scrollTop0(){ document.body.scrollTo(0,0); window.scrollTo(0,0); }
 const fmtClock = m => { m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
 const visitMin = p => Math.round(p.m * S.pace / 5) * 5 || 5;
 function poiById(id){ return S.city.pois.find(p => p.id === id); }
@@ -986,7 +988,7 @@ function tourTime(start, order, ret){
   let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } const E=endOf(start,ret); if(E && order.length) t+=leg(prev,E).min; return t;
 }
 const timeOf = s => { const [h,m]=(s||"09:00").split(":").map(Number); return h*60+m; };
-function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) window.scrollTo(0,0); navPush(); }
+function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) scrollTop0(); navPush(); }
 function planCore(){
   S.seenDirty = false;
   readStart();
@@ -1767,12 +1769,12 @@ function setTourPage(pg){
   if (pg==="tour" && v.classList.contains("on")) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
 }
 document.addEventListener("click", e => {
-  if (e.target.closest("#btnSettings")){ setTourPage("plan"); window.scrollTo(0,0); navPush(); }
+  if (e.target.closest("#btnSettings")){ setTourPage("plan"); scrollTop0(); navPush(); }
   if (e.target.closest("#btnOther")){ S.shownIds ??= new Set(); (S.tour?.stops||[]).forEach(x => S.shownIds.add(x.p.id)); S.variant = (S.variant||0) + 1;
     const before = (S.tour?.stops||[]).map(x=>x.p.id).join(","); let n = 0;
     do { planCore(); n++; } while (n < 4 && (S.tour?.stops||[]).map(x=>x.p.id).join(",") === before);
-    setTourPage("tour"); window.scrollTo(0,0); navPush(); toast(n < 4 || (S.tour?.stops||[]).map(x=>x.p.id).join(",") !== before ? "Neuer Vorschlag mit denselben Einstellungen" : "Mit diesen Einstellungen gibt es kaum andere Möglichkeiten"); }
-  else if (e.target.closest("#btnToTour")){ setTourPage("tour"); window.scrollTo(0,0); navPush(); }
+    setTourPage("tour"); scrollTop0(); navPush(); toast(n < 4 || (S.tour?.stops||[]).map(x=>x.p.id).join(",") !== before ? "Neuer Vorschlag mit denselben Einstellungen" : "Mit diesen Einstellungen gibt es kaum andere Möglichkeiten"); }
+  else if (e.target.closest("#btnToTour")){ setTourPage("tour"); scrollTop0(); navPush(); }
 });
 // Navigation: Solange keine Stadt gewählt ist, führen alle Tabs zur Städteübersicht.
 // Jede Seite und jedes geöffnete Blatt bekommt einen Eintrag im Browserverlauf, damit „Zurück“ (Taste oder Wischgeste) Schritt für Schritt zurückführt.
@@ -1804,7 +1806,7 @@ function show(v, page){
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
   document.querySelectorAll("nav.tabs button").forEach(b=>{ b.classList.toggle("on", b.dataset.v===(v==="cities" && !S.chosen ? "home" : v));
     if (b.dataset.v!=="home" && b.dataset.v!=="dev") b.setAttribute("aria-disabled", !S.chosen); });
-  hidePause(); closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
+  hidePause(); closeDetail(); $("#citySheet").hidden=true; scrollTop0();
   if (v==="map") requestAnimationFrame(renderMapAll);
   if (v==="list") requestAnimationFrame(renderListMap);
   if (v==="home") renderHome();
@@ -6105,7 +6107,7 @@ ${linkBox}
     S.view = "dev"; document.body.classList.remove("home");
     document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-dev"));
     document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-    hidePause(); closeDetail(); $("#citySheet").hidden = true; window.scrollTo(0, 0);
+    hidePause(); closeDetail(); $("#citySheet").hidden = true; scrollTop0();
     renderDev(); navPush();
   }
   b.onclick = openDev;
@@ -6446,27 +6448,18 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
   let tries = 0; const t = setInterval(() => { if (AU.man || ++tries > 20){ clearInterval(t); draw(); } }, 500);
 })();
 
-/* ---------- iOS 26: Leiste unten rutscht beim Scrollen nach oben ----------
+/* ---------- iOS 26: Leiste unten rutscht beim Scrollen ----------
    Bekannter WebKit-Fehler (bugs.webkit.org/show_bug.cgi?id=297779, developer.apple.com/forums/thread/800125):
-   Fest verankerte Elemente mit bottom:0 sitzen nach dem Scrollen oder nach dem Schließen der Tastatur zu hoch.
-   Abhilfe: Lage der Tab-Leiste mit dem sichtbaren Bereich (visualViewport) vergleichen und sie bei Abweichung zurückschieben.
-   In Browsern ohne den Fehler ist die Abweichung 0, dann passiert nichts. */
+   Fest verankerte Elemente mit bottom:0 verrutschen, wenn das Dokument scrollt oder die Tastatur geschlossen wird.
+   Abhilfe laut Apple-Forum: Nicht das Dokument scrollt, sondern body (CSS in stadtgaenger.html: html overflow:hidden,
+   body overflow-y:auto). Das Dokument selbst bleibt immer oben. Nach dem Schließen der Tastatur schiebt iOS es manchmal
+   trotzdem ein Stück; das wird hier zurückgesetzt. */
 (function(){
-  const vv = window.visualViewport, nav = document.querySelector("nav.tabs"); if (!vv || !nav) return;
-  const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && a.type !== "range"; };
-  let raf = 0, shift = 0;
-  const fix = () => { raf = 0;
-    let d = 0;
-    if (!typing()){ const want = vv.offsetTop + vv.height, have = nav.getBoundingClientRect().bottom - shift; d = Math.round(want - have); if (Math.abs(d) <= 2) d = 0; }
-    if (d === shift) return; shift = d;
-    const t = d ? `translateY(${d}px)` : "";
-    nav.style.transform = t; const pl = document.querySelector(".player"); if (pl) pl.style.transform = t;
-  };
-  const q = () => { if (!raf) raf = requestAnimationFrame(fix); };
-  vv.addEventListener("resize", q); vv.addEventListener("scroll", q);
-  addEventListener("scroll", q, {passive:true}); addEventListener("resize", q);
-  document.addEventListener("focusout", () => { setTimeout(q, 100); setTimeout(q, 500); });
-  document.addEventListener("visibilitychange", q);
+  const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|range|button)$/.test(a.type); };
+  const reset = () => { if (typing()) return; if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); };
+  document.addEventListener("focusout", () => { setTimeout(reset, 50); setTimeout(reset, 400); });
+  window.visualViewport?.addEventListener("resize", () => setTimeout(reset, 50));
+  addEventListener("scroll", reset, {passive:true});
 })();
 
 /* ---------- Malaysia: gemeinsame Reise-Infos für George Town und Malakka ----------

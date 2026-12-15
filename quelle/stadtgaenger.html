@@ -25,7 +25,7 @@
   --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
   color-scheme:dark }
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
@@ -671,6 +671,8 @@ function leg(a,b){
 }
 const fmtKm = km => km < 1 ? Math.round(km*100)*10+" m" : km.toFixed(1).replace(".",",")+" km";
 const fmtDur = m => m < 60 ? m+" Min." : Math.floor(m/60)+" Std."+(m%60 ? " "+(m%60)+" Min." : "");
+// Seite nach oben: gescrollt wird body, nicht das Dokument (iOS-26-Fehler mit fester Leiste, siehe iosfix.js)
+function scrollTop0(){ document.body.scrollTo(0,0); window.scrollTo(0,0); }
 const fmtClock = m => { m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
 const visitMin = p => Math.round(p.m * S.pace / 5) * 5 || 5;
 function poiById(id){ return S.city.pois.find(p => p.id === id); }
@@ -937,7 +939,7 @@ function tourTime(start, order, ret){
   let t=0, prev=start; for(const p of order){ t+=leg(prev,p).min + visitMin(p); prev=p; } const E=endOf(start,ret); if(E && order.length) t+=leg(prev,E).min; return t;
 }
 const timeOf = s => { const [h,m]=(s||"09:00").split(":").map(Number); return h*60+m; };
-function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) window.scrollTo(0,0); navPush(); }
+function plan(){ planCore(); setTourPage(S.tour && S.tour.stops.length ? "tour" : "plan"); if ($("#v-tour").classList.contains("on")) scrollTop0(); navPush(); }
 function planCore(){
   S.seenDirty = false;
   readStart();
@@ -1718,12 +1720,12 @@ function setTourPage(pg){
   if (pg==="tour" && v.classList.contains("on")) requestAnimationFrame(()=>{ if(mapTour) drawMap(mapTour,{pois:[],tour:S.tour}); });
 }
 document.addEventListener("click", e => {
-  if (e.target.closest("#btnSettings")){ setTourPage("plan"); window.scrollTo(0,0); navPush(); }
+  if (e.target.closest("#btnSettings")){ setTourPage("plan"); scrollTop0(); navPush(); }
   if (e.target.closest("#btnOther")){ S.shownIds ??= new Set(); (S.tour?.stops||[]).forEach(x => S.shownIds.add(x.p.id)); S.variant = (S.variant||0) + 1;
     const before = (S.tour?.stops||[]).map(x=>x.p.id).join(","); let n = 0;
     do { planCore(); n++; } while (n < 4 && (S.tour?.stops||[]).map(x=>x.p.id).join(",") === before);
-    setTourPage("tour"); window.scrollTo(0,0); navPush(); toast(n < 4 || (S.tour?.stops||[]).map(x=>x.p.id).join(",") !== before ? "Neuer Vorschlag mit denselben Einstellungen" : "Mit diesen Einstellungen gibt es kaum andere Möglichkeiten"); }
-  else if (e.target.closest("#btnToTour")){ setTourPage("tour"); window.scrollTo(0,0); navPush(); }
+    setTourPage("tour"); scrollTop0(); navPush(); toast(n < 4 || (S.tour?.stops||[]).map(x=>x.p.id).join(",") !== before ? "Neuer Vorschlag mit denselben Einstellungen" : "Mit diesen Einstellungen gibt es kaum andere Möglichkeiten"); }
+  else if (e.target.closest("#btnToTour")){ setTourPage("tour"); scrollTop0(); navPush(); }
 });
 // Navigation: Solange keine Stadt gewählt ist, führen alle Tabs zur Städteübersicht.
 // Jede Seite und jedes geöffnete Blatt bekommt einen Eintrag im Browserverlauf, damit „Zurück“ (Taste oder Wischgeste) Schritt für Schritt zurückführt.
@@ -1755,7 +1757,7 @@ function show(v, page){
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
   document.querySelectorAll("nav.tabs button").forEach(b=>{ b.classList.toggle("on", b.dataset.v===(v==="cities" && !S.chosen ? "home" : v));
     if (b.dataset.v!=="home" && b.dataset.v!=="dev") b.setAttribute("aria-disabled", !S.chosen); });
-  hidePause(); closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
+  hidePause(); closeDetail(); $("#citySheet").hidden=true; scrollTop0();
   if (v==="map") requestAnimationFrame(renderMapAll);
   if (v==="list") requestAnimationFrame(renderListMap);
   if (v==="home") renderHome();
