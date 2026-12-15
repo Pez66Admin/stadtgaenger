@@ -39,7 +39,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="a91100e676";
+<script>(function(){var B="7d2d4fd1af";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -2897,7 +2897,8 @@ async function seenSync(push){
     const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push && Object.keys(items).length ? groupPost(items) : undefined);
     if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
     if (j && j.items){
-      if (push){ for (const k of Object.keys(items)) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
+      // Nur was der Server bestätigt, gilt als übertragen (ein älterer Server verwirft Schlüssel mit @name)
+      if (push){ for (const k of Object.keys(items)) if (j.items[k] && j.items[k].t >= items[k].t) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
       let got = false;
       for (const [k, v] of Object.entries(j.items)) if (!SEEN.raw[k] || SEEN.raw[k].t < v.t){ SEEN.raw[k] = {v: v.v ? 1 : 0, t: v.t}; got = true; }
       baseStoreSet("seenRaw", SEEN.raw);

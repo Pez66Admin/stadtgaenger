@@ -898,7 +898,8 @@ async function seenSync(push){
     const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push && Object.keys(items).length ? groupPost(items) : undefined);
     if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
     if (j && j.items){
-      if (push){ for (const k of Object.keys(items)) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
+      // Nur was der Server bestätigt, gilt als übertragen (ein älterer Server verwirft Schlüssel mit @name)
+      if (push){ for (const k of Object.keys(items)) if (j.items[k] && j.items[k].t >= items[k].t) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
       let got = false;
       for (const [k, v] of Object.entries(j.items)) if (!SEEN.raw[k] || SEEN.raw[k].t < v.t){ SEEN.raw[k] = {v: v.v ? 1 : 0, t: v.t}; got = true; }
       baseStoreSet("seenRaw", SEEN.raw);
