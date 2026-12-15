@@ -1,13 +1,13 @@
-# Prüft bei jeder Code-Änderung: (1) index.html passt zu quelle/ (build.py ergibt dieselbe Datei),
+# Prüft bei jeder Code-Änderung: (1) index.html, sw.js und c/ passen zu quelle/ (build.py ergibt dieselbe Datei),
 # (2) die App startet und die Hauptaufgaben funktionieren in allen fertigen Städten (tests/smoke.cjs).
 name: App testen
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["index.html", "sw.js", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "sw.js", "c/**", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
   push:
     branches: [main]
-    paths: ["index.html", "sw.js", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "sw.js", "c/**", "quelle/**", "tests/**", ".github/workflows/smoke.yml"]
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -23,6 +23,7 @@ jobs:
           pip install -q pillow
           cd quelle && python build.py
           cmp web/sw.js ../sw.js || { echo "::error::sw.js ist nicht aus quelle/ gebaut. Bitte web/sw.js ins Hauptverzeichnis kopieren."; exit 1; }
+          diff -r web/c ../c || { echo "::error::Stadtdaten in c/ sind nicht aus quelle/ gebaut. Bitte den Ordner quelle/web/c ins Hauptverzeichnis kopieren (ersetzt c/)."; exit 1; }
           cmp web/index.html ../index.html || { echo "::error::index.html ist nicht aus quelle/ gebaut. Bitte in quelle/ 'python3 build.py' ausführen und web/index.html sowie web/version.json ins Hauptverzeichnis kopieren."; exit 1; }
       - name: Playwright installieren
         run: |

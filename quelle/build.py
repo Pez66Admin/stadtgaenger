@@ -14,17 +14,39 @@ MODULES = [
     'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
     'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'kartezu.js',
     'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
-    'startziel.js', 'listekarte.js',
+    'startziel.js', 'listekarte.js', 'stadtladen.js',
 ]
 # Stadtdaten, die vor allen Funktionen stehen müssen (Startstadt und Rückfallstadt, Audit B19)
 EARLY_CITIES = ['cities/gt-0-daten.js', 'cities/mk-0-daten.js']
-# Alle übrigen Städte (cities/<id>-*.js): melden sich mit PREPARED.push und SKY.<id> an, darum nach den Modulen
-CITIES = [f for f in sorted(glob.glob('cities/*.js')) if f not in EARLY_CITIES]
+# Alle übrigen Städte (cities/<id>-*.js oder <id>_*.js): Kleine Dateien (Malaysia-Infos, Reise-Infos von George Town
+# und Malakka) bleiben in index.html. Städte mit eigenem PREPARED.push werden ab Audit B4 nachgeladen (c/<id>.js).
+CITY_FILES = [f for f in sorted(glob.glob('cities/*.js')) if f not in EARLY_CITIES]
+cid = lambda f: re.match(r'([a-z0-9]+)', os.path.basename(f)).group(1)
+LAZY = sorted({cid(f) for f in CITY_FILES if 'PREPARED.push' in open(f).read()})
+CITIES = [f for f in CITY_FILES if cid(f) not in LAZY]
 for f in MODULES + EARLY_CITIES: assert os.path.exists(f), f'build.py: Datei fehlt: {f}'
-unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'about.js', 'export-texts.js', 'tw12.js'})
+unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'export-texts.js', 'tw12.js'})
 assert not unlisted, f'build.py: JS-Dateien ohne Eintrag in MODULES: {unlisted}'
 read = lambda f: open(f).read()
-extra = '\n'.join(read(f) for f in MODULES) + ''.join('\n' + read(f) for f in CITIES)
+
+# Nachgeladene Städte (Audit B4): je eine Datei c/<id>.js, in index.html nur ein Platzhalter mit den Angaben für die Städteseite
+import subprocess, hashlib, shutil
+lazy_files = {c: [f for f in CITY_FILES if cid(f) == c] for c in LAZY}
+META = json.loads(subprocess.run(['node', 'staedte-meta.cjs'] + [f'{c}:{",".join(fs)}' for c, fs in lazy_files.items()],
+                                 check=True, capture_output=True, text=True).stdout)
+shutil.rmtree(f'{out}/c', ignore_errors=True); os.makedirs(f'{out}/c')
+stubs = []
+for c, fs in lazy_files.items():
+    var = re.search(r'PREPARED\.push\(\{[^\n]*?c: \(\) => ([A-Z][A-Z0-9_]*)', ''.join(read(f) for f in fs)).group(1)
+    js = ('/* Stadtgänger: Stadtdaten ' + META[c]['meta']['name'] + ', aus quelle/' + ', quelle/'.join(fs) + ' (build.py, Audit B4) */\n'
+          '(function(){ const PREPARED = {push(){}};\n' + '\n'.join(read(f) for f in fs) +
+          f'\n;cityDone({json.dumps(c)}, {var});\n}})();\n')
+    open(f'{out}/c/{c}.js', 'w').write(js)
+    h = hashlib.sha1(js.encode()).hexdigest()[:10]; m = META[c]; j = lambda x: json.dumps(x, ensure_ascii=False)
+    stubs.append(f'CITY.lazy[{j(c)}] = {{src: "c/{c}.js?v={h}", meta: {j(m["meta"])}}};' +
+                 (f'\nSKY[{j(c)}] = {j(m["sky"])};' if m['sky'] else '') +
+                 f'\nPREPARED.push({{wp: {j(m["tile"]["wp"])}, c: () => cityGet({j(c)}), img: {j(m["tile"]["img"])}, tag: {j(m["tile"]["tag"])}, info: () => {j(m["tile"]["info"])}}});')
+extra = '\n'.join(read(f) for f in MODULES) + ''.join('\n' + read(f) for f in CITIES) + '\n/* ---------- Nachgeladene Städte (build.py, Audit B4) ---------- */\n' + '\n'.join(stubs)
 early = '\n'.join(read(f) for f in EARLY_CITIES)
 
 # Kopf aus dem Artifact entfernen (title/meta), Rest behalten
@@ -34,8 +56,10 @@ for line in ['<title>Stadtgänger</title>\n', '<meta name="claude:viewport-fit-s
 body = rep(body, 'const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
 body = rep(body, '/* ---------- Stadtdaten George Town und Malakka: quelle/cities/gt-0-daten.js und mk-0-daten.js, build.py setzt sie hier ein ---------- */', early)
 body = rep(body, '/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */')
-body = rep(body, 'if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();',
-                 'if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();')
+body = rep(body, 'if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();\n})();',
+                 'if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();\n});')
+# Start erst, wenn die gebrauchte Stadt geladen ist (stadtladen.js)
+body = rep(body, '(function boot(){', 'cityReady(function boot(){')
 css = '''<style>
 .pin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;color:#fff;font:700 13px/1 Inter,system-ui,sans-serif}
 .pin.big{border-width:3px}

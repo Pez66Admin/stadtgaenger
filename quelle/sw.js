@@ -5,8 +5,9 @@
    - Kartenkacheln (OpenStreetMap): nur was schon angesehen wurde (gespeicherte sofort, im Hintergrund frisch), höchstens 2.000. Kein Vorab-Download,
      das verbieten die Nutzungsregeln von OpenStreetMap.
    - Audio: nur aus dem Speicher, wenn die Stadt mit „Für offline speichern“ geladen wurde; Range-Anfragen werden bedient.
-   - Server (workers.dev) und version.json: nie zwischengespeichert. */
-const SWV = "1";
+   - Server (workers.dev) und version.json: nie zwischengespeichert.
+   - Stadtdaten c/<id>.js?v=<Prüfsumme> (Audit B4): gespeicherte Fassung sofort, ändert sich nie; ältere Versionen derselben Stadt werden gelöscht. */
+const SWV = "2";
 const SHELL = "sg-shell", LIB = "sg-lib", TILES = "sg-tiles", AUDIO = "sg-audio", IMG = "sg-img";
 const TILE_MAX = 2000, IMG_MAX = 400;
 
@@ -42,6 +43,17 @@ async function staleWhile(req, name, max){
   const net = fetch(req).then(res => { if (res && (res.ok || res.type === "opaque")){ c.put(req, res.clone()); if (max) trim(name, max); } return res; }).catch(() => null);
   return hit || (await net) || Response.error();
 }
+async function cityFile(req){
+  const c = await caches.open(SHELL), hit = await c.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res && res.ok){ const path = new URL(req.url).pathname;
+      for (const k of await c.keys()) if (new URL(k.url).pathname === path) await c.delete(k);
+      await c.put(req, res.clone()); }
+    return res;
+  } catch (e) { const old = await c.match(req, {ignoreSearch: true}); if (old) return old; throw e; }
+}
 async function audio(req){
   const c = await caches.open(AUDIO), hit = await c.match(req.url);
   if (!hit) return fetch(req);
@@ -65,6 +77,7 @@ self.addEventListener("fetch", e => {
     if (req.mode === "navigate") return e.respondWith(pageFirst(req));
     if (/\/audio\/.+\.mp3$/.test(u.pathname)) return e.respondWith(audio(req));
     if (/\.(mp4)$/.test(u.pathname)) return;
+    if (/\/c\/[a-z0-9]+\.js$/.test(u.pathname) && u.search) return e.respondWith(cityFile(req));
     return e.respondWith(netFirst(req, SHELL));
   }
   if (u.hostname === "cdnjs.cloudflare.com" || u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com")
