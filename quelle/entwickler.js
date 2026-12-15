@@ -48,6 +48,14 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 #v-dev .tool dd{margin:0}
 #v-dev .hint{background:var(--surface2);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:10px 0}
 #v-dev .est{color:var(--muted);font-style:italic}
+#v-dev .go{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap}
+#v-dev .go::after{content:"↗";font-size:.85em}
+#v-dev .golinks{display:grid;gap:10px;margin:0}
+#v-dev .golinks .svc{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;align-items:start}
+#v-dev .golinks .svc>b{font-size:.9rem;padding-top:5px}
+#v-dev .golinks .chips{display:flex;flex-wrap:wrap;gap:6px}
+#v-dev .golinks .chips a{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:5px 11px;font-size:.84rem;font-weight:600;color:var(--teal);text-decoration:none}
+#v-dev .golinks .chips a::after{content:"↗";font-size:.85em}
 #v-dev svg.flow{width:100%;height:auto;max-width:520px;display:block;margin:8px auto}
 #v-dev svg.flow text{font:500 10.5px Inter,system-ui,sans-serif;fill:currentColor}
 #v-dev svg.flow text.t{font-weight:700;font-size:11.5px}`;
@@ -68,12 +76,46 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
     nomi: "https://operations.osmfoundation.org/policies/nominatim/",
     tiles: "https://operations.osmfoundation.org/policies/tiles/",
   };
+  /* Pez, 2026-12-15: direkte Links in die Konten, um dort etwas zu ändern */
+  const REPO = "https://github.com/Pez66Admin/stadtgaenger";
+  const GO = {
+    ghRepo: REPO,
+    ghActions: REPO + "/actions",
+    ghSecrets: REPO + "/settings/secrets/actions",
+    ghPages: REPO + "/settings/pages",
+    ghPulls: REPO + "/pulls",
+    ghApps: "https://github.com/settings/installations",
+    ghSec: "https://github.com/settings/security",
+    cfWorkers: "https://dash.cloudflare.com/?to=/:account/workers-and-pages",
+    cfKv: "https://dash.cloudflare.com/?to=/:account/workers/kv/namespaces",
+    cfSec: "https://dash.cloudflare.com/profile/authentication",
+    srvHealth: "https://stadtgaenger.pez66.workers.dev/health",
+    gPlaces: "https://console.cloud.google.com/apis/library/places.googleapis.com",
+    gQuota: "https://console.cloud.google.com/google/maps-apis/quotas",
+    gKeys: "https://console.cloud.google.com/google/maps-apis/credentials",
+    gBill: "https://console.cloud.google.com/billing",
+    gSec: "https://myaccount.google.com/signinoptions/twosv",
+    oaUsage: "https://platform.openai.com/settings/organization/usage",
+    oaBill: "https://platform.openai.com/settings/organization/billing",
+    oaLimits: "https://platform.openai.com/settings/organization/limits",
+    oaKeys: "https://platform.openai.com/api-keys",
+  };
+  const go = (k, t) => `<a class="go" href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`;
+  const gos = (...p) => p.map(([k, t]) => go(k, t)).join(" · ");
+  const LINKS = [
+    ["GitHub", [["ghRepo", "Repo"], ["ghActions", "Actions"], ["ghSecrets", "Secrets"], ["ghPages", "Pages"], ["ghPulls", "Pull Requests"], ["ghApps", "Apps"]]],
+    ["Cloudflare", [["cfWorkers", "Worker"], ["cfKv", "KV-Speicher"], ["srvHealth", "Server-Status"]]],
+    ["Google Cloud", [["gPlaces", "Places API"], ["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"]]],
+    ["OpenAI", [["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"], ["oaKeys", "Schlüssel"]]],
+    ["Zwei-Faktor", [["ghSec", "GitHub"], ["gSec", "Google"], ["cfSec", "Cloudflare"]]],
+  ];
+  const linkBox = `<div class="devlive" id="devLinks"><h2>Direkt zu deinen Diensten</h2><div class="golinks">${LINKS.map(([n, l]) => `<div class="svc"><b>${n}</b><div class="chips">${l.map(([k, t]) => `<a href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>`).join("")}</div><p class="note" style="margin:8px 0 0">Öffnet die Seite des Anbieters. Dort musst du ggf. angemeldet sein; bei Google erst dein Projekt wählen.</p></div>`;
   const a = (k, t) => `<a href="${SRC[k] || k}" target="_blank" rel="noopener">${t}</a>`;
   const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const FREE = `<span class="pill free">gratis</span>`, PAY = `<span class="pill pay">kann kosten</span>`;
-  const STAND = "14.12.2026";
+  const STAND = "15.12.2026";
   // Kostenzeilen als Karten, weil 6 Spalten auf dem iPhone nicht lesbar sind
-  const costCards = rows => rows.map(([f, d, pr, lim, real, max]) => `<div class="tool"><h4>${f}</h4><dl><dt>Dienst</dt><dd>${d}</dd><dt>Preis</dt><dd>${pr}</dd><dt>Grenze</dt><dd>${lim}</dd><dt>Pro Monat</dt><dd>${real}</dd><dt>Höchstens</dt><dd>${max}</dd></dl></div>`).join("");
+  const costCards = rows => rows.map(([f, d, pr, lim, real, max, chg]) => `<div class="tool"><h4>${f}</h4><dl><dt>Dienst</dt><dd>${d}</dd><dt>Preis</dt><dd>${pr}</dd><dt>Grenze</dt><dd>${lim}</dd><dt>Pro Monat</dt><dd>${real}</dd><dt>Höchstens</dt><dd>${max}</dd>${chg ? `<dt>Ändern</dt><dd>${chg}</dd>` : ""}</dl></div>`).join("");
 
   /* ---- Dokument 1: Kosten und Risiken ---- */
   const docCost = `
@@ -82,11 +124,11 @@ body.nocity nav.tabs button[data-v="dev"]{opacity:1}
 
 <h3>Wofür Kosten entstehen</h3>
 ${costCards([
-  ["Google-Sterne, Öffnungszeiten bei „Pause machen“", "Google Places: Nearby Search und Text Search (Stufe Enterprise)", `je Abfrageart 1.000 pro Monat gratis, danach 35 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "900 Abfragen pro Monat, alle Arten zusammen", "0 €", "0 €"],
-  ["Hotel oder eigenes Tour-Ziel suchen", "Google Places: Text Search (Stufe Pro)", `5.000 pro Monat gratis, danach 32 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "zählt zu den 900", "0 €", "0 €"],
-  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-6-luna mit Websuche (seit 14.12.2026)", `Websuche 10 $ je 1.000 Aufrufe, Modell 0,10 $ (Eingabe) und 0,50 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oaLuna", "gpt-6-luna")}). Eine Suche macht 6 bis 10 Websuchen.`, "100 Suchen pro Monat", "ca. 1 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 7 bis 15 $ <span class='est'>(Einschätzung: 7 bis 15 Cent je Suche, im Test 14.12. 7 bis 11 Cent)</span>, nie mehr als das Guthaben"],
-  ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung"],
-  ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>"],
+  ["Google-Sterne, Öffnungszeiten bei „Pause machen“", "Google Places: Nearby Search und Text Search (Stufe Enterprise)", `je Abfrageart 1.000 pro Monat gratis, danach 35 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "900 Abfragen pro Monat, alle Arten zusammen", "0 €", "0 €", gos(["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"])],
+  ["Hotel oder eigenes Tour-Ziel suchen", "Google Places: Text Search (Stufe Pro)", `5.000 pro Monat gratis, danach 32 $ je 1.000 (${a("gpPrice", "Preisliste")})`, "zählt zu den 900", "0 €", "0 €", gos(["gQuota", "Kontingente"], ["gBill", "Abrechnung"])],
+  ["„Heute in …“: Live-Suche nach Veranstaltungen", "OpenAI: Modell gpt-6-luna mit Websuche (seit 14.12.2026)", `Websuche 10 $ je 1.000 Aufrufe, Modell 0,10 $ (Eingabe) und 0,50 $ (Ausgabe) je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}, ${a("oaLuna", "gpt-6-luna")}). Eine Suche macht 6 bis 10 Websuchen.`, "100 Suchen pro Monat", "ca. 1 bis 3 € <span class='est'>(Einschätzung)</span>", "ca. 7 bis 15 $ <span class='est'>(Einschätzung: 7 bis 15 Cent je Suche, im Test 14.12. 7 bis 11 Cent)</span>, nie mehr als das Guthaben", gos(["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"])],
+  ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung", gos(["oaUsage", "OpenAI-Verbrauch"], ["ghActions", "GitHub Actions"])],
+  ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>", go("oaUsage", "OpenAI-Verbrauch")],
 ])}
 <p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Öffnest du „Heute in …“ mehrmals am selben Tag, kostet das nichts extra, weil der Server das Ergebnis 12 Stunden speichert. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
 <p>Warum Google bei 0 € bleibt: Die App fragt bei Google Sterne, Anzahl der Bewertungen, Preisniveau, Webseite und Öffnungszeiten ab. Diese Felder gehören zur Stufe „Enterprise“ (${a("gpFields", "Google-Feldliste")}). Dafür gibt es je Abfrageart 1.000 Gratis-Abfragen im Monat. Der Server stoppt alle Google-Abfragen zusammen schon bei 900.</p>
@@ -94,10 +136,10 @@ ${costCards([
 <h3>Kostenlose Dienste und ihre Grenzen</h3>
 <p>Wird hier eine Grenze überschritten, gibt es Fehlermeldungen oder Wartezeiten, aber keine Rechnung.</p>
 ${tbl(["Dienst", "Gratis-Grenze laut Anbieter", "Was die App braucht"], [
-  ["Cloudflare Worker (dein Server)", `100.000 Aufrufe pro Tag (${a("cfWorkers", "Cloudflare")})`, "wenige Hundert am Tag <span class='est'>(Einschätzung)</span>"],
-  ["Cloudflare KV (Speicher im Server)", `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps, Tagesübersicht (höchstens 300 Nutzungsmeldungen am Tag)"],
-  ["GitHub Pages (Website)", `Website bis 1 GB, 100 GB Übertragung pro Monat als weiche Grenze (${a("ghPages", "GitHub")})`, "zurzeit ca. 240 MB, davon ca. 190 MB Sprachaufnahmen"],
-  ["GitHub Actions (Automatik)", `bei öffentlichen Repos auf Standard-Rechnern kostenlos (${a("ghActions", "GitHub")})`, "Sprachaufnahmen, ÖPNV-Kacheln, Orte prüfen, Server einrichten"],
+  [`Cloudflare Worker (dein Server)<br>${go("cfWorkers", "öffnen")}`, `100.000 Aufrufe pro Tag (${a("cfWorkers", "Cloudflare")})`, "wenige Hundert am Tag <span class='est'>(Einschätzung)</span>"],
+  [`Cloudflare KV (Speicher im Server)<br>${go("cfKv", "öffnen")}`, `100.000 Lesevorgänge und 1.000 Schreibvorgänge pro Tag, 1 GB (${a("cfKv", "Cloudflare")})`, "Zähler, Zwischenspeicher, Gesehen-Liste, eigene Tipps, Tagesübersicht (höchstens 300 Nutzungsmeldungen am Tag)"],
+  [`GitHub Pages (Website)<br>${go("ghPages", "öffnen")}`, `Website bis 1 GB, 100 GB Übertragung pro Monat als weiche Grenze (${a("ghPages", "GitHub")})`, "zurzeit ca. 240 MB, davon ca. 190 MB Sprachaufnahmen"],
+  [`GitHub Actions (Automatik)<br>${go("ghActions", "öffnen")}`, `bei öffentlichen Repos auf Standard-Rechnern kostenlos (${a("ghActions", "GitHub")})`, "Sprachaufnahmen, ÖPNV-Kacheln, Orte prüfen, Server einrichten"],
   ["Open-Meteo (Wetter)", `unter 10.000 Abfragen pro Tag, nur nicht-kommerziell (${a("meteo", "Open-Meteo")})`, "1 Abfrage je Stadtaufruf"],
   ["OpenStreetMap: Nominatim (Adresssuche)", `höchstens 1 Anfrage pro Sekunde (${a("nomi", "OSM-Regeln")})`, "nur bei Suche nach einer neuen Stadt"],
   ["OpenStreetMap: Kartenbilder", `${a("tiles", "Nutzungsregeln")} mit Quellenangabe`, "Kartenansicht"],
@@ -123,10 +165,10 @@ ${tbl(["Risiko", "Was passieren könnte", "Höchster Schaden", "Wahrscheinlichke
 
 <h3>Schutz: empfohlene Schritte</h3>
 <ol>
-<li><b>Google-Tageslimit setzen:</b> Google Cloud Console → APIs und Dienste → Places API (New) → Kontingente. Bei Nearby Search und Text Search „pro Tag“ je etwa 60 eintragen. Dann stoppt Google selbst, auch mit gestohlenem Schlüssel.</li>
-<li><b>Google-Schlüssel einschränken:</b> APIs und Dienste → Anmeldedaten → Schlüssel → nur „Places API (New)“ erlauben.</li>
-<li><b>OpenAI-Guthaben klein halten:</b> höchstens etwa 10 $ aufladen, Auto-Reload aus lassen, unter Limits eine Warn-Mail einstellen.</li>
-<li><b>Zwei-Faktor-Anmeldung</b> bei GitHub, Google, OpenAI und Cloudflare.</li>
+<li><b>Google-Tageslimit setzen:</b> ${go("gQuota", "Google Cloud → Kontingente")} (Google Maps Platform → Kontingente) → Places API (New) wählen. Bei Nearby Search und Text Search „pro Tag“ je etwa 60 eintragen. Dann stoppt Google selbst, auch mit gestohlenem Schlüssel.</li>
+<li><b>Google-Schlüssel einschränken:</b> ${go("gKeys", "Google Cloud → Schlüssel")} → Schlüssel antippen → nur „Places API (New)“ erlauben.</li>
+<li><b>OpenAI-Guthaben klein halten:</b> höchstens etwa 10 $ aufladen, Auto-Reload aus lassen (${go("oaBill", "Guthaben")}), unter ${go("oaLimits", "Limits")} eine Warn-Mail einstellen.</li>
+<li><b>Zwei-Faktor-Anmeldung</b> bei ${go("ghSec", "GitHub")}, ${go("gSec", "Google")}, OpenAI (Profil → Security) und ${go("cfSec", "Cloudflare")}.</li>
 </ol>
 <p class="note">Ob diese Schritte bei dir schon erledigt sind, steht bewusst nicht hier, weil die Seite öffentlich ist.</p>
 
@@ -134,16 +176,16 @@ ${tbl(["Risiko", "Was passieren könnte", "Höchster Schaden", "Wahrscheinlichke
 ${tbl(["Was", "So geht's", "Folge in der App", "Rückgängig?"], [
   ["Event-Suche pausieren", "Claude bitten, die Grenze auf 0 zu setzen", "„Heute in …“ zeigt keine Live-Events", "ja, jederzeit"],
   ["Google pausieren", "Claude bitten, die Grenze auf 0 zu setzen", "keine Google-Sterne und keine Hotelsuche; Lokale weiter aus OpenStreetMap", "ja, jederzeit"],
-  ["Event-Suche endgültig stoppen", "OpenAI-Konto → API keys → Schlüssel widerrufen", "wie oben; neue Städte bekommen nur noch die iPhone-Stimme", "mit neuem Schlüssel"],
-  ["Google endgültig stoppen", "Google Cloud Console → Places API (New) deaktivieren", "wie „Google pausieren“", "ja, API wieder aktivieren"],
+  ["Event-Suche endgültig stoppen", `${go("oaKeys", "OpenAI → API keys")} → Schlüssel widerrufen`, "wie oben; neue Städte bekommen nur noch die iPhone-Stimme", "mit neuem Schlüssel"],
+  ["Google endgültig stoppen", `${go("gPlaces", "Google Cloud → Places API (New)")} → Deaktivieren`, "wie „Google pausieren“", "ja, API wieder aktivieren"],
   ["Nach dem 28.02.2027 nichts zahlen", "nichts tun, kein Upgrade", "wie „Google pausieren“", "Upgrade jederzeit möglich"],
 ])}
 
 <h3>Wo du deine echten Kosten siehst</h3>
 <ul>
 <li><b>Verbrauch diesen Monat:</b> der Kasten oben auf dieser Seite (kommt live vom Server).</li>
-<li><b>OpenAI:</b> platform.openai.com → Usage. Kosten pro Tag, geteilt durch die Event-Suchen ergibt den echten Preis je Suche.</li>
-<li><b>Google:</b> console.cloud.google.com → Abrechnung → Berichte.</li>
+<li><b>OpenAI:</b> ${go("oaUsage", "Verbrauch öffnen")}. Kosten pro Tag, geteilt durch die Event-Suchen ergibt den echten Preis je Suche.</li>
+<li><b>Google:</b> ${go("gBill", "Abrechnung öffnen")} → Konto wählen → Berichte.</li>
 <li><b>Ausführliche Fassung mit deinen Konto-Einstellungen:</b> <a href="https://claude.ai/artifact/76GGD7JLAx5ZhRudq6QfPj" target="_blank" rel="noopener">Claude-Dokument „Kosten, Zahlungsdaten und Risiken“</a> (öffnet nur mit deinem Claude-Konto).</li>
 </ul>`;
 
@@ -214,6 +256,7 @@ ${tool("GitHub", FREE, [
   ["Vorteil", "kostenlos, stabil, jede Änderung lässt sich zurückdrehen (Pull Requests)."],
   ["Nachteil", "Das Repo ist öffentlich: Code und Texte kann jeder sehen. Darum keine Schlüssel und keine echten Personenfotos im Code."],
   ["Kosten", "0 €."],
+  ["Öffnen", gos(["ghRepo", "Repo"], ["ghSecrets", "Secrets"], ["ghPages", "Pages-Einstellungen"], ["ghPulls", "Pull Requests"])],
 ])}
 ${tool("GitHub Actions (Automatik-Abläufe)", FREE, [
   ["Grundsätzlich", "Kleine Programme, die GitHub auf Knopfdruck oder bei Änderungen ausführt."],
@@ -226,10 +269,12 @@ ${tool("GitHub Actions (Automatik-Abläufe)", FREE, [
   ])],
   ["Warum", "Claudes Arbeitsumgebung erreicht OpenStreetMap, Wikipedia und OpenAI nicht direkt. GitHub schon."],
   ["Kosten", "0 € (öffentliches Repo). OpenAI-Kosten der Stimme siehe Kosten-Dokument."],
+  ["Öffnen", go("ghActions", "Actions: Abläufe starten und Protokolle")],
 ])}
 ${tool("Claude GitHub App", FREE, [
   ["In der App", "gibt Claude Zugriff auf genau dieses Repo, damit Claude Änderungen als Pull Request hochladen kann."],
   ["Kosten", "0 €, läuft über dein Claude-Abo. Die App selbst braucht Claude im Betrieb nicht."],
+  ["Öffnen", go("ghApps", "Installierte GitHub-Apps (Zugriff ändern)")],
 ])}
 ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Grundsätzlich", "Kleine Server-Programme, die weltweit nah am Nutzer laufen. KV ist ein einfacher Speicher dazu."],
@@ -238,6 +283,7 @@ ${tool("Cloudflare Worker mit KV-Speicher (dein Server)", FREE, [
   ["Vorteil", "kostenlos, schnell, Zwischenspeicher spart Abfragen."],
   ["Nachteil", "ein weiteres Konto; die Adresse ist öffentlich (darum die Grenzen)."],
   ["Kosten", "0 € im Gratis-Tarif."],
+  ["Öffnen", gos(["cfWorkers", "Worker"], ["cfKv", "KV-Speicher"], ["srvHealth", "Server-Status"])],
 ])}
 ${tool("Google Places API (New)", PAY, [
   ["Grundsätzlich", "Die Daten hinter Google Maps zum Abfragen für Programme."],
@@ -246,6 +292,7 @@ ${tool("Google Places API (New)", PAY, [
   ["Vorteil", "die besten Bewertungsdaten."],
   ["Nachteil", "kostenpflichtig über der Gratis-Menge; Testzeitraum endet am 28.02.2027."],
   ["Kosten", "0 € dank 900er-Grenze, Details im Kosten-Dokument."],
+  ["Öffnen", gos(["gPlaces", "Places API"], ["gQuota", "Kontingente"], ["gKeys", "Schlüssel"], ["gBill", "Abrechnung"])],
 ])}
 ${tool("OpenAI", PAY, [
   ["Grundsätzlich", "Anbieter von KI-Modellen, abgerechnet nach Nutzung, bei dir mit Vorauszahlung."],
@@ -254,6 +301,7 @@ ${tool("OpenAI", PAY, [
   ["Vorteil", "Qualität."],
   ["Nachteil", "der einzige Dienst, der laufend etwas kostet; Modelle werden ab und zu abgeschaltet und müssen dann umgestellt werden."],
   ["Kosten", "realistisch 1 bis 4 € im Monat plus ca. 1,50 bis 2 € je neue Stadt; gedeckelt durch dein Guthaben."],
+  ["Öffnen", gos(["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"], ["oaKeys", "Schlüssel"])],
 ])}
 ${tool("OpenStreetMap (Karte, Overpass, Nominatim)", FREE, [
   ["Grundsätzlich", "Freie Weltkarte, von Freiwilligen gepflegt, ohne Konto."],
@@ -279,10 +327,10 @@ ${tool("Kleinere Bausteine", FREE, [
 
 <h3>Konten, die du für die App angelegt hast</h3>
 ${tbl(["Konto", "Wofür", "Kosten"], [
-  ["GitHub", "Code, Website, Automatik, Secrets", "0 €"],
-  ["Cloudflare", "dein Server mit Speicher", "0 €"],
-  ["Google Cloud", "Google-Sterne und Hotelsuche", "0 € (Grenze 900)"],
-  ["OpenAI", "Live-Events und Stimme", "nach Nutzung, gedeckelt durch Guthaben"],
+  [go("ghRepo", "GitHub"), "Code, Website, Automatik, Secrets", "0 €"],
+  [go("cfWorkers", "Cloudflare"), "dein Server mit Speicher", "0 €"],
+  [go("gPlaces", "Google Cloud"), "Google-Sterne und Hotelsuche", "0 € (Grenze 900)"],
+  [go("oaUsage", "OpenAI"), "Live-Events und Stimme", "nach Nutzung, gedeckelt durch Guthaben"],
 ])}
 <p class="note">Ohne Konto: OpenStreetMap, Wikipedia, Open-Meteo, Leaflet, Google-Maps-Links.</p>`;
 
@@ -295,6 +343,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
     if (!box.dataset.done){
       box.dataset.done = "1";
       box.innerHTML = `<div class="devhead"><h1>Technik</h1><p>Entwickler-Infos: was im Hintergrund passiert und was es kostet. Stand ${STAND}.</p></div>
+${linkBox}
 <div class="devlive" id="devLive"><h2>Verbrauch diesen Monat</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <div class="devlive" id="devDays"><h2>Tag für Tag</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <details class="doc" id="devCost"><summary>${icCost}<span><b>Kosten und Risiken</b><small>Was Geld kosten kann, Grenzen, Risiken, Schutz</small></span>${chev}</summary><div class="dbody">${docCost}</div></details>
