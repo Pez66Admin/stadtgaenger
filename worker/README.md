@@ -12,3 +12,15 @@ Kleiner Cloudflare Worker (kostenlos), damit geheime Schlüssel nicht auf der We
 
 Bereitstellen: GitHub → Actions → „Server bereitstellen“ → Run workflow. Braucht die Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, dazu `GOOGLE_MAPS_KEY` und `OPENAI_API_KEY`. Die Action schreibt die Adresse nach `api.json`, die App liest sie dort.
 Grenzen ändern: `worker/wrangler.toml` (`LIMIT_PLACES`, `LIMIT_EVENTS`).
+
+## Gruppen-Code für gemeinsame Listen (optional)
+
+Ohne Code kann jeder, der die Gruppenkennung aus `friends/*.json` kennt, in `/seen` und `/tips` schreiben, denn das Repo ist öffentlich. So schaltest du den Schutz für eine Gruppe ein:
+
+1. Denk dir einen Code aus, nur Kleinbuchstaben und Ziffern, zum Beispiel `wanderlust27`.
+2. Bilde den Hash: `printf %s wanderlust27 | sha256sum`.
+3. Trag ihn in `wrangler.toml` ein: `GROUP_KEYS = '{"pm-zd6ewqy9": "<hash>"}'`.
+4. Stell den Server neu bereit: GitHub → Actions → „Server bereitstellen“.
+5. Gib den Code deinen Freunden. Die App fragt beim ersten Abhaken oder Tipp einmal danach. Alternativ geht der Link mit `&k=wanderlust27`, zum Beispiel für Android oder den Browser.
+
+Lesen bleibt ohne Code möglich.

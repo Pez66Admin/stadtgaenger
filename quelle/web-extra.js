@@ -858,11 +858,23 @@ window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new 
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
 const SEEN = {t: store.get("doneT", {}), snap: JSON.stringify(S.done||{}), busy:false};
 function seenGroup(){ return S.friend?.group || null; }
+// Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.
+// Er kommt per Link (?k=…, wird sofort aus der Adresse entfernt) oder wird einmal abgefragt und bleibt auf dem Gerät.
+const GK = {asked:false};
+try { const u = new URL(location.href), k = (u.searchParams.get("k")||"").trim().toLowerCase();
+  if (k){ store.set("gk-url", k); u.searchParams.delete("k"); history.replaceState(history.state, "", u.toString()); } } catch(e){}
+function groupKey(){ const g = seenGroup(); return g ? (store.get("gk-"+g, "") || store.get("gk-url", "")) : ""; }
+function groupPost(items){ const k = groupKey();
+  return {method:"POST", headers:{"Content-Type":"application/json", ...(k ? {"X-Group-Key":k} : {})}, body:JSON.stringify({items})}; }
+function groupKeyAsk(){ const g = seenGroup(); if (!g || GK.asked) return false; GK.asked = true;
+  const v = (prompt(`Eure gemeinsamen Listen sind geschützt. Bitte gib den Gruppen-Code ein, den du von ${S.friend?.owner || "deinem Gastgeber"} bekommen hast:`) || "").trim().toLowerCase();
+  if (!v) return false; store.set("gk-"+g, v); return true; }
 async function seenSync(push){
   const g = seenGroup(); if (!g || !(await apiUrl()) || SEEN.busy) return; SEEN.busy = true;
   try {
     const items = {}; if (push) for (const [k, t] of Object.entries(SEEN.t)) items[k] = {v: S.done[k] ? 1 : 0, t};
-    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})} : undefined);
+    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? groupPost(items) : undefined);
+    if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
     if (j && j.items){ let changed = false;
       for (const [k, v] of Object.entries(j.items)){ if ((SEEN.t[k]||0) >= v.t) continue; SEEN.t[k] = v.t;
         if (v.v && !S.done[k]){ S.done[k] = 1; changed = true; } else if (!v.v && S.done[k]){ delete S.done[k]; changed = true; } }

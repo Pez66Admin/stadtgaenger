@@ -12,7 +12,7 @@ const MASK = ["id","displayName","location","rating","userRatingCount","priceLev
 
 function cors(req, env){
   const o = req.headers.get("Origin") || "", ok = (env.ALLOWED||"").split(",").map(s=>s.trim()).includes(o);
-  return {"Access-Control-Allow-Origin": ok ? o : "https://pez66admin.github.io", "Access-Control-Allow-Methods":"GET,POST,OPTIONS", "Access-Control-Allow-Headers":"Content-Type", "Vary":"Origin"};
+  return {"Access-Control-Allow-Origin": ok ? o : "https://pez66admin.github.io", "Access-Control-Allow-Methods":"GET,POST,OPTIONS", "Access-Control-Allow-Headers":"Content-Type, X-Group-Key", "Vary":"Origin"};
 }
 const json = (data, req, env, status=200, extra={}) => new Response(JSON.stringify(data), {status, headers:{"Content-Type":"application/json; charset=utf-8", ...cors(req, env), ...extra}});
 const month = () => new Date().toISOString().slice(0,7);
@@ -205,11 +205,22 @@ function eventsStream(url, env, req, ctx){
   return new Response(readable, {status:200, headers:{"Content-Type":"application/json; charset=utf-8", "Cache-Control":"no-store", ...cors(req, env)}});
 }
 
+// Schreibschutz je Gruppe (Audit B16, 2026-12-15): Steht die Gruppe in GROUP_KEYS (wrangler.toml, Gruppe → SHA-256 des Codes),
+// braucht jedes Schreiben den Code im Kopf X-Group-Key. Gruppen ohne Eintrag bleiben wie bisher offen. Lesen bleibt offen.
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2,"0")).join("");
+async function groupOk(req, g, env){
+  let keys = {}; try { keys = JSON.parse(env.GROUP_KEYS || "{}"); } catch(e){}
+  if (!keys[g]) return true;
+  const k = (req.headers.get("X-Group-Key") || "").trim().toLowerCase();
+  return !!k && (await sha(k)) === keys[g];
+}
+
 async function seen(req, url, env){
   const g = decodeURIComponent(url.pathname.split("/")[2]||"");
   if (!/^[a-z0-9-]{6,40}$/.test(g)) return {error:"bad group"};
   const key = "seen:"+g, cur = await env.KV.get(key, "json") || {};
   if (req.method !== "POST") return {items:cur};
+  if (!(await groupOk(req, g, env))) return {error:"key"};
   let body; try { body = await req.json(); } catch(e){ return {error:"bad json"}; }
   const inc = body?.items || {}; let n = 0;
   for (const [k, v] of Object.entries(inc)){ if (n++ > 500 || !/^[a-z0-9-]{1,20}:\d{1,4}$/.test(k) || typeof v?.t!=="number") continue;
@@ -225,6 +236,7 @@ async function tips(req, url, env){
   if (!/^[a-z0-9-]{6,40}$/.test(g)) return {error:"bad group"};
   const key = "tips:"+g, cur = await env.KV.get(key, "json") || {};
   if (req.method !== "POST") return {items:cur};
+  if (!(await groupOk(req, g, env))) return {error:"key"};
   let body; try { body = await req.json(); } catch(e){ return {error:"bad json"}; }
   const inc = body?.items || {}; let n = 0, changed = false;
   for (const [id, v] of Object.entries(inc)){
@@ -252,8 +264,8 @@ export default {
       if (p === "/resolve") { const r = await resolveLink(url); return json(r, req, env, r.error ? 400 : 200); }
       if (p === "/places") { const r = await places(url, env); return json(r, req, env, r.error ? (r.error==="limit"?429:400) : 200); }
       if (p === "/events") return eventsStream(url, env, req, ctx);
-      if (p.startsWith("/tips/")) { const r = await tips(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
-      if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error ? 400 : 200); }
+      if (p.startsWith("/tips/")) { const r = await tips(req, url, env); return json(r, req, env, r.error==="key" ? 403 : r.error ? 400 : 200); }
+      if (p.startsWith("/seen/")) { const r = await seen(req, url, env); return json(r, req, env, r.error==="key" ? 403 : r.error ? 400 : 200); }
       return json({error:"not found"}, req, env, 404);
     } catch(e){ return json({error:"server", detail:String(e).slice(0,200)}, req, env, 500); }
   }

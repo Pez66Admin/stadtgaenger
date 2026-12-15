@@ -240,3 +240,4 @@ Nach Nielsen deckt schon ein Test mit 5 Personen den Großteil der Probleme auf 
 | B14 | Erledigt: Kartenmarker tragen den Ortsnamen. |
 | B15 | Erledigt: Der Anhören-Knopf liegt neben dem aufklappbaren Titel, nicht darin. |
 | Nachprüfung | axe-core auf Start, Stadt und Entdecken: 0 Verstöße. Smoketest: 7 Städte, 0 JavaScript-Fehler. |
+| B16 | Eingebaut, aber noch aus: Der Server kann pro Gruppe einen Code verlangen (`GROUP_KEYS` in `worker/wrangler.toml`). Ohne Eintrag bleibt alles offen wie bisher. Ist ein Code gesetzt, fragt die App beim ersten Schreiben einmal danach, oder er kommt per Link `?k=…`. Lesen bleibt offen. Wird erst wirksam, wenn der Server neu bereitgestellt ist. |
