@@ -70,18 +70,18 @@ drawMap = function(m, {pois, tour, highlight}){
   const ll = p => [p.lat, p.lon]; const pts = [];
   const inTour = new Set((tour?.stops||[]).map(x=>x.p.id));
   pois.forEach(p => { if (inTour.has(p.id)) return;
-    const mk = LEAF.marker(ll(p), {icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
+    const mk = LEAF.marker(ll(p), {title: p.n, icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
     m.mk[p.id] = mk; mk.on("click", () => tapPin(m, mk, p, 8)); });
   if (tour){
     const seq = [tour.start, ...tour.stops.map(x=>x.p)]; const E = endOf(tour.start, tour.ret); if (E) seq.push(E);
     for (let i=1;i<seq.length;i++){ const lg = leg(seq[i-1], seq[i]);
       LEAF.polyline([ll(seq[i-1]), ll(seq[i])], {color: lg.mode==="ride" ? getComputedStyle(document.documentElement).getPropertyValue("--warn") : getComputedStyle(document.documentElement).getPropertyValue("--teal"), weight:5, opacity:.85, dashArray: lg.mode==="ride" ? "10 8" : null}).addTo(m.layer); }
     tour.stops.forEach((x,i) => { const done = S.done[S.city.id+":"+x.p.id];
-      const mk = LEAF.marker(ll(x.p), {icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
+      const mk = LEAF.marker(ll(x.p), {title: x.p.n, icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
       m.mk[x.p.id] = mk; mk.on("click", () => tapPin(m, mk, x.p, 14)); pts.push(ll(x.p)); });
     pts.push(ll(tour.start));
   }
-  if (S.start){ LEAF.marker(ll(S.start), {icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
+  if (S.start){ LEAF.marker(ll(S.start), {title: S.start.label||"Start", icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
   if (highlight) LEAF.circleMarker(ll(highlight), {radius:20, color:cssv("--saffron")||"#e8a33d", weight:3, fill:false}).addTo(m.layer);
   if (!tour){ const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]}; const near = pois.filter(p=>dist(ref,p)<2.5);
     (near.length>=5 ? near : pois).forEach(p=>pts.push(ll(p))); if (S.start) pts.push(ll(S.start)); }
@@ -790,9 +790,9 @@ function lmApply(){
   $("#chips").hidden = !sights; $("#fchips") && ($("#fchips").hidden = !food); $("#flist") && ($("#flist").hidden = !food);
   $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
-  $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
+  $("#q").placeholder = m==="food" ? "Suchen: Lokal, Gericht, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : (S.city.searchHint ? "Suchen, z. B. "+S.city.searchHint : "Suchen: Ort, Kategorie oder Stichwort");
   if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
@@ -858,11 +858,23 @@ window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new 
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
 const SEEN = {t: store.get("doneT", {}), snap: JSON.stringify(S.done||{}), busy:false};
 function seenGroup(){ return S.friend?.group || null; }
+// Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.
+// Er kommt per Link (?k=…, wird sofort aus der Adresse entfernt) oder wird einmal abgefragt und bleibt auf dem Gerät.
+const GK = {asked:false};
+try { const u = new URL(location.href), k = (u.searchParams.get("k")||"").trim().toLowerCase();
+  if (k){ store.set("gk-url", k); u.searchParams.delete("k"); history.replaceState(history.state, "", u.toString()); } } catch(e){}
+function groupKey(){ const g = seenGroup(); return g ? (store.get("gk-"+g, "") || store.get("gk-url", "")) : ""; }
+function groupPost(items){ const k = groupKey();
+  return {method:"POST", headers:{"Content-Type":"application/json", ...(k ? {"X-Group-Key":k} : {})}, body:JSON.stringify({items})}; }
+function groupKeyAsk(){ const g = seenGroup(); if (!g || GK.asked) return false; GK.asked = true;
+  const v = (prompt(`Eure gemeinsamen Listen sind geschützt. Bitte gib den Gruppen-Code ein, den du von ${S.friend?.owner || "deinem Gastgeber"} bekommen hast:`) || "").trim().toLowerCase();
+  if (!v) return false; store.set("gk-"+g, v); return true; }
 async function seenSync(push){
   const g = seenGroup(); if (!g || !(await apiUrl()) || SEEN.busy) return; SEEN.busy = true;
   try {
     const items = {}; if (push) for (const [k, t] of Object.entries(SEEN.t)) items[k] = {v: S.done[k] ? 1 : 0, t};
-    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})} : undefined);
+    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? groupPost(items) : undefined);
+    if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
     if (j && j.items){ let changed = false;
       for (const [k, v] of Object.entries(j.items)){ if ((SEEN.t[k]||0) >= v.t) continue; SEEN.t[k] = v.t;
         if (v.v && !S.done[k]){ S.done[k] = 1; changed = true; } else if (!v.v && S.done[k]){ delete S.done[k]; changed = true; } }

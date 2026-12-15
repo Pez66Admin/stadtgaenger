@@ -8,7 +8,7 @@
    Palette from George Town shophouses: Peranakan teal, saffron shutters, pale lime-washed walls. */
 :root{
   --bg:#F2F5F1; --surface:#FFFFFF; --surface2:#E7EDE8; --ink:#16302D; --muted:#5A6E6A; --line:#D3DDD7;
-  --teal:#0E6B66; --teal-ink:#FFFFFF; --saffron:#D99A12; --warn:#B4541F; --ok:#2E7D4F;
+  --teal:#0E6B66; --teal-ink:#FFFFFF; --saffron:#D99A12; --saffron-ink:#8C5E00; --warn:#B4541F; --ok:#2E7D4F;
   --c-tempel:#B0447A; --c-kolonial:#3B6BAE; --c-museum:#7657B3; --c-streetart:#D25F48; --c-essen:#C98A0C; --c-viertel:#138A66; --c-spaziergang:#2896B2; --c-aussicht:#5B8A28;
   --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --f-body:"Inter", -apple-system, system-ui, sans-serif;
@@ -16,12 +16,12 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0E1716; --surface:#16211F; --surface2:#1E2B29; --ink:#E4EEEB; --muted:#93A7A2; --line:#2A3A37;
-  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --warn:#F08A52; --ok:#5CC28A;
+  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --saffron-ink:#EDB535; --warn:#F08A52; --ok:#5CC28A;
   --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
   color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0E1716; --surface:#16211F; --surface2:#1E2B29; --ink:#E4EEEB; --muted:#93A7A2; --line:#2A3A37;
-  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --warn:#F08A52; --ok:#5CC28A;
+  --teal:#47B3AA; --teal-ink:#06201E; --saffron:#EDB535; --saffron-ink:#EDB535; --warn:#F08A52; --ok:#5CC28A;
   --c-tempel:#E077AC; --c-kolonial:#79A3E3; --c-museum:#A88BE6; --c-streetart:#F08872; --c-essen:#EDB535; --c-viertel:#4CC79C; --c-spaziergang:#5CC3DD; --c-aussicht:#93C25A;
   color-scheme:dark }
 *{box-sizing:border-box}
@@ -46,11 +46,11 @@ header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 main{padding-bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom,0px))}
 .view{display:none}.view.on{display:block}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:42;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;height:var(--tabh)}
+nav.tabs .in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:760px;margin:0 auto;height:var(--tabh)}
 nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;color:var(--muted);font-weight:500}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button.on{color:var(--teal)}
-body.nocity nav.tabs button:not([data-v="home"]){opacity:.4}
+body.nocity nav.tabs button:not([data-v="home"]){opacity:.6}
 .intro{color:var(--muted);font-size:.92rem;margin:14px 0 4px;max-width:62ch}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .chips::-webkit-scrollbar{display:none}
@@ -58,7 +58,7 @@ body.nocity nav.tabs button:not([data-v="home"]){opacity:.4}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
 .chip[aria-pressed="false"]{opacity:.45;background:transparent}
 .chip.gem{--cc:var(--saffron)}.chip.gem[aria-pressed="false"]{opacity:1;background:var(--surface)}.chip.gem[aria-pressed="true"]{background:var(--saffron);color:#1b1300;border-color:var(--saffron)}
-.gemtag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--saffron);border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.gemtag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--saffron-ink);border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
 .search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
 .list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
 .itemrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
@@ -81,7 +81,7 @@ body.nocity nav.tabs button:not([data-v="home"]){opacity:.4}
 .mapbox .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:600}
 #mapAll{height:calc(100vh - 260px);min-height:360px;margin-top:12px}
 #mapTour{height:300px;margin-top:12px}
-#mapList{height:min(42vh,320px);margin-top:8px}
+#mapList{height:clamp(150px,24vh,220px);margin-top:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
@@ -118,7 +118,9 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .gsec{border-left:3px solid var(--teal);padding:2px 0 2px 12px;margin:14px 0}
 .gsech{display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.about{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0;overflow:hidden}
-details.about summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.aboutw{position:relative}
+.aboutw .aboutplay{position:absolute;right:12px;top:13px;z-index:1}
+details.about summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 64px 10px 12px;cursor:pointer;min-height:28px}
 details.about summary::-webkit-details-marker{display:none}
 details.about summary b{flex:1;font-size:1rem}
 details.about .ai{font-size:1.25rem;width:28px;text-align:center}
@@ -302,7 +304,7 @@ details.evsec[open]>summary{margin-bottom:6px}
 
 <header class="top"><div class="wrap">
   <div class="city"><small id="cityRegion">Penang, Malaysia</small><h1 id="cityName">George Town</h1></div>
-  <button class="btn small" id="btnCity" aria-label="Zur Startseite">Startseite</button>
+  <button class="btn small" id="btnCity" aria-label="Alle Städte: Stadt wechseln">Alle Städte</button>
 </div></header>
 
 <main>
@@ -332,15 +334,15 @@ details.evsec[open]>summary{margin-bottom:6px}
   </section>
   <section class="view on" id="v-home">
     <div class="homehero" id="homeHero"><svg class="scene" id="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <button class="btn small citybtn" id="hCity">Startseite</button>
+      <button class="btn small citybtn" id="hCity" aria-label="Alle Städte: Stadt wechseln">Alle Städte</button>
       <div class="wrap txt"><div class="greet" id="hGreet">Guten Tag</div><h1 id="hName">George Town</h1><div class="reg" id="hReg"></div></div></div>
     <div class="wrap homebody" id="homeBody"></div>
   </section>
   <section class="view" id="v-list"><div class="wrap">
     <p class="intro" id="cityIntro" hidden></p>
     <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
-    <input class="search" id="q" type="search" placeholder="Suchen, z. B. Tempel, Laksa, Fort">
-    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Karte ausblenden</button></div>
+    <input class="search" id="q" type="search" placeholder="Suchen: Ort, Kategorie oder Stichwort">
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Ausblenden</button></div>
     <div class="mapbox" id="mapList"></div>
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="row" style="gap:6px"><span class="note" style="margin:0" id="seenCount"></span><button class="btn small" id="seenOnly" hidden>Gesehene zeigen</button><button class="btn small ghost" id="seenReset" hidden>Alle zurücksetzen</button></span><label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="hideSeen"> <span>Gesehene ausblenden</span></label></div>
     <div class="list" id="list"></div>
@@ -430,7 +432,7 @@ details.evsec[open]>summary{margin-bottom:6px}
 
 <script>
 // Georgetown, Penang. Koordinaten aus Ortskenntnis, auf ca. 50 bis 100 m genau.
-const GT = {
+const GT = {searchHint: "Tempel, Laksa, Fort",
   id: "gt", name: "George Town", region: "Penang, Malaysia",
   transport: [{n:"Trishaw",min:0.8,max:3,gm:"driving"},{n:"Grab",min:0.8,max:60,gm:"driving"},{n:"Rapid-Penang-Bus",min:3,max:40,gm:"transit"}],
   center: [5.4175, 100.3380],
@@ -713,7 +715,7 @@ function renderList(){
   const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]};
   box.innerHTML = ps.length ? "" : `<div class="empty">Keine Treffer. Schalte mehr Kategorien ein oder ändere die Suche.</div>`;
   const seenN = S.city.pois.filter(p=>S.done[S.city.id+":"+p.id]).length;
-  $("#seenCount").textContent = seenN ? `${seenN} gesehen` : "Tipp auf den Kreis rechts: schon gesehen";
+  $("#seenCount").textContent = seenN ? `${seenN} gesehen` : "✓ rechts: gesehen";
   if (!seenN) S.seenOnly = false;
   $("#seenOnly").hidden = !seenN; $("#seenOnly").textContent = S.seenOnly ? "Alle zeigen" : "Gesehene zeigen"; $("#seenOnly").classList.toggle("primary", !!S.seenOnly);
   $("#seenReset").hidden = !S.seenOnly; delete $("#seenReset").dataset.sure; $("#seenReset").textContent="Alle zurücksetzen";
@@ -818,8 +820,8 @@ let mapAll = null, mapTour = null, mapList = null;
 S.listMap = store.get("listMap", true);
 function renderListMap(){
   const box = $("#mapList"), b = $("#lmToggle"); if (!box) return;
-  box.hidden = !S.listMap; b.textContent = S.listMap ? "Karte ausblenden" : "Karte zeigen";
-  const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"}${S.listMap?" auf der Karte":""}`;
+  box.hidden = !S.listMap; b.textContent = S.listMap ? "Ausblenden" : "Karte zeigen";
+  const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"}`;
   if (!S.listMap || !$("#v-list").classList.contains("on")) return;
   mapList ??= makeMap(box); mapList.onTap = id => openDetail(id);
   drawMap(mapList, {pois: visiblePois(), tour: null});
@@ -1027,6 +1029,8 @@ const appleNav = (a,b,m) => navLink(b,m);
 // Restliche Tour ab Stopp i als eine Google-Route: Start ist der eigene Standort, danach alle folgenden Stopps.
 // Buchstaben wie in Google Maps: A = Start bzw. dein Standort, B = 1. Stopp, C = 2. Stopp ...
 const L = i => String.fromCharCode(66 + i);
+// Innenräume (Kirchen, Museen) mit geplanter Ankunft vor 9 oder ab 18 Uhr: vermutlich geschlossen (Audit B1)
+const lateClosed = x => ["tempel","museum"].includes(x.p.c) && x.p.open!=="abends" && (x.arr%1440 >= 18*60 || x.arr%1440 < 9*60);
 function googleRest(T, i){
   const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); const E=endOf(T.start,T.ret); if (E) pts.push(E);
   if (!pts.length) return null;
@@ -1054,6 +1058,10 @@ function renderTour(){
     warn.push(`Zwischen 12 und 15 Uhr ist es in ${esc(S.city.name)} meist sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.`);
   T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
     if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
+  // Audit B1 (2026-12-15): Öffnungszeiten der Orte sind nicht hinterlegt. Kirchen und Museen schließen meist am frühen Abend,
+  // darum ein Hinweis, wenn die geplante Ankunft vor 9 oder ab 18 Uhr liegt.
+  { const late = T.stops.filter(lateClosed).map(x => x.p.n);
+    if (late.length) warn.push(`Ankunft vor 9 oder nach 18 Uhr: ${late.join(", ")} ${late.length===1?"ist":"sind"} dann vermutlich geschlossen. Prüfe die Öffnungszeiten, starte früher oder schalte Kirchen und Museen bei „Einstellungen ändern“ ab.`); }
   { const M = typeof mustToday==="function" && mustToday(); if (M) T.stops.forEach(x => { const w = M.win[x.p.id]; if (!w) return;
     if (x.arr < w[0]) warn.push(`${x.p.n}: Der Termin beginnt erst um ${fmtClock(w[0])}. Plane dort etwas Wartezeit ein oder starte später.`);
     else if (x.arr > w[1]) warn.push(`${x.p.n}: Der Termin ist um ${fmtClock(w[1]%1440)} vorbei. Starte früher oder nimm weniger Orte mit.`); }); }
@@ -1079,7 +1087,7 @@ function renderTour(){
     const lg=x.leg; const done=S.done[S.city.id+":"+x.p.id];
     if (lg.km >= 0.03) h += `<li class="stop"><span class="rail"></span><div class="leg ${lg.mode}">${lg.mode==="walk"?`Zu Fuß ${lg.min} Min. · ${fmtKm(lg.km)}`:`${esc(lg.label)}, ca. ${lg.min} Min. · ${fmtKm(lg.km)}`}
       ${x.via?`<span class="via">über ${esc(x.via.n)}</span>`:""}<a href="${esc(appleNav(prev,x.p,lg))}" target="_blank" rel="noopener">Navi</a></div></li>
-      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort</div></button></li>`;
+      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort${lateClosed(x)?` · <span style="color:var(--warn);font-weight:600">vermutlich geschlossen</span>`:""}</div></button></li>`;
     prev=x.p;
   });
   const TE = endOf(T.start, T.ret), toStart = TE === T.start;
@@ -1555,7 +1563,7 @@ function renderCities(){
   h += `<div class="homesec"><h2>Jede andere Stadt</h2><p class="note" style="margin-top:0">Automatisch aus OpenStreetMap und Wikipedia: sofort verfügbar, mit einfacheren Inhalten (Wikipedia-Auszüge statt eigener Führungen).</p>
     <div class="wopts"><button class="btn primary" id="wHere">Aktuellen Standort verwenden</button><button class="btn" id="wSearch">Stadt suchen</button></div>` +
     (auto.length ? `<div class="wauto">${auto.map(n=>`<button class="cityopt" data-n="${esc(n)}"><b>${esc(n)}</b><span>Automatisch erstellt${S.chosen&&S.city.name===n?" · aktuell":""}</span></button>`).join("")}</div>` : "") + `</div>
-    <p class="note">Wünschst du dir eine Stadt in voller Qualität? Sag Claude Bescheid, dann wird sie vorbereitet und erscheint oben bei den fertigen Städten.</p>`;
+    ${S.friend?.wish ? "" : `<p class="note">Weitere Städte in voller Qualität kommen nach und nach dazu und erscheinen dann oben bei den fertigen Städten.</p>`}`;
   body.innerHTML = h;
   $("#wCredits")?.addEventListener("toggle", e => { if (e.target.open) loadCredits(e.target.querySelector(".credlist")); });
   $("#wResume")?.addEventListener("click", () => { S.chosen = true; show("tour","tour"); });
@@ -1571,7 +1579,7 @@ function aboutHTML(){
   const ps = x => x.split(/\n\n+/).map(y=>`<p>${esc(y)}</p>`).join("");
   return `<div class="homesec aboutsec"><div class="gsech"><h2 style="margin:0">Über ${esc(S.city.name)}</h2><button class="btn small primary" type="button" data-about="all">▶ Alles anhören</button></div>
     <p class="note" style="margin:6px 0 10px">${A.length} Themen zum Lesen oder Anhören, zusammen etwa ${Math.round(A.reduce((n,a)=>n+a.x.length,0)/14/60)} Minuten.</p>
-    ${A.map(a => `<details class="about"><summary><span class="ai">${a.i}</span><b>${esc(a.t)}</b><button class="btn small" type="button" data-about="${a.k}" aria-label="${esc(a.t)} anhören">▶</button></summary><div class="prose">${ps(a.x)}</div></details>`).join("")}</div>`;
+    ${A.map(a => `<div class="aboutw"><button class="btn small aboutplay" type="button" data-about="${a.k}" aria-label="${esc(a.t)} anhören">▶</button><details class="about"><summary><span class="ai">${a.i}</span><b>${esc(a.t)}</b></summary><div class="prose">${ps(a.x)}</div></details></div>`).join("")}</div>`;
 }
 function playAbout(k){
   const A = S.city.about || [], i0 = k==="all" ? 0 : A.findIndex(a => a.k===k); if (i0 < 0) return;
@@ -1741,10 +1749,12 @@ window.addEventListener("popstate", e => { const st = e.state; if (!st || !st.v)
 function show(v, page){
   if (!S.chosen && v!=="cities") v = "cities";
   S.view = v; document.body.classList.toggle("nocity", !S.chosen);
+  if (S.chosen && v!=="cities") store.set("lastCityAt", Date.now());
   document.body.classList.toggle("home", v==="home" || v==="cities");
   if (v==="cities") renderCities();
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===(v==="cities" && !S.chosen ? "home" : v)));
+  document.querySelectorAll("nav.tabs button").forEach(b=>{ b.classList.toggle("on", b.dataset.v===(v==="cities" && !S.chosen ? "home" : v));
+    if (b.dataset.v!=="home" && b.dataset.v!=="dev") b.setAttribute("aria-disabled", !S.chosen); });
   hidePause(); closeDetail(); $("#citySheet").hidden=true; window.scrollTo(0,0);
   if (v==="map") requestAnimationFrame(renderMapAll);
   if (v==="list") requestAnimationFrame(renderListMap);
@@ -1946,7 +1956,9 @@ function friendWish(F, h){
   const last = store.get("lastCity","gt"); const c = prepById(last) || store.get("city-"+last,null);
   setCity(c || GT);
   const deep = /^#(tour|start|tw)-/.test(location.hash);
-  S.chosen = deep; show(deep ? "home" : "cities"); NAV.ready = true;
+  // Audit B3 (2026-12-15): Wer die Stadt in den letzten 3 Tagen genutzt hat, landet direkt dort statt in der Städteauswahl.
+  const recent = !!c && Date.now() - store.get("lastCityAt", 0) < 3*864e5;
+  S.chosen = deep || recent; show(S.chosen ? "home" : "cities"); NAV.ready = true;
   if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();
 })();
 </script>

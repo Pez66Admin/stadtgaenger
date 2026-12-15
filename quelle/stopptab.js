@@ -5,9 +5,7 @@
    Der Tab bleibt, bis die Tour endet, die Stadt wechselt oder der Ort nicht mehr in der Tour ist.
    Beim Zurückkehren steht die Stopp-Seite wieder an derselben Stelle. */
 { const st = document.createElement("style");
-  st.textContent = `nav.tabs .in.stoptab{grid-template-columns:repeat(4,1fr)}
-nav.tabs .in.five.stoptab{grid-template-columns:repeat(5,1fr)}
-nav.tabs button[data-v="stop"]{min-width:0;padding:0 4px}
+  st.textContent = `nav.tabs button[data-v="stop"]{min-width:0;padding:0 4px}
 nav.tabs button[data-v="stop"] .stn{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav.tabs button[data-v="stop"] svg text{font:700 10.5px Inter,system-ui,sans-serif;fill:currentColor;stroke:none}
 nav.tabs button[data-v="stop"].on .stn{font-weight:600}`;
