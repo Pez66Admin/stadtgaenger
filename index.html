@@ -39,7 +39,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="7c6c4167d6";
+<script>(function(){var B="082cb3bf88";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -129,7 +129,7 @@ body.nocity nav.tabs button:not([data-v="home"]){opacity:.6}
 .mapbox .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:600}
 #mapAll{height:calc(100vh - 260px);min-height:360px;margin-top:12px}
 #mapTour{height:300px;margin-top:12px}
-#mapList{height:min(42vh,320px);margin-top:8px}
+#mapList{height:clamp(150px,24vh,220px);margin-top:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
@@ -390,7 +390,7 @@ details.evsec[open]>summary{margin-bottom:6px}
     <p class="intro" id="cityIntro" hidden></p>
     <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
     <input class="search" id="q" type="search" placeholder="Suchen: Ort, Kategorie oder Stichwort">
-    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Karte ausblenden</button></div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Ausblenden</button></div>
     <div class="mapbox" id="mapList"></div>
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="row" style="gap:6px"><span class="note" style="margin:0" id="seenCount"></span><button class="btn small" id="seenOnly" hidden>Gesehene zeigen</button><button class="btn small ghost" id="seenReset" hidden>Alle zurücksetzen</button></span><label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="hideSeen"> <span>Gesehene ausblenden</span></label></div>
     <div class="list" id="list"></div>
@@ -763,7 +763,7 @@ function renderList(){
   const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]};
   box.innerHTML = ps.length ? "" : `<div class="empty">Keine Treffer. Schalte mehr Kategorien ein oder ändere die Suche.</div>`;
   const seenN = S.city.pois.filter(p=>S.done[S.city.id+":"+p.id]).length;
-  $("#seenCount").textContent = seenN ? `${seenN} gesehen` : "Tipp auf den Kreis rechts: schon gesehen";
+  $("#seenCount").textContent = seenN ? `${seenN} gesehen` : "✓ rechts: gesehen";
   if (!seenN) S.seenOnly = false;
   $("#seenOnly").hidden = !seenN; $("#seenOnly").textContent = S.seenOnly ? "Alle zeigen" : "Gesehene zeigen"; $("#seenOnly").classList.toggle("primary", !!S.seenOnly);
   $("#seenReset").hidden = !S.seenOnly; delete $("#seenReset").dataset.sure; $("#seenReset").textContent="Alle zurücksetzen";
@@ -868,8 +868,8 @@ let mapAll = null, mapTour = null, mapList = null;
 S.listMap = store.get("listMap", true);
 function renderListMap(){
   const box = $("#mapList"), b = $("#lmToggle"); if (!box) return;
-  box.hidden = !S.listMap; b.textContent = S.listMap ? "Karte ausblenden" : "Karte zeigen";
-  const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"}${S.listMap?" auf der Karte":""}`;
+  box.hidden = !S.listMap; b.textContent = S.listMap ? "Ausblenden" : "Karte zeigen";
+  const n = visiblePois().length; $("#lmNote").textContent = `${n} ${n===1?"Ort":"Orte"}`;
   if (!S.listMap || !$("#v-list").classList.contains("on")) return;
   mapList ??= makeMap(box); mapList.onTap = id => openDetail(id);
   drawMap(mapList, {pois: visiblePois(), tour: null});
@@ -2791,7 +2791,7 @@ function lmApply(){
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen: Lokal, Gericht, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : (S.city.searchHint ? "Suchen, z. B. "+S.city.searchHint : "Suchen: Ort, Kategorie oder Stichwort");
   if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
