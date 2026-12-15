@@ -26,7 +26,7 @@ vm.runInContext(code + "\n;globalThis.T = {OE, oeLoadCell, oeCellKey, OE_CELL, o
 const T = ctx.T; T.OE.on = true;
 // Kacheln: jede Kachel mit mindestens einem Ort einer fertigen Stadt (Dateien quelle/cities/*.js)
 const keys = new Map();
-// George Town und Malakka stehen in quelle/stadtgaenger.html, alle weiteren in quelle/cities/*.js
+// Alle fertigen Städte liegen in quelle/cities/*.js (George Town und Malakka seit Audit B19 in gt-0-daten.js und mk-0-daten.js)
 const files = ["stadtgaenger.html", ...fs.readdirSync(new URL("../quelle/cities/", import.meta.url)).map(f => "cities/" + f)];
 for (const f of files){
   const src = fs.readFileSync(new URL("../quelle/" + f, import.meta.url), "utf8");

@@ -1,29 +1,41 @@
 import json, os, re
 src = open('stadtgaenger.html').read()
-extra = open('web-extra.js').read() + '\n' + open('guides.js').read() + '\n' + open('owntips.js').read() + '\n' + open('gift.js').read() + '\n' + open('filter.js').read() + '\n' + open('tourfilter.js').read()  + '\n' + open('oepnv.js').read() + '\n' + open('viertel.js').read() + '\n' + open('kartenlagen.js').read() + '\n' + open('umgebung.js').read() + '\n' + open('wetter.js').read() + '\n' + open('ohnekarte.js').read()
 out = 'web'
 os.makedirs(out, exist_ok=True)
-# Kopf aus dem Artifact entfernen (title/meta), Rest behalten
-body = src.replace('<title>Stadtgänger</title>\n','').replace('<meta name="claude:viewport-fit-sides" content="cover">\n','').replace('<meta name="apple-mobile-web-app-capable" content="yes">\n','')
-body = body.replace('const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
-# Fertig vorbereitete Städte in eigenen Dateien (cities/<id>.js): definieren ihr Objekt und melden sich mit PREPARED.push und SKY.<id> an
 import glob
-extra += '\n' + open('pflicht.js').read()
-extra += '\n' + open('stopptab.js').read()
-extra += '\n' + open('kartezu.js').read()
-extra += '\n' + open('erklaervideo.js').read()
-extra += '\n' + open('entwickler.js').read()
-extra += '\n' + open('reiseplan.js').read()
-extra += '\n' + open('offline.js').read()
-extra += '\n' + open('iosfix.js').read()
-extra += '\n' + open('oeffnungszeiten.js').read()
-extra += '\n' + open('startziel.js').read()
-extra += '\n' + open('listekarte.js').read()
-extra += ''.join('\n' + open(f).read() for f in sorted(glob.glob('cities/*.js')))
-assert '/* ---------- Boot ---------- */' in body
-body = body.replace('/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */', 1)
-body = body.replace('if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();',
-                    'if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();')
+
+# Audit B18: Jede Textersetzung muss ihre Stelle finden, sonst bricht der Build ab (statt still eine Funktion zu verlieren).
+def rep(text, old, new, count=1):
+    assert old in text, f'build.py: Textstelle nicht gefunden: {old[:80]!r}'
+    return text.replace(old, new, count)
+
+# Zusatzmodule in Ladereihenfolge (Audit B18: Liste statt langer Verkettung). Spätere Module bauen auf früheren auf.
+MODULES = [
+    'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
+    'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'kartezu.js',
+    'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
+    'startziel.js', 'listekarte.js',
+]
+# Stadtdaten, die vor allen Funktionen stehen müssen (Startstadt und Rückfallstadt, Audit B19)
+EARLY_CITIES = ['cities/gt-0-daten.js', 'cities/mk-0-daten.js']
+# Alle übrigen Städte (cities/<id>-*.js): melden sich mit PREPARED.push und SKY.<id> an, darum nach den Modulen
+CITIES = [f for f in sorted(glob.glob('cities/*.js')) if f not in EARLY_CITIES]
+for f in MODULES + EARLY_CITIES: assert os.path.exists(f), f'build.py: Datei fehlt: {f}'
+unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'about.js', 'export-texts.js', 'tw12.js'})
+assert not unlisted, f'build.py: JS-Dateien ohne Eintrag in MODULES: {unlisted}'
+read = lambda f: open(f).read()
+extra = '\n'.join(read(f) for f in MODULES) + ''.join('\n' + read(f) for f in CITIES)
+early = '\n'.join(read(f) for f in EARLY_CITIES)
+
+# Kopf aus dem Artifact entfernen (title/meta), Rest behalten
+body = src
+for line in ['<title>Stadtgänger</title>\n', '<meta name="claude:viewport-fit-sides" content="cover">\n', '<meta name="apple-mobile-web-app-capable" content="yes">\n']:
+    body = rep(body, line, '')
+body = rep(body, 'const APP_URL = "https://claude.ai/artifact/NJBdytZNFftu5eEuRf7Ai5";', 'const APP_URL = location.origin + location.pathname;')
+body = rep(body, '/* ---------- Stadtdaten George Town und Malakka: quelle/cities/gt-0-daten.js und mk-0-daten.js, build.py setzt sie hier ein ---------- */', early)
+body = rep(body, '/* ---------- Boot ---------- */', extra + '\n/* ---------- Boot ---------- */')
+body = rep(body, 'if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();',
+                 'if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();')
 css = '''<style>
 .pin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;color:#fff;font:700 13px/1 Inter,system-ui,sans-serif}
 .pin.big{border-width:3px}
@@ -87,7 +99,7 @@ chk(function(v){if(document.getElementById("vnew"))return;var d=document.createE
 d.style.cssText="position:fixed;left:50%%;transform:translateX(-50%%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99;border:0;border-radius:999px;padding:9px 16px;background:#0E6B66;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)";
 d.onclick=function(){go(v)};document.body.appendChild(d)})})})();</script>
 """ % BUILD
-head = head.replace('</head>', vcheck + '</head>', 1)
+head = rep(head, '</head>', vcheck + '</head>')
 open(f'{out}/index.html','w').write(head + body + '\n</body>\n</html>\n')
 # Service Worker für Offline-Betrieb (Audit B2/B4): liegt neben index.html
 import shutil; shutil.copy('sw.js', f'{out}/sw.js')
