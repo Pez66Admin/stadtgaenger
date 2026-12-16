@@ -1,0 +1,56 @@
+# Veröffentlicht die Website (Audit B17): Nur was die App braucht, kommt auf GitHub Pages.
+# Interne Ordner (quelle/, docs/, tools/, tests/, worker/, vorschau/) bleiben im Repo, aber nicht auf der Website.
+# Voraussetzung (einmalig): Settings → Pages → Build and deployment → Source: „GitHub Actions“.
+# Läuft bei jedem Push auf main und nach den Automatiken, die Website-Dateien committen. Deren Commits
+# (mit GITHUB_TOKEN) lösen selbst keinen Push-Lauf aus, darum workflow_run.
+name: Website veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Audiodateien erzeugen", "Google-Schlüssel eintragen", "ÖPNV-Kacheln erzeugen", "Server bereitstellen"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Website-Ordner zusammenstellen
+        run: |
+          # Was auf die Website kommt. Neue Dateien oder Ordner im Hauptverzeichnis müssen hier oder unter INTERN stehen.
+          OEFFENTLICH="index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png robots.txt api.json key.json c audio oe video friends"
+          INTERN=".git .github .gitignore .nojekyll README.md quelle docs tools tests worker vorschau"
+          neu=""
+          for f in $(ls -A); do
+            case " $OEFFENTLICH $INTERN " in *" $f "*) ;; *) neu="$neu $f";; esac
+          done
+          if [ -n "$neu" ]; then
+            echo "::error::Unbekannt im Hauptverzeichnis:$neu. Bitte in .github/workflows/pages.yml unter OEFFENTLICH (kommt auf die Website) oder INTERN eintragen."
+            exit 1
+          fi
+          mkdir _site
+          for f in $OEFFENTLICH; do [ -e "$f" ] && cp -r "$f" _site/; done
+          for f in index.html sw.js version.json c; do [ -e "_site/$f" ] || { echo "::error::$f fehlt"; exit 1; }; done
+          du -sh _site; ls _site
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

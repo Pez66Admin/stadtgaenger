@@ -250,7 +250,7 @@ ${flow}
 <h3>Die Tools im Einzelnen</h3>
 ${tool("GitHub", FREE, [
   ["Grundsätzlich", "Plattform zum Speichern von Code mit vollständigem Verlauf."],
-  ["In der App", "Repo „stadtgaenger“ enthält den ganzen Code, alle Städte und Aufnahmen. <b>GitHub Pages</b> macht daraus die Website. In den <b>Secrets</b> liegen die Schlüssel für Google, OpenAI und Cloudflare, geschützt und nicht lesbar."],
+  ["In der App", "Repo „stadtgaenger“ enthält den ganzen Code, alle Städte und Aufnahmen. <b>GitHub Pages</b> macht daraus die Website; der Ablauf „Website veröffentlichen“ stellt dafür nur die Dateien zusammen, die die App braucht (ohne quelle/, docs/, tools/, vorschau/). In den <b>Secrets</b> liegen die Schlüssel für Google, OpenAI und Cloudflare, geschützt und nicht lesbar."],
   ["Warum", "Nur als echte Website gehen GPS, Karte und Fotos, und Freunde brauchen kein Claude-Konto."],
   ["Vorteil", "kostenlos, stabil, jede Änderung lässt sich zurückdrehen (Pull Requests)."],
   ["Nachteil", "Das Repo ist öffentlich: Code und Texte kann jeder sehen. Darum keine Schlüssel und keine echten Personenfotos im Code."],
