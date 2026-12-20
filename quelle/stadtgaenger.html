@@ -1021,7 +1021,7 @@ async function loadFromHash(){
 }
 
 /* ---------- Speech ---------- */
-const SP = { synth: window.speechSynthesis || null, queue: [], rate: (r => [1,1.1,1.2].reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a))(+store.get("rate", 1)||1), voice: null, paused:false, tts:null, title:"" };
+const SP = { synth: window.speechSynthesis || null, queue: [], rate: (r => [1,1.1,1.2].reduce((a,b)=>Math.abs(b-r)<Math.abs(a-r)?b:a))(+store.get("rate", 1.1)||1.1), voice: null, paused:false, tts:null, title:"" };
 const vid = v => (v.name||"")+" "+(v.voiceURI||"");
 const voiceQual = v => /premium/i.test(vid(v)) ? "Premium" : /enhanced|erweitert|verbessert/i.test(vid(v)) ? "Erweitert" : /compact|kompakt/i.test(vid(v)) ? "Kompakt" : /siri/i.test(vid(v)) ? "Siri" : "";
 const voiceLabel = v => { const base = (v.name||"Stimme").replace(/\s*\(Deutsch.*\)\s*$/i,"").replace(/\s*\((Premium|Enhanced|Erweitert|Verbessert|Kompakt|Compact)\)\s*$/i,""); const q = voiceQual(v); return base + (q ? ` (${q})` : "") + (v.lang && v.lang!=="de-DE" ? ` · ${v.lang}` : ""); };
