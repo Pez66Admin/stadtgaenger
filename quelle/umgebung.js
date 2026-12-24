@@ -6,7 +6,6 @@
    Anfahrt-Zeiten hat Claude bei der Stadtvorbereitung festgelegt (ca.-Werte ab Altstadt). Die Knöpfe öffnen Google Maps mit der aktuellen Verbindung.
    Texte werden vorab eingesprochen (Schlüssel <stadt>-rg-<k>-s und -l). Kosten im Betrieb: keine. */
 { const st = document.createElement("style"); st.textContent = `
-nav.tabs .in.five{grid-template-columns:repeat(5,1fr)}
 #v-region h2.rgh{font-size:1.35rem;margin:14px 0 0}
 .rgask{border:1px solid var(--teal);border-radius:16px;background:color-mix(in srgb,var(--teal) 10%,var(--surface));padding:14px;margin:12px 0 0}
 .rgask b{display:block;font-size:1.02rem;margin-bottom:4px}

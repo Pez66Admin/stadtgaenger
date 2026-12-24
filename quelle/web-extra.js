@@ -70,18 +70,18 @@ drawMap = function(m, {pois, tour, highlight}){
   const ll = p => [p.lat, p.lon]; const pts = [];
   const inTour = new Set((tour?.stops||[]).map(x=>x.p.id));
   pois.forEach(p => { if (inTour.has(p.id)) return;
-    const mk = LEAF.marker(ll(p), {icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
+    const mk = LEAF.marker(ll(p), {title: p.n, icon: pinIcon(`var(--c-${p.c})`, "", false), opacity: tour ? .55 : 1}).addTo(m.layer);
     m.mk[p.id] = mk; mk.on("click", () => tapPin(m, mk, p, 8)); });
   if (tour){
     const seq = [tour.start, ...tour.stops.map(x=>x.p)]; const E = endOf(tour.start, tour.ret); if (E) seq.push(E);
     for (let i=1;i<seq.length;i++){ const lg = leg(seq[i-1], seq[i]);
       LEAF.polyline([ll(seq[i-1]), ll(seq[i])], {color: lg.mode==="ride" ? getComputedStyle(document.documentElement).getPropertyValue("--warn") : getComputedStyle(document.documentElement).getPropertyValue("--teal"), weight:5, opacity:.85, dashArray: lg.mode==="ride" ? "10 8" : null}).addTo(m.layer); }
     tour.stops.forEach((x,i) => { const done = S.done[S.city.id+":"+x.p.id];
-      const mk = LEAF.marker(ll(x.p), {icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
+      const mk = LEAF.marker(ll(x.p), {title: x.p.n, icon: pinIcon(done ? "var(--muted)" : `var(--c-${x.p.c})`, L_(i), true), zIndexOffset:500}).addTo(m.layer);
       m.mk[x.p.id] = mk; mk.on("click", () => tapPin(m, mk, x.p, 14)); pts.push(ll(x.p)); });
     pts.push(ll(tour.start));
   }
-  if (S.start){ LEAF.marker(ll(S.start), {icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
+  if (S.start){ LEAF.marker(ll(S.start), {title: S.start.label||"Start", icon: pinIcon("var(--ink)", "A", true), zIndexOffset:600}).addTo(m.layer).bindTooltip(esc(S.start.label||"Start"), {direction:"right", offset:[14,0]}); }
   if (highlight) LEAF.circleMarker(ll(highlight), {radius:20, color:cssv("--saffron")||"#e8a33d", weight:3, fill:false}).addTo(m.layer);
   if (!tour){ const ref = S.start || {lat:S.city.center[0], lon:S.city.center[1]}; const near = pois.filter(p=>dist(ref,p)<2.5);
     (near.length>=5 ? near : pois).forEach(p=>pts.push(ll(p))); if (S.start) pts.push(ll(S.start)); }
@@ -344,13 +344,15 @@ function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findI
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
   if (!LIVE.pos){
-    if (!LIVE.status){ m.bar.hidden = true; return; }
+    // Kompakt und wegklickbar (Audit, 2026-12-15): Die Leiste verdeckte sonst einen Großteil der kleineren Entdecken-Karte.
+    if (!LIVE.status || LIVE.barOff === LIVE.status){ m.bar.hidden = true; return; }
     m.bar.hidden = false;
-    m.bar.innerHTML = LIVE.status==="denied"
-      ? `<span><b>Standort nicht freigegeben</b><br><small>Ohne Freigabe kann ich deine Position nicht zeigen.</small></span><button class="btn small" type="button">Hilfe</button>`
-      : LIVE.status==="nofix" ? `<span><b>Kein GPS-Signal</b><br><small>Ich versuche es weiter …</small></span><button class="btn small" type="button">Neu</button>`
-      : `<span><b>Suche deinen Standort …</b></span>`;
-    const b = m.bar.querySelector("button");
+    m.bar.innerHTML = (LIVE.status==="denied"
+      ? `<span>📍 <b>Standort nicht freigegeben</b></span><button class="btn small" type="button">Hilfe</button>`
+      : LIVE.status==="nofix" ? `<span>📍 <b>Kein GPS-Signal</b> <small>· ich suche weiter</small></span><button class="btn small" type="button">Neu</button>`
+      : `<span>📍 <b>Suche deinen Standort …</b></span>`) + `<button class="lbx" type="button" aria-label="Hinweis schließen">✕</button>`;
+    m.bar.querySelector(".lbx").onclick = () => { LIVE.barOff = LIVE.status; LIVE.maps.forEach(x => x.bar && (x.bar.hidden = true)); };
+    const b = m.bar.querySelector("button.btn");
     if (b) b.onclick = () => { if (LIVE.status==="denied"){ show("tour","plan"); setTimeout(()=>{ $("#btnLoc")?.click(); $("#locBox")?.scrollIntoView({block:"center"}); }, 100); } else { if (LIVE.watch!=null) navigator.geolocation.clearWatch(LIVE.watch); LIVE.watch=null; liveStart(); } };
     return; }
   if (!n){ m.bar.hidden = true; return; }
@@ -790,9 +792,9 @@ function lmApply(){
   $("#chips").hidden = !sights; $("#fchips") && ($("#fchips").hidden = !food); $("#flist") && ($("#flist").hidden = !food);
   $("#list").hidden = !sights; $("#seenCount")?.closest(".row") && ($("#seenCount").closest(".row").hidden = !sights);
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
-  $("#q").placeholder = m==="food" ? "Suchen, z. B. Laksa, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : "Suchen, z. B. Tempel, Laksa, Fort";
+  $("#q").placeholder = m==="food" ? "Suchen: Lokal, Gericht, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : (S.city.searchHint ? "Suchen, z. B. "+S.city.searchHint : "Suchen: Ort, Kategorie oder Stichwort");
   if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap?" auf der Karte":""}`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
@@ -802,8 +804,19 @@ async function apiUrl(){
   try { const r = await fetch("api.json", {cache:"no-cache"}); API.url = r.ok ? ((await r.json()).url || null) : null; } catch(e){ API.url = null; }
   return API.url;
 }
+// Name des Links (Pez, Marion …, sonst „allgemein“) geht mit, damit die Tagesübersicht im Technik-Tab zeigt, wer was nutzt.
+// Keine Gerätekennung, keine IP, kein Standort.
+function apiWho(){ const c = store.get("friend", null); return S.friend?.name || (c ? "Link " + c.slice(0,8) : "allgemein"); }
 async function apiGet(path, opt){ const u = await apiUrl(); if (!u) return null;
+  if (!/^\/(seen|tips|stats|health)\b/.test(path)) path += (path.includes("?") ? "&" : "?") + "w=" + encodeURIComponent(apiWho());
   try { const r = await fetch(u + path, opt); const j = await r.json(); return j.error ? {error:j.error} : j; } catch(e){ return {error:"net"}; } }
+// Nutzung zählen: höchstens 1× pro Tag und Gerät eine kurze Meldung mit dem Link-Namen (1 Schreibvorgang im Server, gratis)
+setTimeout(() => { try {
+  if (window.claude || !/^https?:/.test(location.protocol)) return;
+  const d = new Date(), day = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`, w = apiWho(), k = day + "|" + w;
+  if (store.get("hitDay", "") === k) return;
+  apiGet("/hit").then(r => { if (r && r.ok) store.set("hitDay", k); });
+} catch(e){} }, 6000);
 // Google-Bewertungen zuerst über den Server, sonst wie bisher (Browser-Schlüssel) oder nur OpenStreetMap
 { const baseNearby = gNearby;
   gNearby = async function(c, R, groups){
@@ -829,12 +842,12 @@ async function loadLiveEvents(){
   if (!S.city || !(await apiUrl())) return;
   const day = isoDay(new Date()), key = S.city.id + "|" + day;
   if (LIVE_EV.key === key){ if (!S.city.liveEvents && LIVE_EV.list){ S.city.liveEvents = LIVE_EV.list; if (S.view === "home") renderHome(); } return; }
-  LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (kann bis zu 30 Sekunden dauern)";
+  LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (dauert meist 1 bis 2 Minuten)";
   const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
   const alt = (S.city.alias||[]).filter(a => a && a!==S.city.name).slice(0,3).join(","), cc = / Malaysia$/.test(S.city.region||"") ? "MY" : (S.city.cc||"");
   const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`);
   if (LIVE_EV.key !== key) return;
-  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.list = []; }
+  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : j?.error==="busy" ? "Die Live-Suche für diese Stadt läuft gerade schon auf einem anderen Handy. Bitte die Stadt gleich noch einmal öffnen." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.list = []; }
   else { const fixed = (S.city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
     j.events = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
     S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
@@ -845,31 +858,96 @@ async function loadLiveEvents(){
 window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
 { const baseRH = renderHome; renderHome = function(){ baseRH(); loadLiveEvents(); }; }
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
-const SEEN = {t: store.get("doneT", {}), snap: JSON.stringify(S.done||{}), busy:false};
 function seenGroup(){ return S.friend?.group || null; }
+// Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.
+// Er kommt per Link (?k=…, wird sofort aus der Adresse entfernt) oder wird einmal abgefragt und bleibt auf dem Gerät.
+const GK = {asked:false};
+try { const u = new URL(location.href), k = (u.searchParams.get("k")||"").trim().toLowerCase();
+  if (k){ store.set("gk-url", k); u.searchParams.delete("k"); history.replaceState(history.state, "", u.toString()); } } catch(e){}
+function groupKey(){ const g = seenGroup(); return g ? (store.get("gk-"+g, "") || store.get("gk-url", "")) : ""; }
+function groupPost(items){ const k = groupKey();
+  return {method:"POST", headers:{"Content-Type":"application/json", ...(k ? {"X-Group-Key":k} : {})}, body:JSON.stringify({items})}; }
+function groupKeyAsk(){ const g = seenGroup(); if (!g || GK.asked) return false; GK.asked = true;
+  const v = (prompt(`Eure gemeinsamen Listen sind geschützt. Bitte gib den Gruppen-Code ein, den du von ${S.friend?.owner || "deinem Gastgeber"} bekommen hast:`) || "").trim().toLowerCase();
+  if (!v) return false; store.set("gk-"+g, v); return true; }
+// Gesehen-Liste mit „Gemeinsam unterwegs“ (2026-12-15): Jeder Eintrag weiß, für wen er gilt.
+// Schlüssel "stadt:id" = gemeinsam (für alle in der Gruppe), "stadt:id@name" = nur für diese Person.
+// S.done bleibt, was für MICH gilt (gemeinsam oder von mir); alle anderen Programmteile lesen weiter nur S.done.
+// SEEN.raw hält alle Einträge {v, t}, auch die der anderen; beim Abgleich gewinnt der neuere Zeitstempel.
+// Abhaken: gemeinsam → "stadt:id", allein → "stadt:id@ich". Haken entfernen löscht beides (gemeinsam und meins).
+const meSlug = () => (S.friend?.name || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9-]/g, "").slice(0, 20);
+const SEEN = {raw: store.get("seenRaw", null), dirty: store.get("seenDirtyKeys", {}), busy:false};
+if (!SEEN.raw){ const t = store.get("doneT", {}), d = store.get("done", {}); SEEN.raw = {};   // Umstieg: bisherige Häkchen gelten als gemeinsam
+  for (const k of new Set([...Object.keys(t), ...Object.keys(d)])){ SEEN.raw[k] = {v: d[k] ? 1 : 0, t: t[k] || 1}; SEEN.dirty[k] = 1; }
+  store.set("seenRaw", SEEN.raw); store.set("seenDirtyKeys", SEEN.dirty); }
+SEEN.snap = JSON.stringify(S.done || {});
+const seenTogether = () => !seenGroup() || !meSlug() || store.get("together", true);
+function seenEffective(){ const me = meSlug(), out = {};
+  for (const [k, e] of Object.entries(SEEN.raw)){ if (!e.v) continue; const i = k.indexOf("@");
+    if (i < 0) out[k] = 1; else if (me && k.slice(i+1) === me) out[k.slice(0, i)] = 1; }
+  return out; }
+function seenByOthers(key){ const me = meSlug(), out = [];
+  for (const [k, e] of Object.entries(SEEN.raw)){ const i = k.indexOf("@"); if (i < 0 || !e.v || k.slice(0, i) !== key) continue;
+    const w = k.slice(i+1); if (w && w !== me) out.push(w.charAt(0).toUpperCase() + w.slice(1)); }
+  return out; }
+function seenApply(){ const eff = seenEffective(); if (JSON.stringify(eff) === JSON.stringify(S.done)) return false;
+  for (const k of Object.keys(S.done)) delete S.done[k]; Object.assign(S.done, eff);
+  SEEN.snap = JSON.stringify(S.done); baseStoreSet("done", S.done); return true; }
 async function seenSync(push){
   const g = seenGroup(); if (!g || !(await apiUrl()) || SEEN.busy) return; SEEN.busy = true;
   try {
-    const items = {}; if (push) for (const [k, t] of Object.entries(SEEN.t)) items[k] = {v: S.done[k] ? 1 : 0, t};
-    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})} : undefined);
-    if (j && j.items){ let changed = false;
-      for (const [k, v] of Object.entries(j.items)){ if ((SEEN.t[k]||0) >= v.t) continue; SEEN.t[k] = v.t;
-        if (v.v && !S.done[k]){ S.done[k] = 1; changed = true; } else if (!v.v && S.done[k]){ delete S.done[k]; changed = true; } }
-      store.set("doneT", SEEN.t);
-      if (changed){ SEEN.snap = JSON.stringify(S.done); baseStoreSet("done", S.done); renderList(); if (S.tour) renderTour(); if (S.view==="home") renderHome(); }
+    const items = {}; if (push) for (const k of Object.keys(SEEN.dirty)) if (SEEN.raw[k]) items[k] = SEEN.raw[k];
+    const j = await apiGet(`/seen/${encodeURIComponent(g)}`, push && Object.keys(items).length ? groupPost(items) : undefined);
+    if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => seenSync(true), 50); return; }
+    if (j && j.items){
+      // Nur was der Server bestätigt, gilt als übertragen (ein älterer Server verwirft Schlüssel mit @name)
+      if (push){ for (const k of Object.keys(items)) if (j.items[k] && j.items[k].t >= items[k].t) delete SEEN.dirty[k]; baseStoreSet("seenDirtyKeys", SEEN.dirty); }
+      let got = false;
+      for (const [k, v] of Object.entries(j.items)) if (!SEEN.raw[k] || SEEN.raw[k].t < v.t){ SEEN.raw[k] = {v: v.v ? 1 : 0, t: v.t}; got = true; }
+      baseStoreSet("seenRaw", SEEN.raw);
+      if (seenApply()){ renderList(); if (S.tour) renderTour(); if (S.view==="home") renderHome(); }
+      else if (got) renderList();   // „… war hier“ kann sich geändert haben
     }
   } finally { SEEN.busy = false; }
 }
 const baseStoreSet = store.set.bind(store);
 store.set = function(k, v){ baseStoreSet(k, v);
   if (k !== "done") return;
-  const old = JSON.parse(SEEN.snap || "{}"), now = Date.now(); let diff = false;
-  for (const key of new Set([...Object.keys(old), ...Object.keys(v||{})])) if (!!old[key] !== !!v[key]){ SEEN.t[key] = now; diff = true; }
-  SEEN.snap = JSON.stringify(v||{}); if (diff){ baseStoreSet("doneT", SEEN.t); clearTimeout(SEEN.tm); SEEN.tm = setTimeout(() => seenSync(true), 800); }
+  const old = JSON.parse(SEEN.snap || "{}"), now = Date.now(), me = meSlug(), tog = seenTogether(); let diff = false;
+  const put = key => { SEEN.raw[key] = {v: SEEN.raw[key]?.v ?? 0, t: now}; SEEN.dirty[key] = 1; };
+  for (const key of new Set([...Object.keys(old), ...Object.keys(v||{})])){ if (!!old[key] === !!v[key]) continue; diff = true;
+    if (v[key]){ const rk = tog ? key : key + "@" + me; put(rk); SEEN.raw[rk].v = 1; }
+    else { put(key); SEEN.raw[key].v = 0; if (me && SEEN.raw[key + "@" + me]){ put(key + "@" + me); SEEN.raw[key + "@" + me].v = 0; } } }
+  SEEN.snap = JSON.stringify(v||{});
+  if (diff){ baseStoreSet("seenRaw", SEEN.raw); baseStoreSet("seenDirtyKeys", SEEN.dirty); clearTimeout(SEEN.tm); SEEN.tm = setTimeout(() => seenSync(true), 800); }
 };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) seenSync(false); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) seenSync(Object.keys(SEEN.dirty).length > 0); });
 setTimeout(() => seenSync(true), 2500);
-{ const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenSync(true); }; }
+{ const baseAF = applyFriend; applyFriend = function(){ baseAF(); seenApply(); renderList(); seenSync(true); }; }
+
+// Schalter „Gemeinsam unterwegs“ und Hinweis „… war hier“ (nur mit Freundes-Gruppe sichtbar)
+{ const st = document.createElement("style");
+  st.textContent = `.togw{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.togw input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.togw small{color:var(--muted);margin-left:auto;text-align:right}
+.washere{display:block;font-size:.8rem;font-weight:600;color:var(--teal);margin-top:2px}`;
+  document.head.appendChild(st); }
+function togHTML(){ const on = seenTogether();
+  return `<label class="togw"><input type="checkbox" class="togInp" ${on?"checked":""}> <span>👥 Gemeinsam unterwegs</span><small>${on ? "Häkchen gelten für euch alle" : "Häkchen nur für dich"}</small></label>`; }
+function togWire(root){ root.querySelectorAll(".togInp").forEach(i => i.onchange = () => { store.set("together", i.checked);
+  document.querySelectorAll(".togw").forEach(w => { w.outerHTML = togHTML(); }); togWire(document);
+  toast(i.checked ? "Gemeinsam unterwegs: Häkchen gelten für euch alle" : "Allein unterwegs: Häkchen gelten nur für dich"); }); }
+{ const baseLR = HOOKS.listRendered;
+  HOOKS.listRendered = box => { baseLR?.(box); if (!seenGroup() || !meSlug()) return;
+    const row = $("#seenCount")?.closest(".row"); if (row && !$("#v-list .togw")){ row.insertAdjacentHTML("beforebegin", togHTML()); togWire($("#v-list")); }
+    box.querySelectorAll(".itemrow[data-pid]").forEach(r => { const key = S.city.id + ":" + r.dataset.pid; if (S.done[key]) return;
+      const w = seenByOthers(key); if (w.length) r.querySelector(".item .tx b")?.insertAdjacentHTML("afterend", `<span class="washere">${esc(w.join(" und "))} war hier</span>`); }); }; }
+{ const baseOD = openDetail;
+  openDetail = function(){ const r = baseOD.apply(this, arguments); const lab = $("#dDone")?.closest("label");
+    if (lab && seenGroup() && meSlug() && S.detail){ const key = S.city.id + ":" + S.detail.id, w = seenByOthers(key);
+      lab.insertAdjacentHTML("afterend", togHTML() + (w.length && !S.done[key] ? `<p class="note" style="margin:6px 0 0">${esc(w.join(" und "))} war schon hier. Hak den Ort ab, wenn du ihn auch gesehen hast.</p>` : ""));
+      togWire($("#sheet")); }
+    return r; }; }
 
 /* ---------- 13. Kleine Karten groß machen (Vollbild-Knopf) ---------- */
 {

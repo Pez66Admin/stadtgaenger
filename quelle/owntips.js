@@ -13,7 +13,8 @@ async function ownSync(push){
   const g = seenGroup(); if (!g || !(await apiUrl()) || OWN.busy) return; OWN.busy = true;
   try {
     const items = {}; if (push) for (const id of Object.keys(OWN.pending)) if (OWN.items[id]) items[id] = OWN.items[id];
-    const j = await apiGet(`/tips/${encodeURIComponent(g)}`, push && Object.keys(items).length ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items})} : undefined);
+    const j = await apiGet(`/tips/${encodeURIComponent(g)}`, push && Object.keys(items).length ? groupPost(items) : undefined);
+    if (j?.error === "key"){ if (groupKeyAsk()) setTimeout(() => ownSync(true), 50); return; }
     if (j && j.items){ let changed = false;
       if (push){ OWN.pending = {}; store.set("ownTipsPending", OWN.pending); }
       for (const [id, v] of Object.entries(j.items)) if (!OWN.items[id] || OWN.items[id].t < v.t){ OWN.items[id] = v; changed = true; }
