@@ -16,6 +16,7 @@ window.GIFT = window.GIFT || {active:false, after:[]};
   if (!who || !/^https?:/.test(location.protocol) || window.claude) return;
   if (!preview && (store.get("gift-" + who, null) || store.get("gifthas-" + who, true) === false)) return;
   G.active = true; G.preview = !!preview; G.code = who;
+  G.deep = /^#(tour|start|tw)-/.test(location.hash); // geteilter Tour-Link: dessen Ziel behalten
   giftCover();
   var done = false, tm = setTimeout(function(){ if (!done){ done = true; giftAbort(); } }, 6000);
   fetch("friends/" + who + ".json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
@@ -349,6 +350,8 @@ function giftShow(F, gf){
     burst(ox, oy, 90, 2.4, Math.max(600, H*.8));
     card.style.transition = "transform .35s ease-in, opacity .35s ease-in"; card.style.transform = "translate(-50%,-50%) scale(.92)"; card.style.opacity = "0";
     if (!G.preview && G.code) store.set("gift-" + G.code, Date.now());
+    // Nach dem Geschenk immer mit der Städteübersicht starten, auch wenn auf dem Gerät zuletzt eine Stadt offen war (Pez, 2026-12-24)
+    if (!G.deep){ try { S.chosen = false; show("cities"); } catch(e){} }
     var useMask = window.CSS && CSS.supports && (CSS.supports("-webkit-mask-image", "radial-gradient(#000,#fff)") || CSS.supports("mask-image", "radial-gradient(#000,#fff)"));
     tween(900, function(t){ var q = ease(t), r = maxR*q;
       snowA = 1 - t;
