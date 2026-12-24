@@ -1,0 +1,5 @@
+[
+ {"voice":"cedar","werbung":true,"dir":"fix/marion","texts":["Tour starten, und die Karte führt euch von Stopp zu Stopp."]},
+ {"voice":"cedar","werbung":true,"dir":"fix/allgemein","texts":["Tour starten, und die Karte führt dich von Stopp zu Stopp."]},
+ {"voice":"shimmer","werbung":false,"dir":"fix/erklaer","texts":["„Tour starten“ öffnet den Stopp-Tab, und die Karte führt dich weiter."]}
+]

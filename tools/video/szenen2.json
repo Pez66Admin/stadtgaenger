@@ -301,7 +301,7 @@
  ],
  [
   "15 · Tour starten",
-  "Der Stopp-Tab zeigt den aktuellen Ort. Google Maps führt zum Stopp oder durch die ganze Tour.",
+  "Der Stopp-Tab zeigt den aktuellen Ort, die Karte führt dich von Stopp zu Stopp.",
   [
    [
     "tour-starten",
@@ -314,7 +314,7 @@
     "still"
    ]
   ],
-  "„Tour starten“ öffnet den Stopp-Tab, Google Maps führt dich weiter."
+  "„Tour starten“ öffnet den Stopp-Tab, und die Karte führt dich weiter."
  ],
  [
   "16 · Pause machen",

@@ -1,9 +1,10 @@
 name: Video-Stimme
 # Spricht die Texte des Erklärvideos mit Shimmer ein (nur claude/-Branches).
+# Einzelne Sätze neu: tools/video/korrektur.json [{"voice":"cedar","werbung":true,"dir":"…","texts":["…"]}]
 on:
   push:
     branches: ["claude/**"]
-    paths: ["tools/video/sprechtext.json", "tools/video/sprechtext2.json"]
+    paths: ["tools/video/korrektur.json"]
 permissions:
   contents: write
 jobs:
@@ -17,10 +18,21 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm install --no-save --no-package-lock ws@8
       - env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
-        run: TEXTS=tools/video/sprechtext2.json VOICEDIR=tools/video/voice2 node tools/video/gen-voice.mjs
+        run: |
+          WERBUNG="Sprich natürliches, akzentfreies Hochdeutsch. Du bist die begeisterte, strahlende Sprecherin eines Werbespots für eine Reise-App: energiegeladen, optimistisch, motivierend und mitreißend, mit einem Lächeln in der Stimme, aber natürlich und nicht übertrieben. Deine einzige Aufgabe: Lies den Text, den du bekommst, genau Wort für Wort vor. Nichts weglassen, nichts hinzufügen, keine Begrüßung, keine Kommentare."
+          n=$(node -e 'console.log(require("./tools/video/korrektur.json").length)')
+          for i in $(seq 0 $((n-1))); do
+            node -e 'const j=require("./tools/video/korrektur.json")[+process.argv[1]];require("fs").writeFileSync("/tmp/t.json",JSON.stringify(j.texts));console.log(j.voice+" "+(j.werbung?1:0)+" "+j.dir)' $i > /tmp/meta
+            read V W D < /tmp/meta
+            if [ "$W" = 1 ]; then export INSTR="$WERBUNG"; else unset INSTR; fi
+            VOICE="$V" TEXTS=/tmp/t.json VOICEDIR="tools/video/$D" node tools/video/gen-voice.mjs
+          done
       - run: |
           git config user.name "Audio-Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f tools/video/voice2
-          git commit -m "Video-Stimme erzeugt" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+          mkdir -p /tmp/fix && cp -r tools/video/fix /tmp/ && rm -rf tools/video/fix
+          git pull --ff-only origin "${GITHUB_REF_NAME}"
+          mkdir -p tools/video/fix && cp -r /tmp/fix/. tools/video/fix/
+          git add -f tools/video/fix
+          git commit -m "Korrektur-Sätze eingesprochen" || exit 0
+          git push origin "HEAD:${GITHUB_REF_NAME}"
