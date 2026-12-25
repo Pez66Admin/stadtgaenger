@@ -1,0 +1,485 @@
+[
+{
+"id": 100,
+"n": "Bozar Restaurant",
+"q": "Rue Baron Horta 3, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 101,
+"n": "Barge",
+"q": "Boulevard d'Ypres 33, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 102,
+"n": "Comme chez Soi",
+"q": "Place Rouppe 23, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 103,
+"n": "Eliane",
+"q": "Rue Saint-Laurent 36, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 104,
+"n": "Humus x Hortense",
+"q": "Rue de Vergnies 2, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 105,
+"n": "Kamo",
+"q": "Chaussée de Waterloo 550, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 106,
+"n": "La Paix",
+"q": "Rue Royale 103, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 107,
+"n": "La Villa in the Sky",
+"q": "Avenue Louise 480, 1050 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 108,
+"n": "Kline",
+"q": "Rue de Flandre 162, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 109,
+"n": "Selecto",
+"q": "Rue de Flandre 95, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 110,
+"n": "Strofilia",
+"q": "Rue du Marché aux Porcs 11, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 111,
+"n": "Alley Mian",
+"q": "Rue de l'Écuyer 45, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 112,
+"n": "Car Bon",
+"q": "Chaussée de Waterloo 552, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 113,
+"n": "Osteria Bolognese",
+"q": "Rue de la Paix 49, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 114,
+"n": "La Charcuterie",
+"q": "Avenue Paul Dejaer 16, 1060 Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 115,
+"n": "Nénu",
+"q": "Rue Dejoncker 21, 1060 Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 116,
+"n": "Anju",
+"q": "Rue de la Source 73, 1060 Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 117,
+"n": "Ôngbà",
+"q": "Rue Lesbroussart 52, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 118,
+"n": "Le Tournant",
+"q": "Chaussée de Wavre 168, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 119,
+"n": "La Belle Maraîchère",
+"q": "La Belle Maraîchère, Place Sainte-Catherine, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 120,
+"n": "La Table de Mus",
+"q": "Place de la Vieille Halle aux Blés 31, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 121,
+"n": "Les Brigittines",
+"q": "Place de la Chapelle 5, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 122,
+"n": "Wine Bar des Marolles",
+"q": "Rue Haute 198, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 123,
+"n": "Au Vieux Saint Martin",
+"q": "Au Vieux Saint-Martin, Place du Grand Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 124,
+"n": "Lola",
+"q": "Lola, Place du Grand Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 125,
+"n": "Racines",
+"q": "Racines, Chaussée d'Ixelles, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 126,
+"n": "Nightshop",
+"q": "Rue de Flandre 167, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 127,
+"n": "Cosmos",
+"q": "Rue du Trône 65, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 128,
+"n": "Gus",
+"q": "Rue des Cultes 36, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 129,
+"n": "Fish Tank",
+"q": "Rue Haute 246, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 130,
+"n": "Pois Chiche",
+"q": "Place de la Chapelle 15, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 131,
+"n": "La Bonne Chère",
+"q": "Rue Notre-Seigneur 19, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 132,
+"n": "Drip",
+"q": "Rue des Poissonniers 13, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 133,
+"n": "Era",
+"q": "Rue du Fossé aux Loups 46, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 134,
+"n": "Lord Byron",
+"q": "Rue des Chartreux 8, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 135,
+"n": "Lary Bar",
+"q": "Quai au Bois à Brûler 9, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 136,
+"n": "Kage",
+"q": "Rue Antoine Dansaert 19, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 137,
+"n": "La Flaque",
+"q": "Quai aux Briques 84, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 138,
+"n": "Titulus",
+"q": "Chaussée de Wavre 167A, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 139,
+"n": "Gamin",
+"q": "Avenue Adolphe Demeur 34, 1060 Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 140,
+"n": "La Bagarre",
+"q": "Rue de Tamines 2, 1060 Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 141,
+"n": "Le Petit Canon",
+"q": "Rue Lesbroussart 91, 1050 Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 142,
+"n": "Maison Antoine",
+"q": "Maison Antoine, Place Jourdan, Etterbeek",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 143,
+"n": "Frit'Flagey",
+"q": "Frit Flagey, Place Eugène Flagey, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 144,
+"n": "Fritland",
+"q": "Fritland, Rue Henri Maus, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 145,
+"n": "Dandoy",
+"q": "Maison Dandoy, Rue au Beurre 31, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 146,
+"n": "Mokafé",
+"q": "Mokafé, Galerie du Roi, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 147,
+"n": "Gaston",
+"q": "Quai aux Briques 86, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 148,
+"n": "Marcolini",
+"q": "Pierre Marcolini, Rue des Minimes 1, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 149,
+"n": "Wittamer",
+"q": "Wittamer, Place du Grand Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 150,
+"n": "Laurent Gerbaud",
+"q": "Rue Ravenstein 2, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 151,
+"n": "Mort Subite",
+"q": "À la Mort Subite, Rue Montagne-aux-Herbes-Potagères, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 152,
+"n": "Le Cirio",
+"q": "Le Cirio, Rue de la Bourse, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 153,
+"n": "Poechenellekelder",
+"q": "Poechenellekelder, Rue du Chêne, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 154,
+"n": "Moeder Lambic",
+"q": "Moeder Lambic, Place Fontainas, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 155,
+"n": "Nüetnigenough",
+"q": "Nüetnigenough, Rue du Lombard, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 156,
+"n": "Fin de Siècle",
+"q": "Fin de Siècle, Rue des Chartreux 9, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 157,
+"n": "La Fleur en Papier Doré",
+"q": "La Fleur en Papier Doré, Rue des Alexiens, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 158,
+"n": "Delirium",
+"q": "Delirium Café, Impasse de la Fidélité, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 159,
+"n": "Mazette",
+"q": "Mazette, Place du Jeu de Balle, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 160,
+"n": "Café Belga",
+"q": "Café Belga, Place Eugène Flagey, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 161,
+"n": "Noordzee",
+"q": "Mer du Nord, Rue Sainte-Catherine 45, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 162,
+"n": "Spinnekopke",
+"q": "In 't Spinnekopke, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 163,
+"n": "Verschueren",
+"q": "Brasserie Verschueren, Parvis de Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 164,
+"n": "Châtelain",
+"q": "Place du Châtelain, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 165,
+"n": "Hankar",
+"q": "Rue Defacqz 71, Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 166,
+"n": "Solvay",
+"q": "Hôtel Solvay, Avenue Louise 224, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 167,
+"n": "Eetvelde",
+"q": "Hôtel van Eetvelde, Avenue Palmerston, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+},
+{
+"id": 168,
+"n": "MIMwp",
+"q": "Musical Instruments Museum, Rue Montagne de la Cour, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525
+}
+]

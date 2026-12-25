@@ -1,0 +1,586 @@
+[
+{
+"id": "1",
+"n": "Grand-Place",
+"q": "Grand-Place, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Grand-Place/Grote Markt (Brüssel)",
+"de:Grand-Place",
+"en:Grand-Place"
+]
+},
+{
+"id": "2",
+"n": "Rathaus",
+"q": "Hôtel de Ville, Grand-Place, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Rathaus (Brüssel)",
+"en:Brussels Town Hall"
+]
+},
+{
+"id": "3",
+"n": "Maison du Roi",
+"q": "Maison du Roi, Grand-Place, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Maison du Roi",
+"en:King's House, Brussels",
+"en:Museum of the City of Brussels"
+]
+},
+{
+"id": "4",
+"n": "Galeries Royales Saint-Hubert",
+"q": "Galerie du Roi, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Galeries Royales Saint-Hubert",
+"en:Royal Saint-Hubert Galleries"
+]
+},
+{
+"id": "5",
+"n": "Manneken Pis",
+"q": "Manneken Pis, Rue de l'Étuve, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Manneken Pis"
+]
+},
+{
+"id": "6",
+"n": "Jeanneke Pis",
+"q": "Jeanneke Pis, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Jeanneke Pis"
+]
+},
+{
+"id": "7",
+"n": "Börse",
+"q": "Bourse de Bruxelles, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Brüsseler Börse",
+"en:Brussels Stock Exchange"
+]
+},
+{
+"id": "8",
+"n": "Saint-Nicolas",
+"q": "Église Saint-Nicolas, Rue au Beurre, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:St. Nikolaus (Brüssel)",
+"en:Church of St. Nicholas, Brussels"
+]
+},
+{
+"id": "9",
+"n": "La Monnaie",
+"q": "Théâtre Royal de la Monnaie, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:La Monnaie/De Munt",
+"en:La Monnaie"
+]
+},
+{
+"id": "10",
+"n": "Toone",
+"q": "Théâtre Royal de Toone, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Royal Theatre Toone",
+"de:Théâtre Royal de Toone"
+]
+},
+{
+"id": "11",
+"n": "Kathedrale",
+"q": "Cathédrale Saints-Michel-et-Gudule, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Kathedrale St. Michael und St. Gudula (Brüssel)",
+"en:Cathedral of St. Michael and St. Gudula"
+]
+},
+{
+"id": "12",
+"n": "Comicmuseum",
+"q": "Centre belge de la Bande dessinée, Rue des Sables 20, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Belgisches Comiczentrum",
+"en:Belgian Comic Strip Center"
+]
+},
+{
+"id": "13",
+"n": "Tim-Wandbild",
+"q": "Rue de l'Étuve 37, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Brussels' Comic Book Route",
+"de:Comic-Route Brüssel"
+]
+},
+{
+"id": "14",
+"n": "Mont des Arts",
+"q": "Mont des Arts, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Kunstberg (Brüssel)",
+"en:Mont des Arts"
+]
+},
+{
+"id": "15",
+"n": "MIM",
+"q": "Musée des Instruments de Musique, Rue Montagne de la Cour 2, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Musikinstrumentenmuseum (Brüssel)",
+"en:Musical Instruments Museum (Brussels)"
+]
+},
+{
+"id": "16",
+"n": "Place Royale",
+"q": "Place Royale, 1000 Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Place Royale (Brüssel)",
+"en:Place Royale, Brussels",
+"de:Coudenberg-Palast",
+"en:Palace of Coudenberg"
+]
+},
+{
+"id": "17",
+"n": "Beaux-Arts",
+"q": "Musées royaux des Beaux-Arts de Belgique, Rue de la Régence 3, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Königliche Museen der Schönen Künste",
+"en:Royal Museums of Fine Arts of Belgium"
+]
+},
+{
+"id": "18",
+"n": "Magritte",
+"q": "Musée Magritte, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Musée Magritte",
+"en:Magritte Museum"
+]
+},
+{
+"id": "19",
+"n": "Königspalast",
+"q": "Palais Royal, Place des Palais, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Königlicher Palast (Brüssel)",
+"en:Royal Palace of Brussels"
+]
+},
+{
+"id": "20",
+"n": "Parc de Bruxelles",
+"q": "Parc de Bruxelles, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Warandepark",
+"en:Brussels Park"
+]
+},
+{
+"id": "21",
+"n": "Notre-Dame du Sablon",
+"q": "Église Notre-Dame du Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Notre-Dame du Sablon (Brüssel)",
+"en:Church of Our Lady of Victories at the Sablon"
+]
+},
+{
+"id": "22",
+"n": "Grand Sablon",
+"q": "Place du Grand Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Sablon (Brüssel)",
+"en:Sablon, Brussels"
+]
+},
+{
+"id": "22",
+"n": "Petit Sablon",
+"q": "Square du Petit Sablon, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Square du Petit Sablon"
+]
+},
+{
+"id": "23",
+"n": "Justizpalast",
+"q": "Palais de Justice, Place Poelaert, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Justizpalast (Brüssel)",
+"en:Palace of Justice, Brussels"
+]
+},
+{
+"id": "24",
+"n": "Jeu de Balle",
+"q": "Place du Jeu de Balle, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Marollen",
+"en:Marolles, Brussels",
+"en:Place du Jeu de Balle"
+]
+},
+{
+"id": "25",
+"n": "Kapellenkirche",
+"q": "Église Notre-Dame de la Chapelle, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Notre-Dame de la Chapelle (Brüssel)",
+"en:Church of Our Lady of the Chapel"
+]
+},
+{
+"id": "26",
+"n": "Hallepoort",
+"q": "Porte de Hal, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Hallepoort",
+"en:Halle Gate"
+]
+},
+{
+"id": "27",
+"n": "Sainte-Catherine",
+"q": "Église Sainte-Catherine, Place Sainte-Catherine, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Church of St. Catherine, Brussels",
+"de:St. Katharina (Brüssel)"
+]
+},
+{
+"id": "28",
+"n": "Saint-Géry",
+"q": "Halles Saint-Géry, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Halles Saint-Géry",
+"en:Saint-Géry Island"
+]
+},
+{
+"id": "29",
+"n": "Beginenkirche",
+"q": "Église Saint-Jean-Baptiste-au-Béguinage, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Church of St. John the Baptist at the Béguinage",
+"de:St. Johannes Baptist am Beginenhof"
+]
+},
+{
+"id": "30",
+"n": "Kanal",
+"q": "Kanal - Centre Pompidou, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:KANAL – Centre Pompidou",
+"de:Kanal – Centre Pompidou"
+]
+},
+{
+"id": "31",
+"n": "Botanique",
+"q": "Le Botanique, Rue Royale 236, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Botanical Garden of Brussels",
+"en:Le Botanique"
+]
+},
+{
+"id": "32",
+"n": "Cinquantenaire",
+"q": "Arcades du Cinquantenaire, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Jubelpark",
+"en:Parc du Cinquantenaire",
+"en:Art & History Museum"
+]
+},
+{
+"id": "33",
+"n": "Parlament",
+"q": "Parlamentarium, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Parlamentarium",
+"en:Espace Léopold"
+]
+},
+{
+"id": "34",
+"n": "Haus der Geschichte",
+"q": "House of European History, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Haus der Europäischen Geschichte",
+"en:Leopold Park"
+]
+},
+{
+"id": "35",
+"n": "Naturkunde",
+"q": "Museum des Sciences naturelles, Rue Vautier 29, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Museum für Naturwissenschaften (Brüssel)",
+"en:Museum of Natural Sciences"
+]
+},
+{
+"id": "36",
+"n": "Saint-Cyr",
+"q": "Maison Saint-Cyr, Square Ambiorix, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Saint-Cyr House",
+"de:Maison Saint-Cyr"
+]
+},
+{
+"id": "37",
+"n": "Horta",
+"q": "Musée Horta, Rue Américaine, Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Musée Horta",
+"en:Horta Museum"
+]
+},
+{
+"id": "38",
+"n": "Flagey",
+"q": "Place Eugène Flagey, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Flagey Building",
+"en:Place Eugène Flagey",
+"en:Ixelles Ponds"
+]
+},
+{
+"id": "39",
+"n": "La Cambre",
+"q": "Abbaye de la Cambre, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Abtei La Cambre",
+"en:La Cambre Abbey"
+]
+},
+{
+"id": "40",
+"n": "Tassel",
+"q": "Hôtel Tassel, Rue Paul-Émile Janson 6, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Hôtel Tassel",
+"en:Hôtel Tassel"
+]
+},
+{
+"id": "41",
+"n": "Parvis",
+"q": "Parvis de Saint-Gilles, Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Saint-Gilles/Sint-Gillis",
+"en:Saint-Gilles, Belgium"
+]
+},
+{
+"id": "42",
+"n": "Cantillon",
+"q": "Brasserie Cantillon, Rue Gheude 56, Anderlecht",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Brauerei Cantillon",
+"en:Cantillon Brewery"
+]
+},
+{
+"id": "43",
+"n": "Atomium",
+"q": "Atomium, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Atomium"
+]
+},
+{
+"id": "44",
+"n": "Mini-Europe",
+"q": "Mini-Europe, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Mini-Europa",
+"en:Mini-Europe"
+]
+},
+{
+"id": "45",
+"n": "Laeken",
+"q": "Serres Royales, Laeken",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Königliche Gewächshäuser von Laeken",
+"en:Royal Greenhouses of Laeken",
+"en:Church of Our Lady of Laeken"
+]
+},
+{
+"id": "46",
+"n": "Koekelberg",
+"q": "Basilique du Sacré-Cœur, Koekelberg",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Nationalbasilika des Heiligen Herzens",
+"en:Basilica of the Sacred Heart, Brussels"
+]
+},
+{
+"id": "47",
+"n": "Train World",
+"q": "Train World, Schaerbeek",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"de:Train World",
+"en:Train World"
+]
+},
+{
+"id": "48",
+"n": "Matonge",
+"q": "Galerie d'Ixelles, Ixelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Matongé, Ixelles",
+"de:Matongé (Ixelles)"
+]
+},
+{
+"id": "49",
+"n": "Cauchie",
+"q": "Maison Cauchie, Rue des Francs 5, Etterbeek",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Cauchie House",
+"de:Maison Cauchie"
+]
+},
+{
+"id": "50",
+"n": "Zinneke",
+"q": "Zinneke Pis, Rue des Chartreux, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Zinneke Pis",
+"de:Zinneke Pis"
+]
+},
+{
+"id": "51",
+"n": "Hannon",
+"q": "Maison Hannon, Avenue de la Jonction 1, Saint-Gilles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": [
+"en:Hôtel Hannon",
+"fr:Hôtel Hannon"
+]
+},
+{
+"id": "52",
+"n": "Coudenberg",
+"q": "Palais du Coudenberg, Bruxelles",
+"lat": 50.8467,
+"lon": 4.3525,
+"wp": []
+}
+]

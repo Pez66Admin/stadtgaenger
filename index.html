@@ -71,7 +71,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="e3ef6d510c";
+<script>(function(){var B="2e0bd2e23d";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -6536,7 +6536,7 @@ details.rpsec summary .ch{color:var(--muted);font-size:1.2rem;transition:transfo
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { fr: "2026-12-25", mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15" };
+const OH_AT = { fr: "2026-12-25", mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15", bx: "2026-12-25" };
 const OH = {
   fr: {
     // Besichtigung des Münsters außerhalb der Gottesdienste
@@ -6611,6 +6611,31 @@ const OH = {
     19: ["Mo-Sa 06:30-22:45; Su 07:10-22:45", "https://maps.adac.de/poi/rittner-seilbahn-bozen"],
     // MMM Firmian: Saison 2026 vom 15.3. bis 8.11., Start 2027 am dritten Sonntag im März (21.3.)
     24: ["Mo-Su off; Mar 21-Nov 08 Fr-We 10:00-18:00", "https://www.messner-mountain-museum.it/en/firmian/visit/"],
+  },
+  bx: {
+    // Stadtmuseum: Schließung 4.1. bis 1.3.2027
+    3:  ["Tu-Su 10:00-17:00; Mo off; Jan 04-Mar 01 off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    12: ["Tu-Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    // MIM: Ende am Wochenende je nach Quelle 17:00 oder 18:00, hier das frühere
+    15: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    16: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    17: ["Tu-Fr 10:00-17:00; Sa,Su 11:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    18: ["Tu-Fr 10:00-17:00; Sa,Su 11:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    // Flohmarkt auf der Place du Jeu de Balle
+    24: ["Mo-Fr 09:00-14:00; Sa,Su 09:00-15:00", "https://markets.brussels.be/markets/place-du-jeu-de-balle-market"],
+    30: ["We,Fr-Su 11:00-19:00; Th 11:00-22:00; Mo,Tu off", "https://tarifs.org/en/news/kanal-centre-pompidou-opens-brussels-28-november-2026-ticket-prices-hours-exhibitions"],
+    33: ["Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa,Su 10:00-18:00", "https://visiting.europarl.europa.eu/en/visitor-offer/brussels/parlamentarium"],
+    34: ["Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa,Su 10:00-18:00", "https://historia-europa.ep.eu/en"],
+    35: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    37: ["Tu-Fr 14:00-17:30; Sa,Su 11:00-17:30; Mo off", "https://www.visitonsbruxelles.com/musee-horta"],
+    // Cantillon: samstags nur Führungen mit Buchung, darum hier nur die freien Besuchstage
+    42: ["Mo,Tu,Th,Fr 10:00-16:00; We,Su off", "https://travel-to-belgium.com/2026-05-03-belgian-beer-guide-english-speakers/"],
+    // Atomium: Winterschließung 18.1. bis 5.2.2027
+    43: ["Mo-Su 10:00-18:00; Jan 18-Feb 05 off", "https://brussels-tours.org/atomium-tickets/"],
+    46: ["Apr-Oct 09:00-17:30; Nov-Mar 09:00-16:30", "https://www.thetripverdict.com/basilica-of-the-sacred-heart-brussels"],
+    47: ["Tu-Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    49: ["Sa 10:00-17:00; Su-Fr off", "https://cauchie.be/"],
+    50: ["Mo-We off; Th 13:00-18:00; Fr 11:00-18:00; Sa,Su 10:00-18:00", "https://maisonhannon.be/en/node/34"],
   },
   gt: {
     1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],
@@ -7439,6 +7464,9 @@ MK.trip = {
 }
 
 /* ---------- Nachgeladene Städte (build.py, Audit B4) ---------- */
+CITY.lazy["bx"] = {src: "c/bx.js?v=a3cf4b5763", meta: {"id": "bx", "name": "Brüssel", "gq": "Bruxelles", "region": "Belgien", "alias": ["Bruxelles", "Brussel", "Brussels", "Bruessel", "Ville de Bruxelles", "Stad Brussel"], "center": [50.8467, 4.3525], "n": 50}};
+SKY["bx"] = {"name": "Brüssel", "c": ["#F2C14E", "#E98A6B", "#8FC7E8"], "d": "M0 150 L0 112 L14 112 M86 112 L92 112 L92 86 L96 86 L96 80 Q104 66 112 80 L112 86 L116 86 L116 78 L120 78 L120 72 L124 72 L124 66 L132 66 L132 72 L136 72 L136 78 L140 78 L140 86 L144 86 L144 112 L148 112 L148 84 L152 78 L178 78 L178 56 L181 56 L181 44 L183 44 L187 24 L191 44 L193 44 L193 56 L196 56 L196 78 L216 78 L220 84 L220 112 L226 112 L226 62 L238 62 L238 82 L244 74 L250 82 L250 62 L262 62 L262 112 L268 112 L268 84 L322 84 L322 112 L328 112 L328 92 L342 92 L342 80 L354 80 L354 70 Q364 52 374 70 L374 80 L386 80 L386 92 L400 92 L400 150", "x": "M50 32 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M50 66 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M50 100 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M24 50 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M76 50 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M24 84 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M76 84 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M50 39 L50 59 M50 73 L50 93 M29 47 L44 36 M71 47 L56 36 M24 56 L24 78 M76 56 L76 78 M29 87 L44 97 M71 87 L56 97 M30 53 L44 63 M70 53 L56 63 M30 81 L44 70 M70 81 L56 70 M14 112 L86 112 M44 104 L38 112 M56 104 L62 112 M100 112 L100 92 L108 92 L108 112 M126 112 L126 96 L134 96 L134 112 M122 84 L138 84 M100 84 L108 84 M187 24 L187 16 M184 19 L190 19 M187 62 L187 72 M156 84 L156 94 M164 84 L164 94 M172 84 L172 94 M202 84 L202 94 M210 84 L210 94 M154 112 L154 102 Q158 98 162 102 L162 112 M168 112 L168 102 Q172 98 176 102 L176 112 M182 112 L182 100 Q187 94 192 100 L192 112 M200 112 L200 102 Q204 98 208 102 L208 112 M232 70 L232 82 M256 70 L256 82 M244 88 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M240 112 L240 102 Q244 97 248 102 L248 112 M273 112 L273 98 Q279 91 285 98 L285 112 M289 112 L289 98 Q295 91 301 98 L301 112 M305 112 L305 98 Q311 91 317 98 L317 112 M289 84 L291 78 L299 78 L301 84 M295 78 L295 72 M358 80 L358 72 M364 80 L364 72 M370 80 L370 72 M364 61 L364 52 M336 112 L336 98 M348 112 L348 98 M358 112 L358 98 L370 98 L370 112 M380 112 L380 98 M392 112 L392 98"};
+PREPARED.push({wp: "Brüssel", c: () => cityGet("bx"), img: "linear-gradient(135deg,#2B2A4C,#8C4A5E 55%,#F2C14E)", tag: "Belgien", info: () => "50 Orte · Führungen zum Anhören · Geheimtipps"});
 CITY.lazy["bz"] = {src: "c/bz.js?v=27c0a4d063", meta: {"id": "bz", "name": "Bozen", "gq": "Bozen", "region": "Südtirol, Italien", "alias": ["Bolzano", "Bozen-Bolzano", "Bulsan"], "center": [46.499, 11.354], "n": 27}};
 SKY["bz"] = {"name": "Bozen", "c": ["#9FD8A0", "#FFD58A", "#FF8FA3"], "d": "M0 150 L0 120 L8 112 L12 114 L18 106 L18 84 L22 84 L22 80 L25 80 L25 84 L28 84 L28 80 L31 80 L31 84 L34 84 L34 100 L40 100 L40 92 L44 92 L44 100 L48 100 L52 108 L56 116 L60 116 L60 98 L70 88 L80 98 L80 102 L90 92 L100 102 L100 96 L110 86 L120 96 L120 116 L124 116 L124 106 L136 106 L136 116 L142 116 L142 92 L162 78 L182 92 L182 60 L184 60 L184 50 L186 50 L189 22 L192 50 L194 50 L194 60 L196 60 L196 116 L202 116 L202 80 L198 80 L198 74 L268 74 L268 80 L264 80 L264 116 L276 116 L276 120 L296 120 L296 116 L300 116 L300 104 Q320 92 340 84 L346 84 L346 72 L349 62 L352 72 L352 84 L360 84 Q380 80 400 70 L400 150", "x": "M64 116 L64 108 Q68 102 72 108 L72 116 M84 116 L84 108 Q88 102 92 108 L92 116 M104 116 L104 108 Q108 102 112 108 L112 116 M130 106 L130 97 M128 95 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 M150 88 L162 82 L174 88 M186 56 L192 56 M187 44 L191 44 M189 22 L189 15 M214 116 L214 98 Q233 84 252 98 L252 116 M208 80 L208 116 M258 80 L258 116 M206 78 L262 78 M306 110 L330 100 M310 118 L338 106 M318 124 L346 112 M350 66 L358 40 L363 50 L370 22 L376 40 L382 16 L388 36 L394 28 L400 42 M270 76 L326 58 M293 67 L293 74 L303 74 L303 67 Z M298 67 L298 65"};
 PREPARED.push({wp: "Bolzano", c: () => cityGet("bz"), img: "linear-gradient(135deg,#2E5E4E,#4F8F6B 55%,#E58F9A)", tag: "Südtirol, Italien", info: () => "27 Orte · Führungen zum Anhören · Geheimtipps"});
