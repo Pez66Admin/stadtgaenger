@@ -261,7 +261,7 @@ HOOKS.loadHash = async (h) => {
 /* ---- 7. Standort-Hilfe passend zu Browser und Gerät ---- */
 function browserInfo(){
   const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
-  const android = /Android/.test(ua);
+  const android = !!window.SG_AND;
   let b = "Safari";
   if (/CriOS/.test(ua)) b="Chrome"; else if (/FxiOS/.test(ua)) b="Firefox"; else if (/EdgiOS|EdgA|Edg\//.test(ua)) b="Edge";
   else if (/SamsungBrowser/.test(ua)) b="Samsung Internet"; else if (/OPR|OPiOS|Opera/.test(ua)) b="Opera";

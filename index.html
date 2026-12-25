@@ -15,6 +15,37 @@
 var ok=FRIENDS.indexOf(f)>=0;document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script>
+/* ---------- Android: „Desktopwebsite“ auf dem Handy (2026-12-25) ----------
+   Ist im Browser „Desktopwebsite“ an, rechnet Android jede Seite 980 px breit (developer.chrome.com/blog/desktop-mode)
+   und beachtet den viewport-Eintrag nicht: Alles wird winzig. Dann läuft die App hier in einem Rahmen mit der echten
+   Handybreite, der auf Bildschirmbreite vergrößert wird. So stimmen Größen, vw/vh, Karten und Tippen wie im normalen Handyformat.
+   Dieses Skript steht im <head> (build.py). iPhone, iPad und Mac: Abbruch in der ersten Prüfung, es ändert sich nichts. */
+(function(){
+  var ua = navigator.userAgent, root = document.documentElement;
+  if (/iPhone|iPad|iPod|Macintosh/.test(ua) || !/Android|Linux/.test(ua)) return;
+  // SG_AND: Android-Handy, auch wenn sich der Browser im Desktopmodus als Linux-Computer ausgibt
+  if (window.top !== window && window.name === "sgdesk"){ window.SG_AND = window.SG_DESK = true; return; }
+  window.SG_AND = /Android/.test(ua);
+  if (window.top !== window) return;
+  function dev(){ return Math.min(screen.width || 9999, window.outerWidth || 9999); }   // echte Breite des Handys
+  var w = dev();
+  if (!(navigator.maxTouchPoints > 0) || !matchMedia("(pointer:coarse)").matches || w < 200 || w >= 600 || root.clientWidth < w * 1.4) return;
+  var url = location.href;
+  // Rest der äußeren Seite wird zu unsichtbarem Text (plaintext) und nicht ausgeführt, die App läuft im Rahmen
+  document.write('<body><plaintext style="display:none">');
+  var body = document.body, fr = document.createElement("iframe");
+  root.style.cssText = "height:100%;overflow:hidden;overscroll-behavior:none"; body.style.cssText = "margin:0;height:100%;overflow:hidden;background:#F2F5F1";
+  fr.name = "sgdesk"; fr.title = "Stadtgänger"; fr.allow = "geolocation; autoplay; fullscreen; web-share; clipboard-write; screen-wake-lock";
+  fr.style.cssText = "position:fixed;left:0;top:0;border:0;transform-origin:0 0";
+  function fit(){ var d = dev(), k = root.clientWidth / d; if (!(k > 0)) return;
+    fr.style.width = d + "px"; fr.style.height = Math.ceil(root.clientHeight / k) + "px"; fr.style.transform = "scale(" + k + ")"; }
+  fit(); addEventListener("resize", fit);
+  fr.src = url; body.insertBefore(fr, body.firstChild);
+  // Einmalige Angaben (Geschenk, geteilte Tour) gehören dem Rahmen, sonst kämen sie beim Neuladen noch einmal
+  try { var u = new URL(url); u.searchParams.delete("geschenk"); u.searchParams.delete("k"); u.hash = ""; history.replaceState(null, "", u.toString()); } catch(e){}
+})();
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>window.LEAF = window.L;</script>
@@ -40,7 +71,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="5d26f5a9c7";
+<script>(function(){var B="e0378a231f";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1305,7 +1336,7 @@ function pickVoice(){ if(!SP.synth) return; const vs = deVoices(); const want = 
   SP.voice = (mine && !(vs[0] && voiceScore(vs[0]) > wantBest)) ? mine : (vs[0] || null); fillVoiceSel(); }
 const goodVoice = () => deVoices().some(v => voiceScore(v) >= 50);
 function voiceHelpHTML(){
-  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), android = /Android/.test(ua), mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua);
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), android = !!window.SG_AND, mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua);
   const br = /CriOS/.test(ua)?"Chrome":/FxiOS/.test(ua)?"Firefox":/EdgiOS|Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/Chrome/.test(ua)?"Chrome":/Firefox/.test(ua)?"Firefox":"Safari";
   let steps;
   if (ios) steps = [`Wichtig vorab: iOS gibt Websites nur die einfachen Kompakt-Stimmen, auch wenn du bessere geladen hast. Die schönen Stimmen nutzt du über die Vorlesefunktion des iPhones selbst:`,
@@ -2016,7 +2047,7 @@ function friendWish(F, h){
   $("#fwGo").onclick = () => { const c = $("#fwCity").value.trim(), w = $("#fwWhen").value.trim();
     if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
     const msg = `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
-    location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
+    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
 }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
@@ -2292,7 +2323,7 @@ HOOKS.loadHash = async (h) => {
 /* ---- 7. Standort-Hilfe passend zu Browser und Gerät ---- */
 function browserInfo(){
   const ua = navigator.userAgent; const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
-  const android = /Android/.test(ua);
+  const android = !!window.SG_AND;
   let b = "Safari";
   if (/CriOS/.test(ua)) b="Chrome"; else if (/FxiOS/.test(ua)) b="Firefox"; else if (/EdgiOS|EdgA|Edg\//.test(ua)) b="Edge";
   else if (/SamsungBrowser/.test(ua)) b="Samsung Internet"; else if (/OPR|OPiOS|Opera/.test(ua)) b="Opera";
@@ -7104,7 +7135,7 @@ body:has(#player:not([hidden])) #planner .row:has(> #btnPlan){bottom:calc(var(--
    2. Gerätestimme: pause() beendet auf Android die Ausgabe wie cancel(), „Weiter“ blieb darum stumm.
       Hier merkt sich die App den Abschnitt und liest ihn bei „Weiter“ von vorn.
    3. Apple Karten gibt es auf Android nicht: Auswahl und Hinweise ausblenden, Navigation immer mit Google Maps. */
-if (/Android/.test(navigator.userAgent)){
+if (window.SG_AND){   // gesetzt in desktopmodus.js
   // 1. Zurück
   const layers = [[".vidbox", ".vtop button"], [".voicehint", "button"], [".mapbox.mfull", ":scope > .fsbtn"], [".fsheet:not([hidden])", ".done"]];
   const topLayer = () => { for (const [sel, btn] of layers){ const el = document.querySelector(sel); if (el) return {el, close: () => el.querySelector(btn)?.click()}; } return null; };
