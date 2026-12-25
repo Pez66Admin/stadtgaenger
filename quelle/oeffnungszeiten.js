@@ -93,6 +93,7 @@ const OH = {
     46: ["Apr-Oct 09:00-17:30; Nov-Mar 09:00-16:30", "https://www.thetripverdict.com/basilica-of-the-sacred-heart-brussels"],
     47: ["Tu-Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
     49: ["Sa 10:00-17:00; Su-Fr off", "https://cauchie.be/"],
+    50: ["Mo-We off; Th 13:00-18:00; Fr 11:00-18:00; Sa,Su 10:00-18:00", "https://maisonhannon.be/en/node/34"],
   },
   gt: {
     1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],

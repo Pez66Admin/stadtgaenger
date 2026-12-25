@@ -112,14 +112,14 @@ Oben beginnt die Belgian Beer World. Belgische Bierkultur ist seit 2016 immateri
 ## Unter der Erde
 Neben der Börse liegen unter dem Pflaster Reste eines Franziskanerklosters aus dem 13. Jahrhundert. Durch Glasflächen kannst du einen Blick hinunterwerfen.`},
 {id:8, q:"Église Saint-Nicolas, Rue au Beurre, Bruxelles", n:"Kirche Saint-Nicolas", c:"tempel", lat:50.84793, lon:4.35158, m:10, r:1, g:1,
- wp:["en:Church of St. Nicholas, Brussels"], o:[BX_LP, ["Openchurches","https://openchurches.eu/"]],
+ wp:["en:Church of St. Nicholas, Brussels"], o:[["Atlas Obscura – Kanonenkugel","https://atlasobscura.com/places/cannonball-st-nicholas-church"], BX_LP, ["Openchurches","https://openchurches.eu/"]],
  s:"Eine der ältesten Kirchen der Stadt, so klein, dass man sie leicht übersieht. An ihre Mauern sind bis heute kleine Häuser und Läden angebaut.",
  t:"Der Eingang liegt in der Rue au Beurre. Ein stiller Ort, nur zwei Minuten von der Grand-Place.",
- l:`Der heilige Nikolaus ist der Schutzpatron der Händler, und so stand hier schon im Mittelalter die Kirche des Marktes. Ihre Anfänge reichen ins 11. oder 12. Jahrhundert zurück. Weil jeder Meter teuer war, klebten die Händler ihre Häuschen direkt an die Kirchenmauer. In vielen Städten hat man solche Anbauten abgerissen, hier sind sie geblieben.
+ l:`Der heilige Nikolaus ist der Schutzpatron der Händler, und so stand hier schon im Mittelalter die Kirche des Marktes. Gegründet wurde sie um 1125 als eine der ersten vier Kirchen Brüssels. Weil jeder Meter teuer war, klebten die Händler ihre Häuschen direkt an die Kirchenmauer. In vielen Städten hat man solche Anbauten abgerissen, hier sind sie geblieben.
 
-Drinnen fällt dir vielleicht auf, dass der Chor nicht in einer Linie mit dem Kirchenschiff liegt, sondern abknickt. Er musste sich an die alten Straßen anpassen.
+Drinnen fällt dir vielleicht auf, dass der Chor nicht in einer Linie mit dem Kirchenschiff liegt, sondern deutlich versetzt ist.
 
-Such an einer der Säulen nach der Kanonenkugel. Sie steckt dort im Mauerwerk und erinnert an den Beschuss von 1695, der auch diese Kirche schwer traf.`},
+Such oben an der dritten Säule im nördlichen Seitenschiff nach der Kanonenkugel. Sie steckt dort im Mauerwerk und erinnert an den Beschuss durch französische Truppen im August 1695.`},
 {id:9, q:"Théâtre Royal de la Monnaie, Bruxelles", n:"Opernhaus La Monnaie", c:"kolonial", lat:50.84960, lon:4.35424, m:10, r:1, sc:1,
  wp:["en:La Monnaie"], o:[["La Monnaie / De Munt","https://www.lamonnaiedemunt.be/"], BX_LP],
  s:"In diesem Opernhaus begann 1830 die belgische Revolution. Nach einer Vorstellung liefen die Zuschauer auf die Straße, und wenige Wochen später war Belgien unabhängig.",
@@ -208,7 +208,7 @@ Der Platz wirkt streng und ordentlich, mit weißen Fassaden aus dem 18. Jahrhund
 ## Unter der Erde
 Bis 1731 stand hier einer der prächtigsten Paläste Europas. Herzöge von Brabant, Burgund und die Habsburger herrschten von diesem Hügel aus. Im großen Festsaal, der Aula Magna, übergab der müde Kaiser Karl der Fünfte 1555 die Niederlande an seinen Sohn Philipp.
 
-In einer eiskalten Februarnacht 1731 brach in der Küche Feuer aus. Das Löschwasser war gefroren, und der Palast brannte bis auf die Grundmauern ab. Jahrzehnte später schüttete man die Ruine zu und baute den neuen Platz darüber.
+In der eiskalten Nacht des 3. Februar 1731 brach in der Küche Feuer aus. Bei dem Frost war kaum Löschwasser heranzuschaffen, und der größte Teil des Palasts ging verloren. Jahrzehnte später schüttete man die Ruine zu und baute den neuen Platz darüber.
 
 Heute gehst du durch die alten Keller und über eine richtige Straße, die Rue Isabelle, die nun unter der Erde liegt. Es ist einer der ungewöhnlichsten Spaziergänge der Stadt.`},
 {id:17, q:"Musées royaux des Beaux-Arts de Belgique, Rue de la Régence 3, Bruxelles", n:"Königliche Museen der Schönen Künste", c:"museum", lat:50.84175, lon:4.35800, m:105, r:3,
@@ -297,25 +297,25 @@ Für den Bau mussten viele Menschen aus den Marollen ihre Häuser verlassen. Sei
 ## Die Gerüste
 Eine Brüsseler Dauergeschichte: In den 1980er Jahren wurde der Palast eingerüstet, und die Gerüste blieben so lange, dass sie selbst zum Sanierungsfall wurden. Erst im August 2026 verschwanden sie von der Vorderseite. An den anderen Fassaden geht die Arbeit weiter.`},
 {id:24, q:"Place du Jeu de Balle, Bruxelles", n:"Marollen & Flohmarkt am Jeu de Balle", c:"viertel", lat:50.83700, lon:4.34584, m:45, r:3, sc:1,
- wp:["en:Marollen"], o:[["Märkte der Stadt Brüssel","https://markets.brussels.be/markets/place-du-jeu-de-balle-market"], ["visit.brussels – Flohmarkt","https://visit.brussels/en/place/Flea-market-on-the-Jeu-de-Balle-Square"]],
+ wp:["en:Marollen"], o:[["CEPAG – Schlacht um die Marollen 1969","https://cepag.be/wp-content/uploads/2024/02/analyse_cepag-ccb_-_septembre_2023_-_marolles_0.pdf"], ["The Brussels Times – Bruegel-Haus","https://brusselstimes.com/515559/hidden-belgium-bruegel-house"], ["Märkte der Stadt Brüssel","https://markets.brussels.be/markets/place-du-jeu-de-balle-market"], ["visit.brussels – Flohmarkt","https://visit.brussels/en/place/Flea-market-on-the-Jeu-de-Balle-Square"]],
  s:"Auf dem Platz im alten Arbeiterviertel ist jeden Tag Flohmarkt, seit 1873. In der Rue Haute und der Rue Blaes reihen sich Trödler, Vintage-Läden und Cafés.",
  t:"Werktags 9 bis 14 Uhr, am Wochenende bis 15 Uhr. Früh kommen die Sammler, kurz vor Schluss wird es billig. Bargeld mitnehmen.",
  l:`## Auf dem Platz
-Der Boden ist voll mit Tellern, Lampen, Schallplatten, Fotoalben und Dingen, von denen niemand mehr weiß, wozu sie gut sind. Vieles stammt aus Wohnungsauflösungen und wird einfach auf Decken ausgebreitet. Handeln gehört dazu. Wer Tim-und-Struppi-Fans ist, erkennt den Platz vielleicht: Hier beginnt „Das Geheimnis der Einhorn“, als Tim ein Schiffsmodell kauft.
+Der Boden ist voll mit Tellern, Lampen, Schallplatten, Fotoalben und Dingen, von denen niemand mehr weiß, wozu sie gut sind. Vieles stammt aus Wohnungsauflösungen und wird einfach auf Decken ausgebreitet. Handeln gehört dazu. Wer Tim und Struppi mag, erkennt den Platz vielleicht: Hier beginnt „Das Geheimnis der Einhorn“, als Tim auf dem Flohmarkt ein Schiffsmodell entdeckt.
 
 ## Das Viertel
 Die Marollen sind das Herz des alten, frechen Brüssel. Hier wohnten Handwerker, Arbeiter und Einwanderer, unten am Hang, während oben die Reichen lebten. Man sprach Brusseleer, einen niederländischen Dialekt voller französischer und spanischer Wörter. Heute können ihn nur noch wenige.
 
-Die Bewohner galten immer als eigensinnig. Als 1969 der Justizpalast erweitert werden sollte und ihre Häuser im Weg standen, wehrten sie sich und gewannen. Danach trugen sie das Projekt in einem lustigen Trauerzug zu Grabe.
+Die Bewohner galten immer als eigensinnig. 1969 sollte der Justizpalast erweitert werden, und mehr als 1.500 Menschen drohte der Verlust ihrer Wohnung. Angeführt vom Vikar Jacques Van der Biest wehrten sie sich. Im September trugen sie Bauherrn, Bürokratie und Enteignung in einem gespielten Trauerzug zu Grabe, und am Ende gewannen sie.
 
-Heute mischen sich alte Kneipen mit Designläden. In der Rue Haute 132 steht ein Backsteinhaus mit Stufengiebel, in dem Pieter Bruegel gelebt haben soll.`},
+Heute mischen sich alte Kneipen mit Designläden. In der Rue Haute 132 steht ein Backsteinhaus aus dem 16. Jahrhundert, das nach Pieter Bruegel benannt ist. Bewiesen ist nur, dass später seine Enkelin dort wohnte.`},
 {id:25, q:"Église Notre-Dame de la Chapelle, Bruxelles", n:"Kapellenkirche", c:"tempel", lat:50.84153, lon:4.35109, m:15, r:1, g:1,
  wp:["en:Church of Our Lady of the Chapel"], o:[BX_LP, ["Openchurches","https://openchurches.eu/"]],
- s:"Die Kirche der einfachen Leute am Rand der Marollen. Hier heiratete der Maler Pieter Bruegel der Ältere, und hier liegt er begraben.",
+ s:"Die Kirche der einfachen Leute am Rand der Marollen. Sie war die Pfarrkirche des Malers Pieter Bruegel des Älteren, und hier liegt er begraben.",
  t:"Die Kirche liegt auf dem Weg vom Sablon in die Marollen. Der Eintritt ist frei.",
  l:`Notre-Dame de la Chapelle wurde ab etwa 1210 gebaut, damals noch vor der Stadtmauer. Chor und Querschiff sind im Übergang von der Romanik zur Gotik entstanden. Nach einem Brand im Jahr 1405 bekam die Kirche ein neues, hohes Langhaus.
 
-Für viele Besucher ist sie vor allem die Kirche von Pieter Bruegel dem Älteren. 1563 heiratete er hier Mayken Coecke, die Tochter seines Lehrers. Sechs Jahre später wurde er in dieser Kirche begraben. In einer Seitenkapelle erinnert eine Gedenktafel an ihn, die sein Sohn anbringen ließ.
+Für viele Besucher ist sie vor allem die Kirche von Pieter Bruegel dem Älteren. 1563 zog er nach Brüssel und heiratete Mayken Coecke, und dies war seine Pfarrkirche. Sechs Jahre später wurde er hier begraben. In einer Seitenkapelle erinnert ein Denkmal seiner Söhne an ihn.
 
 Bruegel malte Bauern, Kinder und Bettler, die Menschen, die er in dieser Gegend jeden Tag sah. Vor der Kirche sitzt er als Bronzefigur und malt noch immer.`},
 {id:26, q:"Porte de Hal, Bruxelles", n:"Hallepoort (Porte de Hal)", c:"aussicht", lat:50.83310, lon:4.34492, m:45, r:1, g:1, sc:1,
@@ -337,25 +337,25 @@ Neben der Kirche steht ein einzelner Turm. Er gehörte zur alten Barockkirche, d
 
 Der lange Platz dahinter heißt im Volksmund Vismet, Fischmarkt. Die Fischhändler sind verschwunden, aber Austern, Muscheln und Garnelen isst man hier noch immer. Am Abend füllen sich die Terrassen, und du bist weit genug weg vom Trubel der Grand-Place.`},
 {id:28, q:"Halles Saint-Géry, Bruxelles", n:"Place Saint-Géry", c:"viertel", lat:50.84797, lon:4.34726, m:20, r:2, sc:1, fk:["bar"],
- wp:["en:Saint-Géry Island"], o:[["Halles Saint-Géry","https://hallessaintgery.be/"], BX_LP],
+ wp:["en:Saint-Géry Island"], o:[["Brusselslife – Die Senne","https://www.brusselslife.be/en/article/under-brussels-the-senne"], ["Halles Saint-Géry","https://hallessaintgery.be/"], BX_LP],
  s:"Hier, auf einer Insel im Fluss Senne, soll Brüssel vor über tausend Jahren entstanden sein. Heute ist die alte Markthalle Treffpunkt und der Platz voller Bars.",
- t:"Im Hof gegenüber der Halle siehst du ein Stück der Senne. Um die Ecke in der Rue des Chartreux steht Zinneke Pis, der pinkelnde Hund.",
+ t:"In einem Innenhof hinter dem Platz erinnert ein nachgebildetes Stück Fluss an die Senne. Um die Ecke in der Rue des Chartreux steht Zinneke Pis, der pinkelnde Hund.",
  l:`Der Name Brüssel kommt wohl von Bruocsella und bedeutet Siedlung im Sumpf. Im sumpfigen Tal der Senne lag eine kleine Insel, genau hier. Der Überlieferung nach ließ Herzog Karl von Niederlothringen um 979 auf ihr eine Burg bauen. Das gilt als Gründung der Stadt.
 
-Vom Fluss merkst du heute nichts mehr. Im 19. Jahrhundert war die Senne eine stinkende Kloake, darum legte man sie unter die Erde. In einem Innenhof direkt am Platz ist ein kurzes Stück wieder sichtbar.
+Vom Fluss merkst du heute nichts mehr. Im 19. Jahrhundert war die Senne eine stinkende Kloake, darum legte man sie unter die Erde. In einem Innenhof hinter dem Platz erinnert ein kurzes, nachgebildetes Stück daran, dass sie hier floss.
 
-Die rote Backsteinhalle von 1882 war ein Fleischmarkt. Heute finden darin Ausstellungen, ein Café und am Wochenende manchmal kleine Märkte Platz. Drinnen steht ein Brunnen in Form eines Obelisken. Er ist älter als die Halle und kam 1802 aus der Abtei Grimbergen hierher.
+Die rote Backsteinhalle von 1882 war eine Markthalle. Heute finden darin Ausstellungen, ein Café und am Wochenende manchmal kleine Märkte Platz. Drinnen steht ein Brunnen in Form eines Obelisken. Er ist älter als die Halle und kam 1802 aus der Abtei Grimbergen hierher.
 
 Abends ist rund um den Platz viel los. Hier trinken Studenten, Künstler und EU-Praktikanten ihr Feierabendbier.`},
 {id:29, q:"Église Saint-Jean-Baptiste-au-Béguinage, Bruxelles", n:"Beginenkirche", c:"tempel", lat:50.85274, lon:4.35051, m:10, r:1, g:1, sc:1,
- wp:["en:Church of St. John the Baptist at the Béguinage"], o:[BX_LP, ["Openchurches","https://openchurches.eu/"]],
+ wp:["en:Church of St. John the Baptist at the Béguinage"], o:[["Wikipedia: Great Beguinage, Brussels","https://en.wikipedia.org/wiki/Great_Beguinage,_Brussels"], BX_LP, ["Openchurches","https://openchurches.eu/"]],
  s:"Eine der schönsten Barockfassaden Belgiens an einem stillen, runden Platz. Hier lebten einst über tausend Beginen, unabhängige Frauen mitten in der Stadt.",
  t:"Nur fünf Minuten von Sainte-Catherine und fast immer menschenleer. Innen ist die Kirche nicht jeden Tag offen.",
  l:`Beginen waren Frauen, die fromm zusammenlebten, aber keine Nonnen waren. Sie legten kein ewiges Gelübde ab, durften Besitz haben und jederzeit wieder gehen. Ihr Geld verdienten sie selbst, zuerst mit Wolle, später mit feiner Brüsseler Spitze. Für das Mittelalter war das ein erstaunlich freies Leben. Ende des 13. Jahrhunderts wohnten hier rund 1.200 Frauen, in einer eigenen kleinen Stadt mit Gärten, Mühle und Krankenhaus.
 
 Von dieser Stadt ist nur die Kirche geblieben. Ihr barocker Neubau begann 1657, geweiht wurde sie 1676. Die Fassade mit den drei geschwungenen Giebeln sieht ein bisschen aus wie drei Brüsseler Häuser nebeneinander.
 
-Im November 2000 brannte das Dach ab, danach wurde die Kirche sorgfältig restauriert. Mehrmals war sie auch Zuflucht für Menschen ohne Papiere, die hier um ein Bleiberecht kämpften.`},
+Im November 2000 brannte das Dach ab, danach wurde die Kirche sorgfältig restauriert. Ab Oktober 1998 und auch später besetzten Menschen ohne Papiere die Kirche, um für ein Bleiberecht zu kämpfen.`},
 {id:30, q:"Kanal - Centre Pompidou, Bruxelles", n:"KANAL – Centre Pompidou", c:"museum", lat:50.85935, lon:4.34852, m:120, r:3, sc:1,
  wp:["en:Kanal (museum)"], o:[["The Brussels Times (Nov. 2026)","https://www.brusselstimes.com/brussels/2421985/brussels-gears-up-for-the-opening-of-kanal-centre-pompidou"], ["tarifs.org – Preise und Zeiten","https://tarifs.org/en/news/kanal-centre-pompidou-opens-brussels-28-november-2026-ticket-prices-hours-exhibitions"]],
  s:"Brüssels neues Museum für moderne Kunst, eröffnet am 28. November 2026 in einer riesigen Citroën-Werkstatt der 1930er Jahre. Etwa die Hälfte des Hauses ist frei zugänglich, auch die Dachterrasse.",
@@ -373,14 +373,14 @@ Die Kunst kommt zum Teil aus dem Centre Pompidou in Paris, das bis 2030 umgebaut
 ## Auf dem Dach
 Zum Schluss lohnt die Dachterrasse. Du siehst den Kanal, der lange als Grenze zwischen dem reichen und dem armen Brüssel galt, und auf der anderen Seite die Altstadt.`},
 {id:31, q:"Le Botanique, Rue Royale 236, Bruxelles", n:"Le Botanique", c:"spaziergang", lat:50.85459, lon:4.36585, m:20, r:1, g:1, sc:1,
- wp:["en:Botanical Garden of Brussels"], o:[["Le Botanique","https://botanique.be/"], BX_HG],
+ wp:["en:Botanical Garden of Brussels"], o:[["Heritage Days – Le Botanique","https://heritagedays.urban.brussels/en/programme/saint-josse-ten-noode/le-botanique/"], ["Le Botanique","https://botanique.be/"], BX_HG],
  s:"Der frühere botanische Garten mit seinem Gewächshaus aus den 1820er Jahren. Heute spielen in der Orangerie und unter der Kuppel Bands, und der Garten ist eine grüne Pause.",
  t:"Das Café im Gewächshaus öffnet meist zu den Konzerten. Der Garten ist frei zugänglich.",
  l:`Belgien war noch kein Land, da bauten Pflanzenfreunde hier schon ein Glashaus. Zwischen 1826 und 1829 entstand die lange Orangerie mit der runden Kuppel in der Mitte, dazu ein Garten mit Terrassen, die zur Unterstadt abfallen.
 
-Als später die Bahn Tunnel und Gleise quer durch die Stadt grub, wurde es für die Pflanzen zu eng. Der botanische Garten zog 1939 nach Meise vor die Stadt um. Zurück blieben alte Bäume und das leere Glashaus.
+Als die Bahn ihre Verbindung zwischen Nord- und Südbahnhof quer durch die Stadt baute, wurde es für die Pflanzen zu eng. Ende der 1930er Jahre zog der botanische Garten nach Meise vor die Stadt um. Zurück blieben alte Bäume und das leere Glashaus.
 
-Seit 1984 ist Le Botanique ein Kulturzentrum. Viele Bands spielten hier vor kleinem Publikum, bevor sie berühmt wurden. Im Garten lohnt der Blick auf die Bronzefiguren. Einige stammen von Constantin Meunier, der sonst vor allem Arbeiter und Bergleute darstellte. Dahinter ragen die Bürotürme des Nordviertels auf, ein starker Kontrast.`},
+Seit 1984 ist Le Botanique ein Kulturzentrum. Im Garten lohnt der Blick auf die Bronzefiguren. Das Figurenprogramm leitete ab 1894 Constantin Meunier mit, der sonst vor allem Arbeiter und Bergleute darstellte. Dahinter ragen die Bürotürme des Nordviertels auf, ein starker Kontrast.`},
 {id:32, q:"Arcades du Cinquantenaire, Bruxelles", n:"Jubelpark (Cinquantenaire)", c:"spaziergang", lat:50.84049, lon:4.39298, m:45, r:3, sc:1,
  wp:["en:Cinquantenaire"], o:[["Art & History Museum","https://en.wikipedia.org/wiki/Art_%26_History_Museum"], BX_BM],
  s:"Ein weiter Park mit einem gewaltigen Triumphbogen und drei großen Museen: Kunst und Geschichte, Autoworld mit alten Autos und das Militärmuseum.",
@@ -407,17 +407,17 @@ Im Parlamentarium führt dich ein Gerät durch die Ausstellung, auch auf Deutsch
 
 Draußen liegt die Place du Luxembourg, von allen nur Plux genannt. Am Donnerstagabend trifft sich hier nach der Arbeit das junge EU-Brüssel zum Bier. Dann hörst du alle Sprachen Europas durcheinander.`},
 {id:34, q:"House of European History, Bruxelles", n:"Haus der Europäischen Geschichte", c:"museum", lat:50.83993, lon:4.37859, m:90, r:2, sc:1,
- wp:["de:Haus der Europäischen Geschichte"], o:[["Haus der Europäischen Geschichte","https://historia-europa.ep.eu/en"], BX_BM],
+ wp:["de:Haus der Europäischen Geschichte"], o:[["Wikipedia: Leopold Park","https://en.wikipedia.org/wiki/Leopold_Park"], ["Haus der Europäischen Geschichte","https://historia-europa.ep.eu/en"], BX_BM],
  s:"Ein großes, kostenloses Museum über das, was Europa verbindet und trennt. Es liegt im hübschen Parc Léopold mit Teich und alten Bäumen.",
  t:"Eintritt frei, auch mit Tablet auf Deutsch. Danach sind es wenige Schritte zur Place Jourdan mit den berühmten Fritten von Maison Antoine.",
  l:`## Das Haus
-Das elegante Gebäude von 1935 war eine Zahnklinik für arme Kinder. Gestiftet hat sie George Eastman, der Gründer von Kodak. Im alten Wartesaal sind noch Wandbilder zu den Fabeln von La Fontaine erhalten, die den Kindern die Angst nehmen sollten.
+Das elegante Gebäude von 1935 war eine Zahnklinik für arme Kinder. Gestiftet hat sie George Eastman, der Gründer von Kodak. Im alten Wartesaal sind noch Wandbilder zu den Fabeln von La Fontaine erhalten.
 
 ## Die Ausstellung
 2017 zog das Museum ein. Es erzählt nicht die Geschichte einzelner Länder, sondern fragt: Was haben wir gemeinsam erlebt? Es beginnt mit der Sage von Europa auf dem Stier und führt über Revolutionen und Fabriken zu den beiden Weltkriegen und in die Gegenwart. Fast ohne Textschilder, dafür mit einem Tablet, das dir alles erklärt.
 
 ## Im Park
-Der Parc Léopold war einmal ein Zoo. Später bauten reiche Industrielle hier Institute für die Wissenschaft. In einem davon trafen sich die berühmtesten Forscher der Welt: Bei der Solvay-Konferenz von 1927 saßen Albert Einstein, Marie Curie und Niels Bohr nebeneinander.`},
+Der Parc Léopold war einmal ein Zoo. Später ließ der Industrielle Ernest Solvay hier Institute für die Wissenschaft bauen. In einem davon trafen sich die berühmtesten Forscher der Welt: Bei der Solvay-Konferenz von 1927 kamen Albert Einstein, Marie Curie und Niels Bohr zusammen.`},
 {id:35, q:"Museum des Sciences naturelles, Rue Vautier 29, Bruxelles", n:"Museum der Naturwissenschaften", c:"museum", lat:50.83665, lon:4.37640, m:105, r:2,
  wp:["en:Museum of Natural Sciences"], o:[["Museum der Naturwissenschaften","https://www.naturalsciences.be/en"], BX_BM],
  s:"Berühmt für seine Dinosaurier: Dutzende Iguanodons, die Bergleute 1878 tief unter der Erde fanden, stehen in einer der größten Dinosaurierhallen Europas.",
@@ -430,10 +430,10 @@ Im Museum stehen die Tiere aufrecht wie Kängurus. So stellte man sie sich im 19
 ## Der Rest des Hauses
 Außer Sauriern zeigt das Museum die Entwicklung des Lebens, eine große Sammlung von Mineralien und Säle über den Menschen. Nimm dir Zeit für die Galerie der Evolution, sie ist auch für Kinder gut verständlich.`},
 {id:36, q:"Maison Saint-Cyr, Square Ambiorix, Bruxelles", n:"Maison Saint-Cyr & Square Ambiorix", c:"kolonial", lat:50.84786, lon:4.38392, m:20, r:1, g:1, sc:1,
- wp:["en:Saint-Cyr House"], o:[BX_LP, ["LAB·AN (Brussels Museums)","https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"]],
+ wp:["en:Saint-Cyr House"], o:[["visit.brussels – Maison Saint-Cyr","https://visit.brussels/en/place/Saint-Cyr-House"], BX_LP, ["LAB·AN (Brussels Museums)","https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"]],
  s:"Nur vier Meter breit, aber die verspielteste Jugendstilfassade der Stadt. Das Haus steht an einem ruhigen Platz mit Teichen und Gärten nahe der EU-Kommission.",
  t:"Nur von außen zu sehen. In der Avenue Palmerston 2-4 steht das Hôtel van Eetvelde von Victor Horta, Teile davon sind als LAB·AN Samstag bis Montag geöffnet.",
- l:`Der Architekt Gustave Strauven war gerade einmal Anfang zwanzig, als er um 1900 dieses Haus für den Maler Georges Léonard de Saint-Cyr entwarf. Der Platz war knapp, also ging er in die Höhe und verzierte jeden Zentimeter. Schau dir die Geländer an: Das Eisen windet sich wie Ranken und Peitschenschnüre, jedes Stockwerk anders. Ganz oben sitzt ein kreisrundes Fenster.
+ l:`Der Architekt Gustave Strauven war gerade einmal Anfang zwanzig, als er um 1900 dieses Haus für den Maler und Dekorateur Georges Léonard de Saint-Cyr entwarf. 1903 war es fertig. Der Platz war knapp, also ging er in die Höhe und verzierte jeden Zentimeter. Schau dir die Geländer an: Das Eisen windet sich wie Ranken und Peitschenschnüre, jedes Stockwerk anders. Oben öffnet sich eine kreisrunde Loggia.
 
 Strauven hatte bei Victor Horta gelernt. Dessen Hôtel van Eetvelde steht nur ein paar Schritte entfernt und gehört zum UNESCO-Welterbe.
 
@@ -516,7 +516,7 @@ Am Ende bekommst du ein Glas. Der erste Schluck überrascht fast jeden, er schme
 Eigentlich sollte das Atomium nach einem halben Jahr wieder verschwinden. Aber die Brüsseler hatten es liebgewonnen. Von 2004 bis 2006 wurde es gründlich renoviert und bekam eine neue Haut aus Edelstahl.
 
 ## In den Kugeln
-Ein Aufzug schießt in 23 Sekunden nach oben, damals war er der schnellste Europas. Von der höchsten Kugel siehst du über die ganze Stadt. Danach fährst du auf Rolltreppen durch die schrägen Röhren, begleitet von Licht und Klang. In den anderen Kugeln gibt es Ausstellungen, auch über die Weltausstellung von 1958.
+Ein Aufzug bringt dich in 23 Sekunden nach oben. Von der höchsten Kugel siehst du über die ganze Stadt. Danach fährst du auf Rolltreppen durch die schrägen Röhren, begleitet von Licht und Klang. In den anderen Kugeln gibt es Ausstellungen, auch über die Weltausstellung von 1958.
 
 ## Rundherum
 Zu Füßen des Atomiums liegt Mini-Europe, mit Eiffelturm, Big Ben und Vesuv im Maßstab eins zu fünfundzwanzig. Schön ist auch der Park von Laeken nebenan.`},
@@ -533,7 +533,7 @@ Heute ist die Gare Maritime wieder voller Leben. Unter den alten Eisenbögen ste
  wp:["en:Royal Greenhouses of Laeken"], o:[["Belgisches Königshaus – Serres royales","https://www.monarchie.be/fr/patrimoine/serres-royales-de-laeken"], ["VRT NWS (2026)","https://www.vrt.be/vrtnws/fr/2026/03/20/les-serres-royales-de-laeken-ouvrent-leurs-portes-au-public-le-1/"]],
  s:"Ein Palast aus Glas für die Pflanzen des Königs, mit Palmen, Kamelien und langen Gängen voller Fuchsien. Geöffnet ist er nur etwa drei Wochen im Frühling.",
  t:"2026 ging es am 17. April los. Die Termine für 2027 gibt das Königshaus Anfang des Jahres bekannt, Karten nur online und schnell weg. Sonst siehst du die Kuppeln nur aus der Ferne.",
- l:`König Leopold der Zweite liebte exotische Pflanzen. 1873 beauftragte er den Architekten Alphonse Balat mit einer ganzen Stadt aus Glas neben seinem Schloss. Der erste Bau war der Wintergarten, eine Kuppel so hoch, dass Palmen darin ausgewachsen Platz finden. Danach kamen immer neue Häuser dazu, verbunden durch gläserne Gänge.
+ l:`König Leopold der Zweite liebte exotische Pflanzen. Er beauftragte den Architekten Alphonse Balat mit einer ganzen Stadt aus Glas neben seinem Schloss. Ab 1874 entstand der Wintergarten, eine Kuppel so hoch, dass Palmen darin ausgewachsen Platz finden. Bis 1905 kamen immer neue Häuser dazu, verbunden durch gläserne Gänge.
 
 Im Büro von Balat arbeitete damals ein junger Mann namens Victor Horta. Was er hier über Eisen und Glas lernte, machte ihn später zum Meister des Jugendstils.
 
@@ -554,7 +554,7 @@ Drinnen überrascht das warme Licht. Wände und Bögen sind mit gelblicher Keram
 
 Mit dem Aufzug fährst du zur Plattform unter der Kuppel. Du schaust die lange, gerade Allee hinunter bis ins Zentrum und siehst auf der anderen Seite das Atomium. Weil du nicht im Zentrum stehst, hast du die ganze Stadt vor dir.`},
 {id:47, q:"Train World, Schaerbeek", n:"Train World", c:"museum", lat:50.87806, lon:4.37944, m:120, r:2,
- wp:["en:Train World"], o:[["Visiter Bruxelles – Train World","https://visiter-bruxelles.fr/musees-bruxelles/train-world/"], ["La souris globe-trotteuse","https://www.lasourisglobe-trotteuse.fr/train-world/"]],
+ wp:["en:Train World"], o:[["Culture Trip – Train World","https://theculturetrip.com/europe/belgium/articles/a-brief-history-of-train-world-and-schaerbeek-station"], ["Visiter Bruxelles – Train World","https://visiter-bruxelles.fr/musees-bruxelles/train-world/"], ["La souris globe-trotteuse","https://www.lasourisglobe-trotteuse.fr/train-world/"]],
  s:"Das Eisenbahnmuseum im prachtvollen Bahnhof Schaerbeek ist inszeniert wie ein Theaterstück, mit alten Dampfloks, königlichen Wagen und viel Licht und Klang.",
  t:"Dienstag bis Sonntag 10 bis 17 Uhr, letzter Einlass 15.30 Uhr. Der Zug vom Hauptbahnhof hält direkt vor der Tür.",
  l:`## Im Bahnhof
@@ -563,18 +563,18 @@ Belgien war Vorreiter der Eisenbahn. 1835 fuhr von Brüssel nach Mechelen der er
 ## In den Hallen
 Ausgedacht hat sich die Ausstellung der Comiczeichner François Schuiten, bekannt für seine fantastischen Städte. Darum fühlst du dich hier wie in einem seiner Alben: Lokomotiven tauchen aus dem Dunkel auf, es zischt und rattert.
 
-Zu sehen ist die „Pays de Waes“, eine der ältesten erhaltenen Dampfloks Europas. Der Star aber ist die Atlantic Typ 12 von 1939, windschnittig wie eine Rakete. Dazu kommen Wagen der Königsfamilie und ein altes Bahnwärterhaus.
+Zu sehen ist die „Pays de Waes“ aus den 1840er Jahren, die älteste erhaltene Dampflok auf dem europäischen Festland. Ganz anders wirkt die Typ 12, windschnittig wie eine Rakete. Dazu kommen Wagen der Königsfamilie und ein altes Bahnwärterhaus.
 
-Eine Abteilung erzählt auch von dunklen Zeiten, denn mit Zügen wurden im Zweiten Weltkrieg Menschen in die Lager gebracht.`},
+Ein Waggon erinnert an dunkle Zeiten, denn mit Zügen wurden im Zweiten Weltkrieg jüdische Menschen in die Lager gebracht.`},
 {id:48, q:"Galerie d'Ixelles, Ixelles", n:"Matongé", c:"viertel", lat:50.83690, lon:4.36490, m:25, r:1, g:1, fk:["street"],
- wp:["fr:Matonge"], o:[["Guide Michelin – Le Tournant (Matongé)","https://guide.michelin.com/be/fr/bruxelles-capitale/ixelles/restaurant/le-tournant"], BX_LP],
+ wp:["fr:Matonge"], o:[["Universität Lüttich – Matonge","https://www.reflexions.uliege.be/cms/c_44052/en/matonge-a-story-of-congolese-immigration?part=2"], ["Médialatitudes – Matonge","https://medialatitudes.be/en/longform/matonge-crossroads-of-afro-descendant-struggles/"], ["Guide Michelin – Le Tournant (Matongé)","https://guide.michelin.com/be/fr/bruxelles-capitale/ixelles/restaurant/le-tournant"], BX_LP],
  s:"Das kongolesische Viertel an der Porte de Namur. In der Galerie d'Ixelles reihen sich Friseure, bunte Stoffe und Lokale mit Gerichten aus Zentralafrika.",
  t:"Am lebendigsten ist es am Samstagnachmittag. Bitte frag, bevor du Menschen fotografierst.",
- l:`Der Name kommt aus Kinshasa. Matongé heißt dort ein Viertel, das für Musik und Nachtleben bekannt ist. Ende der 1950er Jahre, kurz vor der Unabhängigkeit des Kongo, entstand hier in Ixelles ein Wohnheim für kongolesische Studenten. Rundherum öffneten Läden und Cafés, und so wuchs ein Stück Afrika mitten in Brüssel.
+ l:`Der Name kommt aus Kinshasa. Matongé heißt dort ein Viertel, das für Musik und Nachtleben bekannt ist. Um 1960, als der Kongo unabhängig wurde, trafen sich Kongolesen gern rund um die Porte de Namur. In der Maison Africaine wohnten Studenten aus Afrika. Später öffneten Läden, Friseure und Tanzlokale, und so wuchs ein Stück Afrika mitten in Brüssel.
 
 Geh durch die überdachte Galerie d'Ixelles. Aus den Friseursalons kommt Musik, in den Schaufenstern liegen Stoffe mit großen Mustern. In den Lebensmittelläden gibt es Kochbananen, Maniok und getrockneten Fisch. Probier Poulet Moambe, Huhn in einer Soße aus Palmnüssen.
 
-Das Viertel erinnert auch an eine schwere Geschichte, denn der Kongo war bis 1960 belgische Kolonie. Ganz in der Nähe trägt ein Platz den Namen von Patrice Lumumba, dem ersten Premierminister des unabhängigen Kongo, der 1961 ermordet wurde.`},
+Das Viertel erinnert auch an eine schwere Geschichte, denn der Kongo war bis 1960 belgische Kolonie. Seit 2018 trägt ganz in der Nähe ein Platz den Namen von Patrice Lumumba, dem ersten Premierminister des unabhängigen Kongo, der 1961 ermordet wurde.`},
 {id:49, q:"Maison Cauchie, Rue des Francs 5, Etterbeek", n:"Maison Cauchie", c:"kolonial", lat:50.83843, lon:4.39535, m:20, r:1, g:1, sc:1,
  wp:["en:Cauchie House"], o:[["Maison Cauchie","https://cauchie.be/"], BX_BM],
  s:"Ein Künstlerehepaar machte 1905 sein Wohnhaus zur Visitenkarte. Die ganze Fassade ist mit Frauenfiguren in Kratztechnik geschmückt.",
@@ -585,14 +585,14 @@ Die Frauen in langen Gewändern stehen für die Künste, etwa Malerei, Musik und
 
 Nach dem Tod der beiden geriet alles in Vergessenheit. Die Wandbilder im Inneren verschwanden unter Tapete, und das Haus sollte abgerissen werden. Neue Besitzer erkannten den Schatz und restaurierten es über viele Jahre. Die strengen, geraden Linien erinnern übrigens mehr an Wien und Glasgow als an Hortas schwungvolle Ranken.`},
 {id:50, q:"Maison Hannon, Avenue de la Jonction 1, Saint-Gilles", n:"Maison Hannon", c:"museum", lat:50.82086, lon:4.35226, m:60, r:1, g:1, sc:1,
- wp:["en:Hôtel Hannon"], o:[["Maison Hannon","https://maisonhannon.be/en/"], BX_BM],
+ wp:["en:Hôtel Hannon"], o:[["VRT NWS – Eröffnung 2023","https://www.vrt.be/vrtnws/en/2023/06/01/art-nouveau-museum-in-saint-gillis-reopens-after-years-of-renova/"], ["Maison Hannon","https://maisonhannon.be/en/"], BX_BM],
  s:"Ein Jugendstilhaus mit großem Wandgemälde im Treppenhaus, das seit 2023 Museum ist. Viel weniger bekannt als das Horta-Museum und nur wenige Minuten entfernt.",
- t:"Gut mit dem Horta-Museum zu verbinden. Zeitfenster am besten online buchen.",
- l:`Édouard Hannon war Ingenieur bei der Chemiefirma Solvay und ein leidenschaftlicher Fotograf. Auf seinen Reisen lernte er in Nancy die Glas- und Möbelkünstler des französischen Jugendstils kennen. Zu Hause bat er seinen Freund, den Architekten Jules Brunfaut, um ein Haus im neuen Stil. Es wurde um 1903 fertig und blieb Brunfauts einziges Jugendstilhaus.
+ t:"Montag bis Mittwoch geschlossen, Donnerstag ab 13 Uhr, Freitag ab 11 Uhr, am Wochenende ab 10 Uhr offen. Gut mit dem Horta-Museum zu verbinden, am besten online buchen.",
+ l:`Édouard Hannon war Ingenieur bei der Chemiefirma Solvay und ein leidenschaftlicher Fotograf. Auf seinen Reisen lernte er in Nancy die Glas- und Möbelkünstler des französischen Jugendstils kennen. Zu Hause bat er seinen Freund, den Architekten Jules Brunfaut, um ein Haus im neuen Stil. Es entstand 1903 bis 1904 und blieb Brunfauts einziges Jugendstilhaus.
 
 An der Ecke wölbt sich ein großer Erker mit buntem Glas, darüber sitzt ein Relief mit einer spinnenden Frau. Drinnen zieht das Treppenhaus alle Blicke auf sich. Ein riesiges Gemälde von Paul-Albert Baudouin begleitet dich die Stufen hinauf, mit Figuren wie aus einem Traum.
 
-Lange stand das Haus leer, die Möbel waren verkauft. Seit 2023 ist es ein Museum und holt nach und nach originale Stücke zurück.`}
+Bis 1965 wohnte hier die Familie. Nach langer Restaurierung ist das Haus seit Juni 2023 ein Museum.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

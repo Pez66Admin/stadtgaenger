@@ -71,7 +71,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="476a0ba877";
+<script>(function(){var B="912e0aabc8";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -6625,6 +6625,7 @@ const OH = {
     46: ["Apr-Oct 09:00-17:30; Nov-Mar 09:00-16:30", "https://www.thetripverdict.com/basilica-of-the-sacred-heart-brussels"],
     47: ["Tu-Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
     49: ["Sa 10:00-17:00; Su-Fr off", "https://cauchie.be/"],
+    50: ["Mo-We off; Th 13:00-18:00; Fr 11:00-18:00; Sa,Su 10:00-18:00", "https://maisonhannon.be/en/node/34"],
   },
   gt: {
     1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],
@@ -7453,7 +7454,7 @@ MK.trip = {
 }
 
 /* ---------- Nachgeladene Städte (build.py, Audit B4) ---------- */
-CITY.lazy["bx"] = {src: "c/bx.js?v=2f68d5347b", meta: {"id": "bx", "name": "Brüssel", "gq": "Bruxelles", "region": "Belgien", "alias": ["Bruxelles", "Brussel", "Brussels", "Bruessel", "Ville de Bruxelles", "Stad Brussel"], "center": [50.8467, 4.3525], "n": 50}};
+CITY.lazy["bx"] = {src: "c/bx.js?v=a3cf4b5763", meta: {"id": "bx", "name": "Brüssel", "gq": "Bruxelles", "region": "Belgien", "alias": ["Bruxelles", "Brussel", "Brussels", "Bruessel", "Ville de Bruxelles", "Stad Brussel"], "center": [50.8467, 4.3525], "n": 50}};
 SKY["bx"] = {"name": "Brüssel", "c": ["#F2C14E", "#E98A6B", "#8FC7E8"], "d": "M0 150 L0 112 L14 112 M86 112 L92 112 L92 86 L96 86 L96 80 Q104 66 112 80 L112 86 L116 86 L116 78 L120 78 L120 72 L124 72 L124 66 L132 66 L132 72 L136 72 L136 78 L140 78 L140 86 L144 86 L144 112 L148 112 L148 84 L152 78 L178 78 L178 56 L181 56 L181 44 L183 44 L187 24 L191 44 L193 44 L193 56 L196 56 L196 78 L216 78 L220 84 L220 112 L226 112 L226 62 L238 62 L238 82 L244 74 L250 82 L250 62 L262 62 L262 112 L268 112 L268 84 L322 84 L322 112 L328 112 L328 92 L342 92 L342 80 L354 80 L354 70 Q364 52 374 70 L374 80 L386 80 L386 92 L400 92 L400 150", "x": "M50 32 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M50 66 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M50 100 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M24 50 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M76 50 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M24 84 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M76 84 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M50 39 L50 59 M50 73 L50 93 M29 47 L44 36 M71 47 L56 36 M24 56 L24 78 M76 56 L76 78 M29 87 L44 97 M71 87 L56 97 M30 53 L44 63 M70 53 L56 63 M30 81 L44 70 M70 81 L56 70 M14 112 L86 112 M44 104 L38 112 M56 104 L62 112 M100 112 L100 92 L108 92 L108 112 M126 112 L126 96 L134 96 L134 112 M122 84 L138 84 M100 84 L108 84 M187 24 L187 16 M184 19 L190 19 M187 62 L187 72 M156 84 L156 94 M164 84 L164 94 M172 84 L172 94 M202 84 L202 94 M210 84 L210 94 M154 112 L154 102 Q158 98 162 102 L162 112 M168 112 L168 102 Q172 98 176 102 L176 112 M182 112 L182 100 Q187 94 192 100 L192 112 M200 112 L200 102 Q204 98 208 102 L208 112 M232 70 L232 82 M256 70 L256 82 M244 88 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M240 112 L240 102 Q244 97 248 102 L248 112 M273 112 L273 98 Q279 91 285 98 L285 112 M289 112 L289 98 Q295 91 301 98 L301 112 M305 112 L305 98 Q311 91 317 98 L317 112 M289 84 L291 78 L299 78 L301 84 M295 78 L295 72 M358 80 L358 72 M364 80 L364 72 M370 80 L370 72 M364 61 L364 52 M336 112 L336 98 M348 112 L348 98 M358 112 L358 98 L370 98 L370 112 M380 112 L380 98 M392 112 L392 98"};
 PREPARED.push({wp: "Brüssel", c: () => cityGet("bx"), img: "linear-gradient(135deg,#2B2A4C,#8C4A5E 55%,#F2C14E)", tag: "Belgien", info: () => "50 Orte · Führungen zum Anhören · Geheimtipps"});
 CITY.lazy["bz"] = {src: "c/bz.js?v=27c0a4d063", meta: {"id": "bz", "name": "Bozen", "gq": "Bozen", "region": "Südtirol, Italien", "alias": ["Bolzano", "Bozen-Bolzano", "Bulsan"], "center": [46.499, 11.354], "n": 27}};
