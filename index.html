@@ -71,7 +71,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="912e0aabc8";
+<script>(function(){var B="8ae6debde0";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -2036,17 +2036,19 @@ function applyFriend(){ const F = S.friend, h = document.querySelector("#v-citie
   if (F.wish) friendWish(F, h);
   if (S.view==="home") renderHome(); }
 // Reisewunsch: öffnet WhatsApp mit fertiger Nachricht. Ohne Nummer wählt der Freund den Kontakt selbst, so steht keine Nummer im Code.
+// "wish": true = gemeinsame Reise wünschen, "wish": "solo" = nur um die Vorbereitung einer Stadt bitten (reist ohne den Gastgeber).
 function friendWish(F, h){
   if (document.getElementById("fwish")) return;
-  const box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
-  box.innerHTML = `<h2>Nächste Reise wünschen</h2><p class="note" style="margin:0 0 8px">Reise per WhatsApp von ${esc(F.owner||"mir")} wünschen: Stadt und Zeit eintragen, dann wird die Stadt in bester Qualität vorbereitet.</p>
+  const solo = F.wish === "solo", box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
+  box.innerHTML = `<h2>${solo ? "Stadt vorbereiten lassen" : "Nächste Reise wünschen"}</h2><p class="note" style="margin:0 0 8px">${solo ? `Wohin geht deine nächste Reise? Stadt eintragen, wenn du magst auch die Zeit, und ${esc(F.owner||"mir")} per WhatsApp Bescheid geben, dann wird die Stadt in bester Qualität vorbereitet.` : `Reise per WhatsApp von ${esc(F.owner||"mir")} wünschen: Stadt eintragen, wenn du magst auch die Zeit, dann wird die Stadt in bester Qualität vorbereitet.`}</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><input id="fwCity" type="text" placeholder="Stadt, z. B. Lissabon" autocomplete="off" style="flex:2 1 160px">
-    <input id="fwWhen" type="text" placeholder="Wann?" autocomplete="off" style="flex:1 1 110px"></div>
-    <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">✈️ Reise per WhatsApp wünschen</button>`;
+    <input id="fwWhen" type="text" placeholder="Wann? (freiwillig)" aria-label="Wann? (freiwillig)" autocomplete="off" style="flex:1 1 150px"></div>
+    <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">${solo ? "✈️ Per WhatsApp anfragen" : "✈️ Reise per WhatsApp wünschen"}</button>`;
   h.insertAdjacentElement("afterend", box);
   $("#fwGo").onclick = () => { const c = $("#fwCity").value.trim(), w = $("#fwWhen").value.trim();
     if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
-    const msg = `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
+    const msg = solo ? `Hallo ${F.owner||""}! ${w ? `Ich plane eine Reise nach ${c} (${w}). Kannst du die Stadt bitte` : `Kannst du bitte die Stadt ${c}`} für mich in Stadtgänger vorbereiten? 🧳✨\n${F.name}`
+      : `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
     (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
 }
 (function(){ try{
