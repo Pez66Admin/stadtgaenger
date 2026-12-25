@@ -63,6 +63,14 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       const items = await page.locator("#list button.item").count();
       check(items >= 10, `Entdecken: ${items} Orte`);
 
+      await page.locator('#lmSeg button[data-v="map"]').click();
+      await page.locator("#mapList > .fsbtn").click();
+      await page.waitForSelector("#mapList.mfull");
+      await page.locator("#mapList > .fsbtn").click();
+      await page.waitForSelector("#mapList:not(.mfull)");
+      check(true, "Karte groß und wieder klein");
+      await page.locator('#lmSeg button[data-v="list"]').click();
+
       await page.locator("#list button.item").first().click();
       await page.waitForSelector("#sheet:not([hidden]) h2");
       check((await page.locator("#sheet h2").first().innerText()).length > 2, "Ort geöffnet");
