@@ -531,25 +531,24 @@ FR.food = [
   {chk:"12/2026", n:"Bars rund um den Augustinerplatz", area:1, lat:47.99330, lon:7.85230, kinds:["bar"], s:"In Gerberau, Salzstraße und Grünwälderstraße findest du Weinbars, Cocktailbars und Biergärten. Bei Wärme sitzt man auf den Stufen des Platzes."},
   {chk:"12/2026", n:"Kneipen im Stühlinger", area:1, lat:47.99700, lon:7.83700, kinds:["bar"], s:"Rund um den Stühlinger Kirchplatz liegen gemütliche Eckkneipen und kleine Bars, in denen vor allem Leute aus dem Viertel sitzen."},
   {chk:"12/2026", n:"Lange Rote auf dem Münstermarkt", lat:47.99590, lon:7.85270, kinds:["street","snack"], s:"Die lange Bratwurst im Brötchen gehört zu Freiburg wie die Bächle. Montag bis Samstag am Vormittag an den Ständen auf der Nordseite des Münsters."},
-  {chk:"12/2026", n:"Markthalle", lat:47.99375, lon:7.84969, kinds:["snack","street","lokal"], s:"Stände mit Küche aus aller Welt unter einem Dach, von Curry bis Austern. Freitag und Samstag bis Mitternacht, sonntags geschlossen."},
-  {chk:"12/2026", n:"Hausbrauerei Feierling", lat:47.99348, lon:7.85280, kinds:["lokal","bar"], s:"Naturtrübes Bier aus eigener Brauerei und gegenüber der älteste Biergarten der Innenstadt, unter großen Kastanien am Kanal."},
+  {chk:"12/2026", n:"Markthalle", lat:47.99375, lon:7.84969, kinds:["snack","street","lokal"], s:"Rund 20 Stände mit Küche aus der Region und aus aller Welt unter einem Dach. Freitag und Samstag bis Mitternacht, sonntags geschlossen."},
+  {chk:"12/2026", n:"Hausbrauerei Feierling", lat:47.99348, lon:7.85280, kinds:["lokal","bar"], s:"Naturtrübes Bier aus eigener Brauerei und gegenüber ein schattiger Biergarten."},
   {chk:"12/2026", n:"Kastaniengarten", lat:47.99275, lon:7.85589, kinds:["lokal","bar"], s:"Biergarten am Schlossberg mit Blick über die Dächer bis zum Kaiserstuhl. Badische Vesper, Bier und Wein, zu Fuß in wenigen Minuten vom Schwabentor."},
-  {chk:"12/2026", n:"Harmonie", lat:47.99395, lon:7.85084, kinds:["lokal"], s:"Lebhaftes Lokal in der Grünwälderstraße mit großer Auswahl an Flammkuchen. Unkompliziert und gut vor oder nach dem Kino nebenan."},
-  {chk:"12/2026", n:"Goldener Sternen", lat:48.00619, lon:7.84759, kinds:["lokal"], s:"Wirtshaus mit Biergarten nördlich der Altstadt, badische Küche und viele Stammgäste."},
-  {chk:"12/2026", n:"Enoteca", lat:47.99292, lon:7.85345, kinds:["lokal","bar"], s:"Italienische Küche und viele offene Weine in der Gerberau. Gut für einen langen Abend mit Antipasti."},
+  {chk:"12/2026", n:"Harmonie", lat:47.99395, lon:7.85084, kinds:["lokal"], s:"Lebhaftes Lokal in der Grünwälderstraße mit Flammkuchen in vielen Varianten und viel Auswahl für Vegetarier."},
+  {chk:"12/2026", n:"Goldener Sternen", lat:48.00619, lon:7.84759, kinds:["lokal"], s:"Alteingesessenes Wirtshaus nördlich der Altstadt mit badischer und schwäbischer Küche und schattigem Biergarten."},
+  {chk:"12/2026", n:"Enoteca", lat:47.99292, lon:7.85345, kinds:["lokal","bar"], s:"Klassische italienische Küche in der Gerberau, seit über 30 Jahren. Auf der Weinkarte stehen mehr als 400 Weine."},
   {chk:"12/2026", n:"Skajo", lat:47.99599, lon:7.85085, kinds:["bar","lokal"], s:"Restaurant und Bar über den Dächern der Kaiser-Joseph-Straße, mit Blick direkt auf das Münster. Für den Sonnenuntergang früh kommen."},
-  {chk:"12/2026", n:"One Trick Pony", lat:47.99356, lon:7.85367, kinds:["bar"], s:"Kleine, dunkle Cocktailbar an Oberlinden mit eigenen Drinks. Ab 18 Jahren, es darf geraucht werden."},
+  {chk:"12/2026", n:"One Trick Pony", lat:47.99356, lon:7.85367, kinds:["bar"], s:"Cocktailbar in einem alten Gewölbekeller an Oberlinden, mit eigenen Drinks und Klassikern."},
   {chk:"12/2026", n:"Waldrestaurant St. Ottilien", lat:48.00293, lon:7.89965, kinds:["lokal"], s:"Altes Ausflugsgasthaus im Wald neben der Wallfahrtskapelle, mit Terrasse. Schöner Abschluss für die Wanderung über den Schlossberg."},
   {chk:"12/2026", n:"Restaurant Waldsee", lat:47.98286, lon:7.87556, kinds:["lokal","cafe"], s:"Terrasse direkt am kleinen Waldsee, mit Biergarten und Frühstück am Wochenende."},
-  {chk:"12/2026", n:"Eiscafé Lazzarin", lat:47.99536, lon:7.85162, kinds:["cafe","sweet"], s:"Italienisches Eis direkt am Münsterplatz, seit Generationen eine Freiburger Institution. An warmen Tagen steht man an, es geht aber schnell."},
-  {chk:"12/2026", n:"Kolben-Kaffee-Akademie", lat:47.99369, lon:7.84911, kinds:["cafe","sweet"], s:"Das älteste Stehcafé der Stadt, gleich beim Martinstor. Gute Bohnen, eigene Pâtisserie und immer Betrieb."},
-  {chk:"12/2026", n:"Café Hinterzimmer", lat:47.99405, lon:7.85147, kinds:["cafe","sweet"], s:"Kleines Café in einem überdachten Durchgang zwischen Grünwälderstraße und Salzstraße, mit vielen veganen Kuchen."},
-  {chk:"12/2026", n:"Kohi", lat:47.99192, lon:7.84736, kinds:["cafe"], s:"Schlicht und japanisch angehaucht, mit Spezialitätenkaffee und feinem Gebäck. Nur ein paar Schritte vom Martinstor."},
-  {chk:"12/2026", n:"Café Norso", lat:48.00476, lon:7.85704, kinds:["cafe","sweet"], s:"Café in einer Jugendstilvilla in Herdern mit eigener Backstube. Passt gut zum Spaziergang über den Alten Friedhof."},
-  {chk:"12/2026", n:"Café Alma", lat:47.98993, lon:7.84441, kinds:["cafe","lokal"], s:"Nachbarschaftscafé an der Dreisam mit hausgemachten Gerichten aus der Region, dazu guter Wein."},
-  {chk:"12/2026", n:"Elephant Beans", lat:47.98803, lon:7.84594, kinds:["cafe"], s:"Kleinrösterei in der Wiehre mit wenigen Plätzen und sehr gutem Espresso. Bohnen gibt es auch zum Mitnehmen."},
-  {chk:"12/2026", n:"Biene Fritz", lat:47.98828, lon:7.86152, kinds:["cafe","sweet"], s:"Café mit eigener Imkerei in der Oberwiehre. Der Honig stammt von den eigenen Bienen, die Kuchen sind hausgemacht."},
-  {chk:"12/2026", n:"Café POW", lat:47.99411, lon:7.83989, kinds:["cafe","lokal"], s:"Café im Innenhof des Grünhofs beim Bahnhof, mit Mittagstisch unter der Woche und Biergartenstimmung im Sommer."}
+  {chk:"12/2026", n:"Eiscafé Lazzarin", lat:47.99536, lon:7.85162, kinds:["cafe","sweet"], s:"Italienisches Eis direkt am Münsterplatz. In der kalten Jahreszeit vorher prüfen, ob geöffnet ist."},
+  {chk:"12/2026", n:"Kolben-Kaffee-Akademie", lat:47.99369, lon:7.84911, kinds:["cafe","sweet"], s:"1983 als erstes Stehcafé der Stadt eröffnet, gleich beim Martinstor. Bekannt für Kaffee, Kuchen und Torten aus der eigenen Pâtisserie."},
+  {chk:"12/2026", n:"Kohi", lat:47.99192, lon:7.84736, kinds:["cafe"], s:"Café mit Kaffee und Gebäck, nur ein paar Schritte vom Martinstor."},
+  {chk:"12/2026", n:"Café Norso", lat:48.00476, lon:7.85704, kinds:["cafe","sweet"], s:"Café in einer Jugendstilvilla in Herdern mit gutem Kaffee und hausgemachten Kuchen und Croissants. Passt gut zum Spaziergang über den Alten Friedhof."},
+  {chk:"12/2026", n:"Café Alma", lat:47.98993, lon:7.84441, kinds:["cafe","lokal"], s:"Gemütliches Café nahe der Dreisam. Vieles ist hausgemacht, oft mit Zutaten von kleinen Betrieben aus der Region. Am Wochenende besser reservieren."},
+  {chk:"12/2026", n:"Elephant Beans", lat:47.98803, lon:7.84594, kinds:["cafe"], s:"Kleine Rösterei mit Café in der Wiehre, eine der ersten der neuen Kaffeekultur in Deutschland. Sonntags geschlossen."},
+  {chk:"12/2026", n:"Biene Fritz", lat:47.98828, lon:7.86152, kinds:["cafe","sweet"], s:"Café mit eigener Imkerei in der Oberwiehre. Zu den hausgemachten Kuchen gibt es Honig aus dem Sternwald."},
+  {chk:"12/2026", n:"Café POW", lat:47.99411, lon:7.83989, kinds:["cafe","lokal"], s:"Café mit Biergarten in einem ruhigen Hof beim Bahnhof, mit Mittagstisch, Kuchen und Flammkuchen. Seit 2025 läuft es unter dem Namen La Cornerie weiter, vorher prüfen, ob es geöffnet ist."}
 ];
 
 FR.events = [
@@ -603,33 +602,33 @@ const frW = () => ({s:"fal", l:"Top-Weinbar", y:"", u:FR_G.fw});
 FR.guides = [
   /* ---- Michelin-Sterne ---- */
   {n:"Zur Wolfshöhle", lat:47.99451, lon:7.85483, al:["Wolfshöhle"], a:"Konviktstraße 8 (Altstadt)", kinds:["fein"],
-   s:"Martin Fauster kocht in einer der schönsten Gassen der Altstadt, klar und mit Anklängen an seine steirische Heimat. Im Sommer Tische in der Gasse.", g:[frM("wolfshohle-1198858","Stern")]},
+   s:"Martin Fauster kocht in einer der schönsten Gassen der Altstadt, klassisch und mit Anklängen an seine österreichische Heimat. Im Sommer Tische in der Gasse.", g:[frM("wolfshohle-1198858","Stern")]},
   {n:"Jacobi", lat:47.99445, lon:7.85395, a:"Herrenstraße 43 (Altstadt)", kinds:["fein"],
-   s:"Christoph Kaiser serviert ein langes Menü fast nur mit Zutaten aus der Region. Wenige Plätze, darum früh reservieren.", g:[frM("jacobi","Stern")]},
+   s:"Christoph Kaiser serviert ein langes Menü mit vielen Zutaten aus der Region. Früh reservieren.", g:[frM("jacobi","Stern")]},
   {n:"Colombi Restaurant Zirbelstube", lat:47.99700, lon:7.84798, al:["Zirbelstube","Colombi Restaurant","Colombi"], a:"Rotteckring 16 (Colombi Hotel)", kinds:["fein"],
-   s:"Klassische französische Küche in einer holzgetäfelten Stube im Colombi Hotel, der feinen Adresse der Stadt. Auch ein veganes Menü.", g:[frM("colombi-restaurant","Stern")]},
+   s:"Klassische französische Küche mit Anklängen ans Mittelmeer in einer holzgetäfelten Stube im Colombi Hotel, der feinen Adresse der Stadt.", g:[frM("colombi-restaurant","Stern")]},
   {n:"Hawara", lat:47.98946, lon:7.85685, a:"Dreikönigstraße 8 (Wiehre)", kinds:["fein"],
-   s:"Junges Team in der Wiehre mit japanischen Ideen und Gemüse aus dem eigenen Garten. Stern seit 2025.", g:[frM("hawara","Stern")]},
+   s:"Moderne Küche mit Stern. Früh reservieren.", g:[frM("hawara","Stern")]},
   {n:"Eichhalde", lat:48.00669, lon:7.86482, a:"Stadtstraße 91 (Herdern)", kinds:["fein"],
-   s:"Federico Campolattano kocht in Herdern moderne italienische Menüs, seine Frau Valentina Tito führt den Service.", g:[frM("eichhalde","Stern")]},
+   s:"Italienische Küche mit Stern im Stadtteil Herdern.", g:[frM("eichhalde","Stern")]},
   /* ---- Empfehlungen im Guide Michelin ---- */
   {n:"Drexlers", lat:47.99812, lon:7.84637, al:["Drexler's"], a:"Rosastraße 9 (beim Colombipark)", kinds:["fein","lokal"],
-   s:"Lässiges Bistro zwischen Bahnhof und Altstadt, badisch und mediterran, mit sehr großer Weinkarte.", g:[frM("drexlers"), {s:"fal", l:"88 Punkte", y:"2027", u:"https://www.falstaff.com/en/restaurants/drexlers"}]},
+   s:"Lässiges Bistro zwischen Bahnhof und Altstadt, saisonal mit französischen und italienischen Ideen. Spannende, fair kalkulierte Weinkarte.", g:[frM("drexlers"), {s:"fal", l:"88 Punkte", y:"2027", u:"https://www.falstaff.com/en/restaurants/drexlers"}]},
   {n:"Löwengrube", lat:47.99403, lon:7.85445, a:"Konviktstraße 12 (Altstadt)", kinds:["fein"],
-   s:"Gemütliches Restaurant mit kleiner Terrasse in der Konviktstraße, saisonale Küche mit kreativen Einfällen.", g:[frM("lowengrube")]},
+   s:"Frühere Weinstube in der Konviktstraße mit geschützter Terrasse. Amadeus Kura kocht modern und meist regional.", g:[frM("lowengrube")]},
   {n:"Basho-An", lat:47.99766, lon:7.84971, al:["Basho An"], a:"Merianstraße 10 (Altstadt)", kinds:["lokal","fein"],
-   s:"Japanisches Restaurant mit Sushi-Theke, wo du den Köchen auf die Hände schaust.", g:[frM("basho-an")]},
+   s:"Japanische Küche in Freiburg, empfohlen im Guide Michelin.", g:[frM("basho-an")]},
   {n:"Hirschen", lat:48.01537, lon:7.80155, al:["Hirschen Lehen","Hotel Hirschen"], a:"Breisgauer Straße 47 (Lehen)", kinds:["lokal","fein"],
-   s:"Alteingesessenes Gasthaus im Stadtteil Lehen, badische Klassiker sehr sorgfältig gekocht.", g:[frM("hirschen72909")]},
+   s:"Gasthaus im Stadtteil Lehen, die Küche setzt auf frische Produkte direkt vom Erzeuger.", g:[frM("hirschen72909")]},
   {n:"Cross-over", lat:47.96847, lon:7.69788, a:"St.-Erentrudis-Straße 12 (Schloss Reinach, Munzingen)", kinds:["lokal","fein"],
    s:"Modernes Restaurant unter alter Holzdecke im Schloss Reinach am Tuniberg. Schöne Terrasse im Hof. 2026 neu im Guide Michelin.", g:[frM("cross-over")]},
   /* ---- Slow Food Genussführer ---- */
   {n:"Kartoffelhaus", lat:47.98808, lon:7.84635, a:"Basler Straße 10 (Wiehre)", kinds:["lokal"],
-   s:"Alles rund um die Kartoffel, vom Ofen bis zu Brägele, mit viel Bio und auch für Vegetarier. Preiswert und familienfreundlich.", g:[frS("kartoffelhaus")]},
+   s:"Hier dreht sich vieles um die Kartoffel. Von Slow Food empfohlen.", g:[frS("kartoffelhaus")]},
   {n:"Das Blümchen", lat:48.00065, lon:7.71645, al:["Gasthaus Blume","Blümchen"], a:"Unterdorf 2 (Opfingen)", kinds:["lokal"],
-   s:"Gasthaus im Winzerdorf Opfingen am Tuniberg, regionale Küche mit Zutaten von Höfen in der Nachbarschaft.", g:[frS("gasthaus-blume")]},
+   s:"Gasthaus im Winzerdorf Opfingen am Tuniberg, von Slow Food empfohlen.", g:[frS("gasthaus-blume")]},
   {n:"Scheunenstrauße Waltershofen", lat:48.02399, lon:7.72086, al:["Scheunenstrauße"], a:"Umkircher Straße 11 (Waltershofen)", kinds:["lokal"],
-   s:"Straußwirtschaft in einer alten Scheune: eigener Wein und einfache badische Gerichte. Nur zu bestimmten Zeiten im Jahr offen, vorher nachsehen.", g:[frS("scheunenstrausse")]},
+   s:"Straußwirtschaft mit eigenem Wein und einfachen Gerichten, von Slow Food empfohlen. Straußen öffnen nur zu bestimmten Zeiten im Jahr, vorher nachsehen.", g:[frS("scheunenstrausse")]},
   /* ---- Weinbars (Falstaff) ---- */
   {n:"Alte Wache – Haus der badischen Weine", lat:47.99529, lon:7.85342, al:["Alte Wache"], a:"Münsterplatz 38", kinds:["bar"],
    s:"Weinbar und Vinothek in der alten Wache von 1733. Ein Glas badischer Wein mit Blick auf das Münster, besser geht es kaum.", g:[frW()]},
@@ -818,13 +817,13 @@ FR.around = { max: 90,
  car:{min:30, park:"Parkplätze an der Talstation in Horben und oben auf der Passhöhe."},
  sn:"Die Seilbahn fährt fast das ganze Jahr, 2027 ist sie vom 15. Februar bis 19. März wegen Revision zu.",
  x:`Freiburgs Hausberg heißt zu Recht so: Von 1284 Metern schaust du weit ins Land, über die Rheinebene bis zu den Vogesen und an klaren Tagen zu den Alpen. Hinauf schwebst du in 20 Minuten mit der Schauinslandbahn. Oben stehen die Windbuchen, vom Sturm zu schiefen Gestalten geformt.`,
- l:`Früher hieß der Berg Erzkasten. Über 700 Jahre lang holten Bergleute hier Silber, Blei und Zink aus der Tiefe. Mit dem Silber wurde Freiburg reich, und ohne diesen Berg gäbe es das Münster wohl nicht so, wie du es kennst. Erst 1954 war Schluss.
+ l:`Früher hieß der Berg Erzkasten. Rund 800 Jahre lang holten Bergleute hier Silber, Blei und Zink aus der Tiefe. Mit dem Silber wurde Freiburg reich, und ohne diesen Berg gäbe es das Münster wohl nicht so, wie du es kennst. Erst 1954 war Schluss.
 
 Die Seilbahn wurde 1930 eröffnet. Sie war die erste Seilbahn der Welt für Personen, bei der die Kabinen im Kreis umlaufen. Seitdem schwebst du 3,6 Kilometer weit und fast 750 Meter hoch, erst über den Wald und am Ende über die Weiden.
 
 Von der Bergstation gehst du in etwa zehn Minuten zum Aussichtsturm auf dem Gipfel. Danach lohnt sich der Weg zu den Windbuchen. Der Westwind drückt die Bäume so stark, dass sie nur zu einer Seite wachsen. Sie sehen aus, als würden sie weglaufen.
 
-Wer tiefer in die Geschichte will, besucht im Sommer das Museumsbergwerk mit seinen alten Stollen oder den Schniederlihof. Dieser Bauernhof steht seit 1593 am Hang, und bis 1966 lebten die Leute dort ohne Strom.`,
+Wer tiefer in die Geschichte will, besucht in der warmen Jahreszeit das Museumsbergwerk mit seinen alten Stollen oder den Schniederlihof. Dieser Bauernhof steht seit 1593 am Hang und wurde bis 1966 bewirtschaftet.`,
  vor:["Aussichtsturm auf dem Gipfel","Windbuchen auf der Hochfläche","Museumsbergwerk und Schniederlihof (nur in der Saison)"],
  src:[["Schauinslandbahn","https://www.schauinslandbahn.de/de/informationen/betriebszeiten"],FRQ.w("Schauinsland"),["alpinaloewen.de: Schauinsland","https://alpinaloewen.de/en/things-to-do/schauinsland-freiburg/"]]},
 
@@ -835,7 +834,7 @@ Wer tiefer in die Geschichte will, besucht im Sommer das Museumsbergwerk mit sei
  x:`Der Feldberg ist mit fast 1500 Metern der höchste Berg Deutschlands außerhalb der Alpen. Oben ist er kahl und weit, mit Weiden, Wind und Blick bis zu den Alpen. Eine Kabinenbahn bringt dich auf den Vorgipfel Seebuck, und tief unter der Felswand liegt dunkel der Feldsee.`,
  l:`Auf dem Feldberg fühlst du dich nicht wie im Schwarzwald, sondern fast wie im Norden Europas. Der Gipfel hat keine Bäume, das Wetter wechselt schnell, und hier wachsen Pflanzen, die sonst nur in den Alpen zu Hause sind. Das Naturschutzgebiet gilt als das älteste und größte in Baden-Württemberg. Bleib darum bitte auf den Wegen.
 
-Am einfachsten fährst du mit der Kabinenbahn auf den Seebuck. Dort steht der Feldbergturm mit einer Aussichtsplattform und, sehr badisch, einem kleinen Museum über Schwarzwälder Schinken. Von hier gehst du in etwa 45 Minuten über den Rücken zum eigentlichen Gipfel.
+Am einfachsten fährst du mit der Kabinenbahn auf den Seebuck. Dort steht der Feldbergturm mit einer Aussichtsplattform und, sehr badisch, einem kleinen Museum über Schwarzwälder Schinken. Von hier gehst du über den Rücken zum eigentlichen Gipfel.
 
 Unter dem Seebuck fällt der Berg steil ab. Unten liegt der Feldsee, ein kreisrunder See, den ein Gletscher in der Eiszeit ausgeschürft hat. Baden ist verboten, aber der Weg rund ums Ufer ist wunderschön.
 
@@ -849,20 +848,20 @@ Zwischendurch kehrst du in einer Hütte ein. Die St. Wilhelmer Hütte, die Zastl
  x:`Viele Einheimische finden den Belchen schöner als den Feldberg. Er ist 1414 Meter hoch, hat eine kahle, runde Kuppe und einen Rundweg, der dich einmal um den Gipfel führt. An klaren Herbsttagen siehst du die Alpenkette von der Zugspitze bis zum Mont Blanc.`,
  l:`Der Belchen steht frei über dem Rheintal, darum ist die Aussicht hier so gewaltig. Unter dir liegt das Münstertal, dahinter die Rheinebene, und auf der anderen Seite die Vogesen. An klaren Tagen im Herbst und Winter reihen sich im Süden die Alpen auf, von der Zugspitze bis zum Mont Blanc.
 
-Seit 2001 fährt eine Kabinenbahn hinauf. Seitdem ist die Straße zum Gipfel für private Autos gesperrt, und es ist ruhig geworden. Von der Bergstation läufst du bequem in etwa einer Stunde rund um die Kuppe. Das Belchenhaus daneben ist das höchstgelegene Gasthaus in Baden-Württemberg.
+Seit 2001 fährt eine Kabinenbahn hinauf. Seitdem ist die Straße zum Gipfel für private Autos gesperrt, und es ist ruhig geworden. Von der Bergstation läufst du bequem rund um die Kuppe, das dauert ungefähr eine halbe Stunde. Das Belchenhaus daneben ist das höchstgelegene Gasthaus in Baden-Württemberg.
 
 Der Name ist ein kleines Rätsel. Rund um das Rheinknie gibt es mehrere Berge, die Belchen heißen: im Schwarzwald, im Elsass und in der Schweiz. Von hier aus geht die Sonne an den Tagen, wenn Tag und Nacht gleich lang sind, hinter dem Elsässer Belchen unter. Manche glauben, dass schon die Kelten die Berge als Kalender benutzt haben. Bewiesen ist das nicht, aber es passt zur Stimmung hier oben.`,
- vor:["Gipfelrundweg, ca. 1 Std.","Belchenhaus mit Terrasse","Auf dem Rückweg Kloster St. Trudpert im Münstertal"],
+ vor:["Gipfelrundweg, ca. 30 Min.","Belchenhaus mit Terrasse","Auf dem Rückweg Kloster St. Trudpert im Münstertal"],
  src:[["Schwarzwald Tourismus: Belchen-Seilbahn","https://www.schwarzwald-tourismus.info/attraktionen/belchen-seilbahn-b9487f9c25"],FRQ.w("Belchen (Schwarzwald)"),FRQ.w("Belchen-System")]},
 
 {k:"todtnau", n:"Todtnauer Wasserfall und Hängebrücke", c:["natur"], lat:47.84362, lon:7.93938, km:30, d:2, q:"Blackforestline, Todtnau",
  pt:{min:90, how:[["🚆","Zug nach Kirchzarten, ca. 15 Min."],["🚌","Bus über den Notschrei nach Todtnau, ca. 50 Min."],["🚌","Bus 140 Richtung Todtnauberg bis zum Wasserfall"]]},
  car:{min:45, park:"Parkplätze am oberen und unteren Eingang."},
  sn:"Brücke von November bis März etwa 9 bis 16.30 Uhr, im Sommer bis 20.30 Uhr. Bei Sturm und Eis geschlossen.",
- x:`Das Wasser stürzt hier in mehreren Stufen fast 100 Meter in die Tiefe. Seit 2023 schwebt darüber die Blackforestline, eine 450 Meter lange Hängebrücke, an der höchsten Stelle etwa 120 Meter über dem Tal. Sie schwankt ein wenig, und durch den Gitterboden siehst du nach unten.`,
- l:`Der Todtnauer Wasserfall ist einer der höchsten Naturwasserfälle in Deutschland. In fünf Stufen fällt der Stübenbach 97 Meter tief, allein die höchste Stufe misst 60 Meter. Am eindrucksvollsten ist er im Frühling, wenn der Schnee schmilzt, und in kalten Wintern, wenn er zu Eis erstarrt.
+ x:`Das Wasser stürzt hier in mehreren Stufen fast 100 Meter in die Tiefe. Seit 2023 schwebt darüber die Blackforestline, eine 450 Meter lange Hängebrücke, an der höchsten Stelle etwa 120 Meter über dem Tal. Du gehst frei durch die Luft.`,
+ l:`Der Todtnauer Wasserfall ist einer der höchsten Naturwasserfälle in Deutschland. In fünf Stufen fällt der Stübenbächle 97 Meter tief, allein die höchste Stufe misst 60 Meter. Am eindrucksvollsten ist er im Frühling, wenn der Schnee schmilzt, und in kalten Wintern, wenn er zu Eis erstarrt.
 
-Seit Pfingsten 2023 hat das Tal eine zweite Attraktion. Die Blackforestline ist eine Hängebrücke aus Stahlseilen, 450 Meter lang und an der höchsten Stelle rund 120 Meter über dem Grund. Es gibt keine Stützen, du gehst frei durch die Luft. Wer nicht schwindelfrei ist, schaut lieber geradeaus auf den Wald.
+Seit Pfingsten 2023 hat das Tal eine zweite Attraktion. Die Blackforestline ist eine Hängebrücke, 450 Meter lang und an der höchsten Stelle rund 120 Meter über dem Grund. Wer nicht schwindelfrei ist, schaut lieber geradeaus auf den Wald.
 
 Das Ticket gilt für Brücke und Wasserfall, ein Rundweg verbindet beides. Plane etwa anderthalb bis zwei Stunden ein, und zieh feste Schuhe an, denn der Weg neben dem Wasser ist steil und oft nass.
 
@@ -881,7 +880,7 @@ Am Ende des Tals liegt das Hofgut Sternen. Hier wechselten die Kutschen ihre Pfe
 
 Hinter dem Gasthof beginnt der Weg in die Ravennaschlucht. Er führt unter dem Viadukt hindurch und über Holzstege am Bach entlang, vorbei an zwei Wasserfällen. An der Großjockenmühle von 1883 floss das Wasser früher durch das Dach auf das Mühlrad.
 
-Im Advent leuchtet unter dem Viadukt an den Wochenenden der Weihnachtsmarkt. Karten dafür gibt es nur im Vorverkauf, und sie sind früh weg.`,
+Im Advent leuchtet unter dem Viadukt der Weihnachtsmarkt, 2026 war er von Donnerstag bis Sonntag geöffnet. Du brauchst eine Karte, und die sind schnell weg. Kauf sie im Vorverkauf.`,
  vor:["Hofgut Sternen mit Glasbläserei","Stege und Wasserfälle in der Ravennaschlucht","Kapelle St. Oswald von 1148"],
  src:[FRQ.w("Ravennaschlucht"),["Hofgut Sternen","https://www.hofgut-sternen.de/"],FRQ.hs]},
 
@@ -910,14 +909,14 @@ Nimm genug zu essen und zu trinken mit, unterwegs gibt es kaum Einkehr. In der S
 {k:"titisee", n:"Titisee", c:["see"], lat:47.90335, lon:8.15557, km:32, d:2, q:"Seestraße, Titisee",
  pt:{min:45, how:[["🚆","S-Bahn durch das Höllental nach Titisee, ca. 40 Min."],["🚶","Vom Bahnhof ca. 5 Min. zum Ufer"]]},
  car:{min:40, park:"Mehrere große, kostenpflichtige Parkplätze im Ort."},
- x:`Der bekannteste See im Schwarzwald liegt auf rund 840 Metern zwischen dunklen Tannen. An der Uferstraße drängen sich Kuckucksuhren und Reisebusse. Aber schon zehn Minuten weiter auf dem Uferweg wird es ruhig. Leih dir ein Ruderboot oder geh in etwa anderthalb Stunden einmal um den See.`,
+ x:`Der bekannteste See im Schwarzwald liegt auf rund 840 Metern zwischen dunklen Tannen. An der Uferstraße drängen sich Kuckucksuhren und Reisebusse. Aber schon zehn Minuten weiter auf dem Uferweg wird es ruhig. Leih dir ein Ruderboot oder geh in knapp zwei Stunden einmal um den See.`,
  l:`Ein Gletscher vom Feldberg hat in der Eiszeit die Mulde für diesen See geschaffen. Das Geröll, das er vor sich herschob, staut bis heute das Wasser. Der See ist gut einen Quadratkilometer groß und im Schnitt 20 Meter tief.
 
 Woher der lustige Name kommt, weiß niemand genau. Manche erzählen vom römischen Feldherrn Titus, andere von einem alten Wort für kleine Kinder. Es gibt auch Sagen: Auf dem Grund soll eine versunkene Stadt liegen, deren Bewohner so reich und so dumm waren, dass sie Brotlaibe als Schuhe trugen.
 
 Der Ort am Nordufer ist seit über hundert Jahren ein Ferienziel. An der Seestraße reihen sich Souvenirläden, Cafés und Bootsverleihe. Wenn es dir zu voll ist, geh los. Der Rundweg ist ungefähr sechs Kilometer lang und fast eben.
 
-Bei Regen ist das Badeparadies Schwarzwald eine gute Idee, ein großes Spaßbad mit echten Palmen. Und die Fahrt mit dem Zug durch das Höllental ist schon für sich ein Ausflug.`,
+Bei Regen ist das Badeparadies Schwarzwald eine gute Idee, ein großes Spaßbad. Und die Fahrt mit dem Zug durch das Höllental ist schon für sich ein Ausflug.`,
  vor:["Rundweg um den See, ca. 6 km","Ruder- und Tretboote am Nordufer","Badeparadies Schwarzwald bei Regen"],
  src:[FRQ.w("Titisee"),FRQ.hs,["Badeparadies Schwarzwald","https://www.badeparadies-schwarzwald.de/"]]},
 
@@ -927,12 +926,12 @@ Bei Regen ist das Badeparadies Schwarzwald eine gute Idee, ein großes Spaßbad 
  x:`Der größte See im Schwarzwald ist gut sieben Kilometer lang und liegt auf 930 Metern. Er ist ruhiger als der Titisee und besser zum Schwimmen, Segeln und Radeln. Die Dreiseenbahn fährt direkt am Ufer entlang, und im Sommer bringt dich ein Schiff zur nächsten Bucht.`,
  l:`Bis vor hundert Jahren lag hier ein kleiner Gletschersee. Dann baute man von 1929 bis 1932 eine Staumauer, 63 Meter hoch, und das Wasser stieg. Seitdem ist der Schluchsee der größte See im Schwarzwald, und er hilft, Strom zu speichern: Bei Bedarf rauscht das Wasser durch Rohre ins Tal, später wird es wieder hinaufgepumpt.
 
-Davon merkst du am Ufer wenig. Die Wasserqualität ist gut, an vielen Stellen kannst du einfach baden. Warm wird der See allerdings nie so richtig, er liegt immerhin 930 Meter hoch. Am windigen Nachmittag ziehen Segelboote und Surfer übers Wasser.
+Davon merkst du am Ufer wenig. Du kannst hier baden, das Wasser wird regelmäßig geprüft. In manchen Sommern gibt es Blaualgen, achte dann auf die Hinweise am Ufer. Warm wird der See allerdings nie so richtig, er liegt immerhin 930 Meter hoch. Am windigen Nachmittag ziehen Segelboote und Surfer übers Wasser.
 
-Der Weg rund um den See ist etwa 18 Kilometer lang und eignet sich gut zum Radfahren. Einfacher ist es so: Du gehst ein Stück am Westufer entlang bis zur Unterkrummenhütte, einem alten Bauernhof mit Vesperstube, und fährst mit dem Schiff zurück.
+Der Weg rund um den See ist etwa 18 Kilometer lang und eignet sich gut zum Radfahren. Einfacher ist es so: Du gehst ein Stück am Westufer entlang bis zum Unterkrummenhof, einem Bauernhof von 1788 mit Vesperstube, und fährst mit dem Schiff zurück, das von Mai bis Oktober unterwegs ist.
 
 Die Bahnstrecke hierher gehört zu den schönsten im Schwarzwald. In Feldberg-Bärental hältst du am höchsten Bahnhof der Deutschen Bahn mit normaler Spurweite, auf 967 Metern.`,
- vor:["Baden und Bootsverleih in Schluchsee","Unterkrummenhütte am Westufer","Staumauer bei Seebrugg"],
+ vor:["Baden und Bootsverleih in Schluchsee","Unterkrummenhof am Westufer","Staumauer bei Seebrugg"],
  src:[FRQ.w("Schluchsee"),FRQ.hs,FRQ.w("Bahnhof Feldberg-Bärental")]},
 
 /* ---- Klöster und Städtchen im Schwarzwald ---- */
@@ -946,7 +945,7 @@ Die heutige Kirche entstand in den 1720er-Jahren. Der Baumeister Peter Thumb sch
 
 Noch schöner ist die Bibliothek. Eine geschwungene Galerie, weiße und goldene Verzierungen, und oben stehen Figuren, die für die Künste und Wissenschaften stehen. Einst lagen hier rund 20.000 Bücher. Führungen gibt es an mehreren Tagen der Woche, schau vorher auf die Zeiten.
 
-Eine Viertelstunde mit dem Bus weiter liegt St. Märgen mit den zwei Türmen seiner Klosterkirche. Zwischen beiden Orten führt der Panoramaweg über die Höhen, etwa acht Kilometer lang. Und am Ziel gibt es im Café Goldene Krone Kuchen, gebacken von den Landfrauen aus dem Dorf.`,
+Eine Viertelstunde mit dem Bus weiter liegt St. Märgen mit den zwei Türmen seiner Klosterkirche. Zwischen beiden Orten führt der Panoramaweg über die Höhen, knapp neun Kilometer lang. Und am Ziel gibt es im Café Goldene Krone Kuchen, gebacken von den Landfrauen aus dem Dorf.`,
  vor:["Klosterkirche und Bibliothek in St. Peter (Führung)","Panoramaweg nach St. Märgen","Café Goldene Krone in St. Märgen"],
  src:[FRQ.w("Kloster St. Peter auf dem Schwarzwald"),["Gemeinde St. Peter","https://www.st-peter.eu/"],FRQ.hs]},
 
@@ -960,7 +959,7 @@ Hier lag eines der reichsten Klöster im Schwarzwald. Nach einem Brand wollte de
 
 Das Glück hielt nicht lange. Schon 1806 kam das Kloster an Baden, die Mönche zogen später nach Österreich. In die Gebäude kam eine Fabrik, und 1874 brannte es wieder: Die Kuppel stürzte ein. Erst 1913 war innen alles fertig aufgebaut.
 
-Geh hinein und stell dich genau in die Mitte. Zwanzig hohe Säulen tragen die Kuppel, alles ist weiß, und das Licht kommt von oben. Klatsch lieber nicht, aber sprich einmal leise und hör, wie der Raum antwortet. Im Sommer gibt es hier Orgelkonzerte. Auf dem Weg liegen der Schluchsee und die Brauerei Rothaus.`,
+Geh hinein und stell dich genau in die Mitte. Zwanzig hohe Säulen tragen die Kuppel, alles ist weiß, und das Licht kommt von oben. Klatsch lieber nicht, aber sprich einmal leise und hör, wie der Raum antwortet. Auf dem Weg liegen der Schluchsee und die Brauerei Rothaus.`,
  vor:["Kuppelraum mit 20 Säulen","Klosterhof und Kurgarten","Unterwegs Schluchsee und Brauerei Rothaus"],
  src:[FRQ.w("Dom St. Blasien"),["St. Blasien","https://www.stblasien.de/"],FRQ.hs]},
 
@@ -994,7 +993,7 @@ Das Rathaus von 1784 hat genau 24 Fenster auf der Marktseite. So kam die Stadt a
 
 Im Elztalmuseum, einem barocken Haus neben der Kirche, stehen die schönsten Instrumente. Bei Führungen werden sie gespielt, und manche ersetzen ein ganzes Orchester.
 
-Vom Marktplatz gehst du in einer guten halben Stunde hinauf zur Kastelburg. Vom Turm der Ruine siehst du über die Stadt und das Elztal bis zum Kandel, dem 1241 Meter hohen Hausberg.
+Vom Marktplatz gehst du zu Fuß hinauf zur Ruine der Kastelburg. Sie liegt über der Stadt und dem Elztal. Der Hausberg gegenüber heißt Kandel und ist 1241 Meter hoch.
 
 Auf der anderen Seite, oberhalb vom Stadtrainsee, liegt der Baumkronenweg. Du läufst 200 Meter weit auf einem Steg zwischen den Wipfeln, 23 Meter über dem Boden. Kinder ab acht und mutige Erwachsene nehmen danach die Röhrenrutsche ins Tal, 190 Meter lang.`,
  vor:["Marktplatz und Elztalmuseum mit Orgeln","Aufstieg zur Kastelburg","Baumkronenweg mit Röhrenrutsche"],
@@ -1032,8 +1031,8 @@ Durch den weichen Löss haben Wagen und Regen über Jahrhunderte tiefe Hohlwege 
 
 Der Badberg in der Mitte ist seit 1969 geschützt. Hier wird kein Wein angebaut, stattdessen blühen auf mageren Wiesen seltene Pflanzen. Über 30 Orchideenarten wachsen im Kaiserstuhl. Bitte bleib auf den Wegen und pflück nichts.
 
-Eine schöne Runde führt von Alt-Vogtsburg über den Badberg nach Oberbergen und zurück, etwa zwei bis drei Stunden. Danach sitzt du in Oberbergen oder Oberrotweil in einer Weinstube. Hier wachsen vor allem Grauburgunder und Spätburgunder, und nirgends schmecken sie so gut wie mit Blick auf ihren Hang.`,
- vor:["Rundweg über den Badberg","Lösshohlwege rund um Bickensohl","Weinterrassen bei Oberbergen"],
+Über den Berg führen markierte Wege, zum Beispiel der Badbergpfad. Danach sitzt du in Oberbergen oder Oberrotweil in einer Weinstube. Hier wachsen vor allem Grauburgunder und Spätburgunder, und nirgends schmecken sie so gut wie mit Blick auf ihren Hang.`,
+ vor:["Badbergpfad über die Trockenwiesen","Lösshohlwege rund um Bickensohl","Weinterrassen bei Oberbergen"],
  src:[FRQ.w("Kaiserstuhl","Kaiserstuhl_(Gebirge)"),["Naturgarten Kaiserstuhl","https://www.naturgarten-kaiserstuhl.de/"],FRQ.st]},
 
 {k:"burkheim", n:"Burkheim", c:["dorf","wein"], lat:48.10113, lon:7.59821, km:30, d:1, q:"Mittelstadt, Burkheim, Vogtsburg",
@@ -1057,7 +1056,7 @@ Eine schöne Runde führt von Alt-Vogtsburg über den Badberg nach Oberbergen un
 
 Schau dir danach die Häuser genauer an. 2007 bohrte man hinter dem Rathaus nach Erdwärme, um umweltfreundlich zu heizen. Wasser drang in eine Gipsschicht, die aufquoll, und seitdem hob sich die Altstadt. Über 260 Häuser bekamen Risse. „Staufen darf nicht zerbrechen“ stand auf Plakaten an den Fassaden. Inzwischen hebt sich der Boden viel langsamer.
 
-Durch die Reben steigst du in etwa zwanzig Minuten zur Burg hinauf. Im Dreißigjährigen Krieg brannten schwedische Soldaten sie 1632 nieder. Von oben siehst du ins Markgräflerland und ins Münstertal.
+Durch die Reben steigst du zur Burg hinauf. Im Dreißigjährigen Krieg brannten schwedische Soldaten sie 1632 nieder. Von oben siehst du ins Markgräflerland und ins Münstertal.
 
 Wenn du noch Zeit hast, fahr mit der kleinen Bahn weiter ins Münstertal. Dort liegt das Kloster St. Trudpert mit seiner großen Barockkirche, umgeben von Wiesen. In Staufen selbst ist auch die Brennerei Schladerer zu Hause, bekannt für ihr Kirschwasser.`,
  vor:["Marktplatz mit Gasthaus Löwen und Rathaus","Aufstieg durch die Reben zur Burgruine","Kloster St. Trudpert im Münstertal"],
@@ -1072,14 +1071,14 @@ Wenn du noch Zeit hast, fahr mit der kleinen Bahn weiter ins Münstertal. Dort l
 {k:"badenweiler", n:"Badenweiler", c:["therme","burg","dorf"], lat:47.80234, lon:7.67215, km:35, d:2, rain:1, q:"Cassiopeia Therme, Badenweiler",
  pt:{min:55, how:[["🚆","Zug nach Müllheim, ca. 20 bis 30 Min."],["🚌","Bus nach Badenweiler, ca. 15 Min."]]},
  car:{min:40, park:"Parkhäuser am Ortsrand, das Zentrum ist weitgehend autofrei."},
- x:`Schon die Römer badeten hier. Ihre Thermen liegen unter einem Glasdach mitten im Kurpark und gehören zu den besterhaltenen nördlich der Alpen. Gleich daneben schwimmst du in der Cassiopeia Therme in warmem Wasser. Der Park mit seinen riesigen alten Bäumen und der Burgruine ist ein Ausflug für sich.`,
+ x:`Schon die Römer badeten hier. Ihre Thermen liegen unter einem Glasdach mitten im Kurpark und gelten als größte Thermenruine nördlich der Alpen. Gleich daneben schwimmst du in der Cassiopeia Therme in warmem Wasser. Der Park mit seinen riesigen alten Bäumen und der Burgruine ist ein Ausflug für sich.`,
  l:`Vor fast zweitausend Jahren fanden die Römer hier eine warme Quelle und bauten ein großes Bad. Es ist genau symmetrisch angelegt, mit heißen, warmen und kalten Becken und einer Heizung unter dem Boden. Dann geriet es in Vergessenheit, bis man es 1783 wieder ausgrub. Heute schützt ein Glasdach die Mauern, und du gehst auf Stegen darüber.
 
 Gleich nebenan liegt die Cassiopeia Therme. Du schwimmst unter einer Kuppel oder im alten Marmorbad, bei 32 bis 36 Grad, und draußen siehst du über die Rheinebene.
 
 Der Kurpark steigt den Hang hinauf bis zur Burgruine. Weil es hier so mild ist, wachsen Zedern, Mammutbäume und sogar Pflanzen vom Mittelmeer. Ein kleiner Garten zeigt alte Sorten vom Gutedel, dem typischen Wein der Gegend.
 
-Badenweiler hat auch einen traurigen Platz in der Literatur. Im Sommer 1904 kam der russische Dichter Anton Tschechow schwer krank hierher. Er starb im Juli in einem Hotel am Kurpark, angeblich nach einem letzten Glas Champagner. Im Ort erinnert ein Museum an ihn.`,
+Badenweiler hat auch einen traurigen Platz in der Literatur. Im Sommer 1904 kam der russische Dichter Anton Tschechow schwer krank hierher. Er starb im Juli in einem Hotel im Ort. Seine Frau Olga Knipper erzählte, dass er vorher noch ein Glas Champagner trank. Im Ort erinnert ein Museum an ihn.`,
  vor:["Römische Badruine unter dem Glasdach","Kurpark und Burgruine","Cassiopeia Therme"],
  src:[FRQ.w("Badenweiler"),["Badenweiler Tourismus","https://www.badenweiler.de/"],["Cassiopeia Therme","https://www.cassiopeiatherme.de/"]]},
 
@@ -1096,7 +1095,7 @@ Badenweiler hat auch einen traurigen Platz in der Literatur. Im Sommer 1904 kam 
  car:{min:35, park:"Großer, kostenpflichtiger Parkplatz am Park."},
  sn:"2027: Winter bis 9. Januar, vom 10. Januar bis 6. März geschlossen, Sommer ab 20. März.",
  x:`Der meistbesuchte Freizeitpark im deutschsprachigen Raum, in Europa liegt nur Disneyland Paris davor. Über 100 Attraktionen verteilen sich auf 20 Themenbereiche, die meisten sehen aus wie Länder in Europa. 14 Achterbahnen sind dabei, aber auch viel Ruhiges für Kinder. Kauf dein Ticket vorher online und komm früh.`,
- l:`1975 suchte Franz Mack einen Ort, um seine Karussells und Fahrgeschäfte zu zeigen. Seine Familie baute sie schon lange in Waldkirch. In Rust fand er einen alten Schlosspark, und daraus wurde der Europa-Park. Bis heute gehört er der Familie Mack, und die Achterbahnen kommen oft aus dem eigenen Werk.
+ l:`1975 suchte Franz Mack einen Ort, um seine Fahrgeschäfte zu zeigen. Seine Familie baut in Waldkirch schon seit den 1920er-Jahren Technik für Jahrmärkte. In Rust fand er einen alten Schlosspark, und daraus wurde der Europa-Park. Bis heute gehört er der Familie Mack, und die Achterbahnen kommen oft aus dem eigenen Werk.
 
 Der Park ist in 20 Themenbereiche geteilt, die meisten sind Ländern in Europa nachgebaut. Du gehst durch eine griechische Gasse, ein Schweizer Bergdorf und einen englischen Platz. Über 100 Attraktionen gibt es, darunter 14 Achterbahnen. 2023 kamen mehr als sechs Millionen Gäste.
 
@@ -1118,7 +1117,7 @@ Im Advent und im Herbst ist der Park besonders schön geschmückt, mit Tausenden
  pt:{min:80, how:[["🚆","S-Bahn nach Breisach, ca. 30 Min."],["🚌","Bus über Neuf-Brisach nach Colmar, ca. 40 Min. Am Wochenende fährt er selten, vorher den Fahrplan prüfen."]]},
  car:{min:50, park:"Parkhäuser rund um die Altstadt. "+FR_CH},
  x:`Fachwerk in allen Farben, Kanäle mit Blumenkästen und eines der berühmtesten Kunstwerke Europas. Colmar ist wie gemacht für einen Tag zum Schlendern. Im Unterlinden-Museum steht der Isenheimer Altar von Matthias Grünewald, so eindringlich, dass viele nur deswegen kommen.`,
- l:`Colmar hatte Glück. Kein Krieg hat die Altstadt zerstört, und so gehst du durch Gassen aus vielen Jahrhunderten. Das Pfisterhaus von 1537 hat einen Erker und bemalte Wände. An der Maison des Têtes von 1609 schauen dich über hundert kleine Köpfe an.
+ l:`Colmars Altstadt ist gut erhalten, du gehst durch Gassen aus sechs Jahrhunderten. Das Pfisterhaus von 1537 hat einen Erker und bemalte Wände. An der Maison des Têtes von 1609 schauen dich über hundert kleine Köpfe an.
 
 Am Fluss Lauch liegt Petite Venise, Klein-Venedig. Früher wohnten hier Gemüsebauern und Fischer, gleich daneben die Gerber. Heute ist es der Platz für das schönste Foto des Tages, am besten morgens oder am Abend, wenn die Reisebusse weg sind.
 
@@ -1144,7 +1143,7 @@ Riquewihr sieht noch fast so aus wie im 16. Jahrhundert. Du gehst die Hauptstra�
 
 Komm früh am Morgen oder am späten Nachmittag. Mittags schieben sich große Gruppen durch die Straße, im Advent ist es am vollsten.
 
-Kaysersberg ist etwas größer und wirkt lebendiger. Am Bach steht das Fachwerk dicht an dicht, und die alte Brücke hat Schießscharten. In zehn Minuten bist du oben an der Burgruine und schaust über Dächer und Reben. Am Ortsrand steht das Geburtshaus von Albert Schweitzer, dem Arzt und Friedensnobelpreisträger.
+Kaysersberg ist etwas größer und wirkt lebendiger. Am Bach steht das Fachwerk dicht an dicht, und die alte Brücke ist befestigt wie eine kleine Burg. Darüber liegt die Burgruine. Im Ort steht das Geburtshaus von Albert Schweitzer, dem Arzt und Friedensnobelpreisträger.
 
 Probier dazu einen Flammkuchen und einen Gugelhupf, beides gehört hier einfach dazu.`,
  vor:["Hauptstraße und Dolder in Riquewihr","Befestigte Brücke und Burg in Kaysersberg","Weinprobe bei einem Winzer im Dorf"],
@@ -1172,7 +1171,7 @@ Du gehst über die Zugbrücke, durch enge Treppen und in den großen Saal mit be
 
 In der Mitte steht das Münster. An ihm wurde von 1176 bis 1439 gebaut, und weil der zweite Turm nie fertig wurde, sieht es schief und doch vollkommen aus. Bis 1874 war es das höchste Bauwerk der Welt. Der junge Goethe war so begeistert, dass er eine Schrift darüber verfasste, und er ritzte sogar seinen Namen in den Stein.
 
-Innen wartet die astronomische Uhr. Die heutige stammt aus den Jahren um 1840 und zeigt Planeten, Mondphasen und Feiertage. Einmal am Tag, mittags gegen halb eins, ziehen die Apostel an Christus vorbei, und ein Hahn kräht. Dafür brauchst du eine Karte.
+Innen wartet die astronomische Uhr. Die heutige stammt aus den Jahren um 1840 und zeigt Planeten, Mondphasen und Feiertage. Einmal am Tag, zur Mittagszeit, ziehen die Apostel an Christus vorbei, und ein Hahn kräht. Schau vorher auf die Zeiten und Preise des Münsters.
 
 Danach gehst du nach Petite France, wo früher Gerber und Müller lebten. Die Häuser haben offene Dachböden, in denen Häute trockneten. Von der Terrasse des Barrage Vauban siehst du über die gedeckten Brücken bis zum Münster. Wenn du müde bist, nimm ein Schiff, es fährt einmal um die Altstadt und bis zum Europaparlament.`,
  vor:["Münster mit astronomischer Uhr","Petite France und gedeckte Brücken","Schifffahrt rund um die Altstadt"],
@@ -1203,13 +1202,13 @@ Dann musst du dich entscheiden: Kunstmuseum mit Holbein und Picasso, das Museum 
  pt:{min:75, how:[["🚆","Zug nach Weil am Rhein oder Basel Bad Bf, ca. 45 bis 60 Min."],["🚌","Bus 55 bis Vitra, ca. 10 Min."]]},
  car:{min:50, park:"Kostenloser Parkplatz am Campus."},
  x:`Auf einem Werksgelände in den Feldern haben die berühmtesten Architekten der Welt gebaut: Frank Gehry das weiße Museum von 1989, Zaha Hadid die spitze Feuerwache, Herzog und de Meuron das VitraHaus aus gestapelten Giebelhäusern. Dazu gibt es Ausstellungen über Möbel und Design und einen Garten voller Stauden.`,
- l:`1981 brannte ein großer Teil der Möbelfabrik Vitra ab. Statt einfach neue Hallen hinzustellen, lud der Chef Rolf Fehlbaum Architekten ein, die damals noch kaum jemand kannte. So entstand ein Freilichtmuseum der modernen Architektur.
+ l:`1981 brannte ein großer Teil der Möbelfabrik Vitra ab. Statt einfach neue Hallen hinzustellen, lud der Chef Rolf Fehlbaum besondere Architekten ein. So entstand ein Freilichtmuseum der modernen Architektur.
 
-1989 baute Frank Gehry hier sein erstes Haus in Europa, das weiße Vitra Design Museum, verdreht und verschachtelt wie eine Skulptur. Die Feuerwache war das erste große Gebäude, das von Zaha Hadid wirklich gebaut wurde. Alles ist spitz und schräg, als würde der Beton losrennen. Ganz still ist dagegen der Pavillon von Tadao Ando.
+1989 baute Frank Gehry hier das weiße Vitra Design Museum, verdreht und verschachtelt wie eine Skulptur. Die Feuerwache war das erste große Gebäude, das von Zaha Hadid wirklich gebaut wurde. Alles ist spitz und schräg, als würde der Beton losrennen. Ganz still ist dagegen der Pavillon von Tadao Ando.
 
-Am bekanntesten ist das VitraHaus von 2010. Herzog und de Meuron haben zwölf lange Häuser mit Giebeldach wie Bauklötze übereinandergestapelt. Du fährst mit dem Lift nach oben und gehst durch eingerichtete Räume hinunter. Der Eintritt dort ist frei.
+Am bekanntesten ist das VitraHaus von 2010. Herzog und de Meuron haben lange Häuser mit Giebeldach wie Bauklötze übereinandergestapelt. Innen gehst du durch eingerichtete Räume.
 
-Im Schaudepot stehen rund 400 Möbel, von den ersten Bugholzstühlen bis zum 3-D-Druck. Die Feuerwache und andere Gebäude siehst du von innen nur bei einer Architekturführung. Buch sie vorher.`,
+Im Schaudepot stehen über 400 Möbel, die ältesten vom Anfang des 19. Jahrhunderts. Die Feuerwache und andere Gebäude siehst du von innen nur bei einer Architekturführung. Buch sie vorher.`,
  vor:["VitraHaus mit Blick ins Rheintal","Vitra Design Museum und Schaudepot","Architekturführung zur Feuerwache"],
  src:[FRQ.w("Vitra Design Museum"),["Vitra Design Museum","https://www.design-museum.de/"],["Vitra Campus","https://www.vitra.com/de-de/campus"]]},
 
@@ -1308,106 +1307,106 @@ const fruS = slug => ({s:"sf", l:"Genussführer", y:"", u:FRF_U.sf + (slug ? "/"
 FR.around.food = [
 /* Kaiserstuhl, Breisgau, Rheinebene */
 {k:"schwarzer-adler", n:"Schwarzer Adler", kind:"fein", a:"Oberbergen", lat:48.09529, lon:7.65609, near:"badberg", g:[fruM("Stern")],
- s:"Klassische französische Küche der Winzerfamilie Keller mit einer berühmten Weinkarte. Seit 1969 mit Stern."},
+ s:"Klassische französische Küche im Gasthaus der Winzerfamilie Keller in Oberbergen. Seit 1969 mit Stern."},
 {k:"merkles", n:"Merkles Restaurant", kind:"fein", a:"Endingen", lat:48.14161, lon:7.70732, near:"endingen", g:[fruM("Stern")],
- s:"Thomas Merkle kocht in der Endinger Altstadt fein und überraschend, mit viel Regionalem."},
+ s:"Moderne Küche mit Stern in der Altstadt von Endingen. Früh reservieren."},
 {k:"pfarrwirtschaft", n:"Die Pfarrwirtschaft", kind:"gast", a:"Endingen", lat:48.14161, lon:7.70732, near:"endingen", g:[fruM("Bib Gourmand"), fruS("pfarrwirtschaft")],
- s:"Das gemütliche zweite Lokal von Thomas Merkle im selben Haus: badische Klassiker zu fairen Preisen."},
+ s:"Bodenständige Landküche zu fairen Preisen, ausgezeichnet mit dem Bib Gourmand."},
 {k:"dutters", n:"Dutters Stube", kind:"gast", a:"Kiechlinsbergen", lat:48.12305, lon:7.65524, near:"endingen", add:[25,10], g:[fruM("Bib Gourmand")],
- s:"Altes Fachwerkhaus im Winzerdorf, seit Generationen in der Familie. Regionale Küche mit Pfiff."},
+ s:"Gasthaus aus dem 16. Jahrhundert im Winzerdorf Kiechlinsbergen, geführt von der vierten Generation der Familie Dutter."},
 {k:"goldener-engel-ihringen", n:"Goldener Engel", kind:"gast", a:"Ihringen", lat:48.04395, lon:7.64727, near:"w-heger", g:[fruM("Empfehlung")],
- s:"Gasthaus mitten im Weindorf Ihringen, gut nach einer Probe am Winklerberg."},
+ s:"Regionale Küche mitten im Weindorf Ihringen, gut nach einer Weinprobe am Winklerberg."},
 {k:"zum-kaiserstuhl", n:"Gasthaus zum Kaiserstuhl", kind:"gast", a:"Niederrotweil", lat:48.08514, lon:7.61319, near:"w-salwey", add:[10,5], g:[fruS("gasthaus-zum-kaiserstuhl")],
- s:"Bodenständige Küche mit Zutaten aus dem Kaiserstuhl, dazu Weine von Nachbarn."},
+ s:"Gasthaus im Weindorf Niederrotweil, von Slow Food für seine regionale Küche empfohlen."},
 {k:"sonne-wasenweiler", n:"Gasthaus Sonne", kind:"gast", a:"Wasenweiler", lat:48.05154, lon:7.68140, near:"w-heger", add:[-5,-5], g:[fruS()],
- s:"Dorfgasthaus an der Bahnlinie nach Breisach, das auf Produkte aus der Umgebung setzt."},
+ s:"Dorfgasthaus zwischen Freiburg und Breisach, von Slow Food empfohlen."},
 {k:"sonne-amoltern", n:"Gasthof Sonne", kind:"gast", a:"Amoltern", lat:48.12729, lon:7.67870, near:"endingen", add:[20,10], g:[fruS()],
- s:"Ruhiger Gasthof in einem kleinen Winzerdorf bei Endingen, regional und saisonal."},
+ s:"Gasthof in einem kleinen Winzerdorf bei Endingen, von Slow Food empfohlen."},
 {k:"krone-gottenheim", n:"Zur Krone", kind:"gast", a:"Gottenheim", lat:48.04840, lon:7.72498, near:"badberg", add:[-40,-15], g:[fruM("Empfehlung")],
- s:"Gasthaus zwischen Freiburg und Kaiserstuhl, mit dem Zug schnell zu erreichen."},
+ s:"Landküche zwischen Freiburg und Kaiserstuhl, empfohlen im Guide Michelin."},
 {k:"scheidels", n:"Scheidels Restaurant zum Kranz", kind:"gast", a:"Kenzingen", lat:48.19518, lon:7.77329, near:"europapark", add:[-10,-5], g:[fruM("Bib Gourmand"), fruS("scheidels-restaurant-zum-kranz")],
- s:"Familie Scheidel führt das Haus seit vielen Generationen. Badische Küche auf hohem Niveau, gut nach dem Europa-Park."},
+ s:"Klassische Küche zu fairen Preisen, empfohlen von Michelin und Slow Food. Passt gut zu einem Tag im Europa-Park."},
 {k:"ammolite", n:"Ammolite – The Lighthouse Restaurant", kind:"fein", a:"Rust", lat:48.25971, lon:7.72518, near:"europapark", g:[fruM("2 Sterne")],
- s:"Zwei Sterne im Leuchtturm am Europa-Park. Du brauchst keine Parkkarte, aber eine Reservierung."},
+ s:"Zwei Sterne in einem Leuchtturm im Europa-Park-Resort. Unbedingt reservieren."},
 {k:"eatrenalin", n:"Eatrenalin", kind:"fein", a:"Rust", lat:48.26116, lon:7.73771, near:"europapark", g:[fruM("Stern")],
- s:"Du sitzt auf schwebenden Stühlen und fährst durch Räume, während das Menü serviert wird. Seit 2026 mit Stern."},
+ s:"Rund zwei Stunden Menü auf schwebenden Stühlen, die dich von Raum zu Raum fahren. Seit 2026 mit Stern."},
 /* Markgräflerland und Münstertal */
 {k:"storchen-schmidhofen", n:"Storchen", kind:"fein", a:"Schmidhofen, Bad Krozingen", lat:47.89254, lon:7.69259, near:"staufen", add:[10,-5], g:[fruM("Stern")],
- s:"Gasthof der Familie Helfesrieder mit klassischer Küche und viel Gemüse aus dem eigenen Garten."},
+ s:"Klassische Küche mit Stern in einem Dorf bei Bad Krozingen."},
 {k:"krone-staufen", n:"Die Krone", kind:"gast", a:"Staufen", lat:47.88250, lon:7.73097, near:"staufen", g:[fruM("Bib Gourmand")],
- s:"Mitten in der Altstadt von Staufen, feine badische Küche zu fairen Preisen."},
+ s:"Landküche zu fairen Preisen mitten in Staufen, ausgezeichnet mit dem Bib Gourmand."},
 {k:"ambiente", n:"Ambiente", kind:"fein", a:"Staufen", lat:47.87190, lon:7.71389, near:"staufen", add:[10,5], g:[fruM("Empfehlung")],
- s:"Etwas versteckt am Rand von Staufen, dafür mit sehr persönlicher Küche."},
+ s:"Küche mit frischen Produkten in Staufen, empfohlen im Guide Michelin."},
 {k:"cafe-decker", n:"Café Decker", kind:"cafe", a:"Staufen", lat:47.88129, lon:7.73029, near:"staufen", nl:1, tip:1,
- s:"Traditionscafé am Bach mit großer Tortentheke und Pralinen aus eigener Herstellung."},
+ s:"Café und Konditorei in der Altstadt von Staufen, gut für ein Stück Torte nach dem Aufstieg zur Burg."},
 {k:"spielweg", n:"Romantik Hotel Spielweg", kind:"gast", a:"Obermünstertal", lat:47.87762, lon:7.83738, near:"staufen", add:[25,15], g:[fruM("Empfehlung"), fruS("restaurant-spielweg-im-muenstertal")],
- s:"Berühmt für Wild aus eigener Jagd und Käse aus der eigenen Käserei, hinten im Münstertal."},
+ s:"Hotel mit Restaurant hinten im Münstertal, empfohlen von Michelin und Slow Food."},
 {k:"hirschen-sulzburg", n:"Hirschen", kind:"fein", a:"Sulzburg", lat:47.84058, lon:7.70893, near:"sulzburg", g:[fruM("2 Sterne")],
- s:"Douce Steiner und Udo Weiler kochen in einem Gasthof mitten im Städtchen, klassisch und elegant."},
+ s:"Douce Steiner und Udo Weiler führen dieses Haus mit zwei Sternen. Es ist über 500 Jahre alt und hat einen schönen Innenhof."},
 {k:"rebstock-sulzburg", n:"Landgasthof Rebstock", kind:"gast", a:"Sulzburg", lat:47.84024, lon:7.70989, near:"sulzburg", g:[fruM("Bib Gourmand"), fruS("landgasthof-rebstock")],
- s:"Ehrliche Markgräfler Küche und Wein aus der Nachbarschaft, gleich beim Hirschen um die Ecke."},
+ s:"Landküche zu fairen Preisen, ausgezeichnet mit dem Bib Gourmand und von Slow Food empfohlen."},
 {k:"riehles", n:"Riehles Rebstock-Stube", kind:"gast", a:"Scherzingen, Ehrenkirchen", lat:47.94532, lon:7.73440, near:"staufen", add:[10,-10], g:[fruS("riehles-rebstock-stube")],
- s:"Kleines Gasthaus im Batzenberg-Dorf, wo alles frisch und regional auf den Teller kommt."},
+ s:"Kleines Lokal mit nur 30 Plätzen und Tischen im Hinterhof, von Slow Food empfohlen."},
 {k:"traube-blansingen", n:"Traube", kind:"fein", a:"Blansingen, Efringen-Kirchen", lat:47.69091, lon:7.53986, near:"w-ziereisen", add:[15,5], g:[fruM("Stern")],
- s:"Altes Bauernhaus im Rebland zwischen Freiburg und Basel, mit moderner Küche."},
+ s:"Restaurant mit Stern in einem Dorf im Rebland zwischen Freiburg und Basel."},
 /* Schauinsland und Dreisamtal */
 {k:"luise", n:"LUISE", kind:"fein", a:"Horben", lat:47.94624, lon:7.85554, near:"schauinsland", add:[-15,-10], g:[fruM("Empfehlung")],
- s:"Modernes Restaurant im Hotel Luisenhöhe über Freiburg, mit Blick auf den Schauinsland."},
+ s:"Modernes Restaurant im Hotel Luisenhöhe mit Fenstern bis zum Boden und Blick auf den Schauinsland. Das Menü ist vegetarisch, Fisch oder Fleisch gibt es dazu."},
 {k:"raben-horben", n:"Gasthaus zum Raben", kind:"fein", a:"Horben", lat:47.93400, lon:7.85867, near:"schauinsland", add:[-5,-5], g:[fruM("Empfehlung")],
- s:"Schwarzwaldgasthaus oberhalb von Freiburg, gut vor oder nach der Fahrt mit der Seilbahn."},
+ s:"Klassische französische Küche in Horben. Empfohlen im Guide Michelin."},
 {k:"halde", n:"Die Halde", kind:"hof", a:"Oberried-Hofsgrund", lat:47.89125, lon:7.89274, near:"schauinsland", add:[20,10], g:[fruM("Empfehlung")],
- s:"Alter Berghof auf 1147 Metern hinter dem Schauinsland, regional und mit weiter Aussicht."},
+ s:"Berghotel in Hofsgrund hinter dem Schauinsland, empfohlen im Guide Michelin."},
 {k:"zaehringer-hof", n:"Gasthaus Zähringer Hof", kind:"gast", a:"Münstertal-Stohren", lat:47.89067, lon:7.88441, near:"schauinsland", add:[20,10], g:[fruS("gasthaus-zaehringer-hof")],
- s:"Einsames Gasthaus am Hang mit eigener Landwirtschaft, bekannt für Fleisch von den eigenen Weiden."},
+ s:"Gasthaus in Stohren, mitten im Wandergebiet, von Slow Food empfohlen. Mit Terrasse."},
 {k:"roessle-ulrich", n:"Gasthaus Rössle", kind:"gast", a:"St. Ulrich, Bollschweil", lat:47.90822, lon:7.83900, near:"schauinsland", add:[25,5], g:[fruS()],
- s:"Schönes altes Gasthaus im stillen Möhlintal neben der kleinen Klosterkirche."},
+ s:"Gasthaus im kleinen Klosterort St. Ulrich, von Slow Food empfohlen."},
 {k:"schlegelhof", n:"Schlegelhof", kind:"fein", a:"Kirchzarten", lat:47.96136, lon:7.97505, near:"stpeter", add:[-15,-15], g:[fruM("Empfehlung")],
- s:"Familienbetrieb im Dreisamtal mit Garten, feine Küche ohne steife Stimmung."},
+ s:"Restaurant im Dreisamtal bei Kirchzarten, empfohlen im Guide Michelin."},
 /* Hochschwarzwald */
 {k:"kreuz-thurner", n:"Zum Kreuz", kind:"gast", a:"St. Märgen", lat:47.97980, lon:8.13386, near:"stpeter", add:[25,15], g:[fruM("Bib Gourmand")],
- s:"Gasthof auf der Höhe am Thurner, gute Schwarzwälder Küche nach der Wanderung."},
+ s:"Gasthof bei St. Märgen mit guter Küche zu fairen Preisen, ausgezeichnet mit dem Bib Gourmand."},
 {k:"goldene-krone", n:"Café Goldene Krone", kind:"cafe", a:"St. Märgen", lat:48.00732, lon:8.09173, near:"stpeter", add:[15,10], nl:1, tip:1,
- s:"Landfrauen aus dem Dorf führen dieses Café und backen alles selbst. Die Torten sind weit bekannt."},
+ s:"Landfrauencafé in einer früheren Klosterherberge. Die hausgemachten Torten sind weit über den Ort hinaus bekannt. Nur Barzahlung."},
 {k:"adler-stuben", n:"Adler Stuben im Parkhotel Adler", kind:"gast", a:"Hinterzarten", lat:47.90291, lon:8.10791, near:"ravenna", add:[-10,10], g:[fruM("Empfehlung"), fruS("adler-stuben")],
- s:"Holzgetäfelte Stuben in einem der ältesten Gasthöfe im Hochschwarzwald."},
+ s:"Restaurant im Parkhotel Adler in Hinterzarten, empfohlen von Michelin und Slow Food."},
 {k:"raimartihof", n:"Raimartihof", kind:"huette", a:"am Feldsee", lat:47.87292, lon:8.04092, near:"feldberg", nl:1, tip:1,
- s:"Alter Schwarzwaldhof beim Feldsee, nur zu Fuß erreichbar. Vesper, Suppen und Kuchen."},
+ s:"Gasthaus nahe beim Feldsee, guter Stopp auf der Wanderung um den See."},
 {k:"wilhelmer", n:"St. Wilhelmer Hütte", kind:"huette", a:"Feldberg", lat:47.87240, lon:7.99788, near:"feldberg", nl:1, tip:1,
- s:"Hoch gelegene Hütte knapp unter dem Feldberggipfel, mit weitem Blick nach Westen."},
+ s:"Hütte am Feldberg, gute Rast auf dem Weg rund um den Gipfel."},
 {k:"zastler", n:"Zastler Hütte", kind:"huette", a:"Feldberg", lat:47.87971, lon:8.00743, near:"feldberg", nl:1, tip:1,
- s:"Urige Hütte auf der Nordseite des Feldbergs, mit Kühen vor der Tür."},
+ s:"Hütte unterhalb des Feldberggipfels, gute Rast beim Wandern."},
 {k:"baldenweger", n:"Baldenweger Hütte", kind:"huette", a:"Feldberg", lat:47.88050, lon:8.01786, near:"feldberg", nl:1, tip:1,
- s:"Beliebte Hütte am Weg vom Rinken zum Gipfel, mit einfachen warmen Gerichten."},
+ s:"Hütte an den Wanderwegen am Feldberg."},
 {k:"muehle-schluchsee", n:"Mühle", kind:"fein", a:"Schluchsee", lat:47.82108, lon:8.18981, near:"schluchsee", g:[fruM("2 Sterne")],
- s:"Fabian Obergfell kocht in einer alten Mühle über dem Schluchsee. Seit 2026 zwei Sterne."},
+ s:"Fabian Obergfell kocht ein modernes Menü mit sieben Gängen in einem Haus von 1603. Seit 2026 zwei Sterne."},
 {k:"waldfrieden", n:"derWaldfrieden", kind:"gast", a:"Herrenschwand, Todtnau", lat:47.76766, lon:7.95270, near:"todtnau", add:[40,20], g:[fruM("Bib Gourmand")],
- s:"Familienhotel in einem winzigen Bergdorf, Wild und Weiderind aus der Umgebung."},
+ s:"Hotel und Restaurant im Bergdorf Herrenschwand, ausgezeichnet mit dem Bib Gourmand."},
 {k:"belchenhaus", n:"Belchenhaus", kind:"huette", a:"Belchen", lat:47.82008, lon:7.83542, near:"belchen", nl:1, tip:1,
- s:"Gasthaus an der Bergstation mit großer Terrasse, offen passend zur Seilbahn."},
+ s:"Gasthaus nahe der Bergstation, offen passend zu den Zeiten der Seilbahn."},
 /* Glottertal, Elztal, Freiamt */
 {k:"engel-glottertal", n:"Zum Goldenen Engel", kind:"gast", a:"Glottertal", lat:48.04959, lon:7.94059, near:"waldkirch", add:[10,5], g:[fruM("Empfehlung")],
- s:"Gasthaus mit langer Geschichte im Weintal Glottertal, badische Küche in alten Stuben."},
+ s:"Landküche im Glottertal, empfohlen im Guide Michelin."},
 {k:"hirschen-glottertal", n:"Hirschen", kind:"gast", a:"Glottertal", lat:48.04903, lon:7.94043, near:"waldkirch", add:[10,5], g:[fruM("Empfehlung")],
- s:"Traditionshaus mit feiner regionaler Küche und Wein aus dem Tal."},
+ s:"Klassische Küche im Glottertal, empfohlen im Guide Michelin."},
 {k:"storchen-waldkirch", n:"Zum Storchen", kind:"fein", a:"Waldkirch", lat:48.09351, lon:7.96016, near:"waldkirch", g:[fruM("Empfehlung")],
- s:"Direkt in der Waldkircher Altstadt, moderne Küche in einem alten Gasthaus."},
+ s:"Restaurant in Waldkirch, empfohlen im Guide Michelin."},
 {k:"krone-freiamt", n:"Zur Krone", kind:"gast", a:"Freiamt-Mußbach", lat:48.17083, lon:7.89128, near:"hochburg", add:[35,15], g:[fruM("Bib Gourmand")],
- s:"Landgasthaus in den Hügeln von Freiamt, seit Generationen in der Familie."},
+ s:"Landküche zu fairen Preisen in den Hügeln von Freiamt, ausgezeichnet mit dem Bib Gourmand."},
 {k:"roessle-elzach", n:"Rössle", kind:"gast", a:"Elzach", lat:48.17304, lon:8.07198, near:"waldkirch", add:[20,15], g:[fruM("Bib Gourmand")],
- s:"In der Altstadt von Elzach, am Ende der Bahnstrecke durchs Elztal."},
+ s:"Familienbetrieb mit frischer Küche, Terrasse und Tagesgerichten auf der Tafel."},
 {k:"schaecks-adler", n:"Schäck's Adler", kind:"gast", a:"Oberprechtal", lat:48.21333, lon:8.14194, near:"waldkirch", add:[45,25], g:[fruM("Bib Gourmand")],
- s:"Alter Gasthof mit Holzstuben, gut auf dem Weg nach Triberg oder zum Vogtsbauernhof."},
+ s:"Gasthof im Elztal mit Bib Gourmand, gut auf dem Weg nach Triberg."},
 /* Elsass */
 {k:"jys", n:"JY'S", kind:"fein", a:"Colmar", lat:48.07553, lon:7.35343, near:"colmar", g:[fruM("2 Sterne", FRF_U.fr)],
- s:"Jean-Yves Schillinger kocht am Rand der Altstadt, weltoffen und präzise."},
+ s:"Kreative Küche mit zwei Sternen in Colmar. Früh reservieren."},
 {k:"atelier-peintre", n:"L'Atelier du Peintre", kind:"fein", a:"Colmar", lat:48.07632, lon:7.35796, near:"colmar", g:[fruM("Stern", FRF_U.fr)],
- s:"Moderne französische Küche in einem alten Haus mitten in Colmar."},
+ s:"Moderne französische Küche mit Stern mitten in Colmar."},
 {k:"nasti", n:"La Table d'Olivier Nasti", kind:"fein", a:"Kaysersberg", lat:48.13880, lon:7.26554, near:"riquewihr", g:[fruM("2 Sterne", FRF_U.fr)],
- s:"Im Hotel Le Chambard in Kaysersberg, bekannt für Wild und Kräuter aus den Vogesen."},
+ s:"Restaurant im Hotel Le Chambard in Kaysersberg, zwei Sterne im Guide Michelin 2026."},
 {k:"gourmet-riquewihr", n:"La Table du Gourmet", kind:"fein", a:"Riquewihr", lat:48.16634, lon:7.29711, near:"riquewihr", g:[fruM("Stern", FRF_U.fr)],
- s:"Jean-Luc Brendel arbeitet mit Kräutern und Gemüse aus dem eigenen Garten vor dem Dorf."},
+ s:"Restaurant mit Stern in den Gassen von Riquewihr."},
 {k:"auberge-ill", n:"Auberge de l'Ill", kind:"fein", a:"Illhaeusern", lat:48.18429, lon:7.43296, near:"koenigsburg", add:[0,-10], g:[fruM("2 Sterne", FRF_U.fr)],
- s:"Eine Legende der französischen Küche, seit Generationen von der Familie Haeberlin geführt, mit Garten am Fluss."}
+ s:"Klassische Küche mit zwei Sternen im Dorf Illhaeusern am Fluss Ill."}
 ];
 
 ;cityDone("fr", FR);
