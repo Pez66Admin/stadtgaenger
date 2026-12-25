@@ -12,7 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Stadtgänger">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(){var FRIENDS=["marion-mrah8", "pez-xtnau", "steffi-85xbd"];var f="";try{f=(new URLSearchParams(location.search).get("f")||"").toLowerCase()}catch(e){}
-var ok=FRIENDS.indexOf(f)>=0;document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
+window.SG_FRIENDS=FRIENDS;
+/* Privater Link mit WhatsApp-Nummer (#wa-<Nummer>, 2026-12-25): iPhone und iPad übernehmen den Zusatz nur ohne Manifest auf den Home-Bildschirm (dann gilt die aktuelle Adresse). */
+var ok=FRIENDS.indexOf(f)>=0,wa=/^#wa-[1-9][0-9]{7,14}$/.test(location.hash),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+window.SG_WA=ok&&wa&&ios?location.hash:"";if(!window.SG_WA)document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script>
@@ -71,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="8ae6debde0";
+<script>(function(){var B="3c4e4b88b5";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1248,7 +1251,7 @@ function renderTour(){
 /* ---------- Tour beenden / neu starten / neu planen ---------- */
 function endTour(){
   stopSpeak(); closeDetail(); S.tour=null; store.set("tour-"+S.city.id, null);
-  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search+(window.SG_WA||"")); }catch(e){}
   renderTour(); show("tour"); toast("Tour beendet. Besuchte Orte bleiben markiert.");
 }
 function restartTour(){
@@ -2036,6 +2039,13 @@ function applyFriend(){ const F = S.friend, h = document.querySelector("#v-citie
   if (F.wish) friendWish(F, h);
   if (S.view==="home") renderHome(); }
 // Reisewunsch: öffnet WhatsApp mit fertiger Nachricht. Ohne Nummer wählt der Freund den Kontakt selbst, so steht keine Nummer im Code.
+// Private Links (#wa-<Nummer>, erzeugt im Tab „Technik“) bringen die Nummer mit. Alles hinter # schickt der Browser nicht an den Webserver;
+// die Nummer bleibt auf dem Gerät und darf nie in friends/*.json oder sonst im Repo stehen.
+function waTake(){ try { const m = location.hash.match(/^#wa-([1-9]\d{7,14})$/), code = store.get("friend", null); if (!m || !code) return;
+  store.set("wa-"+code, m[1]);
+  if (!window.SG_WA) history.replaceState(history.state, "", location.pathname + location.search); } catch(e){} }   // iPhone: Adresse behalten, siehe build.py
+const waNumber = () => store.get("wa-"+store.get("friend", ""), "");
+window.addEventListener("hashchange", waTake);
 // "wish": true = gemeinsame Reise wünschen, "wish": "solo" = nur um die Vorbereitung einer Stadt bitten (reist ohne den Gastgeber).
 function friendWish(F, h){
   if (document.getElementById("fwish")) return;
@@ -2049,14 +2059,14 @@ function friendWish(F, h){
     if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
     const msg = solo ? `Hallo ${F.owner||""}! ${w ? `Ich plane eine Reise nach ${c} (${w}). Kannst du die Stadt bitte` : `Kannst du bitte die Stadt ${c}`} für mich in Stadtgänger vorbereiten? 🧳✨\n${F.name}`
       : `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
-    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
+    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${waNumber()}?text=${encodeURIComponent(msg)}`; };
 }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
   // Persönliche Startseite nur mit eigenem Link (?f=code). Der Code bleibt in der Adresse und wird nicht dauerhaft gemerkt,
   // die allgemeine Adresse zeigt also immer die allgemeine Startseite (Pez, 2026-12-06).
   const code = /^[a-z0-9-]{4,40}$/.test(f) && f !== "aus" ? f : null;
-  store.set("friend", code);
+  store.set("friend", code); waTake();
   // Home-Bildschirm-App behält den Link über friends/<code>.webmanifest (im Kopf gesetzt, siehe build.py).
   if (code && /^https?:/.test(location.protocol) && !window.claude)
     fetch("friends/" + code + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.name){ S.friend = d; applyFriend(); } }).catch(()=>{});
@@ -3127,7 +3137,7 @@ async function favShare(){
 function favImport(){
   const m = location.hash.match(/^#fav-(.+)$/); if (!m) return;
   let d; try { d = JSON.parse(b64d(m[1])); } catch(e){ return; }
-  history.replaceState(null, "", location.pathname + location.search);
+  history.replaceState(null, "", location.pathname + location.search + (window.SG_WA || ""));
   const c = prepById(d.c); if (c && S.city?.id !== c.id) setCity(c); S.chosen = true; show("home");
   const F = favs(), neu = d.f.filter(([k]) => !F[k]);
   setTimeout(() => { toastUndo(`${d.f.length} Lieblingsorte in ${d.n} erhalten${neu.length<d.f.length?`, ${d.f.length-neu.length} hast du schon`:""}.`, () => {
@@ -6086,6 +6096,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
       box.dataset.done = "1";
       box.innerHTML = `<div class="devhead"><h1>Technik</h1><p>Entwickler-Infos: was im Hintergrund passiert und was es kostet. Stand ${STAND}.</p></div>
 ${linkBox}
+<div class="devlive" id="devWa"></div>
 <div class="devlive" id="devLive"><h2>Verbrauch diesen Monat</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <div class="devlive" id="devDays"><h2>Tag für Tag</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <details class="doc" id="devCost"><summary>${icCost}<span><b>Kosten und Risiken</b><small>Was Geld kosten kann, Grenzen, Risiken, Schutz</small></span>${chev}</summary><div class="dbody">${docCost}</div></details>
@@ -6098,7 +6109,26 @@ ${linkBox}
         requestAnimationFrame(() => d.scrollIntoView({behavior:"smooth", block:"start"}));
       }));
     }
-    loadLive(); loadDays();
+    waLinks(); loadLive(); loadDays();
+  }
+
+  /* Pez, 2026-12-25: private Links, mit denen WhatsApp gleich den Chat mit Pez öffnet. Die Nummer wird nur hier im Browser
+     in die Links gesetzt (hinter #, geht also an keinen Server) und nirgends gespeichert. */
+  function waDigits(t){ let d = t.replace(/\(0\)/g, "").trim(); const plus = d.startsWith("+"); d = d.replace(/\D/g, "");
+    if (!plus){ if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "49" + d.slice(1); }
+    return /^[1-9]\d{7,14}$/.test(d) ? d : ""; }
+  async function waLinks(){
+    const el = $("#devWa"); if (!el || el.dataset.done) return; el.dataset.done = "1";
+    el.innerHTML = `<h2>Private WhatsApp-Links</h2><p class="note" style="margin:0 0 8px">Mit diesen Links öffnet das Wunsch-Formular direkt den Chat mit dir. Deine Nummer steht dann im Link, darum nur an die jeweilige Person schicken. Sie wird hier nicht gespeichert und an keinen Server geschickt.</p>
+      <input id="waNum" type="tel" inputmode="tel" autocomplete="tel" aria-label="Deine Handynummer" placeholder="Deine Handynummer, z. B. +49 …" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:inherit;font:inherit;font-size:16px">
+      <p class="note" id="waMsg" style="margin:6px 0 0"></p><div id="waOut"></div>`;
+    const list = (await Promise.all((window.SG_FRIENDS || []).map(c => fetch("friends/" + c + ".json").then(r => r.ok ? r.json() : null).then(d => d && d.wish ? {c, n:d.name} : null).catch(() => null)))).filter(Boolean);
+    const upd = () => { const v = $("#waNum").value, d = waDigits(v);
+      $("#waMsg").textContent = d ? `Nummer im Link: +${d}. Bitte kurz prüfen.` : v.trim() ? "Die Nummer ist noch nicht vollständig." : "";
+      $("#waOut").innerHTML = d ? list.map((x, i) => `<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><b style="flex:1">${esc(x.n)}</b><button type="button" class="btn" data-wc="${i}" style="padding:8px 14px">Link kopieren</button></div>`).join("") : ""; };
+    $("#waNum").oninput = upd; upd();
+    $("#waOut").onclick = async e => { const q = e.target.closest("[data-wc]"); if (!q) return; const x = list[+q.dataset.wc], url = APP_URL + "?f=" + x.c + "#wa-" + waDigits($("#waNum").value);
+      try { await navigator.clipboard.writeText(url); toast(`Link für ${x.n} kopiert`); } catch(err){ prompt(`Link für ${x.n}:`, url); } };
   }
 
   /* Pez, 2026-12-14: tagesweise sehen, wann bezahlte Abfragen liefen und wer die App nutzt.
@@ -7224,7 +7254,7 @@ const cityLoadAll = () => Promise.all(Object.keys(CITY.lazy).map(id => cityLoad(
 // Start: erst die gebrauchte Stadt laden, dann boot(); danach die übrigen leise im Hintergrund
 function cityReady(fn){
   let last = "gt"; try { last = store.get("lastCity", "gt"); } catch(e){}
-  const need = location.hash.length > 1 ? cityLoadAll() : CITY.lazy[last] ? cityLoad(last).catch(() => null) : Promise.resolve();
+  const need = /^#(?!wa-)./.test(location.hash) ? cityLoadAll() : CITY.lazy[last] ? cityLoad(last).catch(() => null) : Promise.resolve();
   need.then(() => { fn(); setTimeout(cityLoadAll, 2000); });
 }
 { const base = setCity;
