@@ -1036,7 +1036,7 @@ function pickVoice(){ if(!SP.synth) return; const vs = deVoices(); const want = 
   SP.voice = (mine && !(vs[0] && voiceScore(vs[0]) > wantBest)) ? mine : (vs[0] || null); fillVoiceSel(); }
 const goodVoice = () => deVoices().some(v => voiceScore(v) >= 50);
 function voiceHelpHTML(){
-  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), android = /Android/.test(ua), mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua);
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), android = !!window.SG_AND, mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua);
   const br = /CriOS/.test(ua)?"Chrome":/FxiOS/.test(ua)?"Firefox":/EdgiOS|Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/Chrome/.test(ua)?"Chrome":/Firefox/.test(ua)?"Firefox":"Safari";
   let steps;
   if (ios) steps = [`Wichtig vorab: iOS gibt Websites nur die einfachen Kompakt-Stimmen, auch wenn du bessere geladen hast. Die schönen Stimmen nutzt du über die Vorlesefunktion des iPhones selbst:`,
@@ -1747,7 +1747,7 @@ function friendWish(F, h){
   $("#fwGo").onclick = () => { const c = $("#fwCity").value.trim(), w = $("#fwWhen").value.trim();
     if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
     const msg = `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
-    location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
+    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
 }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();

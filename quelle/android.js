@@ -5,7 +5,7 @@
    2. Gerätestimme: pause() beendet auf Android die Ausgabe wie cancel(), „Weiter“ blieb darum stumm.
       Hier merkt sich die App den Abschnitt und liest ihn bei „Weiter“ von vorn.
    3. Apple Karten gibt es auf Android nicht: Auswahl und Hinweise ausblenden, Navigation immer mit Google Maps. */
-if (/Android/.test(navigator.userAgent)){
+if (window.SG_AND){   // gesetzt in desktopmodus.js
   // 1. Zurück
   const layers = [[".vidbox", ".vtop button"], [".voicehint", "button"], [".mapbox.mfull", ":scope > .fsbtn"], [".fsheet:not([hidden])", ".done"]];
   const topLayer = () => { for (const [sel, btn] of layers){ const el = document.querySelector(sel); if (el) return {el, close: () => el.querySelector(btn)?.click()}; } return null; };

@@ -25,7 +25,7 @@ cid = lambda f: re.match(r'([a-z0-9]+)', os.path.basename(f)).group(1)
 LAZY = sorted({cid(f) for f in CITY_FILES if 'PREPARED.push' in open(f).read()})
 CITIES = [f for f in CITY_FILES if cid(f) not in LAZY]
 for f in MODULES + EARLY_CITIES: assert os.path.exists(f), f'build.py: Datei fehlt: {f}'
-unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'export-texts.js', 'tw12.js'})
+unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'export-texts.js', 'tw12.js', 'desktopmodus.js'})
 assert not unlisted, f'build.py: JS-Dateien ohne Eintrag in MODULES: {unlisted}'
 read = lambda f: open(f).read()
 
@@ -100,6 +100,8 @@ head = '''<!doctype html>
 var ok=FRIENDS.indexOf(f)>=0;document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script>
+''' + read('desktopmodus.js') + '''</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>window.LEAF = window.L;</script>
