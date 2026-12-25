@@ -32,7 +32,7 @@
 .rpbtn .rpi{color:var(--teal);flex:none}
 .rpbtn b{display:block;font-size:1rem}.rpbtn small{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
 .rpbtn .ch{margin-left:auto;color:var(--muted);font-size:1.2rem}
-#tripSheet .wrap{padding-bottom:40px}
+#tripSheet .wrap:not(.bar){padding-bottom:40px}
 .rph{display:flex;align-items:center;gap:10px;margin:4px 0 2px}.rph .rpi{color:var(--teal)}.rph h2{margin:0}
 .rpsub{color:var(--muted);font-size:.82rem;margin:0 0 12px}
 .rpbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -47,10 +47,10 @@
 .rpck{width:26px;height:26px;border-radius:8px;border:1.6px solid var(--line);background:none;color:var(--teal-ink);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .rpck.on{background:var(--teal);border-color:var(--teal)}.rpck svg{opacity:0}.rpck.on svg{opacity:1}
 .rpbook.done b{text-decoration:line-through;color:var(--muted)}
-.rpbook b{font-size:.98rem}.rpbook .meta{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0 5px}
+.rpbook b{font-size:.98rem}.rpbook .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0 5px}
 .rpchip{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);white-space:nowrap}
 .rpchip.due{border-color:var(--saffron);color:var(--ink);background:color-mix(in srgb,var(--saffron) 16%,transparent)}
-.rpchip.tip{border-style:dashed}
+.rpchip.tip{border-style:dashed;margin:0;padding:1px 8px;border-radius:999px;background:none;font-size:.72rem}
 .rpbook p,.rpit p{margin:0 0 6px;line-height:1.5;font-size:.93rem}
 .rpwarn{border-left:3px solid var(--saffron);padding:4px 8px;margin:6px 0;font-size:.82rem;color:var(--ink);background:color-mix(in srgb,var(--saffron) 9%,transparent);border-radius:0 8px 8px 0}
 .rpalso{font-size:.84rem;color:var(--muted)}
