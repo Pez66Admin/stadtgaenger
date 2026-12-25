@@ -4,7 +4,7 @@
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15" };
+const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15", bx: "2026-12-25" };
 const OH = {
   mu: {
     3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
@@ -69,6 +69,31 @@ const OH = {
     19: ["Mo-Sa 06:30-22:45; Su 07:10-22:45", "https://maps.adac.de/poi/rittner-seilbahn-bozen"],
     // MMM Firmian: Saison 2026 vom 15.3. bis 8.11., Start 2027 am dritten Sonntag im März (21.3.)
     24: ["Mo-Su off; Mar 21-Nov 08 Fr-We 10:00-18:00", "https://www.messner-mountain-museum.it/en/firmian/visit/"],
+  },
+  bx: {
+    // Stadtmuseum: Schließung 4.1. bis 1.3.2027
+    3:  ["Tu-Su 10:00-17:00; Mo off; Jan 04-Mar 01 off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    12: ["Tu-Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    // MIM: Ende am Wochenende je nach Quelle 17:00 oder 18:00, hier das frühere
+    15: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    16: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    17: ["Tu-Fr 10:00-17:00; Sa,Su 11:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    18: ["Tu-Fr 10:00-17:00; Sa,Su 11:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    // Flohmarkt auf der Place du Jeu de Balle
+    24: ["Mo-Fr 09:00-14:00; Sa,Su 09:00-15:00", "https://markets.brussels.be/markets/place-du-jeu-de-balle-market"],
+    30: ["We,Fr-Su 11:00-19:00; Th 11:00-22:00; Mo,Tu off", "https://tarifs.org/en/news/kanal-centre-pompidou-opens-brussels-28-november-2026-ticket-prices-hours-exhibitions"],
+    33: ["Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa,Su 10:00-18:00", "https://visiting.europarl.europa.eu/en/visitor-offer/brussels/parlamentarium"],
+    34: ["Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa,Su 10:00-18:00", "https://historia-europa.ep.eu/en"],
+    35: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-18:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    37: ["Tu-Fr 14:00-17:30; Sa,Su 11:00-17:30; Mo off", "https://www.visitonsbruxelles.com/musee-horta"],
+    // Cantillon: samstags nur Führungen mit Buchung, darum hier nur die freien Besuchstage
+    42: ["Mo,Tu,Th,Fr 10:00-16:00; We,Su off", "https://travel-to-belgium.com/2026-05-03-belgian-beer-guide-english-speakers/"],
+    // Atomium: Winterschließung 18.1. bis 5.2.2027
+    43: ["Mo-Su 10:00-18:00; Jan 18-Feb 05 off", "https://brussels-tours.org/atomium-tickets/"],
+    46: ["Apr-Oct 09:00-17:30; Nov-Mar 09:00-16:30", "https://www.thetripverdict.com/basilica-of-the-sacred-heart-brussels"],
+    47: ["Tu-Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
+    49: ["Sa 10:00-17:00; Su-Fr off", "https://cauchie.be/"],
+    50: ["Mo-We off; Th 13:00-18:00; Fr 11:00-18:00; Sa,Su 10:00-18:00", "https://maisonhannon.be/en/node/34"],
   },
   gt: {
     1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],
