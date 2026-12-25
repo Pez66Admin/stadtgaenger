@@ -4,8 +4,18 @@
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15" };
+const OH_AT = { fr: "2026-12-25", mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15" };
 const OH = {
+  fr: {
+    // Besichtigung des Münsters außerhalb der Gottesdienste
+    1:  ["Mo,Tu,Th,Fr 09:00-11:45,12:30-16:45; We 09:00-11:45,13:00-16:45; Sa 09:00-11:00,12:15-18:00; Su 13:30-19:30", "https://visit.freiburg.de/en/freiburg-muenster-cathedral"],
+    12: ["Mo off; Tu-Su 10:00-17:00; Fr 10:00-19:00", "https://museen.freiburg.de/your-visit"],
+    15: ["Mo off; Tu-Su 10:00-17:00; Tu 10:00-19:00", "https://museen.freiburg.de/your-visit"],
+    16: ["Mo off; Tu-Su 10:00-17:00; Th 10:00-19:00", "https://museen.freiburg.de/your-visit"],
+    17: ["Mo-Th 08:00-20:00; Fr,Sa 08:00-24:00; Su off", "https://visit.freiburg.de/en/markthalle-freiburg-market-place-freiburg"],
+    20: ["Mo off; Tu-Su 10:00-17:00; Tu 10:00-19:00", "https://museen.freiburg.de/your-visit"],
+    21: ["Mo off; Tu-Su 10:00-17:00; We 10:00-19:00", "https://museen.freiburg.de/your-visit"]
+  },
   mu: {
     3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
     4:  ["Apr-Oct 09:00-19:30; Nov-Mar Mo-Fr 09:00-18:30; Nov-Mar Sa,Su 09:00-19:30", "https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter"],
