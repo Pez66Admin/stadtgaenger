@@ -97,7 +97,10 @@ head = '''<!doctype html>
 <meta name="apple-mobile-web-app-title" content="Stadtgänger">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(){var FRIENDS=''' + json.dumps(FCODES) + ''';var f="";try{f=(new URLSearchParams(location.search).get("f")||"").toLowerCase()}catch(e){}
-var ok=FRIENDS.indexOf(f)>=0;document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
+window.SG_FRIENDS=FRIENDS;
+/* Privater Link mit WhatsApp-Nummer (#wa-<Nummer>, 2026-12-25): iPhone und iPad übernehmen den Zusatz nur ohne Manifest auf den Home-Bildschirm (dann gilt die aktuelle Adresse). */
+var ok=FRIENDS.indexOf(f)>=0,wa=/^#wa-[1-9][0-9]{7,14}$/.test(location.hash),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+window.SG_WA=ok&&wa&&ios?location.hash:"";if(!window.SG_WA)document.write('<link rel="manifest" href="'+(ok?"friends/"+f+".webmanifest":"manifest.webmanifest")+'">');})();</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script>

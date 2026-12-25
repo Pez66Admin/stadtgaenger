@@ -343,6 +343,7 @@ ${tbl(["Konto", "Wofür", "Kosten"], [
       box.dataset.done = "1";
       box.innerHTML = `<div class="devhead"><h1>Technik</h1><p>Entwickler-Infos: was im Hintergrund passiert und was es kostet. Stand ${STAND}.</p></div>
 ${linkBox}
+<div class="devlive" id="devWa"></div>
 <div class="devlive" id="devLive"><h2>Verbrauch diesen Monat</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <div class="devlive" id="devDays"><h2>Tag für Tag</h2><p class="note" style="margin:0">Wird geladen …</p></div>
 <details class="doc" id="devCost"><summary>${icCost}<span><b>Kosten und Risiken</b><small>Was Geld kosten kann, Grenzen, Risiken, Schutz</small></span>${chev}</summary><div class="dbody">${docCost}</div></details>
@@ -355,7 +356,26 @@ ${linkBox}
         requestAnimationFrame(() => d.scrollIntoView({behavior:"smooth", block:"start"}));
       }));
     }
-    loadLive(); loadDays();
+    waLinks(); loadLive(); loadDays();
+  }
+
+  /* Pez, 2026-12-25: private Links, mit denen WhatsApp gleich den Chat mit Pez öffnet. Die Nummer wird nur hier im Browser
+     in die Links gesetzt (hinter #, geht also an keinen Server) und nirgends gespeichert. */
+  function waDigits(t){ let d = t.replace(/\(0\)/g, "").trim(); const plus = d.startsWith("+"); d = d.replace(/\D/g, "");
+    if (!plus){ if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "49" + d.slice(1); }
+    return /^[1-9]\d{7,14}$/.test(d) ? d : ""; }
+  async function waLinks(){
+    const el = $("#devWa"); if (!el || el.dataset.done) return; el.dataset.done = "1";
+    el.innerHTML = `<h2>Private WhatsApp-Links</h2><p class="note" style="margin:0 0 8px">Mit diesen Links öffnet das Wunsch-Formular direkt den Chat mit dir. Deine Nummer steht dann im Link, darum nur an die jeweilige Person schicken. Sie wird hier nicht gespeichert und an keinen Server geschickt.</p>
+      <input id="waNum" type="tel" inputmode="tel" autocomplete="tel" aria-label="Deine Handynummer" placeholder="Deine Handynummer, z. B. +49 …" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:inherit;font:inherit;font-size:16px">
+      <p class="note" id="waMsg" style="margin:6px 0 0"></p><div id="waOut"></div>`;
+    const list = (await Promise.all((window.SG_FRIENDS || []).map(c => fetch("friends/" + c + ".json").then(r => r.ok ? r.json() : null).then(d => d && d.wish ? {c, n:d.name} : null).catch(() => null)))).filter(Boolean);
+    const upd = () => { const v = $("#waNum").value, d = waDigits(v);
+      $("#waMsg").textContent = d ? `Nummer im Link: +${d}. Bitte kurz prüfen.` : v.trim() ? "Die Nummer ist noch nicht vollständig." : "";
+      $("#waOut").innerHTML = d ? list.map((x, i) => `<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><b style="flex:1">${esc(x.n)}</b><button type="button" class="btn" data-wc="${i}" style="padding:8px 14px">Link kopieren</button></div>`).join("") : ""; };
+    $("#waNum").oninput = upd; upd();
+    $("#waOut").onclick = async e => { const q = e.target.closest("[data-wc]"); if (!q) return; const x = list[+q.dataset.wc], url = APP_URL + "?f=" + x.c + "#wa-" + waDigits($("#waNum").value);
+      try { await navigator.clipboard.writeText(url); toast(`Link für ${x.n} kopiert`); } catch(err){ prompt(`Link für ${x.n}:`, url); } };
   }
 
   /* Pez, 2026-12-14: tagesweise sehen, wann bezahlte Abfragen liefen und wer die App nutzt.

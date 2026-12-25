@@ -948,7 +948,7 @@ function renderTour(){
 /* ---------- Tour beenden / neu starten / neu planen ---------- */
 function endTour(){
   stopSpeak(); closeDetail(); S.tour=null; store.set("tour-"+S.city.id, null);
-  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search+(window.SG_WA||"")); }catch(e){}
   renderTour(); show("tour"); toast("Tour beendet. Besuchte Orte bleiben markiert.");
 }
 function restartTour(){
@@ -1736,25 +1736,34 @@ function applyFriend(){ const F = S.friend, h = document.querySelector("#v-citie
   if (F.wish) friendWish(F, h);
   if (S.view==="home") renderHome(); }
 // Reisewunsch: öffnet WhatsApp mit fertiger Nachricht. Ohne Nummer wählt der Freund den Kontakt selbst, so steht keine Nummer im Code.
+// Private Links (#wa-<Nummer>, erzeugt im Tab „Technik“) bringen die Nummer mit. Alles hinter # schickt der Browser nicht an den Webserver;
+// die Nummer bleibt auf dem Gerät und darf nie in friends/*.json oder sonst im Repo stehen.
+function waTake(){ try { const m = location.hash.match(/^#wa-([1-9]\d{7,14})$/), code = store.get("friend", null); if (!m || !code) return;
+  store.set("wa-"+code, m[1]);
+  if (!window.SG_WA) history.replaceState(history.state, "", location.pathname + location.search); } catch(e){} }   // iPhone: Adresse behalten, siehe build.py
+const waNumber = () => store.get("wa-"+store.get("friend", ""), "");
+window.addEventListener("hashchange", waTake);
+// "wish": true = gemeinsame Reise wünschen, "wish": "solo" = nur um die Vorbereitung einer Stadt bitten (reist ohne den Gastgeber).
 function friendWish(F, h){
   if (document.getElementById("fwish")) return;
-  const box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
-  box.innerHTML = `<h2>Nächste Reise wünschen</h2><p class="note" style="margin:0 0 8px">Reise per WhatsApp von ${esc(F.owner||"mir")} wünschen: Stadt und Zeit eintragen, dann wird die Stadt in bester Qualität vorbereitet.</p>
+  const solo = F.wish === "solo", box = document.createElement("div"); box.id = "fwish"; box.className = "fwish";
+  box.innerHTML = `<h2>${solo ? "Stadt vorbereiten lassen" : "Nächste Reise wünschen"}</h2><p class="note" style="margin:0 0 8px">${solo ? `Wohin geht deine nächste Reise? Stadt eintragen, wenn du magst auch die Zeit, und ${esc(F.owner||"mir")} per WhatsApp Bescheid geben, dann wird die Stadt in bester Qualität vorbereitet.` : `Reise per WhatsApp von ${esc(F.owner||"mir")} wünschen: Stadt eintragen, wenn du magst auch die Zeit, dann wird die Stadt in bester Qualität vorbereitet.`}</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><input id="fwCity" type="text" placeholder="Stadt, z. B. Lissabon" autocomplete="off" style="flex:2 1 160px">
-    <input id="fwWhen" type="text" placeholder="Wann?" autocomplete="off" style="flex:1 1 110px"></div>
-    <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">✈️ Reise per WhatsApp wünschen</button>`;
+    <input id="fwWhen" type="text" placeholder="Wann? (freiwillig)" aria-label="Wann? (freiwillig)" autocomplete="off" style="flex:1 1 150px"></div>
+    <button class="btn primary" id="fwGo" type="button" style="margin-top:10px;width:100%">${solo ? "✈️ Per WhatsApp anfragen" : "✈️ Reise per WhatsApp wünschen"}</button>`;
   h.insertAdjacentElement("afterend", box);
   $("#fwGo").onclick = () => { const c = $("#fwCity").value.trim(), w = $("#fwWhen").value.trim();
     if (!c){ $("#fwCity").focus(); toast("Bitte eine Stadt eingeben"); return; }
-    const msg = `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
-    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${F.wa ? encodeURIComponent(F.wa) : ""}?text=${encodeURIComponent(msg)}`; };
+    const msg = solo ? `Hallo ${F.owner||""}! ${w ? `Ich plane eine Reise nach ${c} (${w}). Kannst du die Stadt bitte` : `Kannst du bitte die Stadt ${c}`} für mich in Stadtgänger vorbereiten? 🧳✨\n${F.name}`
+      : `Hallo ${F.owner||""}! Ich möchte gerne mit dir nach ${c} fahren${w?" ("+w+")":""}. Bitte bereite unsere Reise in Stadtgänger vor! 🧳✨\n${F.name}`;
+    (window.SG_DESK ? window.top : window).location.href = `https://wa.me/${waNumber()}?text=${encodeURIComponent(msg)}`; };
 }
 (function(){ try{
   const u = new URL(location.href), f = (u.searchParams.get("f")||"").toLowerCase();
   // Persönliche Startseite nur mit eigenem Link (?f=code). Der Code bleibt in der Adresse und wird nicht dauerhaft gemerkt,
   // die allgemeine Adresse zeigt also immer die allgemeine Startseite (Pez, 2026-12-06).
   const code = /^[a-z0-9-]{4,40}$/.test(f) && f !== "aus" ? f : null;
-  store.set("friend", code);
+  store.set("friend", code); waTake();
   // Home-Bildschirm-App behält den Link über friends/<code>.webmanifest (im Kopf gesetzt, siehe build.py).
   if (code && /^https?:/.test(location.protocol) && !window.claude)
     fetch("friends/" + code + ".json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.name){ S.friend = d; applyFriend(); } }).catch(()=>{});

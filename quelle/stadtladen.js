@@ -21,7 +21,7 @@ const cityLoadAll = () => Promise.all(Object.keys(CITY.lazy).map(id => cityLoad(
 // Start: erst die gebrauchte Stadt laden, dann boot(); danach die übrigen leise im Hintergrund
 function cityReady(fn){
   let last = "gt"; try { last = store.get("lastCity", "gt"); } catch(e){}
-  const need = location.hash.length > 1 ? cityLoadAll() : CITY.lazy[last] ? cityLoad(last).catch(() => null) : Promise.resolve();
+  const need = /^#(?!wa-)./.test(location.hash) ? cityLoadAll() : CITY.lazy[last] ? cityLoad(last).catch(() => null) : Promise.resolve();
   need.then(() => { fn(); setTimeout(cityLoadAll, 2000); });
 }
 { const base = setCity;
