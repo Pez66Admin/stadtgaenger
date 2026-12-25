@@ -1,0 +1,611 @@
+[
+{
+"id": "schauinsland",
+"n": "schauinsland",
+"q": "Schauinslandbahn Bergstation",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schauinslandbahn",
+"de:Schauinsland"
+]
+},
+{
+"id": "titisee",
+"n": "titisee",
+"q": "Titisee, Titisee-Neustadt",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Titisee"
+]
+},
+{
+"id": "feldberg",
+"n": "feldberg",
+"q": "Feldbergbahn, Feldberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Feldberg (Berg im Schwarzwald)"
+]
+},
+{
+"id": "schluchsee",
+"n": "schluchsee",
+"q": "Schluchsee",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schluchsee"
+]
+},
+{
+"id": "ravenna",
+"n": "ravenna",
+"q": "Hofgut Sternen, Breitnau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Ravennaschlucht",
+"de:Ravennabrücke"
+]
+},
+{
+"id": "todtnau",
+"n": "todtnau",
+"q": "Blackforestline, Todtnau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Todtnauer Wasserfall",
+"de:Blackforestline"
+]
+},
+{
+"id": "belchen",
+"n": "belchen",
+"q": "Belchen-Seilbahn",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Belchen (Schwarzwald)"
+]
+},
+{
+"id": "stpeter",
+"n": "stpeter",
+"q": "Kloster St. Peter, St. Peter Hochschwarzwald",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kloster St. Peter auf dem Schwarzwald"
+]
+},
+{
+"id": "stmaergen",
+"n": "stmaergen",
+"q": "Kloster St. Märgen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kloster St. Märgen"
+]
+},
+{
+"id": "stblasien",
+"n": "stblasien",
+"q": "Dom St. Blasien",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Dom St. Blasien"
+]
+},
+{
+"id": "wutach",
+"n": "wutach",
+"q": "Schattenmühle, Löffingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Wutachschlucht"
+]
+},
+{
+"id": "triberg",
+"n": "triberg",
+"q": "Triberger Wasserfälle",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Triberger Wasserfälle"
+]
+},
+{
+"id": "vogtsbauernhof",
+"n": "vogtsbauernhof",
+"q": "Schwarzwälder Freilichtmuseum Vogtsbauernhof",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schwarzwälder Freilichtmuseum Vogtsbauernhof"
+]
+},
+{
+"id": "gengenbach",
+"n": "gengenbach",
+"q": "Rathaus Gengenbach",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Gengenbach"
+]
+},
+{
+"id": "waldkirch",
+"n": "waldkirch",
+"q": "Baumkronenweg Waldkirch",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Waldkirch"
+]
+},
+{
+"id": "waldkirch-m",
+"n": "waldkirch-m",
+"q": "Marktplatz, Waldkirch",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kastelburg (Waldkirch)"
+]
+},
+{
+"id": "emmendingen",
+"n": "emmendingen",
+"q": "Hochburg, Emmendingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Burg Hochburg",
+"de:Hochburg (Emmendingen)"
+]
+},
+{
+"id": "breisach",
+"n": "breisach",
+"q": "Stephansmünster, Breisach",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Breisacher Stephansmünster",
+"de:Breisach am Rhein"
+]
+},
+{
+"id": "endingen",
+"n": "endingen",
+"q": "Marktplatz, Endingen am Kaiserstuhl",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Endingen am Kaiserstuhl"
+]
+},
+{
+"id": "burkheim",
+"n": "burkheim",
+"q": "Mittelstadt, Burkheim, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Burkheim (Kaiserstuhl)",
+"de:Burkheim (Vogtsburg)"
+]
+},
+{
+"id": "badberg",
+"n": "badberg",
+"q": "Badberg, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Badberg",
+"de:Kaiserstuhl (Gebirge)"
+]
+},
+{
+"id": "ihringen",
+"n": "ihringen",
+"q": "Lenzenberg, Ihringen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Ihringen"
+]
+},
+{
+"id": "staufen",
+"n": "staufen",
+"q": "Marktplatz, Staufen im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Staufen im Breisgau"
+]
+},
+{
+"id": "staufen-b",
+"n": "staufen-b",
+"q": "Burg Staufen, Staufen im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Burg Staufen"
+]
+},
+{
+"id": "trudpert",
+"n": "trudpert",
+"q": "Kloster St. Trudpert, Münstertal",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kloster St. Trudpert"
+]
+},
+{
+"id": "sulzburg",
+"n": "sulzburg",
+"q": "St. Cyriak, Sulzburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:St. Cyriak (Sulzburg)"
+]
+},
+{
+"id": "badenweiler",
+"n": "badenweiler",
+"q": "Cassiopeia Therme, Badenweiler",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Badenweiler"
+]
+},
+{
+"id": "krozingen",
+"n": "krozingen",
+"q": "Vita Classica, Bad Krozingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Bad Krozingen"
+]
+},
+{
+"id": "keidel",
+"n": "keidel",
+"q": "Keidel Therme, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Keidel Mineral-Thermalbad"
+]
+},
+{
+"id": "europapark",
+"n": "europapark",
+"q": "Europa-Park, Rust",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Europa-Park"
+]
+},
+{
+"id": "taubergiessen",
+"n": "taubergiessen",
+"q": "Naturzentrum Rheinauen, Rust",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Taubergießen"
+]
+},
+{
+"id": "colmar",
+"n": "colmar",
+"q": "Musée Unterlinden, Colmar",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Colmar"
+]
+},
+{
+"id": "colmar-v",
+"n": "colmar-v",
+"q": "Petite Venise, Colmar",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "neufbrisach",
+"n": "neufbrisach",
+"q": "Place d'Armes, Neuf-Brisach",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Neuf-Brisach"
+]
+},
+{
+"id": "riquewihr",
+"n": "riquewihr",
+"q": "Dolder, Riquewihr",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Riquewihr"
+]
+},
+{
+"id": "kaysersberg",
+"n": "kaysersberg",
+"q": "Château de Kaysersberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kaysersberg"
+]
+},
+{
+"id": "koenigsbourg",
+"n": "koenigsbourg",
+"q": "Château du Haut-Kœnigsbourg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Hohkönigsburg"
+]
+},
+{
+"id": "strasbourg",
+"n": "strasbourg",
+"q": "Cathédrale Notre-Dame, Strasbourg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Straßburger Münster"
+]
+},
+{
+"id": "basel",
+"n": "basel",
+"q": "Basler Münster",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Basler Münster"
+]
+},
+{
+"id": "mulhouse",
+"n": "mulhouse",
+"q": "Musée national de l'automobile, Mulhouse",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Cité de l’Automobile"
+]
+},
+{
+"id": "vitra",
+"n": "vitra",
+"q": "Vitra Design Museum, Weil am Rhein",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Vitra Design Museum"
+]
+},
+{
+"id": "w-heger",
+"n": "w-heger",
+"q": "Weingut Dr. Heger, Ihringen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-keller",
+"n": "w-keller",
+"q": "Weingut Franz Keller, Oberbergen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-salwey",
+"n": "w-salwey",
+"q": "Weingut Salwey, Oberrotweil",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-bercher",
+"n": "w-bercher",
+"q": "Weingut Bercher, Burkheim",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-huber",
+"n": "w-huber",
+"q": "Weingut Bernhard Huber, Malterdingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-mwassmer",
+"n": "w-mwassmer",
+"q": "Weingut Martin Waßmer, Schlatt",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-fwassmer",
+"n": "w-fwassmer",
+"q": "Weingut Fritz Waßmer, Schlatt",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-michel",
+"n": "w-michel",
+"q": "Weingut Michel, Achkarren",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-gleichenstein",
+"n": "w-gleichenstein",
+"q": "Weingut Freiherr von Gleichenstein, Oberrotweil",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-ziereisen",
+"n": "w-ziereisen",
+"q": "Weingut Ziereisen, Efringen-Kirchen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-schneider",
+"n": "w-schneider",
+"q": "Weingut Schneider, Endingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-shelter",
+"n": "w-shelter",
+"q": "Shelter Winery, Kenzingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-hoefflin",
+"n": "w-hoefflin",
+"q": "Weingut Höfflin, Bötzingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-landerer",
+"n": "w-landerer",
+"q": "Weingut Landerer, Niederrotweil",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "b-rothaus",
+"n": "b-rothaus",
+"q": "Badische Staatsbrauerei Rothaus, Grafenhausen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Badische Staatsbrauerei Rothaus"
+]
+},
+{
+"id": "w-heger2",
+"n": "w-heger2",
+"q": "Bachenstraße 19, Ihringen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-huber2",
+"n": "w-huber2",
+"q": "Heimbacher Weg 19, Malterdingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-mw2",
+"n": "w-mw2",
+"q": "Am Sportplatz 3, Bad Krozingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-fw2",
+"n": "w-fw2",
+"q": "Lazariterstraße 2, Bad Krozingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-be2",
+"n": "w-be2",
+"q": "Mittelstadt 13, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-sal2",
+"n": "w-sal2",
+"q": "Hauptstraße 2, Oberrotweil, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-kel2",
+"n": "w-kel2",
+"q": "Badbergstraße 44, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-gl2",
+"n": "w-gl2",
+"q": "Bahnhofstraße 12, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "w-mi2",
+"n": "w-mi2",
+"q": "Winzerweg 24, Achkarren",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+}
+]

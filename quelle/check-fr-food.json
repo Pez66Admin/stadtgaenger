@@ -1,0 +1,370 @@
+[
+{
+"id": "jacobi",
+"n": "jacobi",
+"q": "Herrenstraße 43, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "wolfshoehle",
+"n": "wolfshoehle",
+"q": "Konviktstraße 8, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "loewengrube",
+"n": "loewengrube",
+"q": "Konviktstraße 12, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "colombi",
+"n": "colombi",
+"q": "Colombi Hotel, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "drexlers",
+"n": "drexlers",
+"q": "Rosastraße 9, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "hawara",
+"n": "hawara",
+"q": "Restaurant Hawara, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "eichhalde",
+"n": "eichhalde",
+"q": "Stadtstraße 91, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "basho",
+"n": "basho",
+"q": "Merianstraße 10, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "hirschen",
+"n": "hirschen",
+"q": "Hirschen Lehen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kuromori",
+"n": "kuromori",
+"q": "Grünwälderstraße 2, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "crossover",
+"n": "crossover",
+"q": "Cross-over, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kartoffelhaus",
+"n": "kartoffelhaus",
+"q": "Basler Straße 10, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "bluemchen",
+"n": "bluemchen",
+"q": "Unterdorf 2, Opfingen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "scheune",
+"n": "scheune",
+"q": "Umkircher Straße 11, Waltershofen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "webers",
+"n": "webers",
+"q": "Hildastraße 35, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "trotte",
+"n": "trotte",
+"q": "Fischerau 28, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "altewache",
+"n": "altewache",
+"q": "Münsterplatz 38, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "enoteca",
+"n": "enoteca",
+"q": "Enoteca, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kohi",
+"n": "kohi",
+"q": "Gartenstraße 10, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "baechle",
+"n": "baechle",
+"q": "Friedrichring 38, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "norso",
+"n": "norso",
+"q": "Karlstraße 46, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "alma",
+"n": "alma",
+"q": "Kronenstraße 1, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "sedan",
+"n": "sedan",
+"q": "Sedanstraße 9, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "pow",
+"n": "pow",
+"q": "Belfortstraße 52, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "moltke",
+"n": "moltke",
+"q": "Moltkestraße 42, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kolben",
+"n": "kolben",
+"q": "Kaiser-Joseph-Straße 233, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kiste",
+"n": "kiste",
+"q": "Dreikönigstraße 47, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "hinterzimmer",
+"n": "hinterzimmer",
+"q": "Grünwälderstraße 23, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "biene",
+"n": "biene",
+"q": "Nägeleseestraße 4, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "marcel",
+"n": "marcel",
+"q": "Im Stadtgarten 1, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "elephant",
+"n": "elephant",
+"q": "Basler Straße 12a, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "feierling",
+"n": "feierling",
+"q": "Feierling, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kastanien",
+"n": "kastanien",
+"q": "Kastaniengarten, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "greiffenegg",
+"n": "greiffenegg",
+"q": "Greiffenegg-Schlössle, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "martins",
+"n": "martins",
+"q": "Martin's Bräu, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "skajo",
+"n": "skajo",
+"q": "Skajo, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "onetrick",
+"n": "onetrick",
+"q": "Oberlinden 8, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "waldsee-r",
+"n": "waldsee-r",
+"q": "Restaurant Waldsee, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "ottilien",
+"n": "ottilien",
+"q": "St. Ottilien, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "kybfelsen",
+"n": "kybfelsen",
+"q": "Kybfelsen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "harmonie",
+"n": "harmonie",
+"q": "Harmonie, Grünwälderstraße, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "bermuda",
+"n": "bermuda",
+"q": "Niemensstraße, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "lazzarin",
+"n": "lazzarin",
+"q": "Eis Lazzarin, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "oberkirch",
+"n": "oberkirch",
+"q": "Oberkirch Weinstuben, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "ganter",
+"n": "ganter",
+"q": "Schwarzwaldstraße 43, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "sternen",
+"n": "sternen",
+"q": "Goldener Sternen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+}
+]

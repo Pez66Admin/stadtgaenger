@@ -1,0 +1,438 @@
+[
+{
+"id": "1",
+"n": "1",
+"q": "Freiburger Münster, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Freiburger Münster"
+]
+},
+{
+"id": "2",
+"n": "2",
+"q": "Münsterplatz, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Münsterplatz (Freiburg im Breisgau)"
+]
+},
+{
+"id": "3",
+"n": "3",
+"q": "Historisches Kaufhaus, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Historisches Kaufhaus (Freiburg im Breisgau)"
+]
+},
+{
+"id": "4",
+"n": "4",
+"q": "Museum für Stadtgeschichte, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Wentzingerhaus",
+"de:Museum für Stadtgeschichte (Freiburg im Breisgau)"
+]
+},
+{
+"id": "5",
+"n": "5",
+"q": "Bertoldsbrunnen, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Freiburger Bächle",
+"de:Bertoldsbrunnen"
+]
+},
+{
+"id": "6",
+"n": "6",
+"q": "Rathausplatz, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Rathausplatz (Freiburg im Breisgau)",
+"de:Altes Rathaus (Freiburg im Breisgau)",
+"de:Neues Rathaus (Freiburg im Breisgau)"
+]
+},
+{
+"id": "7",
+"n": "7",
+"q": "Haus zum Walfisch, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Haus zum Walfisch"
+]
+},
+{
+"id": "8",
+"n": "8",
+"q": "Martinstor, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Martinstor (Freiburg)",
+"de:Martinstor"
+]
+},
+{
+"id": "9",
+"n": "9",
+"q": "Schwabentor, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schwabentor (Freiburg im Breisgau)"
+]
+},
+{
+"id": "10",
+"n": "10",
+"q": "Oberlinden, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Oberlinden (Freiburg im Breisgau)",
+"de:Zum Roten Bären",
+"de:Hotel Zum Roten Bären"
+]
+},
+{
+"id": "11",
+"n": "11",
+"q": "Konviktstraße, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Konviktstraße (Freiburg im Breisgau)",
+"de:Konviktstraße"
+]
+},
+{
+"id": "12",
+"n": "12",
+"q": "Augustinermuseum, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Augustinermuseum"
+]
+},
+{
+"id": "13",
+"n": "13",
+"q": "Augustinerplatz, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Augustinerplatz (Freiburg im Breisgau)",
+"de:Augustinerplatz"
+]
+},
+{
+"id": "14",
+"n": "14",
+"q": "Gerberau, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Gerberau (Freiburg im Breisgau)",
+"de:Fischerau (Freiburg im Breisgau)",
+"de:Gewerbekanal (Freiburg im Breisgau)"
+]
+},
+{
+"id": "15",
+"n": "15",
+"q": "Museum Natur und Mensch, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Museum Natur und Mensch (Freiburg im Breisgau)",
+"de:Museum Natur und Mensch"
+]
+},
+{
+"id": "16",
+"n": "16",
+"q": "Museum für Neue Kunst, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Museum für Neue Kunst (Freiburg im Breisgau)",
+"de:Museum für Neue Kunst Freiburg"
+]
+},
+{
+"id": "17",
+"n": "17",
+"q": "Markthalle, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Markthalle Freiburg",
+"de:Markthalle (Freiburg im Breisgau)"
+]
+},
+{
+"id": "18",
+"n": "18",
+"q": "Platz der Alten Synagoge, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Platz der Alten Synagoge"
+]
+},
+{
+"id": "19",
+"n": "19",
+"q": "Universitätsbibliothek, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Universitätsbibliothek Freiburg"
+]
+},
+{
+"id": "20",
+"n": "20",
+"q": "Dokumentationszentrum Nationalsozialismus, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Dokumentationszentrum Nationalsozialismus Freiburg",
+"de:Dokumentationszentrum Nationalsozialismus"
+]
+},
+{
+"id": "21",
+"n": "21",
+"q": "Colombischlössle, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Colombischlössle",
+"de:Archäologisches Museum Colombischlössle"
+]
+},
+{
+"id": "22",
+"n": "22",
+"q": "Schlossbergturm, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schlossbergturm (Freiburg)",
+"de:Schlossbergturm"
+]
+},
+{
+"id": "23",
+"n": "23",
+"q": "Kanonenplatz, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Schlossberg (Freiburg im Breisgau)"
+]
+},
+{
+"id": "24",
+"n": "24",
+"q": "Stadtgarten, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Stadtgarten (Freiburg im Breisgau)",
+"de:Schlossbergbahn (Freiburg im Breisgau)"
+]
+},
+{
+"id": "25",
+"n": "25",
+"q": "Alter Friedhof, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Alter Friedhof (Freiburg im Breisgau)"
+]
+},
+{
+"id": "26",
+"n": "26",
+"q": "Wiwilíbrücke, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Wiwilíbrücke"
+]
+},
+{
+"id": "27",
+"n": "27",
+"q": "Herz-Jesu-Kirche, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Herz-Jesu-Kirche (Freiburg im Breisgau)"
+]
+},
+{
+"id": "28",
+"n": "28",
+"q": "Johanneskirche, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Johanneskirche (Freiburg im Breisgau)",
+"de:St. Johann (Freiburg im Breisgau)"
+]
+},
+{
+"id": "29",
+"n": "29",
+"q": "Alter Wiehrebahnhof, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Wiehre",
+"de:Alter Wiehrebahnhof"
+]
+},
+{
+"id": "30",
+"n": "30",
+"q": "Botanischer Garten, Schänzlestraße, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Botanischer Garten Freiburg",
+"de:Botanischer Garten der Albert-Ludwigs-Universität Freiburg"
+]
+},
+{
+"id": "31",
+"n": "31",
+"q": "Seepark, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Seepark (Freiburg im Breisgau)",
+"de:Flückigersee"
+]
+},
+{
+"id": "32",
+"n": "32",
+"q": "Sonnenschiff, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Vauban (Freiburg im Breisgau)",
+"de:Sonnenschiff (Freiburg im Breisgau)",
+"de:Sonnenschiff"
+]
+},
+{
+"id": "33",
+"n": "33",
+"q": "Lorettoberg, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Lorettoberg",
+"de:Lorettokapelle (Freiburg im Breisgau)"
+]
+},
+{
+"id": "34",
+"n": "34",
+"q": "Waldsee, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Waldsee (Freiburg im Breisgau)"
+]
+},
+{
+"id": "35",
+"n": "35",
+"q": "Mundenhof, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Mundenhof"
+]
+},
+{
+"id": "36",
+"n": "36",
+"q": "Universitätskirche, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Universitätskirche (Freiburg im Breisgau)"
+]
+},
+{
+"id": "37",
+"n": "37",
+"q": "Kloster Günterstal, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Kloster Günterstal",
+"de:Günterstal"
+]
+},
+{
+"id": "38",
+"n": "38",
+"q": "St. Martin, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:St. Martin (Freiburg im Breisgau)"
+]
+},
+{
+"id": "33b",
+"n": "33b",
+"q": "Hildaturm, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Hildaturm"
+]
+},
+{
+"id": "33c",
+"n": "33c",
+"q": "Lorettobad, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:Lorettobad"
+]
+},
+{
+"id": "34b",
+"n": "34b",
+"q": "St. Ottilien, Freiburg im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": [
+"de:St. Ottilien (Freiburg im Breisgau)"
+]
+}
+]

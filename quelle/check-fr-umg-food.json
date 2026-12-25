@@ -1,0 +1,418 @@
+[
+{
+"id": "Schwarzer Adler, Badbergstraße 23, Vogtsburg",
+"n": "Schwarzer Adler, Badbergstraße 23, Vogtsburg",
+"q": "Schwarzer Adler, Badbergstraße 23, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Winzerhaus Rebstock, Badbergstraße 22, Vogtsburg",
+"n": "Winzerhaus Rebstock, Badbergstraße 22, Vogtsburg",
+"q": "Winzerhaus Rebstock, Badbergstraße 22, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Merkles Restaurant, Endingen",
+"n": "Merkles Restaurant, Endingen",
+"q": "Merkles Restaurant, Endingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Hauptstraße 2, Endingen am Kaiserstuhl",
+"n": "Hauptstraße 2, Endingen am Kaiserstuhl",
+"q": "Hauptstraße 2, Endingen am Kaiserstuhl",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Dutters Stube, Endingen",
+"n": "Dutters Stube, Endingen",
+"q": "Dutters Stube, Endingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Storchen, Schmidhofen, Bad Krozingen",
+"n": "Storchen, Schmidhofen, Bad Krozingen",
+"q": "Storchen, Schmidhofen, Bad Krozingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Hirschen, Sulzburg",
+"n": "Hirschen, Sulzburg",
+"q": "Hirschen, Sulzburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Landgasthof Rebstock, Hauptstraße 77, Sulzburg",
+"n": "Landgasthof Rebstock, Hauptstraße 77, Sulzburg",
+"q": "Landgasthof Rebstock, Hauptstraße 77, Sulzburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Die Krone, Staufen im Breisgau",
+"n": "Die Krone, Staufen im Breisgau",
+"q": "Die Krone, Staufen im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Ambiente, Staufen im Breisgau",
+"n": "Ambiente, Staufen im Breisgau",
+"q": "Ambiente, Staufen im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zum Kreuz, St. Märgen",
+"n": "Zum Kreuz, St. Märgen",
+"q": "Zum Kreuz, St. Märgen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zur Krone, Mußbach 6, Freiamt",
+"n": "Zur Krone, Mußbach 6, Freiamt",
+"q": "Zur Krone, Mußbach 6, Freiamt",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Spielweg 61, Münstertal",
+"n": "Spielweg 61, Münstertal",
+"q": "Spielweg 61, Münstertal",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Stohren 10, Münstertal",
+"n": "Stohren 10, Münstertal",
+"q": "Stohren 10, Münstertal",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "St. Ulrich 11, Bollschweil",
+"n": "St. Ulrich 11, Bollschweil",
+"q": "St. Ulrich 11, Bollschweil",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Adlerplatz 3, Hinterzarten",
+"n": "Adlerplatz 3, Hinterzarten",
+"q": "Adlerplatz 3, Hinterzarten",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Niederrotweil 4, Vogtsburg",
+"n": "Niederrotweil 4, Vogtsburg",
+"q": "Niederrotweil 4, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Hauptstraße 21, Wasenweiler, Ihringen",
+"n": "Hauptstraße 21, Wasenweiler, Ihringen",
+"q": "Hauptstraße 21, Wasenweiler, Ihringen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Bergstraße 2, Amoltern, Endingen",
+"n": "Bergstraße 2, Amoltern, Endingen",
+"q": "Bergstraße 2, Amoltern, Endingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Lindenstraße 11, Scherzingen, Ehrenkirchen",
+"n": "Lindenstraße 11, Scherzingen, Ehrenkirchen",
+"q": "Lindenstraße 11, Scherzingen, Ehrenkirchen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Offenburger Straße 18, Kenzingen",
+"n": "Offenburger Straße 18, Kenzingen",
+"q": "Offenburger Straße 18, Kenzingen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Hauptstraße 19, Elzach",
+"n": "Hauptstraße 19, Elzach",
+"q": "Hauptstraße 19, Elzach",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Adler, Oberprechtal, Elzach",
+"n": "Adler, Oberprechtal, Elzach",
+"q": "Adler, Oberprechtal, Elzach",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Gasthaus zum Raben, Horben",
+"n": "Gasthaus zum Raben, Horben",
+"q": "Gasthaus zum Raben, Horben",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "LUISE, Horben",
+"n": "LUISE, Horben",
+"q": "LUISE, Horben",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Die Halde, Oberried",
+"n": "Die Halde, Oberried",
+"q": "Die Halde, Oberried",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Schlegelhof, Kirchzarten",
+"n": "Schlegelhof, Kirchzarten",
+"q": "Schlegelhof, Kirchzarten",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zum Goldenen Engel, Glottertal",
+"n": "Zum Goldenen Engel, Glottertal",
+"q": "Zum Goldenen Engel, Glottertal",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Hirschen, Glottertal",
+"n": "Hirschen, Glottertal",
+"q": "Hirschen, Glottertal",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zur Sonne, St. Peter",
+"n": "Zur Sonne, St. Peter",
+"q": "Zur Sonne, St. Peter",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zum Storchen, Waldkirch",
+"n": "Zum Storchen, Waldkirch",
+"q": "Zum Storchen, Waldkirch",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Ammolite, Rust",
+"n": "Ammolite, Rust",
+"q": "Ammolite, Rust",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Eatrenalin, Rust",
+"n": "Eatrenalin, Rust",
+"q": "Eatrenalin, Rust",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Mühle, Schluchsee",
+"n": "Mühle, Schluchsee",
+"q": "Mühle, Schluchsee",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Brasserie Barbara, Schluchsee",
+"n": "Brasserie Barbara, Schluchsee",
+"q": "Brasserie Barbara, Schluchsee",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "derWaldfrieden, Herrenschwand, Todtnau",
+"n": "derWaldfrieden, Herrenschwand, Todtnau",
+"q": "derWaldfrieden, Herrenschwand, Todtnau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Goldener Engel, Ihringen",
+"n": "Goldener Engel, Ihringen",
+"q": "Goldener Engel, Ihringen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "JY'S, Colmar",
+"n": "JY'S, Colmar",
+"q": "JY'S, Colmar",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "L'Atelier du Peintre, Colmar",
+"n": "L'Atelier du Peintre, Colmar",
+"q": "L'Atelier du Peintre, Colmar",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Restaurant Girardin, Colmar",
+"n": "Restaurant Girardin, Colmar",
+"q": "Restaurant Girardin, Colmar",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "La Table d'Olivier Nasti, Kaysersberg",
+"n": "La Table d'Olivier Nasti, Kaysersberg",
+"q": "La Table d'Olivier Nasti, Kaysersberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "La Table du Gourmet, Riquewihr",
+"n": "La Table du Gourmet, Riquewihr",
+"q": "La Table du Gourmet, Riquewihr",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Auberge de l'Ill, Illhaeusern",
+"n": "Auberge de l'Ill, Illhaeusern",
+"q": "Auberge de l'Ill, Illhaeusern",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Zastler Hütte, Feldberg",
+"n": "Zastler Hütte, Feldberg",
+"q": "Zastler Hütte, Feldberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "St. Wilhelmer Hütte, Feldberg",
+"n": "St. Wilhelmer Hütte, Feldberg",
+"q": "St. Wilhelmer Hütte, Feldberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Raimartihof, Feldberg",
+"n": "Raimartihof, Feldberg",
+"q": "Raimartihof, Feldberg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Gießhübel, Schauinsland",
+"n": "Gießhübel, Schauinsland",
+"q": "Gießhübel, Schauinsland",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Café Goldene Krone, St. Märgen",
+"n": "Café Goldene Krone, St. Märgen",
+"q": "Café Goldene Krone, St. Märgen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Steinbuck, Vogtsburg",
+"n": "Steinbuck, Vogtsburg",
+"q": "Steinbuck, Vogtsburg",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Gasthaus Zur Krone, Gottenheim",
+"n": "Gasthaus Zur Krone, Gottenheim",
+"q": "Gasthaus Zur Krone, Gottenheim",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Traube, Blansingen, Efringen-Kirchen",
+"n": "Traube, Blansingen, Efringen-Kirchen",
+"q": "Traube, Blansingen, Efringen-Kirchen",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+},
+{
+"id": "Café Decker, Staufen im Breisgau",
+"n": "Café Decker, Staufen im Breisgau",
+"q": "Café Decker, Staufen im Breisgau",
+"lat": 47.995,
+"lon": 7.852,
+"wp": []
+}
+]
