@@ -1063,7 +1063,7 @@ async function favShare(){
 function favImport(){
   const m = location.hash.match(/^#fav-(.+)$/); if (!m) return;
   let d; try { d = JSON.parse(b64d(m[1])); } catch(e){ return; }
-  history.replaceState(null, "", location.pathname + location.search);
+  history.replaceState(null, "", location.pathname + location.search + (window.SG_WA || ""));
   const c = prepById(d.c); if (c && S.city?.id !== c.id) setCity(c); S.chosen = true; show("home");
   const F = favs(), neu = d.f.filter(([k]) => !F[k]);
   setTimeout(() => { toastUndo(`${d.f.length} Lieblingsorte in ${d.n} erhalten${neu.length<d.f.length?`, ${d.f.length-neu.length} hast du schon`:""}.`, () => {
