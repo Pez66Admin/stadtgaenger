@@ -40,7 +40,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="06325763f5";
+<script>(function(){var B="148a050971";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1849,7 +1849,7 @@ function navPush(replace){ if (NAV.pop) return; try{ const st = navState(), cur 
   if (replace || !NAV.ready || (cur && cur.sheet && !st.sheet)) history.replaceState(st, "", location.href); else history.pushState(st, "", location.href); }catch(e){} }
 function hidePause(){ const p = $("#pauseSheet"); if (p && !p.hidden){ p.hidden = true; if ($("#sheet").hidden) document.body.classList.remove("sheet-open"); } }
 function navBack(){ const cur = history.state; if (NAV.ready && cur && cur.sheet) history.back(); else { hidePause(); closeDetail(); $("#citySheet").hidden = true; navPush(true); } }
-window.addEventListener("popstate", e => { const st = e.state; if (!st || !st.v) return; NAV.pop = true;
+window.addEventListener("popstate", e => { const st = e.state; if (NAV.guard && NAV.guard(e)) return; /* nur Android, siehe android.js */ if (!st || !st.v) return; NAV.pop = true;
   try{ const v = (!S.chosen && st.v!=="cities") ? "cities" : st.v;
     if (S.view!==v || (v==="tour" && S.tourPage!==st.page)) show(v, st.page);
     if (st.sheet==="d" && S.chosen){ if (!S.detail || S.detail.id!==st.id || $("#sheet").hidden) openDetail(st.id, st.inTour); } else closeDetail();
@@ -7096,6 +7096,52 @@ body:has(#player:not([hidden])) #planner .row:has(> #btnPlan){bottom:calc(var(--
   if (r){ const upd = () => { const min = +r.min || 0, max = +r.max || 100; r.style.setProperty("--p", ((+r.value - min) / (max - min) * 100) + "%"); };
     r.addEventListener("input", upd); r.addEventListener("change", upd); upd();
     setInterval(() => { if (!r.closest(".view")?.classList.contains("on")) return; upd(); }, 700); } }
+
+/* ---------- Anpassungen nur für Android (2026-12-25) ----------
+   Auf iPhone und Computer tut dieses Modul nichts (Abfrage in der ersten Zeile).
+   1. Zurück-Taste/-Geste: schließt zuerst, was über der Seite liegt (Video, Stimmen-Tipp, große Karte, Filter- und Auswahlblätter).
+      CloseWatcher (Chrome ab 126) ist genau dafür da. Wo es ihn nicht gibt, fängt NAV.guard das Zurück ab und geht wieder vor.
+   2. Gerätestimme: pause() beendet auf Android die Ausgabe wie cancel(), „Weiter“ blieb darum stumm.
+      Hier merkt sich die App den Abschnitt und liest ihn bei „Weiter“ von vorn.
+   3. Apple Karten gibt es auf Android nicht: Auswahl und Hinweise ausblenden, Navigation immer mit Google Maps. */
+if (/Android/.test(navigator.userAgent)){
+  // 1. Zurück
+  const layers = [[".vidbox", ".vtop button"], [".voicehint", "button"], [".mapbox.mfull", ":scope > .fsbtn"], [".fsheet:not([hidden])", ".done"]];
+  const topLayer = () => { for (const [sel, btn] of layers){ const el = document.querySelector(sel); if (el) return {el, close: () => el.querySelector(btn)?.click()}; } return null; };
+  let watcher = null, watched = null, skipPop = false;
+  const watch = () => {
+    const t = topLayer();
+    if ((t && t.el) === watched) return;
+    watched = t ? t.el : null; watcher?.destroy(); watcher = null;
+    if (t && "CloseWatcher" in window) try {
+      watcher = new CloseWatcher();
+      watcher.onclose = () => { watcher = null; watched = null; t.close(); watch(); };
+    } catch(e){ watcher = null; }
+  };
+  new MutationObserver(watch).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]});
+  // Wird vom popstate-Handler in stadtgaenger.html zuerst gefragt; stopImmediatePropagation hält auch die späteren Handler auf
+  NAV.guard = e => {
+    if (skipPop){ skipPop = false; e.stopImmediatePropagation(); return true; }
+    const t = topLayer(); if (!t) return false;
+    e.stopImmediatePropagation(); t.close();
+    skipPop = true; setTimeout(() => { skipPop = false; }, 500); history.forward();
+    return true;
+  };
+
+  // 2. Pause der Gerätestimme
+  { const pp = $("#pPause"), base = pp.onclick;
+    pp.onclick = function(){
+      if (AU.active || !SP.synth) return base.apply(this, arguments);
+      if (SP.paused){ SP.paused = false; pp.textContent = "Pause"; nextChunk(); }
+      else { SP.stopped = true; SP.paused = true; SP.synth.cancel(); pp.textContent = "Weiter"; }
+    }; }
+
+  // 3. Apple Karten
+  if (store.get("nav", "google") === "apple") store.set("nav", "google");
+  { const f = $("#navApp")?.closest(".field"); if (f) f.hidden = true; }
+  document.querySelectorAll("#locBox li").forEach(li => { if (/Apple Karten/.test(li.textContent)) li.hidden = true; });
+  { const p = document.querySelector("#cLocBox > .note"); if (p) p.textContent = "Der Browser gibt den Standort hier nicht frei. Füge hier einen Google-Maps-Link oder Koordinaten ein."; }
+}
 
 /* ---------- Städte bei Bedarf nachladen (Audit B4) ----------
    Die Daten von Bozen, Innsbruck, München, Rosenheim und Salzburg stehen nicht mehr in index.html,

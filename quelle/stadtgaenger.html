@@ -1580,7 +1580,7 @@ function navPush(replace){ if (NAV.pop) return; try{ const st = navState(), cur 
   if (replace || !NAV.ready || (cur && cur.sheet && !st.sheet)) history.replaceState(st, "", location.href); else history.pushState(st, "", location.href); }catch(e){} }
 function hidePause(){ const p = $("#pauseSheet"); if (p && !p.hidden){ p.hidden = true; if ($("#sheet").hidden) document.body.classList.remove("sheet-open"); } }
 function navBack(){ const cur = history.state; if (NAV.ready && cur && cur.sheet) history.back(); else { hidePause(); closeDetail(); $("#citySheet").hidden = true; navPush(true); } }
-window.addEventListener("popstate", e => { const st = e.state; if (!st || !st.v) return; NAV.pop = true;
+window.addEventListener("popstate", e => { const st = e.state; if (NAV.guard && NAV.guard(e)) return; /* nur Android, siehe android.js */ if (!st || !st.v) return; NAV.pop = true;
   try{ const v = (!S.chosen && st.v!=="cities") ? "cities" : st.v;
     if (S.view!==v || (v==="tour" && S.tourPage!==st.page)) show(v, st.page);
     if (st.sheet==="d" && S.chosen){ if (!S.detail || S.detail.id!==st.id || $("#sheet").hidden) openDetail(st.id, st.inTour); } else closeDetail();

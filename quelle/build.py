@@ -14,7 +14,7 @@ MODULES = [
     'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
     'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'kartezu.js',
     'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
-    'startziel.js', 'listekarte.js', 'player.js', 'hinweise.js', 'feinschliff.js', 'stadtladen.js',
+    'startziel.js', 'listekarte.js', 'player.js', 'hinweise.js', 'feinschliff.js', 'android.js', 'stadtladen.js',
 ]
 # Stadtdaten, die vor allen Funktionen stehen müssen (Startstadt und Rückfallstadt, Audit B19)
 EARLY_CITIES = ['cities/gt-0-daten.js', 'cities/mk-0-daten.js']
