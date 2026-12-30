@@ -74,8 +74,18 @@ const RGCATS = {
   natur:  {n:"Naturwunder",            i:"🌋", c:"#7A6A2F"},
   feste:  {n:"Märkte & Feste",         i:"🎄", c:"#B23A3A"},
   kloster:{n:"Klöster & Kirchen",      i:"⛪", c:"#8A6D3B"},
-  bier:   {n:"Brauereien & Bräustüberl", i:"🍺", c:"#C98A0B"}
+  bier:   {n:"Brauereien & Bräustüberl", i:"🍺", c:"#C98A0B"},
+  strand: {n:"Strände",                i:"🏖️", c:"#1E9AA8"},
+  insel:  {n:"Inseln",                 i:"⛴️", c:"#3E6FC4"},
+  rum:    {n:"Rum",                    i:"🥃", c:"#A65A1E"}
 };
+// Andere Orte, andere Verkehrsmittel: city.around.pt = {i:"⛴️", n:"Taxi & Fähre", mit:"mit Taxi & Fähre", gm:"driving", btn:"Weg in Google Maps", foot:"…"} ersetzt „Bus & Bahn“,
+// around.from ersetzt „der Altstadt“, around.catN = {alm:"…"} die Namen einzelner Arten (catI die Symbole), around.kmL = 1 heißt: km sind Luftlinie. Ein Ausflug ohne car ist nicht mit dem Auto erreichbar (Inseln).
+const rgPT = () => Object.assign({i:"🚌", n:"Bus & Bahn", mit:"mit Bus & Bahn", gm:"transit", btn:"Verbindung in Google Maps", foot:"Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan."}, RG()?.pt || {});
+const rgFrom = () => RG()?.from || "der Altstadt";
+const rgCI = k => RG()?.catI?.[k] || RGCATS[k].i;
+const rgCN = k => RG()?.catN?.[k] || RGCATS[k].n;
+const rgKm = t => t.km + " km" + (RG()?.kmL ? " Luftlinie" : "");
 // Weinführer für Weingüter (Abzeichen wie bei den Restaurant-Führern)
 const WSRC = {
   gr:  {n:"Gambero Rosso", c:"#9A7410", d:"Vini d’Italia, „Tre Bicchieri“ = höchste Auszeichnung für einen Wein"},
@@ -97,7 +107,7 @@ const rgTrips = () => RG()?.trips || [];
 const rgByK = k => rgTrips().find(t => t.k===k);
 const rgMode = () => store.get("rgMode", null) || "pt";  // "pt" (Bus & Bahn, Standard) oder "car" (eigenes Auto); Umschalten im ⚙-Filter
 const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
-const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
+const rgCat = t => ({...(RGCATS[t.c[0]] || RGCATS.dorf), i:rgCI(RGCATS[t.c[0]] ? t.c[0] : "dorf")});
 const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
 const rgNow = () => new Date().getMonth()+1;
 const rgOpenNow = t => !t.m || t.m.includes(rgNow());
@@ -141,12 +151,12 @@ function renderRegion(){
   if (!R){ body.innerHTML = `<h2 class="rgh">Umgebung</h2><p class="note">Für ${esc(S.city?.name||"diese Stadt")} ist die Umgebung noch nicht vorbereitet.</p>`; return; }
   const m = rgMode(), T = rgTrips(), n = T.filter(t => !rgIsWine(t)).length, nw = T.filter(rgIsWine).length;
   body.innerHTML = `<h2 class="rgh">Rund um ${esc(S.city.name)}</h2>
-    <p class="note" style="margin:6px 0 0">${n} Ausflüge und ${nw} ${rgWL().n} bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab der Altstadt.</p>
+    <p class="note" style="margin:6px 0 0">${n} Ausflüge${nw ? ` und ${nw} ${rgWL().n}` : ""} bis ca. ${fmtMin(R.max||90)} Anfahrt. Die Zahl auf der Karte ist die Fahrzeit in Minuten ab ${esc(rgFrom())}.</p>
     <div class="bigrow" style="display:flex;justify-content:flex-end;margin:10px 0 -4px"><button type="button" class="btn small" id="rgBig">⤢ Karte groß</button></div>
     <div class="rgmap mapbox" id="rgMap"></div>
     <div class="rgbar"><button class="btn fbtn" type="button" id="rgFilt"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg>Filter</button><span class="sum" id="rgSum"></span></div>
     <div class="rglist" id="rgList"></div>
-    <p class="note" style="margin-top:14px">Fahrzeiten sind ca.-Werte ab der Altstadt. ${m==="car" ? "Die Route öffnet Google Maps mit der aktuellen Verkehrslage." : "Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan. " + (R.ptNote ?? "Mit dem Südtirol Guest Pass (gibt es bei vielen Unterkünften) fährst du mit Bus und Bahn gratis.")}</p>`;
+    <p class="note" style="margin-top:14px">Fahrzeiten sind ca.-Werte ab ${esc(rgFrom())}. ${m==="car" ? "Die Route öffnet Google Maps mit der aktuellen Verkehrslage." : rgPT().foot + " " + (R.ptNote ?? "Mit dem Südtirol Guest Pass (gibt es bei vielen Unterkünften) fährst du mit Bus und Bahn gratis.")}</p>`;
   body.querySelectorAll("[data-rgm]").forEach(b => b.onclick = () => { store.set("rgMode", b.dataset.rgm); renderRegion(); });
   body.querySelector("#rgSeg")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; store.set("rgMode", b.dataset.v); renderRegion(); });
   body.querySelector("#rgBig").onclick = () => body.querySelector("#rgMap > .fsbtn")?.click();
@@ -160,7 +170,7 @@ function rgListRender(){
   const trips = T.filter(t => !rgIsWine(t) && rgOpenNow(t)), wines = T.filter(rgIsWine), shut = T.filter(t => !rgIsWine(t) && !rgOpenNow(t));
   const row = t => { const c = rgCat(t), o = rgOpenNow(t), pm = t.pt?.min, cm = t.car?.min;
     return `<button class="rgrow" type="button" data-rg="${t.k}" style="--rc:${c.c}"><span class="ic">${c.i}</span><span class="tx"><b>${esc(t.n)}</b>
-      <span class="mt"><span class="${m==="pt"?"on":""}">🚌 ${pm!=null ? fmtMin(pm) : "kaum"}</span><span class="${m==="car"?"on":""}">🚗 ${fmtMin(cm)}</span><span>⏱ ${RGD[t.d]}</span>${o ? "" : `<span class="cl">jetzt geschlossen</span>`}</span>
+      <span class="mt"><span class="${m==="pt"?"on":""}">${rgPT().i} ${pm!=null ? fmtMin(pm) : "kaum"}</span><span class="${m==="car"?"on":""}">🚗 ${t.car ? fmtMin(cm) : "kein Weg"}</span><span>⏱ ${RGD[t.d]}</span>${o ? "" : `<span class="cl">jetzt geschlossen</span>`}</span>
       ${t.w?.length ? `<span class="bd">${wBadges(t, true)}</span>` : ""}</span>${t.x ? `<span class="pl" role="button" data-rgplay="${t.k}" aria-label="${esc(t.n)} anhören">▶</span>` : ""}</button>`; };
   list.innerHTML = (trips.length ? trips.map(row).join("") : "") +
     (wines.length ? `<div class="sub">${rgWL().sub}</div>` + wines.map(row).join("") : "") +
@@ -170,8 +180,8 @@ function rgListRender(){
   list.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => rgOpen(b.dataset.rg));
   // Zusammenfassung
   const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
-  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
-    (m==="car" ? "🚗 " : "🚌 ") + "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? rgWL().sum : ""].filter(Boolean);
+  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(rgCI).join(" ") : "keine Art",
+    (m==="car" ? "🚗 " : rgPT().i + " ") + "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? rgWL().sum : ""].filter(Boolean);
   const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
   rgMapDraw();
 }
@@ -211,9 +221,9 @@ function rgFilterFill(){
   const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
   body.innerHTML = `<div class="gh">Was? <span><button type="button" data-rcall="1">Alle</button> <button type="button" data-rcall="0">Keine</button></span></div>
     <div class="fgrid">${cs.map(k => { const c = RGCATS[k], n = rgTrips().filter(t => t.c.includes(k)).length;
-      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${c.i}</span>${esc(c.n)}<small>${n}</small></button>`; }).join("")}</div>
-    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt","🚌 Bus & Bahn")}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
-    <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : "mit Bus & Bahn"}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
+      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${rgCI(k)}</span>${esc(rgCN(k))}<small>${n}</small></button>`; }).join("")}</div>
+    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt",rgPT().i + " " + rgPT().n)}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
+    <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : rgPT().mit}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
     <div class="gh">Wie lange?</div><div class="rgchips">${ch("rd",0,!RGF.d,"Egal")}${[1,2,3].map(v => ch("rd", v, RGF.d===v, RGD[v])).join("")}</div>
     <div class="gh">Außerdem</div><div class="rgchips">${ch("rt","open",RGF.open,"✓ Jetzt offen (" + MON[rgNow()-1] + ")")}${ch("rt","rain",RGF.rain,"🌧 Auch bei Regen")}${rgTrips().some(rgIsWine) ? ch("rt","rated",RGF.rated,rgWL().rated) : ""}</div>
     <p class="note" style="margin:12px 0 0">${rgTrips().filter(t => rgPass(t, m)).length} von ${rgTrips().length} passen.</p>`;
@@ -221,7 +231,7 @@ function rgFilterFill(){
 
 /* ---- Ausflug-Blatt ---- */
 function rgGm(t, mode){ const d = t.q ? encodeURIComponent(t.q) : t.lat + "," + t.lon;
-  return `https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${mode==="car" ? "driving" : "transit"}`; }
+  return `https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${mode==="car" ? "driving" : rgPT().gm}`; }
 function rgOpen(k){
   const t = rgByK(k); if (!t) return; const c = rgCat(t), m = rgMode() || "pt";
   let fs = $("#rgSheet");
@@ -233,17 +243,18 @@ function rgOpen(k){
   const ps = s => s.split(/\n\n+/).map(y => `<p>${esc(y)}</p>`).join("");
   const lmin = t.l ? Math.max(1, Math.round(t.l.length/14/60)) : 0, o = rgOpenNow(t);
   const way = mode => { const on = mode===m;
-    if (mode==="pt") return `<div class="way${on?" on":""}"><div class="wh"><b>🚌 Bus & Bahn · ${t.pt ? "ca. " + fmtMin(t.pt.min) : "kaum möglich"}</b>${t.pt?.note ? `<span>${esc(t.pt.note)}</span>` : ""}</div>
+    if (mode==="pt") return `<div class="way${on?" on":""}"><div class="wh"><b>${rgPT().i} ${rgPT().n} · ${t.pt ? "ca. " + fmtMin(t.pt.min) : "kaum möglich"}</b>${t.pt?.note ? `<span>${esc(t.pt.note)}</span>` : ""}</div>
       ${(t.pt?.how||[]).map(([i, s]) => `<div class="step"><i>${i}</i><span>${esc(s)}</span></div>`).join("")}
-      ${t.pt ? `<div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"pt")}">Verbindung in Google Maps</a></div>` : `<div class="step"><i>ℹ️</i><span>${esc(t.ptno || "Mit Bus und Bahn nur umständlich erreichbar. Besser mit dem Auto.")}</span></div>`}</div>`;
-    return `<div class="way${on?" on":""}"><div class="wh"><b>🚗 Auto · ca. ${fmtMin(t.car.min)}</b><span>${esc(t.km)} km</span></div>
+      ${t.pt ? `<div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${t.pt.u ? esc(t.pt.u[1]) : rgGm(t,"pt")}">${esc(t.pt.u ? t.pt.u[0] : rgPT().btn)}</a></div>` : `<div class="step"><i>ℹ️</i><span>${esc(t.ptno || "Mit Bus und Bahn nur umständlich erreichbar. Besser mit dem Auto.")}</span></div>`}</div>`;
+    if (!t.car) return `<div class="way${on?" on":""}"><div class="wh"><b>🚗 Auto · nicht möglich</b></div><div class="step"><i>ℹ️</i><span>Dorthin führt keine Straße. Du brauchst ein Boot oder eine Fähre.</span></div></div>`;
+    return `<div class="way${on?" on":""}"><div class="wh"><b>🚗 Auto · ca. ${fmtMin(t.car.min)}</b><span>${esc(rgKm(t))}</span></div>
       ${t.car.park ? `<div class="step"><i>🅿️</i><span>${esc(t.car.park)}</span></div>` : ""}
       <div class="acts"><a class="btn small${on?" primary":""}" target="_blank" rel="noopener" href="${rgGm(t,"car")}">Route in Google Maps</a></div></div>`; };
   fs.setAttribute("aria-label", t.n);
   fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
     <div class="ah"><span class="ic">${c.i}</span><h3>${esc(t.n)}</h3><button class="done" type="button">Fertig</button></div>
     <div class="tags">${t.x ? `<button class="btn small primary" type="button" data-rgplay="${t.k}">▶ Kurzinfo</button>` : ""}${t.l ? `<button class="btn small" type="button" data-rgplay="${t.k}" data-long="1">▶ Führung · ${lmin} Min.</button>` : ""}
-      ${t.c.map(k => `<span>${esc(RGCATS[k].n)}</span>`).join("")}<span>${esc(t.km)} km</span><span>⏱ ${RGD[t.d]}</span>${t.rain ? "<span>🌧 auch bei Regen</span>" : ""}</div>
+      ${t.c.map(k => `<span>${esc(rgCN(k))}</span>`).join("")}<span>${esc(rgKm(t))}</span><span>⏱ ${RGD[t.d]}</span>${t.rain ? "<span>🌧 auch bei Regen</span>" : ""}</div>
     ${t.w?.length ? `<div class="bd" style="display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px">${wBadges(t)}</div>` : ""}
     ${t.sn || !o ? `<div class="season${o ? "" : " cl"}">${o ? "🗓 " : "⛔ Jetzt (" + MON[rgNow()-1] + ") geschlossen. "}${esc(t.sn || "")}</div>` : ""}
     <div class="prose">${ps(t.x)}</div>
@@ -270,6 +281,7 @@ setTimeout(rgTabSync, 0);
    Eintrag: {k, n, kind:"huette|hof|gast|fein", a:"Ort", lat, lon, near:"<Ausflug k>", add?:[ptMin, carMin], s:"eigener Satz",
              g:[{s:"mich|sf|rh|gr|fal", l, y, u}], tip?:1, nl?:1 (nicht offiziell gelistet), m?:[Monate], sn?} */
 if (typeof GSRC !== "undefined" && !GSRC.gk){ GSRC.gk = {n:"GenussKüche Bayern", i:"🦁", c:"#1C6FB5", d:"Qualitätssiegel „Ausgezeichnete GenussKüche“ des Freistaats Bayern und des DEHOGA für regionale bayerische Küche"}; if (!GORDER.includes("gk")) GORDER.push("gk"); }
+if (typeof GSRC !== "undefined" && !GSRC.fod){ GSRC.fod = {n:"Fodor's", i:"FC", c:"#1D5C8A", d:"Fodor’s Choice, Empfehlung der Redaktion des US-Reiseführers"}; if (!GORDER.includes("fod")) GORDER.push("fod"); }
 if (typeof GSRC !== "undefined" && !GSRC.rh){ GSRC.rh = {n:"Roter Hahn", i:"🐓", c:"#B3261E", d:"Bäuerlicher Feinschmecker, Führer der besten Hofschänke und Buschenschänke (Südtiroler Bauernbund)"}; if (!GORDER.includes("rh")) GORDER.push("rh"); }
 { const st = document.createElement("style"); st.textContent = `
 #v-region .mlrow{margin-top:12px}
@@ -284,8 +296,8 @@ if (typeof GSRC !== "undefined" && !GSRC.rh){ GSRC.rh = {n:"Roter Hahn", i:"🐓
 .rgnear{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:8px 0;cursor:pointer}
 .rgnear b{display:block;font-size:.93rem}.rgnear small{display:block;color:var(--muted);font-size:.78rem}`; document.head.appendChild(st); }
 
-const RGFK = {huette:{n:"Hütten & Almen", i:"🛖"}, hof:{n:"Buschenschank & Hofschank", i:"🍇"}, gast:{n:"Gasthaus & regionale Küche", i:"🍲"}, fein:{n:"Gourmet", i:"⭐"}, bier:{n:"Bräustüberl & Biergarten", i:"🍺"}, cafe:{n:"Cafés & Kuchen", i:"☕"}};
-const RGFS = {mich:"Michelin", sf:"Slow Food", rh:"Roter Hahn", gr:"Gambero Rosso", fal:"Falstaff", fs:"Feinschmecker", gk:"GenussKüche Bayern", tip:"Unsere Tipps"};
+const RGFK = {huette:{n:"Hütten & Almen", i:"🛖"}, hof:{n:"Buschenschank & Hofschank", i:"🍇"}, gast:{n:"Gasthaus & regionale Küche", i:"🍲"}, fein:{n:"Gourmet", i:"⭐"}, bier:{n:"Bräustüberl & Biergarten", i:"🍺"}, cafe:{n:"Cafés & Kuchen", i:"☕"}, strand:{n:"Strandbars & Lokale am Wasser", i:"🏝️"}};
+const RGFS = {mich:"Michelin", sf:"Slow Food", rh:"Roter Hahn", gr:"Gambero Rosso", fal:"Falstaff", fs:"Feinschmecker", gk:"GenussKüche Bayern", fod:"Fodor's Choice", tip:"Unsere Tipps"};
 const RGL = {s: store.get("rgShowS", true), f: store.get("rgShowF", true)};
 const RGFF = {kinds: new Set(store.get("rgFK", Object.keys(RGFK))), src: new Set(store.get("rgFS", Object.keys(RGFS)))};
 // Neue Arten/Quellen (z. B. Brauereien, GenussKüche) für alle einschalten, auch wenn schon ein Filter gespeichert ist
@@ -332,7 +344,7 @@ function rgTogglesBind(){
       const F = rgFood().filter(f => fdPass(f, m)).sort((a,b) => fdMin(a,m) - fdMin(b,m));
       const row = f => { const t = rgByK(f.near), gd = fdGd(f), o = fdOpen(f);
         return `<button class="rgrow rgfd" type="button" data-rgf="${f.k}"><span class="ic">${RGFK[f.kind].i}</span><span class="tx"><b>${esc(f.n)}</b>
-          <span class="mt"><span>${esc(f.a)}</span><span class="${m==="pt"?"on":""}">${m==="pt" ? "🚌 " + fmtMin(fdMin(f,"pt")) : "🚗 " + fmtMin(fdMin(f,"car"))}</span>${t ? `<span>bei ${esc(t.n)}</span>` : ""}${o ? "" : `<span class="cl">jetzt zu</span>`}</span>
+          <span class="mt"><span>${esc(f.a)}</span><span class="${m==="pt"?"on":""}">${m==="pt" ? rgPT().i + " " + fmtMin(fdMin(f,"pt")) : "🚗 " + fmtMin(fdMin(f,"car"))}</span>${t ? `<span>bei ${esc(t.n)}</span>` : ""}${o ? "" : `<span class="cl">jetzt zu</span>`}</span>
           <span class="bd">${gBadges({gd, tip:f.tip})}${f.nl ? '<span class="rgnl">nicht offiziell gelistet</span>' : ""}</span></span></button>`; };
       const h = `<div class="sub">🍽 Essen & Trinken aus Führern${F.length ? ` (${F.length})` : ""}</div>` + (F.length ? F.map(row).join("") : `<div class="rgnone">Mit diesem Filter passt kein Lokal. Tipp auf ⚙ bei „Essen & Trinken“.</div>`) +
         `<p class="note" style="margin:8px 0 0">Nur Lokale aus Restaurantführern und unsere Tipps. Weitere Lokale aus Google findest du bei jedem Ausflug unter „Einkehren in der Nähe“.</p>`;
@@ -340,7 +352,7 @@ function rgTogglesBind(){
       list.querySelectorAll("[data-rgf]").forEach(b => b.onclick = () => rgFoodOpen(b.dataset.rgf));
     }
     if (!RGL.s && !RGL.f) list.innerHTML = `<div class="rgnone">Beide Schalter sind aus. Schalte oben „Sehenswert & Aktivitäten“ oder „Essen & Trinken“ ein.</div>`;
-    const sum = $("#rgSum"); if (sum && !RGL.s) sum.innerHTML = RGL.f ? `<b>${rgFood().filter(f => fdPass(f, m)).length} Lokale</b> · ${m==="car" ? "🚗" : "🚌"} bis ${fmtMin(RGF.max)}` : "";
+    const sum = $("#rgSum"); if (sum && !RGL.s) sum.innerHTML = RGL.f ? `<b>${rgFood().filter(f => fdPass(f, m)).length} Lokale</b> · ${m==="car" ? "🚗" : rgPT().i} bis ${fmtMin(RGF.max)}` : "";
   };
 }
 { const baseMD = rgMapDraw; rgMapDraw = function(){ baseMD(); rgMapFood(); }; }
@@ -374,7 +386,7 @@ function rgFoodFilterFill(){
   body.innerHTML = `<div class="gh">Was? <span><button type="button" data-fall="1">Alle</button> <button type="button" data-fall="0">Keine</button></span></div>
     <div class="fgrid">${Object.keys(RGFK).filter(k => F.some(f => f.kind===k)).map(k => `<button class="ftile" type="button" data-fk="${k}" style="--cc:#D99A12" aria-pressed="${RGFF.kinds.has(k)}"><span class="e">${RGFK[k].i}</span>${esc(RGFK[k].n)}<small>${F.filter(f => f.kind===k).length}</small></button>`).join("")}</div>
     <div class="gh">Aus welchen Führern?</div><div class="rgchips">${srcs.map(s => ch("fs", s, RGFF.src.has(s), (s==="tip" ? "💡 " : "") + esc(RGFS[s]))).join("")}</div>
-    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt","🚌 Bus & Bahn")}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
+    <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt",rgPT().i + " " + rgPT().n)}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
     <div class="gh">Höchstens so weit</div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
     <p class="note" style="margin:12px 0 0">${F.filter(f => fdPass(f, m)).length} von ${F.length} Lokalen passen. Weitere Lokale aus Google gibt es auf Knopfdruck bei jedem Ausflug.</p>`;
 }
@@ -411,7 +423,7 @@ function rgFoodOpen(k){
   const f = rgFoodByK(k); if (!f) return; const m = rgMode() || "pt", t = rgByK(f.near), gd = fdGd(f);
   let fs = $("#rgSheet");
   if (!fs){ rgOpen(rgTrips()[0].k); fs = $("#rgSheet"); }
-  const q = encodeURIComponent(f.n + ", " + f.a), gm = mode => `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=${mode==="car" ? "driving" : "transit"}`;
+  const q = encodeURIComponent(f.n + ", " + f.a), gm = mode => `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=${mode==="car" ? "driving" : rgPT().gm}`, isl = !!t && !t.car, two = !isl && rgPT().gm==="transit";
   fs.setAttribute("aria-label", f.n);
   fs.innerHTML = `<div class="dim"></div><div class="pan"><div class="grab"></div>
     <div class="ah"><span class="ic">${RGFK[f.kind].i}</span><h3>${esc(f.n)}</h3><button class="done" type="button">Fertig</button></div>
@@ -421,9 +433,9 @@ function rgFoodOpen(k){
     <div class="prose"><p>${esc(f.s)}</p></div>
     ${gd.length ? gSources({gd}) : ""}${f.nl ? `<p class="note">Dieses Lokal steht in keinem Restaurantführer. Wir haben es über regionale Quellen gefunden.</p>` : ""}
     <div class="lbl">Hinkommen</div>
-    <div class="way on"><div class="wh"><b>${m==="car" ? "🚗 Auto" : "🚌 Bus & Bahn"} · ca. ${fmtMin(fdMin(f, m))}</b><span>${t ? "Fahrzeit wie " + esc(t.n) + (f.add && (f.add[0]||f.add[1]) ? " plus ein Stück" : "") : ""}</span></div>
-      <div class="acts"><a class="btn small primary" target="_blank" rel="noopener" href="${gm(m)}">${m==="car" ? "Route" : "Verbindung"} in Google Maps</a><a class="btn small" target="_blank" rel="noopener" href="${gm(m==="car" ? "pt" : "car")}">${m==="car" ? "Mit Bus & Bahn" : "Mit dem Auto"}</a>${t ? `<button class="btn small" type="button" data-rgtrip="${t.k}">${esc(t.n)} ansehen</button>` : ""}</div></div>
-    <p class="note">Öffnungszeiten und Ruhetage bitte vorher prüfen, viele Lokale auf dem Land machen im Winter Pause. Reservieren lohnt sich.</p>
+    <div class="way on"><div class="wh"><b>${m==="car" ? "🚗 Auto" : rgPT().i + " " + rgPT().n} · ca. ${fmtMin(fdMin(f, m))}</b><span>${t ? "Fahrzeit wie " + esc(t.n) + (f.add && (f.add[0]||f.add[1]) ? " plus ein Stück" : "") : ""}</span></div>
+      <div class="acts"><a class="btn small primary" target="_blank" rel="noopener" href="${isl && t.pt?.u ? esc(t.pt.u[1]) : gm(m)}">${isl && t.pt?.u ? esc(t.pt.u[0]) : m==="car" ? "Route in Google Maps" : esc(rgPT().btn)}</a>${two ? `<a class="btn small" target="_blank" rel="noopener" href="${gm(m==="car" ? "pt" : "car")}">${m==="car" ? "Mit " + rgPT().n : "Mit dem Auto"}</a>` : ""}${t ? `<button class="btn small" type="button" data-rgtrip="${t.k}">${esc(t.n)} ansehen</button>` : ""}</div></div>
+    <p class="note">${esc(RG()?.foodNote || "Öffnungszeiten und Ruhetage bitte vorher prüfen, viele Lokale auf dem Land machen im Winter Pause. Reservieren lohnt sich.")}</p>
     ${rgNearHTML(f.lat, f.lon, f.k).replace("Einkehren in der Nähe", "Weitere in der Nähe")}
   </div>`;
   fs.hidden = false; fs.classList.add("op"); setTimeout(() => fs.classList.remove("op"), 400);
