@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="2acb58fa60";
+<script>(function(){var B="af658a799a";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -4967,9 +4967,10 @@ const RGCATS = {
   rum:    {n:"Rum",                    i:"🥃", c:"#A65A1E"}
 };
 // Andere Orte, andere Verkehrsmittel: city.around.pt = {i:"⛴️", n:"Taxi & Fähre", mit:"mit Taxi & Fähre", gm:"driving", btn:"Weg in Google Maps", foot:"…"} ersetzt „Bus & Bahn“,
-// around.from ersetzt „der Altstadt“, around.catN = {alm:"…"} die Namen einzelner Arten, around.kmL = 1 heißt: km sind Luftlinie. Ein Ausflug ohne car ist nicht mit dem Auto erreichbar (Inseln).
+// around.from ersetzt „der Altstadt“, around.catN = {alm:"…"} die Namen einzelner Arten (catI die Symbole), around.kmL = 1 heißt: km sind Luftlinie. Ein Ausflug ohne car ist nicht mit dem Auto erreichbar (Inseln).
 const rgPT = () => Object.assign({i:"🚌", n:"Bus & Bahn", mit:"mit Bus & Bahn", gm:"transit", btn:"Verbindung in Google Maps", foot:"Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan."}, RG()?.pt || {});
 const rgFrom = () => RG()?.from || "der Altstadt";
+const rgCI = k => RG()?.catI?.[k] || RGCATS[k].i;
 const rgCN = k => RG()?.catN?.[k] || RGCATS[k].n;
 const rgKm = t => t.km + " km" + (RG()?.kmL ? " Luftlinie" : "");
 // Weinführer für Weingüter (Abzeichen wie bei den Restaurant-Führern)
@@ -4993,7 +4994,7 @@ const rgTrips = () => RG()?.trips || [];
 const rgByK = k => rgTrips().find(t => t.k===k);
 const rgMode = () => store.get("rgMode", null) || "pt";  // "pt" (Bus & Bahn, Standard) oder "car" (eigenes Auto); Umschalten im ⚙-Filter
 const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
-const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
+const rgCat = t => ({...(RGCATS[t.c[0]] || RGCATS.dorf), i:rgCI(RGCATS[t.c[0]] ? t.c[0] : "dorf")});
 const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
 const rgNow = () => new Date().getMonth()+1;
 const rgOpenNow = t => !t.m || t.m.includes(rgNow());
@@ -5066,7 +5067,7 @@ function rgListRender(){
   list.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => rgOpen(b.dataset.rg));
   // Zusammenfassung
   const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
-  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
+  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(rgCI).join(" ") : "keine Art",
     (m==="car" ? "🚗 " : rgPT().i + " ") + "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? rgWL().sum : ""].filter(Boolean);
   const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
   rgMapDraw();
@@ -5107,7 +5108,7 @@ function rgFilterFill(){
   const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
   body.innerHTML = `<div class="gh">Was? <span><button type="button" data-rcall="1">Alle</button> <button type="button" data-rcall="0">Keine</button></span></div>
     <div class="fgrid">${cs.map(k => { const c = RGCATS[k], n = rgTrips().filter(t => t.c.includes(k)).length;
-      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${c.i}</span>${esc(rgCN(k))}<small>${n}</small></button>`; }).join("")}</div>
+      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${rgCI(k)}</span>${esc(rgCN(k))}<small>${n}</small></button>`; }).join("")}</div>
     <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt",rgPT().i + " " + rgPT().n)}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
     <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : rgPT().mit}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
     <div class="gh">Wie lange?</div><div class="rgchips">${ch("rd",0,!RGF.d,"Egal")}${[1,2,3].map(v => ch("rd", v, RGF.d===v, RGD[v])).join("")}</div>
@@ -7531,7 +7532,7 @@ PREPARED.push({wp: "Munich", c: () => cityGet("mu"), img: "linear-gradient(135de
 CITY.lazy["ro"] = {src: "c/ro.js?v=90908aacfc", meta: {"id": "ro", "name": "Rosenheim", "gq": "Rosenheim", "region": "Oberbayern, Deutschland", "alias": ["Rosenheim Stadt"], "center": [47.8556, 12.1282], "n": 23}};
 SKY["ro"] = {"name": "Rosenheim", "c": ["#7FD1FF", "#FFD166", "#FF8FA3"], "d": "M0 150 L0 112 L28 112 L28 150 M6 150 L6 140 Q10 134 14 140 L14 150 M18 150 L18 140 Q22 134 26 140 L26 150 M28 150 L28 104 L54 104 L54 150 M34 150 L34 140 Q38 134 42 140 L42 150 M44 150 L44 140 Q48 134 52 140 L52 150 M54 150 L54 98 L68 98 L68 76 C68 70 64 68 72 60 C80 68 76 70 76 76 L76 98 L90 98 L90 150 M64 150 L64 128 Q72 116 80 128 L80 150 M90 150 L90 108 L118 108 L118 150 M96 150 L96 140 Q100 134 104 140 L104 150 M106 150 L106 140 Q110 134 114 140 L114 150 M118 150 L118 100 L150 86 L150 150 M150 150 L150 64 L146 64 L146 56 L154 50 L154 42 C148 38 150 30 158 24 C166 30 168 38 162 42 L162 50 L170 56 L170 64 L166 64 L166 150 M166 150 L166 110 L196 110 L196 150 M172 150 L172 140 Q176 134 180 140 L180 150 M184 150 L184 140 Q188 134 192 140 L192 150 M196 150 L196 102 L222 102 L222 150 M202 150 L202 140 Q206 134 210 140 L210 150 M212 150 L212 140 Q216 134 220 140 L220 150 M222 150 L222 108 L240 100 L240 150 M240 150 L240 80 C236 76 238 70 244 64 C250 70 252 76 248 80 L248 150 M248 150 L248 120 Q276 96 304 120 L304 150 M258 150 L258 132 M276 150 L276 126 M294 150 L294 132 M304 150 L304 108 L314 108 L314 98 L324 88 L334 98 L334 108 L344 108 L344 150 M318 150 L318 136 L330 136 L330 150 M344 132 L400 132 M350 132 Q358 122 366 132 M366 132 Q374 122 382 132 M382 132 Q390 122 398 132", "x": "M72 60 L72 52 M158 24 L158 12 M154 18 L162 18 M244 64 L244 58 M0 98 L18 84 L32 90 L54 70 M90 84 L102 70 L118 80 M196 88 L212 74 L222 80 M250 96 L268 80 L282 88 L300 72 L312 84 M346 104 L362 76 L376 88 L392 66 L400 72"};
 PREPARED.push({wp: "Rosenheim", c: () => cityGet("ro"), img: "linear-gradient(135deg,#1F4E79,#3F7CAC 55%,#E9B949)", tag: "Oberbayern, Deutschland", info: () => "23 Orte · Führungen zum Anhören · Geheimtipps"});
-CITY.lazy["rt"] = {src: "c/rt.js?v=7af86273b0", meta: {"id": "rt", "name": "Road Town", "gq": "Road Town, Tortola", "region": "Tortola, Britische Jungferninseln", "alias": ["Roadtown", "Tortola", "Road Town Tortola", "Britische Jungferninseln", "British Virgin Islands", "BVI"], "center": [18.4214, -64.618], "n": 20}};
+CITY.lazy["rt"] = {src: "c/rt.js?v=ff6e4e3825", meta: {"id": "rt", "name": "Road Town", "gq": "Road Town, Tortola", "region": "Tortola, Britische Jungferninseln", "alias": ["Roadtown", "Tortola", "Road Town Tortola", "Britische Jungferninseln", "British Virgin Islands", "BVI"], "center": [18.4214, -64.618], "n": 20}};
 SKY["rt"] = {"name": "Road Town", "c": ["#5FD3C4", "#FFD166", "#FF7E5F"], "d": "M0 150 L0 96 Q16 74 34 70 Q52 64 66 78 Q76 88 82 112 L88 112 L88 90 L98 78 L108 90 L108 112 L112 112 L112 84 L120 84 L120 70 L126 58 L132 70 L132 84 L146 84 L146 112 L150 112 L150 94 L161 82 L172 94 L172 112 L178 112 L182 82 L186 76 L198 76 L202 82 L206 112 L212 112 L216 104 L222 104 L222 94 L230 94 L230 84 L240 84 L240 76 L246 76 L246 68 L254 68 L254 76 L276 76 L276 84 L284 84 L284 96 L294 96 L288 112 L300 116 L314 116 L314 112 L316 48 L340 110 L318 110 L318 116 L344 116 L348 112 Q344 92 358 88 Q364 74 380 80 Q396 84 394 100 L400 112 L400 150", "x": "M126 58 L126 50 M123 53 L129 53 M124 112 L124 100 Q126 96 128 100 L128 112 M136 92 L136 100 M141 92 L141 100 M94 112 L94 100 L102 100 L102 112 M157 112 L157 102 L165 102 L165 112 M155 96 L167 96 M192 76 L192 66 M180 58 L204 74 M204 58 L180 74 M226 100 L284 100 M234 90 L280 90 M246 82 L272 82 M313 56 L300 108 L313 108 M302 116 Q318 126 340 116 M360 88 Q366 96 362 112 M380 80 Q374 92 382 112 M30 70 Q28 52 32 40 M32 40 Q22 34 14 42 M32 40 Q24 30 18 30 M32 40 Q40 28 48 32 M32 40 Q44 36 50 46 M32 40 Q32 48 26 52 M0 128 Q20 124 40 128 Q60 132 80 128 Q100 124 120 128 M280 130 Q300 126 320 130 Q340 134 360 130 Q380 126 400 130"};
 PREPARED.push({wp: "Road Town", c: () => cityGet("rt"), img: "linear-gradient(135deg,#0E5A6B,#1FA6A0 55%,#FFC46B)", tag: "Tortola, Britische Jungferninseln", info: () => "20 Orte · Inseln und Strände · Führungen zum Anhören"});
 CITY.lazy["sb"] = {src: "c/sb.js?v=38ea3aa72d", meta: {"id": "sb", "name": "Salzburg", "gq": "Salzburg", "region": "Salzburger Land, Österreich", "alias": ["Salzburg Stadt", "Salisburgo", "Salzbourg"], "center": [47.8, 13.044], "n": 32}};

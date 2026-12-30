@@ -80,9 +80,10 @@ const RGCATS = {
   rum:    {n:"Rum",                    i:"🥃", c:"#A65A1E"}
 };
 // Andere Orte, andere Verkehrsmittel: city.around.pt = {i:"⛴️", n:"Taxi & Fähre", mit:"mit Taxi & Fähre", gm:"driving", btn:"Weg in Google Maps", foot:"…"} ersetzt „Bus & Bahn“,
-// around.from ersetzt „der Altstadt“, around.catN = {alm:"…"} die Namen einzelner Arten, around.kmL = 1 heißt: km sind Luftlinie. Ein Ausflug ohne car ist nicht mit dem Auto erreichbar (Inseln).
+// around.from ersetzt „der Altstadt“, around.catN = {alm:"…"} die Namen einzelner Arten (catI die Symbole), around.kmL = 1 heißt: km sind Luftlinie. Ein Ausflug ohne car ist nicht mit dem Auto erreichbar (Inseln).
 const rgPT = () => Object.assign({i:"🚌", n:"Bus & Bahn", mit:"mit Bus & Bahn", gm:"transit", btn:"Verbindung in Google Maps", foot:"Die Verbindung öffnet Google Maps mit dem aktuellen Fahrplan."}, RG()?.pt || {});
 const rgFrom = () => RG()?.from || "der Altstadt";
+const rgCI = k => RG()?.catI?.[k] || RGCATS[k].i;
 const rgCN = k => RG()?.catN?.[k] || RGCATS[k].n;
 const rgKm = t => t.km + " km" + (RG()?.kmL ? " Luftlinie" : "");
 // Weinführer für Weingüter (Abzeichen wie bei den Restaurant-Führern)
@@ -106,7 +107,7 @@ const rgTrips = () => RG()?.trips || [];
 const rgByK = k => rgTrips().find(t => t.k===k);
 const rgMode = () => store.get("rgMode", null) || "pt";  // "pt" (Bus & Bahn, Standard) oder "car" (eigenes Auto); Umschalten im ⚙-Filter
 const rgKey = (t, suf) => S.city.id + "-rg-" + t.k + suf;
-const rgCat = t => RGCATS[t.c[0]] || RGCATS.dorf;
+const rgCat = t => ({...(RGCATS[t.c[0]] || RGCATS.dorf), i:rgCI(RGCATS[t.c[0]] ? t.c[0] : "dorf")});
 const rgMin = (t, m) => m==="car" ? t.car?.min : t.pt?.min;
 const rgNow = () => new Date().getMonth()+1;
 const rgOpenNow = t => !t.m || t.m.includes(rgNow());
@@ -179,7 +180,7 @@ function rgListRender(){
   list.querySelectorAll("[data-rg]").forEach(b => b.onclick = () => rgOpen(b.dataset.rg));
   // Zusammenfassung
   const cs = Object.keys(RGCATS).filter(k => rgTrips().some(t => t.c.includes(k))), on = cs.filter(k => RGF.cats.has(k));
-  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(k => RGCATS[k].i).join(" ") : "keine Art",
+  const parts = [on.length===cs.length ? "Alle Arten" : on.length ? on.map(rgCI).join(" ") : "keine Art",
     (m==="car" ? "🚗 " : rgPT().i + " ") + "bis " + fmtMin(RGF.max), RGF.d ? RGD[RGF.d] : "", RGF.open ? "jetzt offen" : "", RGF.rain ? "bei Regen" : "", RGF.rated ? rgWL().sum : ""].filter(Boolean);
   const sum = $("#rgSum"); if (sum) sum.innerHTML = `<b>${T.length} passen</b> · ${esc(parts.join(" · "))}`;
   rgMapDraw();
@@ -220,7 +221,7 @@ function rgFilterFill(){
   const ch = (attr, v, on, label) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
   body.innerHTML = `<div class="gh">Was? <span><button type="button" data-rcall="1">Alle</button> <button type="button" data-rcall="0">Keine</button></span></div>
     <div class="fgrid">${cs.map(k => { const c = RGCATS[k], n = rgTrips().filter(t => t.c.includes(k)).length;
-      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${c.i}</span>${esc(rgCN(k))}<small>${n}</small></button>`; }).join("")}</div>
+      return `<button class="ftile" type="button" data-rc="${k}" style="--cc:${c.c}" aria-pressed="${RGF.cats.has(k)}"><span class="e">${rgCI(k)}</span>${esc(rgCN(k))}<small>${n}</small></button>`; }).join("")}</div>
     <div class="gh">Unterwegs mit</div><div class="rgchips">${ch("rm","pt",m==="pt",rgPT().i + " " + rgPT().n)}${ch("rm","car",m==="car","🚗 Eigenes Auto")}</div>
     <div class="gh">Höchstens so weit <span>${m==="car" ? "mit dem Auto" : rgPT().mit}</span></div><div class="rgchips">${[30,60,90].map(v => ch("rmax", v, RGF.max===v, v===90 ? "1,5 Std." : v===60 ? "1 Std." : "30 Min.")).join("")}</div>
     <div class="gh">Wie lange?</div><div class="rgchips">${ch("rd",0,!RGF.d,"Egal")}${[1,2,3].map(v => ch("rd", v, RGF.d===v, RGD[v])).join("")}</div>
