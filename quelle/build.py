@@ -11,7 +11,7 @@ def rep(text, old, new, count=1):
 
 # Zusatzmodule in Ladereihenfolge (Audit B18: Liste statt langer Verkettung). Spätere Module bauen auf früheren auf.
 MODULES = [
-    'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
+    'stand.js', 'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
     'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'kartezu.js',
     'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
     'startziel.js', 'listekarte.js', 'player.js', 'hinweise.js', 'feinschliff.js', 'android.js', 'stadtladen.js',
@@ -28,6 +28,10 @@ for f in MODULES + EARLY_CITIES: assert os.path.exists(f), f'build.py: Datei feh
 unlisted = sorted(set(glob.glob('*.js')) - set(MODULES) - {'sw.js', 'export-texts.js', 'tw12.js', 'desktopmodus.js'})
 assert not unlisted, f'build.py: JS-Dateien ohne Eintrag in MODULES: {unlisted}'
 read = lambda f: open(f).read()
+# Jede fertige Stadt braucht ein Datum „Zuletzt aktualisiert“
+stand = dict(re.findall(r'^  ([a-z0-9]+): "(\d{4}-\d\d-\d\d)"', read('stand.js'), re.M))
+nostand = sorted((set(LAZY) | {cid(f) for f in EARLY_CITIES}) - set(stand))
+assert not nostand, f'build.py: Datum in stand.js fehlt für: {nostand}'
 
 # Nachgeladene Städte (Audit B4): je eine Datei c/<id>.js, in index.html nur ein Platzhalter mit den Angaben für die Städteseite
 import subprocess, hashlib, shutil
