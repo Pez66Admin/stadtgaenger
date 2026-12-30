@@ -129,7 +129,7 @@ ${costCards([
   ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung", gos(["oaUsage", "OpenAI-Verbrauch"], ["ghActions", "GitHub Actions"])],
   ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>", go("oaUsage", "OpenAI-Verbrauch")],
 ])}
-<p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Öffnest du „Heute in …“ mehrmals am selben Tag, kostet das nichts extra, weil der Server das Ergebnis 12 Stunden speichert. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
+<p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Seit 30.12.2026 startet die Suche nur noch per Knopf unter „Heute in …“, das Öffnen einer Stadt kostet nichts. Wird dieselbe Stadt innerhalb von 12 Stunden noch einmal gesucht, kommt das gespeicherte Ergebnis vom Server, ebenfalls kostenlos. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
 <p>Warum Google bei 0 € bleibt: Die App fragt bei Google Sterne, Anzahl der Bewertungen, Preisniveau, Webseite und Öffnungszeiten ab. Diese Felder gehören zur Stufe „Enterprise“ (${a("gpFields", "Google-Feldliste")}). Dafür gibt es je Abfrageart 1.000 Gratis-Abfragen im Monat. Der Server stoppt alle Google-Abfragen zusammen schon bei 900.</p>
 
 <h3>Kostenlose Dienste und ihre Grenzen</h3>
@@ -241,7 +241,7 @@ ${flow}
 <li><b>Stadt wählen:</b> Orte, Kurzinfos, Führungen, „Über …“ und Stadtteile stecken schon in der Website. Fotos kommen live von Wikipedia, das Wetter von Open-Meteo.</li>
 <li><b>Karte:</b> Das Kartenprogramm Leaflet zeigt Kartenbilder von OpenStreetMap. Haltestellen und Linien kommen aus fertigen ÖPNV-Kacheln auf GitHub, nur bei unvorbereiteten Städten live von OpenStreetMap (Overpass).</li>
 <li><b>Pause machen:</b> Lokale kommen aus OpenStreetMap. Für Sterne und Öffnungszeiten fragt die App deinen Server, der Google fragt. Führer-Tipps (Michelin, Slow Food …) sind fest eingebaut.</li>
-<li><b>Heute in …:</b> Der Server lässt OpenAI im Netz nach Veranstaltungen suchen und merkt sich das Ergebnis 12 Stunden.</li>
+<li><b>Heute in …:</b> Erst wenn jemand auf „Aktuelle Events suchen“ tippt, lässt der Server OpenAI im Netz nach Veranstaltungen suchen. Er merkt sich das Ergebnis 12 Stunden.</li>
 <li><b>Anhören:</b> Die Shimmer-Aufnahmen sind fertige MP3-Dateien auf GitHub. Abspielen kostet nichts. Fehlt eine Aufnahme, liest die iPhone-Stimme vor.</li>
 <li><b>Navigieren:</b> Die App öffnet einen Link in Google Maps. Dafür braucht es keinen Schlüssel.</li>
 <li><b>Gesehen-Liste und eigene Tipps:</b> werden im Server gespeichert, damit du und deine Freunde dieselbe Liste seht.</li>
@@ -295,7 +295,7 @@ ${tool("Google Places API (New)", PAY, [
 ])}
 ${tool("OpenAI", PAY, [
   ["Grundsätzlich", "Anbieter von KI-Modellen, abgerechnet nach Nutzung, bei dir mit Vorauszahlung."],
-  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: gpt-6-luna sucht im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
+  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: Auf Knopfdruck sucht gpt-6-luna im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
   ["Warum", "Die Stimme klingt viel natürlicher als die iPhone-Stimme, und Events wären sonst nicht aktuell."],
   ["Vorteil", "Qualität."],
   ["Nachteil", "der einzige Dienst, der laufend etwas kostet; Modelle werden ab und zu abgeschaltet und müssen dann umgestellt werden."],

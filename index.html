@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="4fc837b483";
+<script>(function(){var B="8244415cb6";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -322,7 +322,12 @@ details.evsec[open]>summary{margin-bottom:6px}
 .evb{flex:1;min-width:0}.evb small{display:block;color:var(--muted);font-size:.8rem}.evb p{margin:4px 0 8px;font-size:.88rem}
 .evtag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surface2);color:var(--muted);vertical-align:2px}
 .evgrp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
-.evstate{font-size:.82rem;margin:6px 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.evlive{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.evlive p{margin:0;font-size:.86rem} .evlive p+.btn{margin-top:8px}
+.evlive small{display:block;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.evlh{display:flex;align-items:center;gap:8px} .evlh .spin{color:var(--teal)} .evlt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.evbar{height:6px;margin-top:8px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--teal) 20%,transparent)}
+.evbar i{display:block;height:100%;border-radius:3px;background:var(--teal);transition:width 1s linear}
 .evtag.live{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--ink)}
 .evtag.warn{background:color-mix(in srgb,var(--saffron) 22%,transparent);color:var(--ink)}
 .pz{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);transition:background .3s}
@@ -2007,10 +2012,11 @@ function eventsHTML(){
   if (!S.city.events?.length) return "";
   const days = [[0,"Heute"],[1,"Morgen"],[2,"Übermorgen"]], wd = off => { const d = new Date(); d.setDate(d.getDate()+off); return d.toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"}); };
   const m = mustToday();
+  const liveBoxH = window.HOOKS?.liveEvBox?.() || "", liveN = window.HOOKS?.liveEvCount?.() || "";
   // Zugeklappt starten, Anzahl im Kopf; offen bleibt es, solange man auf der Seite ist (renderHome zeichnet neu)
   const n0 = cityEvents(0).length, nN = [1,2].reduce((s,o) => s + cityEvents(o).filter(e => !e.w.daily).length, 0);
   const open = S.evOpen && S.evOpen === S.city.id;
-  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : "Heute keine Termine"}${nN?` · ${nN} in den nächsten Tagen`:""}</span><span class="evchev" aria-hidden="true">›</span></summary>`;
+  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${liveN ? esc(liveN) : (n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : "Heute keine Termine") + (nN?` · ${nN} in den nächsten Tagen`:"")}</span><span class="evchev" aria-hidden="true">›</span></summary>${liveBoxH}`;
   for (const [off, lab] of days){
     const list = cityEvents(off).filter(e => off===0 || !e.w.daily);
     if (!list.length && off) continue;
@@ -2020,15 +2026,14 @@ function eventsHTML(){
       <div class="evb"><b>${esc(e.n)}</b>${e.w.daily?' <span class="evtag">täglich</span>':e.w.days?' <span class="evtag">jede Woche</span>':''}${e.live?' <span class="evtag live">live gefunden</span>':!e.ok?' <span class="evtag warn">bitte prüfen</span>':''}
         <small>${esc(p?.n && p.n!==e.n ? p.n : e.place || "")}</small><p>${esc(e.s)}</p>
         <div class="row" style="gap:6px;flex-wrap:wrap">${off===0 && p ? `<button class="btn small ${inT?"":"primary"}" type="button" data-evadd="${cityEvents(0).indexOf(e)}">${inT?"✓ In der Tour":"In Tour aufnehmen"}</button>` : ""}${p && !p.evt ? `<button class="btn small" type="button" data-open="${p.id}">Ort ansehen</button>` : ""}${e.url ? `<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div></div></div>`; };
-    const live = list.filter(e => e.live), fix = list.filter(e => !e.live), st = off===0 ? (window.HOOKS?.liveEvState?.() || "") : "";
-    if (off===0 && st) h += `<p class="evstate">${esc(st)}</p>`;
+    const live = list.filter(e => e.live), fix = list.filter(e => !e.live);
     if (live.length) h += `<div class="evgrp">🔎 Live im Netz gefunden</div>` + live.map(rowF).join("");
     if (live.length && fix.length) h += `<div class="evgrp">Regelmäßig und Feste</div>`;
     h += fix.length ? fix.map(rowF).join("") : live.length ? ""       : `<p class="note">Heute keine besonderen Termine eingetragen.</p>`;
     h += `</details>`;
   }
   const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
-  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a></div>`;
+  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small" href="${q("events today")}" target="_blank" rel="noopener">Bei Google nachsehen: Events heute</a></div>`;
   return h + `</details>`;
 }
 
@@ -2934,27 +2939,63 @@ setTimeout(() => { try {
     return baseNearby(c, R, groups);
   };
 }
-// Live-Events für heute bis übermorgen, einmal pro Stadt und Tag geladen (der Server speichert 12 Stunden zwischen)
-const LIVE_EV = {key:"", state:""};
-async function loadLiveEvents(){
-  if (!S.city || !(await apiUrl())) return;
-  const day = isoDay(new Date()), key = S.city.id + "|" + day;
-  if (LIVE_EV.key === key){ if (!S.city.liveEvents && LIVE_EV.list){ S.city.liveEvents = LIVE_EV.list; if (S.view === "home") renderHome(); } return; }
-  LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (dauert meist 1 bis 2 Minuten)";
-  const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
-  const alt = (S.city.alias||[]).filter(a => a && a!==S.city.name).slice(0,3).join(","), cc = / Malaysia$/.test(S.city.region||"") ? "MY" : (S.city.cc||"");
-  const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`);
-  if (LIVE_EV.key !== key) return;
-  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : j?.error==="busy" ? "Die Live-Suche für diese Stadt läuft gerade schon auf einem anderen Handy. Bitte die Stadt gleich noch einmal öffnen." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.list = []; }
-  else { const fixed = (S.city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
-    j.events = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
-    S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
-    const n0 = j.events.filter(e => e.date===day).length;
-    LIVE_EV.state = j.events.length ? `${n0} ${n0===1?"Veranstaltung":"Veranstaltungen"} für heute live im Netz gefunden${j.events.length>n0?`, ${j.events.length-n0} für die nächsten Tage`:""}. Zeiten bitte über „Quelle“ prüfen.` : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
-  if (S.view === "home") renderHome();
+// Live-Events für heute bis übermorgen: startet nur per Knopf (Pez, 2026-12-30), denn jede echte Suche kostet etwa 10 Cent.
+// Das Öffnen einer Stadt löst keine Anfrage aus. Das Ergebnis bleibt bis Mitternacht auf dem Gerät, der Server speichert es 12 Stunden für alle.
+const LIVE_EV = {};   // je Stadt und Tag: {t0, busy, err, at, list}
+const liveKey = c => c.id + "|" + isoDay(new Date());
+function liveRun(){ const c = S.city, k = liveKey(c);
+  if (!LIVE_EV[k]){ const s = store.get("liveEv-" + c.id, null); LIVE_EV[k] = s && s.k === k ? {at:s.at, list:s.list} : {}; }
+  return LIVE_EV[k]; }
+const liveSecs = r => Math.max(0, Math.floor((Date.now() - r.t0) / 1000));
+const liveClock = n => `${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`;
+// Den echten Fortschritt meldet der Server nicht. Der Balken folgt der üblichen Dauer und wird erst mit dem Ergebnis voll.
+const livePct = n => Math.round(95 * (1 - Math.exp(-n / 40)));
+const liveHint = n => n < 90 ? "Meist nach etwa 1 Minute fertig. Du kannst dich solange in der App umsehen." : "Dauert diesmal etwas länger, die Suche läuft noch.";
+function liveBox(){
+  const r = liveRun();
+  if (r.busy){ const n = liveSecs(r); return `<div class="evlive" id="evLive"><div class="evlh"><span class="spin" aria-hidden="true"></span><b role="status">Suche läuft</b><span class="evlt">${liveClock(n)}</span></div>
+    <div class="evbar" aria-hidden="true"><i style="width:${livePct(n)}%"></i></div><small>${liveHint(n)}</small></div>`; }
+  const btn = t => `<button class="btn small primary" type="button" data-livesearch>${t}</button>`;
+  if (r.err) return `<div class="evlive" id="evLive"><p role="status">${esc(r.err)}</p>${btn("Noch einmal suchen")}</div>`;
+  if (r.at){ const day = isoDay(new Date()), n = r.list.length, n0 = r.list.filter(e => e.w.dates[0] === day).length;
+    const old = Date.now() - r.at > (n ? 12 : 2) * 3600e3;
+    return `<div class="evlive done" id="evLive"><p role="status"><b>✓ Suche abgeschlossen</b> um ${new Date(r.at).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"})} Uhr. ${n ? `Gefunden: ${n0} für heute${n > n0 ? `, ${n-n0} für die nächsten Tage` : ""}. Zeiten bitte über „Quelle“ prüfen.` : "Für diese Tage wurde nichts Zusätzliches gefunden."}</p>${old ? btn("Neu suchen") : ""}</div>`; }
+  if (API.url === null) return "";
+  return `<div class="evlive" id="evLive">${btn("🔎 Aktuelle Events suchen")}<small>Sucht im Netz nach Terminen für heute und die nächsten zwei Tage. Dauert etwa 1 Minute.</small></div>`;
 }
-window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
-{ const baseRH = renderHome; renderHome = function(){ baseRH(); loadLiveEvents(); }; }
+window.HOOKS.liveEvBox = () => { const r = liveRun(); S.city.liveEvents = r.list || []; return liveBox(); };
+window.HOOKS.liveEvCount = () => { const r = liveRun(); return r.busy ? `Suche läuft … ${liveClock(liveSecs(r))}` : ""; };
+function liveTick(){ const r = S.city && liveRun(); if (!r?.busy) return; const n = liveSecs(r), box = $("#evLive");
+  const c = document.querySelector("#evSec .evcount"); if (c) c.textContent = window.HOOKS.liveEvCount();
+  if (!box?.querySelector(".evbar")) return;
+  box.querySelector(".evlt").textContent = liveClock(n); box.querySelector(".evbar i").style.width = livePct(n) + "%"; box.querySelector("small").textContent = liveHint(n); }
+async function searchLiveEvents(){
+  const city = S.city, r = liveRun(), key = liveKey(city), day = isoDay(new Date()); if (r.busy) return;
+  const fixed = (city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
+  r.busy = true; r.err = ""; r.t0 = Date.now();
+  const box = $("#evLive"); if (box) box.outerHTML = liveBox();
+  liveTick(); const timer = setInterval(liveTick, 1000);
+  let j = null;
+  try {
+    const cityQ = [city.gq || city.name, city.region].filter(Boolean).join(", ");
+    const alt = (city.alias||[]).filter(a => a && a!==city.name).slice(0,3).join(","), cc = / Malaysia$/.test(city.region||"") ? "MY" : (city.cc||"");
+    // Notbremse, falls das Handy die Verbindung im Ruhezustand still verliert
+    const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 240e3);
+    j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`, {signal:ac.signal});
+    clearTimeout(stop);
+    if (j && !j.error){
+      const list = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
+      r.list = list.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
+      r.at = Date.now(); store.set("liveEv-" + city.id, {k:key, at:r.at, list:r.list});
+    }
+  } catch(e){ j = {error:"app"}; }
+  clearInterval(timer); r.busy = false;
+  if (!j || j.error) r.err = j?.error==="limit" ? "Die Event-Suche hat ihr Monatslimit erreicht. Ab dem nächsten Monat geht sie wieder." : j?.error==="busy" ? "Diese Stadt wird gerade schon auf einem anderen Handy gesucht. Versuch es in einer Minute noch einmal."
+    : j?.error==="net" ? "Die Verbindung wurde unterbrochen. Versuch es noch einmal und lass die App dabei geöffnet." : `Die Event-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}).`;
+  const here = S.city === city && S.view === "home"; if (here) renderHome();
+  if (!here || S.evOpen !== city.id) toast(r.err ? `Event-Suche für ${city.name} hat nicht geklappt` : `Events in ${city.name}: Suche fertig, ${r.list.length} gefunden`);
+}
+document.addEventListener("click", e => { if (e.target.closest?.("[data-livesearch]")) searchLiveEvents(); });
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
 function seenGroup(){ return S.friend?.group || null; }
 // Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.
@@ -5918,7 +5959,7 @@ ${costCards([
   ["Sprachaufnahmen „Shimmer“ für eine neue Stadt", "OpenAI: gpt-realtime-2.1-mini (läuft in GitHub Actions)", `Audio-Ausgabe 20 $ je 1 Mio. Tokens (${a("oaPrice", "Preisliste")}); gemessen ca. 1.200 Tokens je Minute, also gut 2 Cent je Minute`, "keine, nur wenn Claude eine Stadt vorbereitet", "0 € ohne neue Stadt", "ca. 1,50 bis 2 € je Stadt mit Umgebung", gos(["oaUsage", "OpenAI-Verbrauch"], ["ghActions", "GitHub Actions"])],
   ["Stimme für Erklär- und Werbevideo", "OpenAI (einmalig, GitHub Actions)", "wie oben", "keine", "0 €", "wenige Cent je neue Fassung <span class='est'>(Einschätzung)</span>", go("oaUsage", "OpenAI-Verbrauch")],
 ])}
-<p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Öffnest du „Heute in …“ mehrmals am selben Tag, kostet das nichts extra, weil der Server das Ergebnis 12 Stunden speichert. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
+<p><b>Faustregel:</b> Monatskosten ≈ Anzahl Event-Suchen × 0,10 € plus etwa 1,50 bis 2 € für jede neue Stadt. Seit 30.12.2026 startet die Suche nur noch per Knopf unter „Heute in …“, das Öffnen einer Stadt kostet nichts. Wird dieselbe Stadt innerhalb von 12 Stunden noch einmal gesucht, kommt das gespeicherte Ergebnis vom Server, ebenfalls kostenlos. Google-Ergebnisse speichert er 1 Tag (Lokale) bzw. 7 Tage (Hotelsuche).</p>
 <p>Warum Google bei 0 € bleibt: Die App fragt bei Google Sterne, Anzahl der Bewertungen, Preisniveau, Webseite und Öffnungszeiten ab. Diese Felder gehören zur Stufe „Enterprise“ (${a("gpFields", "Google-Feldliste")}). Dafür gibt es je Abfrageart 1.000 Gratis-Abfragen im Monat. Der Server stoppt alle Google-Abfragen zusammen schon bei 900.</p>
 
 <h3>Kostenlose Dienste und ihre Grenzen</h3>
@@ -6030,7 +6071,7 @@ ${flow}
 <li><b>Stadt wählen:</b> Orte, Kurzinfos, Führungen, „Über …“ und Stadtteile stecken schon in der Website. Fotos kommen live von Wikipedia, das Wetter von Open-Meteo.</li>
 <li><b>Karte:</b> Das Kartenprogramm Leaflet zeigt Kartenbilder von OpenStreetMap. Haltestellen und Linien kommen aus fertigen ÖPNV-Kacheln auf GitHub, nur bei unvorbereiteten Städten live von OpenStreetMap (Overpass).</li>
 <li><b>Pause machen:</b> Lokale kommen aus OpenStreetMap. Für Sterne und Öffnungszeiten fragt die App deinen Server, der Google fragt. Führer-Tipps (Michelin, Slow Food …) sind fest eingebaut.</li>
-<li><b>Heute in …:</b> Der Server lässt OpenAI im Netz nach Veranstaltungen suchen und merkt sich das Ergebnis 12 Stunden.</li>
+<li><b>Heute in …:</b> Erst wenn jemand auf „Aktuelle Events suchen“ tippt, lässt der Server OpenAI im Netz nach Veranstaltungen suchen. Er merkt sich das Ergebnis 12 Stunden.</li>
 <li><b>Anhören:</b> Die Shimmer-Aufnahmen sind fertige MP3-Dateien auf GitHub. Abspielen kostet nichts. Fehlt eine Aufnahme, liest die iPhone-Stimme vor.</li>
 <li><b>Navigieren:</b> Die App öffnet einen Link in Google Maps. Dafür braucht es keinen Schlüssel.</li>
 <li><b>Gesehen-Liste und eigene Tipps:</b> werden im Server gespeichert, damit du und deine Freunde dieselbe Liste seht.</li>
@@ -6084,7 +6125,7 @@ ${tool("Google Places API (New)", PAY, [
 ])}
 ${tool("OpenAI", PAY, [
   ["Grundsätzlich", "Anbieter von KI-Modellen, abgerechnet nach Nutzung, bei dir mit Vorauszahlung."],
-  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: gpt-6-luna sucht im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
+  ["In der App", "(1) <b>Live-Events</b> unter „Heute in …“: Auf Knopfdruck sucht gpt-6-luna im Netz nach Veranstaltungen. (2) <b>Stimme Shimmer</b>: gpt-realtime-2.1-mini spricht einmalig je Stadt alle Texte ein. (3) Stimme der Erklärvideos."],
   ["Warum", "Die Stimme klingt viel natürlicher als die iPhone-Stimme, und Events wären sonst nicht aktuell."],
   ["Vorteil", "Qualität."],
   ["Nachteil", "der einzige Dienst, der laufend etwas kostet; Modelle werden ab und zu abgeschaltet und müssen dann umgestellt werden."],
