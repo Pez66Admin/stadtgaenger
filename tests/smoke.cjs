@@ -111,11 +111,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     evMode = "ok"; await page.locator("[data-livesearch]").click();
     await page.locator('nav.tabs button[data-v="list"]').click();
     await page.waitForSelector("#toast:not([hidden]):has-text('Suche fertig')"); check(true, "Fertig-Meldung in anderem Tab");
-    await page.goto(base); await page.waitForSelector("#v-home.on, .ctile:visible");   // App öffnet die zuletzt genutzte Stadt
-    if (!(await page.locator("#v-home.on").count())) await page.locator(".ctile").first().click();
+    await page.goto(base); await page.waitForSelector("#v-cities.on .ctile"); check(true, "Neustart öffnet die Startseite mit allen Städten");
+    await page.locator(".ctile").first().click();
     await page.waitForSelector("#evSec");
     if ((await page.locator("#evSec").getAttribute("open")) === null) await page.locator("#evSec > summary").click();
     await page.waitForSelector("#evLive.done"); check(await page.locator(".ev:has-text('Testkonzert')").count() === 1, "Ergebnis bleibt nach Neustart erhalten");
+    const p2 = await ctx.newPage(); await p2.goto(base + "#tour-gt-i1-r600-2-3");
+    await p2.waitForSelector("#v-tour.on", { timeout: 8000 }); check(await p2.evaluate(() => S.city.id === "gt" && S.tour.stops.length === 2), "Geteilter Tour-Link öffnet direkt die Tour"); await p2.close();
     check(evCalls === 2, `Nur Knopfdrücke lösen Anfragen aus (${evCalls} von 2)`);
   } catch (e) { check(false, `Event-Suche: ${e.message.split("\n")[0]}`); }
 

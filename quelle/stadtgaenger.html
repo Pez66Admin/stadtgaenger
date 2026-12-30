@@ -1598,7 +1598,6 @@ window.addEventListener("popstate", e => { const st = e.state; if (NAV.guard && 
 function show(v, page){
   if (!S.chosen && v!=="cities") v = "cities";
   S.view = v; document.body.classList.toggle("nocity", !S.chosen);
-  if (S.chosen && v!=="cities") store.set("lastCityAt", Date.now());
   document.body.classList.toggle("home", v==="home" || v==="cities");
   if (v==="cities") renderCities();
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
@@ -1784,9 +1783,8 @@ function friendWish(F, h){
   const last = store.get("lastCity","gt"); const c = prepById(last) || store.get("city-"+last,null);
   setCity(c || GT);
   const deep = /^#(tour|start|tw)-/.test(location.hash);
-  // Audit B3 (2026-12-15): Wer die Stadt in den letzten 3 Tagen genutzt hat, landet direkt dort statt in der Städteauswahl.
-  const recent = !!c && Date.now() - store.get("lastCityAt", 0) < 3*864e5;
-  S.chosen = deep || recent; show(S.chosen ? "home" : "cities"); NAV.ready = true;
+  // Die App startet immer auf der Startseite mit allen Städten (Pez, 2026-12-30; ersetzt Audit B3). Nur geteilte Links öffnen direkt ihre Stadt.
+  S.chosen = deep; show(S.chosen ? "home" : "cities"); NAV.ready = true;
   if (location.hash.startsWith("#tour-") || location.hash.startsWith("#start-")) loadFromHash();
 })();
 </script>
