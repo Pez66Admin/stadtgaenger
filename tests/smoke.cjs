@@ -57,6 +57,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       await page.locator(".ctile").nth(i).click();
       await page.waitForSelector("#v-home.on");
       check((await page.locator("#hName").innerText()).trim() === name, "Stadt geöffnet");
+      check(/^Zuletzt aktualisiert: \d+\. \S+ \d{4}$/.test((await page.locator("#hStand").innerText()).trim()), "Datum „Zuletzt aktualisiert“ sichtbar");
 
       await page.locator('nav.tabs button[data-v="list"]').click();
       await page.waitForSelector("#v-list.on #list button.item");
