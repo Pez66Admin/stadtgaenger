@@ -239,7 +239,12 @@ details.evsec[open]>summary{margin-bottom:6px}
 .evb{flex:1;min-width:0}.evb small{display:block;color:var(--muted);font-size:.8rem}.evb p{margin:4px 0 8px;font-size:.88rem}
 .evtag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surface2);color:var(--muted);vertical-align:2px}
 .evgrp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
-.evstate{font-size:.82rem;margin:6px 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.evlive{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.evlive p{margin:0;font-size:.86rem} .evlive p+.btn{margin-top:8px}
+.evlive small{display:block;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.evlh{display:flex;align-items:center;gap:8px} .evlh .spin{color:var(--teal)} .evlt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.evbar{height:6px;margin-top:8px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--teal) 20%,transparent)}
+.evbar i{display:block;height:100%;border-radius:3px;background:var(--teal);transition:width 1s linear}
 .evtag.live{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--ink)}
 .evtag.warn{background:color-mix(in srgb,var(--saffron) 22%,transparent);color:var(--ink)}
 .pz{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);transition:background .3s}
@@ -1701,10 +1706,11 @@ function eventsHTML(){
   if (!S.city.events?.length) return "";
   const days = [[0,"Heute"],[1,"Morgen"],[2,"Übermorgen"]], wd = off => { const d = new Date(); d.setDate(d.getDate()+off); return d.toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"}); };
   const m = mustToday();
+  const liveBoxH = window.HOOKS?.liveEvBox?.() || "", liveN = window.HOOKS?.liveEvCount?.() || "";
   // Zugeklappt starten, Anzahl im Kopf; offen bleibt es, solange man auf der Seite ist (renderHome zeichnet neu)
   const n0 = cityEvents(0).length, nN = [1,2].reduce((s,o) => s + cityEvents(o).filter(e => !e.w.daily).length, 0);
   const open = S.evOpen && S.evOpen === S.city.id;
-  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : "Heute keine Termine"}${nN?` · ${nN} in den nächsten Tagen`:""}</span><span class="evchev" aria-hidden="true">›</span></summary>`;
+  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${liveN ? esc(liveN) : (n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : "Heute keine Termine") + (nN?` · ${nN} in den nächsten Tagen`:"")}</span><span class="evchev" aria-hidden="true">›</span></summary>${liveBoxH}`;
   for (const [off, lab] of days){
     const list = cityEvents(off).filter(e => off===0 || !e.w.daily);
     if (!list.length && off) continue;
@@ -1714,15 +1720,14 @@ function eventsHTML(){
       <div class="evb"><b>${esc(e.n)}</b>${e.w.daily?' <span class="evtag">täglich</span>':e.w.days?' <span class="evtag">jede Woche</span>':''}${e.live?' <span class="evtag live">live gefunden</span>':!e.ok?' <span class="evtag warn">bitte prüfen</span>':''}
         <small>${esc(p?.n && p.n!==e.n ? p.n : e.place || "")}</small><p>${esc(e.s)}</p>
         <div class="row" style="gap:6px;flex-wrap:wrap">${off===0 && p ? `<button class="btn small ${inT?"":"primary"}" type="button" data-evadd="${cityEvents(0).indexOf(e)}">${inT?"✓ In der Tour":"In Tour aufnehmen"}</button>` : ""}${p && !p.evt ? `<button class="btn small" type="button" data-open="${p.id}">Ort ansehen</button>` : ""}${e.url ? `<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">Quelle</a>` : ""}</div></div></div>`; };
-    const live = list.filter(e => e.live), fix = list.filter(e => !e.live), st = off===0 ? (window.HOOKS?.liveEvState?.() || "") : "";
-    if (off===0 && st) h += `<p class="evstate">${esc(st)}</p>`;
+    const live = list.filter(e => e.live), fix = list.filter(e => !e.live);
     if (live.length) h += `<div class="evgrp">🔎 Live im Netz gefunden</div>` + live.map(rowF).join("");
     if (live.length && fix.length) h += `<div class="evgrp">Regelmäßig und Feste</div>`;
     h += fix.length ? fix.map(rowF).join("") : live.length ? ""       : `<p class="note">Heute keine besonderen Termine eingetragen.</p>`;
     h += `</details>`;
   }
   const q = t => `https://www.google.com/search?q=${encodeURIComponent(t + " " + (S.city.gq || S.city.name))}`;
-  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small primary" href="${q("events today")}" target="_blank" rel="noopener">🔎 Live-Suche: Events heute</a></div>`;
+  h += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn small" href="${q("events today")}" target="_blank" rel="noopener">Bei Google nachsehen: Events heute</a></div>`;
   return h + `</details>`;
 }
 

@@ -836,27 +836,63 @@ setTimeout(() => { try {
     return baseNearby(c, R, groups);
   };
 }
-// Live-Events für heute bis übermorgen, einmal pro Stadt und Tag geladen (der Server speichert 12 Stunden zwischen)
-const LIVE_EV = {key:"", state:""};
-async function loadLiveEvents(){
-  if (!S.city || !(await apiUrl())) return;
-  const day = isoDay(new Date()), key = S.city.id + "|" + day;
-  if (LIVE_EV.key === key){ if (!S.city.liveEvents && LIVE_EV.list){ S.city.liveEvents = LIVE_EV.list; if (S.view === "home") renderHome(); } return; }
-  LIVE_EV.key = key; LIVE_EV.list = null; LIVE_EV.state = "🔎 Suche gerade live im Netz nach Veranstaltungen … (dauert meist 1 bis 2 Minuten)";
-  const cityQ = [S.city.gq || S.city.name, S.city.region].filter(Boolean).join(", ");
-  const alt = (S.city.alias||[]).filter(a => a && a!==S.city.name).slice(0,3).join(","), cc = / Malaysia$/.test(S.city.region||"") ? "MY" : (S.city.cc||"");
-  const j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`);
-  if (LIVE_EV.key !== key) return;
-  if (!j || j.error){ LIVE_EV.state = j?.error==="limit" ? "Die Live-Suche hat ihr Monatslimit erreicht." : j?.error==="busy" ? "Die Live-Suche für diese Stadt läuft gerade schon auf einem anderen Handy. Bitte die Stadt gleich noch einmal öffnen." : `Die Live-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}). Ich versuche es beim nächsten Öffnen wieder.`; S.city.liveEvents = []; LIVE_EV.list = []; }
-  else { const fixed = (S.city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
-    j.events = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
-    S.city.liveEvents = LIVE_EV.list = j.events.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
-    const n0 = j.events.filter(e => e.date===day).length;
-    LIVE_EV.state = j.events.length ? `${n0} ${n0===1?"Veranstaltung":"Veranstaltungen"} für heute live im Netz gefunden${j.events.length>n0?`, ${j.events.length-n0} für die nächsten Tage`:""}. Zeiten bitte über „Quelle“ prüfen.` : "Die Live-Suche hat für diese Tage nichts Zusätzliches gefunden."; }
-  if (S.view === "home") renderHome();
+// Live-Events für heute bis übermorgen: startet nur per Knopf (Pez, 2026-12-30), denn jede echte Suche kostet etwa 10 Cent.
+// Das Öffnen einer Stadt löst keine Anfrage aus. Das Ergebnis bleibt bis Mitternacht auf dem Gerät, der Server speichert es 12 Stunden für alle.
+const LIVE_EV = {};   // je Stadt und Tag: {t0, busy, err, at, list}
+const liveKey = c => c.id + "|" + isoDay(new Date());
+function liveRun(){ const c = S.city, k = liveKey(c);
+  if (!LIVE_EV[k]){ const s = store.get("liveEv-" + c.id, null); LIVE_EV[k] = s && s.k === k ? {at:s.at, list:s.list} : {}; }
+  return LIVE_EV[k]; }
+const liveSecs = r => Math.max(0, Math.floor((Date.now() - r.t0) / 1000));
+const liveClock = n => `${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`;
+// Den echten Fortschritt meldet der Server nicht. Der Balken folgt der üblichen Dauer und wird erst mit dem Ergebnis voll.
+const livePct = n => Math.round(95 * (1 - Math.exp(-n / 40)));
+const liveHint = n => n < 90 ? "Meist nach etwa 1 Minute fertig. Du kannst dich solange in der App umsehen." : "Dauert diesmal etwas länger, die Suche läuft noch.";
+function liveBox(){
+  const r = liveRun();
+  if (r.busy){ const n = liveSecs(r); return `<div class="evlive" id="evLive"><div class="evlh"><span class="spin" aria-hidden="true"></span><b role="status">Suche läuft</b><span class="evlt">${liveClock(n)}</span></div>
+    <div class="evbar" aria-hidden="true"><i style="width:${livePct(n)}%"></i></div><small>${liveHint(n)}</small></div>`; }
+  const btn = t => `<button class="btn small primary" type="button" data-livesearch>${t}</button>`;
+  if (r.err) return `<div class="evlive" id="evLive"><p role="status">${esc(r.err)}</p>${btn("Noch einmal suchen")}</div>`;
+  if (r.at){ const day = isoDay(new Date()), n = r.list.length, n0 = r.list.filter(e => e.w.dates[0] === day).length;
+    const old = Date.now() - r.at > (n ? 12 : 2) * 3600e3;
+    return `<div class="evlive done" id="evLive"><p role="status"><b>✓ Suche abgeschlossen</b> um ${new Date(r.at).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"})} Uhr. ${n ? `Gefunden: ${n0} für heute${n > n0 ? `, ${n-n0} für die nächsten Tage` : ""}. Zeiten bitte über „Quelle“ prüfen.` : "Für diese Tage wurde nichts Zusätzliches gefunden."}</p>${old ? btn("Neu suchen") : ""}</div>`; }
+  if (API.url === null) return "";
+  return `<div class="evlive" id="evLive">${btn("🔎 Aktuelle Events suchen")}<small>Sucht im Netz nach Terminen für heute und die nächsten zwei Tage. Dauert etwa 1 Minute.</small></div>`;
 }
-window.HOOKS.liveEvState = () => LIVE_EV.key === (S.city?.id + "|" + isoDay(new Date())) ? LIVE_EV.state : "";
-{ const baseRH = renderHome; renderHome = function(){ baseRH(); loadLiveEvents(); }; }
+window.HOOKS.liveEvBox = () => { const r = liveRun(); S.city.liveEvents = r.list || []; return liveBox(); };
+window.HOOKS.liveEvCount = () => { const r = liveRun(); return r.busy ? `Suche läuft … ${liveClock(liveSecs(r))}` : ""; };
+function liveTick(){ const r = S.city && liveRun(); if (!r?.busy) return; const n = liveSecs(r), box = $("#evLive");
+  const c = document.querySelector("#evSec .evcount"); if (c) c.textContent = window.HOOKS.liveEvCount();
+  if (!box?.querySelector(".evbar")) return;
+  box.querySelector(".evlt").textContent = liveClock(n); box.querySelector(".evbar i").style.width = livePct(n) + "%"; box.querySelector("small").textContent = liveHint(n); }
+async function searchLiveEvents(){
+  const city = S.city, r = liveRun(), key = liveKey(city), day = isoDay(new Date()); if (r.busy) return;
+  const fixed = (city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
+  r.busy = true; r.err = ""; r.t0 = Date.now();
+  const box = $("#evLive"); if (box) box.outerHTML = liveBox();
+  liveTick(); const timer = setInterval(liveTick, 1000);
+  let j = null;
+  try {
+    const cityQ = [city.gq || city.name, city.region].filter(Boolean).join(", ");
+    const alt = (city.alias||[]).filter(a => a && a!==city.name).slice(0,3).join(","), cc = / Malaysia$/.test(city.region||"") ? "MY" : (city.cc||"");
+    // Notbremse, falls das Handy die Verbindung im Ruhezustand still verliert
+    const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 240e3);
+    j = await apiGet(`/events?city=${encodeURIComponent(cityQ)}&from=${day}&days=3${alt?"&alt="+encodeURIComponent(alt):""}${cc?"&cc="+cc:""}`, {signal:ac.signal});
+    clearTimeout(stop);
+    if (j && !j.error){
+      const list = (j.events||[]).filter(e => { const t = normN(e.title); return !fixed.some(f => f.length >= 6 && (t.includes(f) || f.includes(t.slice(0,10)))); });
+      r.list = list.map(e => ({n:e.title, s:e.desc, place:e.place, t:/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.time) ? e.time : "", lat:e.lat, lon:e.lon, url:e.url, w:{dates:[e.date]}, live:true, ok:false}));
+      r.at = Date.now(); store.set("liveEv-" + city.id, {k:key, at:r.at, list:r.list});
+    }
+  } catch(e){ j = {error:"app"}; }
+  clearInterval(timer); r.busy = false;
+  if (!j || j.error) r.err = j?.error==="limit" ? "Die Event-Suche hat ihr Monatslimit erreicht. Ab dem nächsten Monat geht sie wieder." : j?.error==="busy" ? "Diese Stadt wird gerade schon auf einem anderen Handy gesucht. Versuch es in einer Minute noch einmal."
+    : j?.error==="net" ? "Die Verbindung wurde unterbrochen. Versuch es noch einmal und lass die App dabei geöffnet." : `Die Event-Suche hat gerade nicht geklappt (${j?.error||"keine Antwort"}).`;
+  const here = S.city === city && S.view === "home"; if (here) renderHome();
+  if (!here || S.evOpen !== city.id) toast(r.err ? `Event-Suche für ${city.name} hat nicht geklappt` : `Events in ${city.name}: Suche fertig, ${r.list.length} gefunden`);
+}
+document.addEventListener("click", e => { if (e.target.closest?.("[data-livesearch]")) searchLiveEvents(); });
 // Gemeinsame Gesehen-Liste: Freunde mit gleicher "group" im Freundes-Link teilen, was schon besucht ist
 function seenGroup(){ return S.friend?.group || null; }
 // Gruppen-Code (Audit B16, 2026-12-15): Ist eine Gruppe auf dem Server geschützt (GROUP_KEYS), braucht Schreiben den Code.

@@ -40,6 +40,12 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     }
     return r.abort();
   });
+  // Event-Suche (kostet Geld): Antwort des Servers nachstellen und Anfragen zählen
+  let evCalls = 0, evMode = "ok";
+  await ctx.route("**/events?*", async r => { evCalls++; await new Promise(f => setTimeout(f, 2500));
+    if (evMode === "net") return r.abort();
+    const from = new URL(r.request().url()).searchParams.get("from");
+    await r.fulfill({ json: evMode === "ok" ? { events: [{ date: from, time: "19:00-21:00", title: "Testkonzert im Park", place: "Stadtpark", desc: "Ein Test.", url: "https://example.com", lat: null, lon: null }] } : { error: evMode }, headers: { "Access-Control-Allow-Origin": "*" } }); });
   const page = await ctx.newPage(); page.setDefaultTimeout(8000);
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -49,7 +55,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
   check(n >= 7, `Startseite zeigt ${n} fertige Städte`);
   const names = await page.locator(".ctile b").allInnerTexts();
 
-  for (let i = 0; i < n; i++){
+  for (let i = 0; i < n && process.env.SMOKE_ONLY !== "events"; i++){   // SMOKE_ONLY=events: nur die Event-Suche
     const name = names[i];
     console.log(`\n${name}`);
     try {
@@ -92,6 +98,25 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     // Tour für die nächste Stadt zurücksetzen
     await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
   }
+
+  console.log("\nEvent-Suche");
+  try {
+    check(evCalls === 0, `Städte öffnen startet keine Event-Suche (${evCalls} Anfragen)`);
+    await page.goto(base); await page.locator(".ctile").first().click(); await page.waitForSelector("#v-home.on");
+    await page.locator("#evSec > summary").click();
+    evMode = "limit"; await page.locator("[data-livesearch]").click();
+    await page.waitForSelector("#evLive .evbar"); check(true, "Laufanzeige erscheint");
+    await page.waitForSelector("#evLive:has-text('Monatslimit')"); check(true, "Monatslimit wird gemeldet");
+    evMode = "ok"; await page.locator("[data-livesearch]").click();
+    await page.locator('nav.tabs button[data-v="list"]').click();
+    await page.waitForSelector("#toast:not([hidden]):has-text('Suche fertig')"); check(true, "Fertig-Meldung in anderem Tab");
+    await page.goto(base); await page.waitForSelector("#v-home.on, .ctile:visible");   // App öffnet die zuletzt genutzte Stadt
+    if (!(await page.locator("#v-home.on").count())) await page.locator(".ctile").first().click();
+    await page.waitForSelector("#evSec");
+    if ((await page.locator("#evSec").getAttribute("open")) === null) await page.locator("#evSec > summary").click();
+    await page.waitForSelector("#evLive.done"); check(await page.locator(".ev:has-text('Testkonzert')").count() === 1, "Ergebnis bleibt nach Neustart erhalten");
+    check(evCalls === 2, `Nur Knopfdrücke lösen Anfragen aus (${evCalls} von 2)`);
+  } catch (e) { check(false, `Event-Suche: ${e.message.split("\n")[0]}`); }
 
   check(errors.length === 0, `JavaScript-Fehler: ${errors.length}` + (errors.length ? "\n    " + [...new Set(errors)].slice(0, 5).join("\n    ") : ""));
   await browser.close(); srv.close();
