@@ -4,8 +4,14 @@
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
    Zeitraum: „Apr-Oct“ oder mit Tag „Oct 19-Mar 31“. Feiertage sind nicht erfasst: alle Angaben sind Richtwerte. */
-const OH_AT = { fr: "2026-12-25", mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15", bx: "2026-12-25" };
+const OH_AT = { rt: "2026-12-30", fr: "2026-12-25", mu: "2026-12-15", ro: "2026-12-15", sb: "2026-12-15", ib: "2026-12-15", bz: "2026-12-15", gt: "2026-12-15", bx: "2026-12-25" };
 const OH = {
+  rt: {
+    // Am Wochenende meist zu, Ausnahmen an Tagen mit Kreuzfahrtschiff
+    2:  ["Mo-Fr 08:30-14:30", "https://www.bvibeacon.com/so-many-stories-in-a-dozen-cells/"],
+    // BVI Tourism nennt auch Sa 9–13 Uhr, Fodor's ein geschlossenes Wochenende: vorsichtige Angabe
+    7:  ["Mo-Fr 09:00-15:00", "https://www.bvitourism.com/about/historic-sites"]
+  },
   fr: {
     // Besichtigung des Münsters außerhalb der Gottesdienste
     1:  ["Mo,Tu,Th,Fr 09:00-11:45,12:30-16:45; We 09:00-11:45,13:00-16:45; Sa 09:00-11:00,12:15-18:00; Su 13:30-19:30", "https://visit.freiburg.de/en/freiburg-muenster-cathedral"],
