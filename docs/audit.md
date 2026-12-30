@@ -230,7 +230,7 @@ Nach Nielsen deckt schon ein Test mit 5 Personen den Großteil der Probleme auf 
 |---|---|
 | B20 Smoketest | Erledigt: `tests/smoke.cjs` und Workflow „App testen“ (`.github/workflows/smoke.yml`). Der Test spielt in allen fertigen Städten Stadt, Entdecken, Ort, Tour planen und Tour starten durch. Er schlägt fehl bei JavaScript-Fehlern und wenn `index.html` nicht aus `quelle/` gebaut ist. |
 | B1 Stufe 1 | Erledigt: Bei Ankunft vor 9 oder ab 18 Uhr zeigt die Tour einen Hinweis und markiert Kirchen und Museen als „vermutlich geschlossen“. Stufe 2 (Öffnungszeiten als Daten) ist offen. |
-| B3 | Erledigt: Wurde eine Stadt in den letzten 3 Tagen genutzt, startet die App direkt dort. |
+| B3 | Zurückgenommen am 30.12.2026 auf Wunsch von Pez: Die App startet immer auf der Startseite mit allen Städten. Geteilte Links öffnen weiter direkt ihre Tour. |
 | B6 | Erledigt: Der Knopf heißt „Alle Städte“. |
 | B7 | Erledigt: Die Tab-Leiste verteilt die Spalten automatisch, ohne Lücke. |
 | B8 | Erledigt: Neutrales Suchbeispiel. Eine Stadt kann mit `searchHint` eigene Beispiele setzen (George Town tut das). |

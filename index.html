@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="af63416b03";
+<script>(function(){var B="ec20d5f95a";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1901,7 +1901,6 @@ window.addEventListener("popstate", e => { const st = e.state; if (NAV.guard && 
 function show(v, page){
   if (!S.chosen && v!=="cities") v = "cities";
   S.view = v; document.body.classList.toggle("nocity", !S.chosen);
-  if (S.chosen && v!=="cities") store.set("lastCityAt", Date.now());
   document.body.classList.toggle("home", v==="home" || v==="cities");
   if (v==="cities") renderCities();
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on", x.id==="v-"+v));
@@ -7618,9 +7617,8 @@ cityReady(function boot(){
   const last = store.get("lastCity","gt"); const c = prepById(last) || store.get("city-"+last,null);
   setCity(c || GT);
   const deep = /^#(tour|start|tw)-/.test(location.hash);
-  // Audit B3 (2026-12-15): Wer die Stadt in den letzten 3 Tagen genutzt hat, landet direkt dort statt in der Städteauswahl.
-  const recent = !!c && Date.now() - store.get("lastCityAt", 0) < 3*864e5;
-  S.chosen = deep || recent; show(S.chosen ? "home" : "cities"); NAV.ready = true;
+  // Die App startet immer auf der Startseite mit allen Städten (Pez, 2026-12-30; ersetzt Audit B3). Nur geteilte Links öffnen direkt ihre Stadt.
+  S.chosen = deep; show(S.chosen ? "home" : "cities"); NAV.ready = true;
   if (/^#(tour|start|tw)-/.test(location.hash)) loadFromHash();
 });
 </script>
