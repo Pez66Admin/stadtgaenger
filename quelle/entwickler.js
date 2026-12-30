@@ -50,6 +50,12 @@
 #v-dev .go{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap}
 #v-dev .go::after{content:"↗";font-size:.85em}
 #v-dev .golinks{display:grid;gap:10px;margin:0}
+#v-dev #devLinks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+#v-dev #devLinks>summary::-webkit-details-marker{display:none}
+#v-dev #devLinks>summary h2{margin:0}
+#v-dev #devLinks>summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+#v-dev #devLinks[open]>summary .chev{transform:rotate(90deg)}
+#v-dev #devLinks[open]>summary{margin-bottom:10px}
 #v-dev .golinks .svc{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;align-items:start}
 #v-dev .golinks .svc>b{font-size:.9rem;padding-top:5px}
 #v-dev .golinks .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -108,7 +114,8 @@
     ["OpenAI", [["oaUsage", "Verbrauch"], ["oaBill", "Guthaben"], ["oaLimits", "Limits"], ["oaKeys", "Schlüssel"]]],
     ["Zwei-Faktor", [["ghSec", "GitHub"], ["gSec", "Google"], ["cfSec", "Cloudflare"]]],
   ];
-  const linkBox = `<div class="devlive" id="devLinks"><h2>Direkt zu deinen Diensten</h2><div class="golinks">${LINKS.map(([n, l]) => `<div class="svc"><b>${n}</b><div class="chips">${l.map(([k, t]) => `<a href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>`).join("")}</div><p class="note" style="margin:8px 0 0">Öffnet die Seite des Anbieters. Dort musst du ggf. angemeldet sein; bei Google erst dein Projekt wählen.</p></div>`;
+  /* Pez, 2026-12-30: Kasten auf- und zuklappbar, standardmäßig zu; Zustand bleibt auf dem Gerät */
+  const linkBox = `<details class="devlive" id="devLinks"${(() => { try { return localStorage.getItem("sg-devlinks") === "1"; } catch(e){ return false; } })() ? " open" : ""}><summary><h2>Direkt zu deinen Diensten</h2><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></summary><div class="golinks">${LINKS.map(([n, l]) => `<div class="svc"><b>${n}</b><div class="chips">${l.map(([k, t]) => `<a href="${GO[k]}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>`).join("")}</div><p class="note" style="margin:8px 0 0">Öffnet die Seite des Anbieters. Dort musst du ggf. angemeldet sein; bei Google erst dein Projekt wählen.</p></details>`;
   const a = (k, t) => `<a href="${SRC[k] || k}" target="_blank" rel="noopener">${t}</a>`;
   const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const FREE = `<span class="pill free">gratis</span>`, PAY = `<span class="pill pay">kann kosten</span>`;
@@ -350,6 +357,7 @@ ${linkBox}
 <details class="doc" id="devTools"><summary>${icTools}<span><b>Tools und ihre Funktionen</b><small>Welche Dienste die App nutzt, wofür und warum</small></span>${chev}</summary><div class="dbody">${docTools}</div></details>
 <p class="hint">Diese Seite siehst nur du über deinen eigenen Link. Sie ist aber nicht geheim: Der Text steht im öffentlichen Code. Darum stehen hier keine Zahlungsdaten, Schlüssel oder Kontostände.</p>`;
       // Nur ein Dokument offen, beim Öffnen an den Anfang scrollen
+      const dl = $("#devLinks"); if (dl) dl.addEventListener("toggle", () => { try { localStorage.setItem("sg-devlinks", dl.open ? "1" : "0"); } catch(e){} });
       box.querySelectorAll("details.doc").forEach(d => d.addEventListener("toggle", () => {
         if (!d.open) return;
         box.querySelectorAll("details.doc").forEach(o => { if (o !== d) o.open = false; });
