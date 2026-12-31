@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="ec20d5f95a";
+<script>(function(){var B="7612e4cabc";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -979,10 +979,15 @@ function setStartFromXY(x,y){
 
 /* ---------- Current location ---------- */
 function nearestPoi(pt){ let best=null; for(const p of S.city.pois){ const d=dist(pt,p); if(!best||d<best.d) best={p,d}; } return best; }
-function setCustomStart(lat, lon, kind){
-  const nb = nearestPoi({lat,lon});
-  const near = nb && nb.d < 1.5 && !kind.includes(nb.p.n) ? ` (nahe ${nb.p.n})` : "";
-  S.start = {lat, lon, label: kind + near, custom:true}; if (kind==="Mein Standort") S.here = {lat, lon};
+// Zusatz „nahe …“ nur, wenn der Ort wirklich in Sichtweite liegt (Luftlinie in km)
+const NEAR_KM = 0.2;
+function nearName(pt){ const nb = nearestPoi(pt); return nb && nb.d <= NEAR_KM ? nb.p.n : ""; }
+function nearTxt(pt, kind=""){ const n = nearName(pt); return n && !kind.includes(n) ? ` (nahe ${n})` : ""; }
+// fix = {at, acc}: gesetzt, wenn die Position vom GPS kommt (Zeitpunkt und Genauigkeit in Metern)
+function setCustomStart(lat, lon, kind, fix){
+  const gps = fix?.at ? {at:fix.at, acc:fix.acc||0} : null;
+  const near = gps && gps.acc > 300 ? ` (ungefähr, auf ${fmtKm(gps.acc/1000)} genau)` : nearTxt({lat,lon}, kind);
+  S.start = {lat, lon, label: kind + near, custom:true, ...(gps && {gps})}; if (kind==="Mein Standort") S.here = {lat, lon, ...gps};
   store.set("myStart", {lat, lon, kind, at: Date.now()});
   fillStartSel(); renderList(); if (mapAll && $("#v-map").classList.contains("on")) renderMapAll();
   const far = dist({lat,lon},{lat:S.city.center[0],lon:S.city.center[1]});
@@ -1016,7 +1021,7 @@ function useCurrentLocation(){
   const timer = setTimeout(fail, 9000);
   try{
     navigator.geolocation.getCurrentPosition(pos => { if(done) return; done=true; clearTimeout(timer); btn.disabled=false; btn.textContent="Aktueller Standort";
-      $("#locBox").hidden=true; setCustomStart(pos.coords.latitude, pos.coords.longitude, "Mein Standort"); toast("Standort übernommen"); },
+      $("#locBox").hidden=true; setCustomStart(pos.coords.latitude, pos.coords.longitude, "Mein Standort", {at:Date.now(), acc:pos.coords.accuracy}); toast("Standort übernommen"); },
       () => { clearTimeout(timer); fail(); }, {enableHighAccuracy:true, timeout:8000, maximumAge:120000});
   }catch(e){ clearTimeout(timer); fail(); }
 }
@@ -1151,6 +1156,8 @@ function planCore(){
   renderTour();
 }
 function rebuildFromOrder(start, ids, ret, t0){
+  // Gespeicherte und geteilte Touren von früher: „nahe …“ neu prüfen
+  if (/ \(nahe .+\)$/.test(start?.label||"")){ const k = start.label.replace(/ \(nahe .+\)$/, ""); start = {...start, label: k + nearTxt(start, k)}; }
   S.ret=ret; const order=ids.map(poiById).filter(Boolean);
   const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
   for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
@@ -1773,7 +1780,7 @@ function renderHome(){
 /* ---------- City switch ---------- */
 function setCity(city, keepHash){
   S.city = city; S.chosen = true; S.tour=null; S.start=null;
-  if (S.here && dist(S.here,{lat:city.center[0],lon:city.center[1]}) < 40) setCustomStart(S.here.lat, S.here.lon, "Mein Standort");
+  if (S.here && dist(S.here,{lat:city.center[0],lon:city.center[1]}) < 40) setCustomStart(S.here.lat, S.here.lon, "Mein Standort", S.here);
   $("#cityName").textContent = city.name; $("#cityRegion").textContent = city.region || "";
   $("#cityIntro").textContent = city.intro || "";
   renderChips(); renderTourCats(); renderList(); fillStartSel(); renderTransportNote(); renderTour();
@@ -1812,7 +1819,7 @@ function openCitySheet(){
     b.disabled=true; b.textContent="Suche Standort …"; let done=false;
     const fail = () => { if(done) return; done=true; b.disabled=false; b.textContent="Aktueller Standort"; $("#cLocBox").hidden=false; };
     const tm=setTimeout(fail, 9000);
-    try{ navigator.geolocation.getCurrentPosition(pos => { if(done) return; done=true; clearTimeout(tm); b.disabled=false; b.textContent="Aktueller Standort"; cityFromHere({lat:pos.coords.latitude, lon:pos.coords.longitude}); }, () => { clearTimeout(tm); fail(); }, {enableHighAccuracy:false, timeout:8000, maximumAge:300000}); }catch(e){ clearTimeout(tm); fail(); } };
+    try{ navigator.geolocation.getCurrentPosition(pos => { if(done) return; done=true; clearTimeout(tm); b.disabled=false; b.textContent="Aktueller Standort"; cityFromHere({lat:pos.coords.latitude, lon:pos.coords.longitude, at:Date.now(), acc:pos.coords.accuracy}); }, () => { clearTimeout(tm); fail(); }, {enableHighAccuracy:true, timeout:8000, maximumAge:60000}); }catch(e){ clearTimeout(tm); fail(); } };
   const cOk = () => { const raw=$("#cLocIn").value; const c=parseCoords(raw);
     if (!c){ $("#cLocMsg").textContent = /goo\.gl|maps\.app/i.test(raw) ? "Kurzlinks von Google kann die App nicht lesen. Kopiere bitte die Koordinaten." : "Darin habe ich keine Koordinaten gefunden."; return; }
     cityFromHere(c); };
@@ -1826,7 +1833,7 @@ function cityFromHere(here){
   const near = c => dist(here,{lat:c.center[0],lon:c.center[1]}) < 25;
   let city = PREPARED.map(x=>x.c()).find(near) || null;
   if (!city) for (const n of store.get("cities",[])){ const c=store.get("city-"+n,null); if(c && near(c)){ city=c; break; } }
-  if (city){ setCity(city); setCustomStart(here.lat, here.lon, "Mein Standort"); $("#citySheet").hidden=true; show("tour","plan"); toast(`${city.name} geladen, Start ist dein Standort`); return; }
+  if (city){ setCity(city); setCustomStart(here.lat, here.lon, "Mein Standort", here); $("#citySheet").hidden=true; show("tour","plan"); toast(`${city.name} geladen, Start ist dein Standort`); return; }
   if (!sample && !window.HOOKS?.genCity){ msg.textContent = "Für diesen Ort habe ich noch keine Daten. Neue Städte stellt Claude zusammen, wenn du die Seite in deinem Claude-Konto öffnest."; return; }
   genCity(null, here);
 }
@@ -1858,7 +1865,7 @@ Regeln: c ist genau einer von ${Object.keys(CATS).join(", ")}. m = typische Besu
 function adoptCity(city, here){
   store.set("city-"+city.name, city); const list=store.get("cities",[]).filter(n=>n!==city.name); list.unshift(city.name); store.set("cities", list.slice(0,12));
   S.cats = new Set(Object.keys(CATS)); setCity(city); $("#citySheet").hidden=true;
-  if (!here) show("home"); if (here){ setCustomStart(here.lat, here.lon, "Mein Standort"); show("tour","plan"); toast(`${city.name}: Start ist dein Standort`); }
+  if (!here) show("home"); if (here){ setCustomStart(here.lat, here.lon, "Mein Standort", here); show("tour","plan"); toast(`${city.name}: Start ist dein Standort`); }
 }
 
 /* ---------- Navigation ---------- */
@@ -1936,7 +1943,7 @@ $("#endSel").onchange = e => { const v = e.target.value; $("#endBox").hidden = v
   if (v === "link"){ $("#endIn").focus(); return; }
   S.ret = v==="o" ? false : v==="s" ? true : v==="x" ? (tmpEnd() || false) : endFromSel(v); };
 function setTmpEnd(c, name){
-  const nb = nearestPoi(c), label = name || ("Eigenes Ziel" + (nb && nb.d < 1.5 ? ` (nahe ${nb.p.n})` : ""));
+  const label = name || ("Eigenes Ziel" + nearTxt(c));
   const e = {lat:c.lat, lon:c.lon, label, at:Date.now()}; store.set("end-"+S.city.id, e); S.ret = e; fillEndSel(); $("#endBox").hidden = true; $("#endRes").innerHTML = ""; $("#endIn").value = ""; toast("Ziel: " + label); }
 async function endSearch(){
   const q = $("#endIn").value.trim(), box = $("#endRes"); if (!q) return;
@@ -2126,10 +2133,10 @@ function tapPin(m, mk, p, off){
 }
 /* ---- 1. GPS automatisch ---- */
 let locTried = false;
-function getPosition(timeout=8000){
+function getPosition(timeout=8000, maximumAge=60000){
   return new Promise((res, rej) => {
     if (!navigator.geolocation) return rej(new Error("nogeo"));
-    navigator.geolocation.getCurrentPosition(p => res({lat:p.coords.latitude, lon:p.coords.longitude}), rej, {enableHighAccuracy:true, timeout, maximumAge:60000});
+    navigator.geolocation.getCurrentPosition(p => res({lat:p.coords.latitude, lon:p.coords.longitude, at:Date.now(), acc:p.coords.accuracy}), rej, {enableHighAccuracy:true, timeout, maximumAge});
   });
 }
 async function ensureLocation(){
@@ -2137,16 +2144,30 @@ async function ensureLocation(){
   locTried = true;
   try { const p = await getPosition(); S.here = p;
     // Nur als Start setzen, wenn du in der gewählten Stadt bist; sonst merkt sich die App den Standort für die Städteübersicht
-    if (S.chosen && dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort");
+    if (S.chosen && dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort", p);
     if (S.view==="cities") renderCities(); } catch(e){}
 }
-// Vor dem Planen einmal den Standort holen (fragt beim ersten Mal nach Erlaubnis)
+// Neue Stadt: Standort vor dem Planen wieder prüfen (sonst startet eine Tour nach einer gespeicherten Tour in der Stadtmitte)
+{ const base = setCity; setCity = function(){ locTried = false; return base.apply(this, arguments); }; }
+// Der GPS-Start stammt vom Öffnen der App. Ist er älter als 2 Minuten, vor dem Planen neu holen.
+const startStale = () => !!S.start?.gps && Date.now() - S.start.gps.at > 120000;
+async function refreshStart(){
+  try { const p = await getPosition(8000, 0);
+    if (dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort", p);
+    else { S.here = p; S.start = null; fillStartSel(); toast(`Du bist nicht mehr in ${S.city.name}, Start ist die Stadtmitte`); }
+  } catch(e){ const d = new Date(S.start.gps.at); toast(`Standort nicht aktualisiert, Start ist dein Standort von ${fmtClock(d.getHours()*60+d.getMinutes())}`); }
+}
+// Vor dem Planen den Standort holen (fragt beim ersten Mal nach Erlaubnis)
+let locPass = false;
 document.addEventListener("click", async e => {
-  const t = e.target.closest("#btnPlan, [data-min]");
-  if (!t || locTried || S.start?.custom) return;
+  const t = e.target.closest("#btnPlan, #btnReplan, [data-min]");
+  if (!t || locPass) return;
+  const stale = startStale();
+  if (!stale && (t.id==="btnReplan" || locTried || S.start?.custom)) return;
   e.stopImmediatePropagation(); e.preventDefault();
-  t.disabled = true; const old = t.innerHTML; if (t.id==="btnPlan") t.textContent = "Suche Standort …";
-  await ensureLocation(); t.disabled = false; t.innerHTML = old; t.click();
+  t.disabled = true; const old = t.innerHTML; if (t.id) t.textContent = "Suche Standort …";
+  await (stale ? refreshStart() : ensureLocation()); t.disabled = false; t.innerHTML = old;
+  locPass = true; try { t.click(); } finally { locPass = false; }
 }, true);
 // Wenn die Erlaubnis schon da ist: Standort still holen
 try { navigator.permissions?.query({name:"geolocation"}).then(st => { if (st.state==="granted") ensureLocation(); }); } catch(e){}
@@ -2402,7 +2423,7 @@ function webLocate(){
   if (!navigator.geolocation) return fail(0);
   btn.disabled=true; btn.textContent="Suche Standort …"; const r=$("#locRetry"); if(r){ r.disabled=true; r.textContent="Suche Standort …"; }
   navigator.geolocation.getCurrentPosition(p => { reset(); box.hidden=true; locTried=true;
-      setCustomStart(p.coords.latitude, p.coords.longitude, "Mein Standort"); toast("Standort übernommen"); },
+      setCustomStart(p.coords.latitude, p.coords.longitude, "Mein Standort", {at:Date.now(), acc:p.coords.accuracy}); toast("Standort übernommen"); },
     e => fail(e?.code||0), {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
 }
 $("#btnLoc").onclick = webLocate;
@@ -6881,7 +6902,7 @@ async function szFind(q){
 }
 
 const szRow = (key, icon, title, sub, cur) => `<button type="button" class="szrow" data-k="${esc(key)}"${cur ? ' aria-current="true"' : ""}><span class="i">${icon}</span><span class="t">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
-const szNear = pt => { const nb = nearestPoi(pt); return nb && nb.d < 1.5 ? "nahe " + nb.p.n : ""; };
+const szNear = pt => { const n = nearName(pt); return n ? "nahe " + n : ""; };
 
 function szSheet(kind){
   const id = kind === "start" ? "tsStart" : "tsEnd", fs = tSheet(id, kind === "start" ? "Wo startest du?" : "Wo soll die Tour enden?");
