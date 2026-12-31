@@ -24,10 +24,10 @@ function tapPin(m, mk, p, off){
 }
 /* ---- 1. GPS automatisch ---- */
 let locTried = false;
-function getPosition(timeout=8000){
+function getPosition(timeout=8000, maximumAge=60000){
   return new Promise((res, rej) => {
     if (!navigator.geolocation) return rej(new Error("nogeo"));
-    navigator.geolocation.getCurrentPosition(p => res({lat:p.coords.latitude, lon:p.coords.longitude}), rej, {enableHighAccuracy:true, timeout, maximumAge:60000});
+    navigator.geolocation.getCurrentPosition(p => res({lat:p.coords.latitude, lon:p.coords.longitude, at:Date.now(), acc:p.coords.accuracy}), rej, {enableHighAccuracy:true, timeout, maximumAge});
   });
 }
 async function ensureLocation(){
@@ -35,16 +35,30 @@ async function ensureLocation(){
   locTried = true;
   try { const p = await getPosition(); S.here = p;
     // Nur als Start setzen, wenn du in der gewählten Stadt bist; sonst merkt sich die App den Standort für die Städteübersicht
-    if (S.chosen && dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort");
+    if (S.chosen && dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort", p);
     if (S.view==="cities") renderCities(); } catch(e){}
 }
-// Vor dem Planen einmal den Standort holen (fragt beim ersten Mal nach Erlaubnis)
+// Neue Stadt: Standort vor dem Planen wieder prüfen (sonst startet eine Tour nach einer gespeicherten Tour in der Stadtmitte)
+{ const base = setCity; setCity = function(){ locTried = false; return base.apply(this, arguments); }; }
+// Der GPS-Start stammt vom Öffnen der App. Ist er älter als 2 Minuten, vor dem Planen neu holen.
+const startStale = () => !!S.start?.gps && Date.now() - S.start.gps.at > 120000;
+async function refreshStart(){
+  try { const p = await getPosition(8000, 0);
+    if (dist(p,{lat:S.city.center[0],lon:S.city.center[1]}) < 40) setCustomStart(p.lat, p.lon, "Mein Standort", p);
+    else { S.here = p; S.start = null; fillStartSel(); toast(`Du bist nicht mehr in ${S.city.name}, Start ist die Stadtmitte`); }
+  } catch(e){ const d = new Date(S.start.gps.at); toast(`Standort nicht aktualisiert, Start ist dein Standort von ${fmtClock(d.getHours()*60+d.getMinutes())}`); }
+}
+// Vor dem Planen den Standort holen (fragt beim ersten Mal nach Erlaubnis)
+let locPass = false;
 document.addEventListener("click", async e => {
-  const t = e.target.closest("#btnPlan, [data-min]");
-  if (!t || locTried || S.start?.custom) return;
+  const t = e.target.closest("#btnPlan, #btnReplan, [data-min]");
+  if (!t || locPass) return;
+  const stale = startStale();
+  if (!stale && (t.id==="btnReplan" || locTried || S.start?.custom)) return;
   e.stopImmediatePropagation(); e.preventDefault();
-  t.disabled = true; const old = t.innerHTML; if (t.id==="btnPlan") t.textContent = "Suche Standort …";
-  await ensureLocation(); t.disabled = false; t.innerHTML = old; t.click();
+  t.disabled = true; const old = t.innerHTML; if (t.id) t.textContent = "Suche Standort …";
+  await (stale ? refreshStart() : ensureLocation()); t.disabled = false; t.innerHTML = old;
+  locPass = true; try { t.click(); } finally { locPass = false; }
 }, true);
 // Wenn die Erlaubnis schon da ist: Standort still holen
 try { navigator.permissions?.query({name:"geolocation"}).then(st => { if (st.state==="granted") ensureLocation(); }); } catch(e){}
@@ -300,7 +314,7 @@ function webLocate(){
   if (!navigator.geolocation) return fail(0);
   btn.disabled=true; btn.textContent="Suche Standort …"; const r=$("#locRetry"); if(r){ r.disabled=true; r.textContent="Suche Standort …"; }
   navigator.geolocation.getCurrentPosition(p => { reset(); box.hidden=true; locTried=true;
-      setCustomStart(p.coords.latitude, p.coords.longitude, "Mein Standort"); toast("Standort übernommen"); },
+      setCustomStart(p.coords.latitude, p.coords.longitude, "Mein Standort", {at:Date.now(), acc:p.coords.accuracy}); toast("Standort übernommen"); },
     e => fail(e?.code||0), {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
 }
 $("#btnLoc").onclick = webLocate;

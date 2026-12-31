@@ -35,7 +35,7 @@ async function szFind(q){
 }
 
 const szRow = (key, icon, title, sub, cur) => `<button type="button" class="szrow" data-k="${esc(key)}"${cur ? ' aria-current="true"' : ""}><span class="i">${icon}</span><span class="t">${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
-const szNear = pt => { const nb = nearestPoi(pt); return nb && nb.d < 1.5 ? "nahe " + nb.p.n : ""; };
+const szNear = pt => { const n = nearName(pt); return n ? "nahe " + n : ""; };
 
 function szSheet(kind){
   const id = kind === "start" ? "tsStart" : "tsEnd", fs = tSheet(id, kind === "start" ? "Wo startest du?" : "Wo soll die Tour enden?");
