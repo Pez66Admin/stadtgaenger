@@ -855,7 +855,7 @@ function rebuildFromOrder(start, ids, ret, t0){
   S.start = start;
   S.tour = {cityId:S.city.id, start, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias:[]};
 }
-function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go}; }
+function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go, ziel:T.ziel}; }
 
 // Navigation: Ziel ohne Start, dann nimmt die Karten-App den aktuellen GPS-Standort.
 // mode: "walk" oder ein Etappen-Objekt (mit opt.gm = driving | transit | bicycling)
@@ -961,7 +961,7 @@ function endTour(){
 function restartTour(){
   const T=S.tour; if(!T) return;
   T.stops.forEach(x => delete S.done[S.city.id+":"+x.p.id]); store.set("done",S.done);
-  renderList(); renderTour(); T.go=null; tourLos(); toast("Tour startet wieder bei Stopp 1");
+  renderList(); renderTour(); T.go=T.ziel=null; tourLos(); toast("Tour startet wieder bei Stopp 1");
 }
 function replanFrom(poi){
   const T=S.tour; if(!T) return;
@@ -1246,7 +1246,7 @@ function openDetail(id, inTour){
     $("#dReplan").onclick = () => replanFrom(p);
     $("#dEnd").onclick = e => { const b=e.currentTarget; if(b.dataset.sure){ endTour(); return; } b.dataset.sure=1; b.textContent="Wirklich beenden?"; b.classList.add("primary"); };
     $("#dNext").onclick = () => { const was = !!S.done[key]; S.done[key]=1; store.set("done",S.done); renderList(); renderTour(); stopSpeak();
-      if (idx===T.stops.length-1){ navBack(); toast("Tour geschafft!"); } else openDetail(T.stops[idx+1].p.id, true);
+      if (idx===T.stops.length-1 || !tourNaechster(idx)){ navBack(); toast("Tour geschafft!"); }
       if (!was) toastUndo(`${p.n} als gesehen markiert`, () => { delete S.done[key]; store.set("done",S.done); renderList(); renderTour(); toast("Wieder als nicht gesehen markiert"); }); };
   }
   navPush(wasOpen);
@@ -1441,9 +1441,9 @@ function renderHome(){
   drawScene();
   const T = S.tour, body = $("#homeBody"); let h = "";
   if (T && T.stops.length){
-    const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length; const next = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]);
+    const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length; const next = T.stops[tourZiel()];
     h += `<button class="resume" id="hResume"><small>${vis? "Deine Tour läuft" : "Deine geplante Tour"}</small><span class="arrow">→</span>
-      <b>${next ? (vis? "Weiter mit "+esc(next.p.n) : (T.go==="weg" ? "Auf dem Weg zu " : "Starten bei ")+esc(next.p.n)) : "Tour geschafft, ansehen"}</b>
+      <b>${next ? (tourUnterwegs() ? "Auf dem Weg zu " : vis ? "Weiter mit " : "Starten bei ")+esc(next.p.n) : "Tour geschafft, ansehen"}</b>
       <span class="bar2"><i style="width:${vis/T.stops.length*100}%"></i></span></button>`;
   }
   h += `<div class="quick" style="margin-top:4px"><button class="btn primary" type="button" id="hPlan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h6"/></svg>Tour planen</button></div>`;
@@ -1458,7 +1458,7 @@ function renderHome(){
   if (window.HOOKS?.openPause) h += `<div class="homesec"><button class="btn" type="button" data-pause="" style="width:100%;justify-content:center">🍜 Hunger oder Durst? Pause machen</button></div>`;
   h += `<p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
-  $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(!n) show("tour"); else if(T.go==="da" || T.stops.some(x=>S.done[S.city.id+":"+x.p.id])) openDetail(n.p.id,true); else tourLos(); });
+  $("#hResume")?.addEventListener("click", tourWeiter);
   $("#hPlan")?.addEventListener("click", () => show("tour", "plan"));
   body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
   body.querySelectorAll("[data-about]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); playAbout(b.dataset.about); });
@@ -1478,7 +1478,7 @@ function setCity(city, keepHash){
   renderHome();
   if (!keepHash){ store.set("lastCity", city.prep ? city.id : city.name);
     const saved = store.get("tour-"+city.id, null);
-    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); S.tour.go=saved.go; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
+    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); S.tour.go=saved.go; S.tour.ziel=saved.ziel; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
 }
 function openCitySheet(){
   const sh=$("#citySheet"); const cached = store.get("cities", []);

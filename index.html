@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="6d82112680";
+<script>(function(){var B="30e878911c";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -1158,7 +1158,7 @@ function rebuildFromOrder(start, ids, ret, t0){
   S.start = start;
   S.tour = {cityId:S.city.id, start, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias:[]};
 }
-function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go}; }
+function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go, ziel:T.ziel}; }
 
 // Navigation: Ziel ohne Start, dann nimmt die Karten-App den aktuellen GPS-Standort.
 // mode: "walk" oder ein Etappen-Objekt (mit opt.gm = driving | transit | bicycling)
@@ -1264,7 +1264,7 @@ function endTour(){
 function restartTour(){
   const T=S.tour; if(!T) return;
   T.stops.forEach(x => delete S.done[S.city.id+":"+x.p.id]); store.set("done",S.done);
-  renderList(); renderTour(); T.go=null; tourLos(); toast("Tour startet wieder bei Stopp 1");
+  renderList(); renderTour(); T.go=T.ziel=null; tourLos(); toast("Tour startet wieder bei Stopp 1");
 }
 function replanFrom(poi){
   const T=S.tour; if(!T) return;
@@ -1549,7 +1549,7 @@ function openDetail(id, inTour){
     $("#dReplan").onclick = () => replanFrom(p);
     $("#dEnd").onclick = e => { const b=e.currentTarget; if(b.dataset.sure){ endTour(); return; } b.dataset.sure=1; b.textContent="Wirklich beenden?"; b.classList.add("primary"); };
     $("#dNext").onclick = () => { const was = !!S.done[key]; S.done[key]=1; store.set("done",S.done); renderList(); renderTour(); stopSpeak();
-      if (idx===T.stops.length-1){ navBack(); toast("Tour geschafft!"); } else openDetail(T.stops[idx+1].p.id, true);
+      if (idx===T.stops.length-1 || !tourNaechster(idx)){ navBack(); toast("Tour geschafft!"); }
       if (!was) toastUndo(`${p.n} als gesehen markiert`, () => { delete S.done[key]; store.set("done",S.done); renderList(); renderTour(); toast("Wieder als nicht gesehen markiert"); }); };
   }
   navPush(wasOpen);
@@ -1744,9 +1744,9 @@ function renderHome(){
   drawScene();
   const T = S.tour, body = $("#homeBody"); let h = "";
   if (T && T.stops.length){
-    const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length; const next = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]);
+    const vis = T.stops.filter(x=>S.done[S.city.id+":"+x.p.id]).length; const next = T.stops[tourZiel()];
     h += `<button class="resume" id="hResume"><small>${vis? "Deine Tour läuft" : "Deine geplante Tour"}</small><span class="arrow">→</span>
-      <b>${next ? (vis? "Weiter mit "+esc(next.p.n) : (T.go==="weg" ? "Auf dem Weg zu " : "Starten bei ")+esc(next.p.n)) : "Tour geschafft, ansehen"}</b>
+      <b>${next ? (tourUnterwegs() ? "Auf dem Weg zu " : vis ? "Weiter mit " : "Starten bei ")+esc(next.p.n) : "Tour geschafft, ansehen"}</b>
       <span class="bar2"><i style="width:${vis/T.stops.length*100}%"></i></span></button>`;
   }
   h += `<div class="quick" style="margin-top:4px"><button class="btn primary" type="button" id="hPlan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h6"/></svg>Tour planen</button></div>`;
@@ -1761,7 +1761,7 @@ function renderHome(){
   if (window.HOOKS?.openPause) h += `<div class="homesec"><button class="btn" type="button" data-pause="" style="width:100%;justify-content:center">🍜 Hunger oder Durst? Pause machen</button></div>`;
   h += `<p class="note">${esc(S.city.intro||"")}</p>`;
   body.innerHTML = h;
-  $("#hResume")?.addEventListener("click", () => { const n = T.stops.find(x=>!S.done[S.city.id+":"+x.p.id]); if(!n) show("tour"); else if(T.go==="da" || T.stops.some(x=>S.done[S.city.id+":"+x.p.id])) openDetail(n.p.id,true); else tourLos(); });
+  $("#hResume")?.addEventListener("click", tourWeiter);
   $("#hPlan")?.addEventListener("click", () => show("tour", "plan"));
   body.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(+b.dataset.open));
   body.querySelectorAll("[data-about]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); playAbout(b.dataset.about); });
@@ -1781,7 +1781,7 @@ function setCity(city, keepHash){
   renderHome();
   if (!keepHash){ store.set("lastCity", city.prep ? city.id : city.name);
     const saved = store.get("tour-"+city.id, null);
-    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); S.tour.go=saved.go; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
+    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); S.tour.go=saved.go; S.tour.ziel=saved.ziel; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
 }
 function openCitySheet(){
   const sh=$("#citySheet"); const cached = store.get("cities", []);
@@ -2442,7 +2442,7 @@ function liveDraw(m){
   liveBar(m);
 }
 window.livePos = () => LIVE.pos;
-function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i<0 ? null : {i, p:T.stops[i].p}; }
+function nextStop(){ const T=S.tour; if(!T) return null; const i = HOOKS.tourZiel(); return i<0 ? null : {i, p:T.stops[i].p}; }
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
   if (!LIVE.pos){
@@ -2469,7 +2469,7 @@ function liveArrive(){
   if (dist(LIVE.pos, n.p) < 0.05 && !LIVE.arrived[k]){ LIVE.arrived[k]=1; try{ navigator.vibrate?.(200); }catch(e){}
     // Hinweis auch bei offener Ortsseite (Pez, 2026-12-31: nur einblenden, kein Ton). Er bleibt 30 Sek. stehen, damit man ihn beim Gehen nicht verpasst.
     const offen = !$("#sheet").hidden && S.detail?.id===n.p.id;
-    toastUndo(`Du bist da: Stopp ${n.i+1}, ${n.p.n}`, () => { if (offen) return; if (n.i===0 && S.tour.go==="weg") tourAngekommen(); else openDetail(n.p.id, true); });
+    toastUndo(`Du bist da: Stopp ${n.i+1}, ${n.p.n}`, () => { if (offen) return; if (tourUnterwegs()) tourAngekommen(); else openDetail(n.p.id, true); });
     const t=$("#toast"), b=$("#toast button"); if (b) b.textContent = offen ? "OK" : "Öffnen";
     clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden=true; t.style.borderRadius=""; }, 30000); }
 }
@@ -5765,11 +5765,12 @@ nav.tabs button[data-v="stop"].on .stn{font-weight:600}`;
   show = function(){ const r = baseShow.apply(this, arguments); stopTabSync(); return r; };
 }
 
-/* ---------- Tour starten: erst der Weg zum ersten Stopp ----------
+/* ---------- Tour gehen: erst der Weg, dann die Seite des Stopps ----------
    Pez, 2026-12-31: „Tour starten“ sprang sofort auf die Seite des ersten Ziels, obwohl man noch gar nicht dort ist.
    Jetzt bleibt der Tab „Tour“ offen und zeigt oben eine Karte „Auf dem Weg zu Stopp 1“ mit Entfernung und Navi.
    Die Stopp-Seite öffnet sich erst mit „Ich bin da“ (oder direkt, wenn der Standort bzw. der Startpunkt schon dort liegt).
-   S.tour.go: leer = nicht gestartet, "weg" = unterwegs zu Stopp 1, "da" = angekommen. Wird mit der Tour gespeichert. */
+   Gilt seit Pez' Antwort vom selben Tag auch für „Nächster Stopp“ und „Weiter mit Stopp …“.
+   S.tour.ziel = id des Ziels, S.tour.go = "weg" (unterwegs dorthin) oder "da" (angekommen). Beides wird mit der Tour gespeichert. */
 { const st = document.createElement("style"); st.textContent = `
 #wegCard{border:2px solid var(--teal);margin:0 0 12px}
 #wegCard h2{font-size:1.25rem;margin:2px 0 4px}
@@ -5777,56 +5778,72 @@ nav.tabs button[data-v="stop"].on .stn{font-weight:600}`;
 #wegCard.da{background:color-mix(in srgb,var(--teal) 10%,var(--surface))}`; document.body.appendChild(st); }
 
 const TOUR_DA_KM = 0.05;
-const tourGoSave = v => { S.tour.go = v; store.set("tour-"+S.city.id, serializeTour()); };
-const tourVisited = T => T.stops.some(x => S.done[S.city.id+":"+x.p.id]);
-const tourUnterwegs = () => { const T = S.tour; return !!(T && T.stops.length && T.go==="weg" && !tourVisited(T)); };
-// Eigener Standort, aber nur, wenn er zur Stadt passt (sonst zählt der geplante Startpunkt)
-function tourMe(){ const me = window.livePos?.(); return me && S.tour && dist(me, S.tour.stops[0].p) < 30 ? me : null; }
-function tourSchonDa(){ const T = S.tour, me = tourMe(); return me ? dist(me, T.stops[0].p) < TOUR_DA_KM : T.stops[0].leg.km < 0.03; }
+const tourGesehen = x => !!S.done[S.city.id+":"+x.p.id];
+const tourGoSave = (go, i) => { S.tour.go = go; S.tour.ziel = S.tour.stops[i].p.id; store.set("tour-"+S.city.id, serializeTour()); };
+// Index des aktuellen Ziels: das gemerkte, solange es nicht besucht ist, sonst der erste offene Stopp (-1: alles besucht)
+function tourZiel(){ const T = S.tour; if (!T) return -1; const i = T.stops.findIndex(x => x.p.id===T.ziel && !tourGesehen(x)); return i>=0 ? i : T.stops.findIndex(x => !tourGesehen(x)); }
+// "weg" oder "da" gilt nur für das gemerkte, noch offene Ziel
+const tourStand = () => { const T = S.tour, i = tourZiel(); return i>=0 && T.stops[i].p.id===T.ziel ? T.go||"" : ""; };
+const tourUnterwegs = () => tourStand()==="weg";
+// Eigener Standort, aber nur, wenn er zur Stadt passt (sonst zählt der geplante vorige Punkt)
+function tourMe(i){ const me = window.livePos?.(); return me && dist(me, S.tour.stops[i].p) < 30 ? me : null; }
+function tourSchonDa(i){ const x = S.tour.stops[i], me = tourMe(i); return me ? dist(me, x.p) < TOUR_DA_KM : x.leg.km < 0.03; }
 
-function tourAngekommen(){ if (window.liveArrived) liveArrived[S.city.id+":"+S.tour.stops[0].p.id] = 1; const t = $("#toast"); if (t) t.hidden = true;
-  tourGoSave("da"); renderTour(); renderHome(); openDetail(S.tour.stops[0].p.id, true); }
-function tourLos(){
-  if (!S.tour?.stops.length) return;
-  // Standort sicher laufen lassen und Ankunftshinweise für diese Tour wieder scharf stellen
-  window.liveStart?.(); if (window.liveArrived) S.tour.stops.forEach(x => delete liveArrived[S.city.id+":"+x.p.id]);
-  if (tourSchonDa()){ tourAngekommen(); return; }
-  tourGoSave("weg"); closeDetail();
-  if (S.view!=="tour" || S.tourPage!=="tour") show("tour", "tour");
-  renderTour(); scrollTop0();
+function tourAngekommen(i = tourZiel()){
+  if (i<0) return; const p = S.tour.stops[i].p;
+  if (window.liveArrived) liveArrived[S.city.id+":"+p.id] = 1; const t = $("#toast"); if (t) t.hidden = true;
+  tourGoSave("da", i); renderTour(); renderHome(); openDetail(p.id, true);
+}
+// Weg zu Stopp i zeigen (oder ihn gleich öffnen, wenn man schon dort ist)
+function tourLos(i = tourZiel()){
+  if (!S.tour?.stops.length || i<0) return;
+  // Standort sicher laufen lassen und den Ankunftshinweis für dieses Ziel wieder scharf stellen
+  window.liveStart?.(); if (window.liveArrived) delete liveArrived[S.city.id+":"+S.tour.stops[i].p.id];
+  if (tourSchonDa(i)){ tourAngekommen(i); return; }
+  tourGoSave("weg", i); closeDetail(); show("tour", "tour"); renderTour(); scrollTop0();
+}
+// „Weiter mit Stopp …“: angekommen → Seite öffnen, sonst Weg zeigen
+function tourWeiter(){ const i = tourZiel(); if (i<0){ show("tour", "tour"); return; } if (tourStand()==="da") openDetail(S.tour.stops[i].p.id, true); else tourLos(i); }
+// „Nächster Stopp“ auf der Seite von Stopp idx: nächster offener danach, sonst der erste offene. false: alles besucht
+function tourNaechster(idx){
+  const T = S.tour; let i = T.stops.findIndex((x,k) => k>idx && !tourGesehen(x)); if (i<0) i = T.stops.findIndex(x => !tourGesehen(x));
+  if (i<0) return false;
+  if (T.stops[i].p.id===T.ziel && T.go==="da") openDetail(T.ziel, true); else tourLos(i);
+  return true;
 }
 function wegCardFill(){
   const c = $("#wegCard"); if (!c || !tourUnterwegs()) return;
-  const T = S.tour, x = T.stops[0], me = tourMe(), da = !!me && dist(me, x.p) < TOUR_DA_KM, lg = me ? leg(me, x.p) : x.leg;
+  const T = S.tour, i = tourZiel(), x = T.stops[i], me = tourMe(i), da = !!me && dist(me, x.p) < TOUR_DA_KM, lg = me ? leg(me, x.p) : x.leg;
   c.classList.toggle("da", da);
-  c.querySelector(".label").textContent = da ? "Du bist da" : "Auf dem Weg zu Stopp 1";
+  c.querySelector(".label").textContent = da ? "Du bist da" : `Auf dem Weg zu Stopp ${i+1}`;
   c.querySelector(".wegd").textContent = da ? "Öffne jetzt Infos und Führung." :
-    `${lg.mode==="walk" ? "Zu Fuß" : lg.label+", ca."} ${lg.min} Min. · ${fmtKm(lg.km)} ${me ? "von deinem Standort" : "ab "+(T.start.label||"Start")}`;
+    `${lg.mode==="walk" ? "Zu Fuß" : lg.label+", ca."} ${lg.min} Min. · ${fmtKm(lg.km)} ${me ? "von deinem Standort" : "ab "+(i ? T.stops[i-1].p.n : T.start.label||"Start")}`;
   $("#wegNavi").href = navLink(x.p, lg);
   $("#wegNavi").classList.toggle("primary", !da); $("#wegDa").classList.toggle("primary", da);
-  $("#wegDa").textContent = da ? "Stopp 1 öffnen" : "Ich bin da";
+  $("#wegDa").textContent = da ? `Stopp ${i+1} öffnen` : "Ich bin da";
 }
 HOOKS.liveMoved = wegCardFill;   // web-extra.js ruft das bei jeder neuen Position auf
+HOOKS.tourZiel = tourZiel;       // Ziel für Leiste auf der Karte und Ankunftshinweis
 
 { const baseRT = renderTour;
   renderTour = function(){
-    const r = baseRT.apply(this, arguments), T = S.tour, go = $("#btnGo");
-    if (!go || !T || tourVisited(T)) return r;
+    const r = baseRT.apply(this, arguments), T = S.tour, go = $("#btnGo"), i = tourZiel();
+    if (!go || !T || i<0) return r;
+    go.onclick = tourWeiter;
     if (tourUnterwegs()){
       go.hidden = true;
-      $("#tourOut").insertAdjacentHTML("afterbegin", `<div class="panel" id="wegCard"><span class="label"></span><h2>${esc(T.stops[0].p.n)}</h2><p class="wegd"></p>
+      $("#tourOut").insertAdjacentHTML("afterbegin", `<div class="panel" id="wegCard"><span class="label"></span><h2>${esc(T.stops[i].p.n)}</h2><p class="wegd"></p>
         <div class="links"><a class="btn" id="wegNavi" target="_blank" rel="noopener">Navi starten</a><button class="btn" id="wegDa" type="button">Ich bin da</button></div></div>`);
-      $("#wegDa").onclick = tourAngekommen; wegCardFill();
-    } else if (T.go==="da"){ go.textContent = "Stopp 1 öffnen"; }
-    else go.onclick = tourLos;
+      $("#wegDa").onclick = () => tourAngekommen(); wegCardFill();
+    } else if (tourStand()==="da") go.textContent = `Stopp ${i+1} öffnen`;
     return r;
   };
-  // Unterwegs zu Stopp 1 zeigt die Tour-Karte den Ausschnitt vom Standort (sonst Start) bis dorthin
+  // Unterwegs zeigt die Tour-Karte den Ausschnitt vom Standort (sonst vom vorigen Punkt) bis zum Ziel
   const baseDM = drawMap;
   drawMap = function(m, opts){
     const r = baseDM.apply(this, arguments);
     if (opts.tour && opts.tour===S.tour && m.map && !m.follow && tourUnterwegs()){
-      const a = tourMe() || S.tour.start, b = S.tour.stops[0].p;
+      const i = tourZiel(), a = tourMe(i) || (i ? S.tour.stops[i-1].p : S.tour.start), b = S.tour.stops[i].p;
       m.map.fitBounds([[a.lat,a.lon],[b.lat,b.lon]], {padding:[45,45], maxZoom:17});
     }
     return r;

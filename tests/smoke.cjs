@@ -99,6 +99,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       }
       await page.waitForSelector("#sheet:not([hidden]) #dNext");
       check(true, "Erster Stopp offen");
+      // „Nächster Stopp“ zeigt genauso erst den Weg (außer der nächste liegt direkt daneben oder die Tour ist zu Ende)
+      if (await page.evaluate(() => S.tour.stops.length > 1 && S.tour.stops[1].leg.km >= 0.03)){
+        await page.locator("#dNext").click();
+        await page.waitForSelector("#wegCard:has-text('Auf dem Weg zu Stopp 2')");
+        check(await page.locator("#sheet").isHidden(), "Nächster Stopp zeigt erst den Weg");
+        await page.locator("#wegDa").click(); await page.waitForSelector("#sheet:not([hidden]) #dNext");
+      }
       await page.locator("#dClose").click();
     } catch (e) {
       check(false, `${name}: ${e.message.split("\n")[0]}`);

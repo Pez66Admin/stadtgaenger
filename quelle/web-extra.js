@@ -340,7 +340,7 @@ function liveDraw(m){
   liveBar(m);
 }
 window.livePos = () => LIVE.pos;
-function nextStop(){ const T=S.tour; if(!T) return null; const i = T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i<0 ? null : {i, p:T.stops[i].p}; }
+function nextStop(){ const T=S.tour; if(!T) return null; const i = HOOKS.tourZiel(); return i<0 ? null : {i, p:T.stops[i].p}; }
 function liveBar(m){
   if (!m.bar) return; const n = nextStop();
   if (!LIVE.pos){
@@ -367,7 +367,7 @@ function liveArrive(){
   if (dist(LIVE.pos, n.p) < 0.05 && !LIVE.arrived[k]){ LIVE.arrived[k]=1; try{ navigator.vibrate?.(200); }catch(e){}
     // Hinweis auch bei offener Ortsseite (Pez, 2026-12-31: nur einblenden, kein Ton). Er bleibt 30 Sek. stehen, damit man ihn beim Gehen nicht verpasst.
     const offen = !$("#sheet").hidden && S.detail?.id===n.p.id;
-    toastUndo(`Du bist da: Stopp ${n.i+1}, ${n.p.n}`, () => { if (offen) return; if (n.i===0 && S.tour.go==="weg") tourAngekommen(); else openDetail(n.p.id, true); });
+    toastUndo(`Du bist da: Stopp ${n.i+1}, ${n.p.n}`, () => { if (offen) return; if (tourUnterwegs()) tourAngekommen(); else openDetail(n.p.id, true); });
     const t=$("#toast"), b=$("#toast button"); if (b) b.textContent = offen ? "OK" : "Öffnen";
     clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden=true; t.style.borderRadius=""; }, 30000); }
 }
