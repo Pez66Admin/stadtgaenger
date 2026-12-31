@@ -106,18 +106,23 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     const openRo = async () => { await page.goto(base); await page.locator(".ctile", { hasText: "Rosenheim" }).click(); await page.waitForSelector("#v-home.on"); await page.locator('nav.tabs button[data-v="tour"]').click(); };
     const plan = async () => { if (await page.locator("#btnSettings").isVisible()){ await page.waitForSelector("#mapTour .leaflet-marker-icon", { state: "attached" }); await page.locator("#btnSettings").click(); } await page.locator("#btnPlan").click(); await page.waitForSelector("#btnPlan", { state: "hidden" }); await page.waitForSelector("li.stop .card b"); return title(); };
     await page.evaluate(() => localStorage.clear());
-    await ctx.grantPermissions(["geolocation"]);
-    await ctx.setGeolocation({ latitude: 47.8500, longitude: 12.1105, accuracy: 15 });   // rund 1 km vom nächsten Ort entfernt
+    // GPS in der Seite nachstellen: die Nachbildung von Chromium antwortet zeitweise gar nicht
+    const gps = (latitude, longitude, accuracy) => page.evaluate(c => { sessionStorage.setItem("testGps", JSON.stringify(c)); }, { latitude, longitude, accuracy });
+    await page.addInitScript(() => {
+      const get = ok => { const c = sessionStorage.getItem("testGps"); if (c) setTimeout(() => ok({ coords: JSON.parse(c), timestamp: Date.now() }), 50); };
+      Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition: get, watchPosition: ok => { get(ok); return 1; }, clearWatch(){} } });
+    });
+    await gps(47.8500, 12.1105, 15);   // rund 1 km vom nächsten Ort entfernt
     await openRo();
     let l = await plan(); check(l === "Mein Standort", `Weit weg von allen Orten kein „nahe …“: ${l}`);
-    await ctx.setGeolocation({ latitude: 47.8557, longitude: 12.1274, accuracy: 15 });
+    await gps(47.8557, 12.1274, 15);
     await page.evaluate(() => { const n = Date.now; Date.now = () => n() + 10 * 60000; });
     l = await plan(); check(l === "Mein Standort (nahe Max-Josefs-Platz)", `Zehn Minuten später wird der Standort neu geholt: ${l}`);
-    await ctx.setGeolocation({ latitude: 47.8557, longitude: 12.1274, accuracy: 2000 });
+    await gps(47.8557, 12.1274, 2000);
     await openRo();   // gespeicherte Tour ist geladen
     l = await plan(); check(l === "Mein Standort (ungefähr, auf 2.0 km genau)".replace(".", ","), `Ungenauer Standort wird gesagt, auch nach gespeicherter Tour: ${l}`);
   } catch (e) { check(false, `Startpunkt: ${e.message.split("\n")[0]}`); }
-  await ctx.clearPermissions(); await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => { localStorage.clear(); sessionStorage.removeItem("testGps"); });
 
   console.log("\nEvent-Suche");
   try {
