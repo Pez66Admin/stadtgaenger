@@ -90,8 +90,15 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       const stops = await page.locator("li.stop").count();
       check(stops >= 2, `Tour geplant: ${stops} Stopps`);
       await page.locator("#btnGo").click();
+      // Erst der Weg zum ersten Stopp, die Stopp-Seite öffnet sich mit „Ich bin da“ (tourstart.js).
+      // Liegt der Startpunkt schon am ersten Stopp, geht sie gleich auf.
+      if (await page.evaluate(() => S.tour.stops[0].leg.km >= 0.03)){
+        await page.waitForSelector("#wegCard");
+        check(await page.locator("#sheet").isHidden(), "Tour gestartet, Weg zum ersten Stopp sichtbar");
+        await page.locator("#wegDa").click();
+      }
       await page.waitForSelector("#sheet:not([hidden]) #dNext");
-      check(true, "Tour gestartet, erster Stopp offen");
+      check(true, "Erster Stopp offen");
       await page.locator("#dClose").click();
     } catch (e) {
       check(false, `${name}: ${e.message.split("\n")[0]}`);
