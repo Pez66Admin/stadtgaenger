@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="8399385c16";
+<script>(function(){var B="71b2b4facc";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -7142,7 +7142,7 @@ szLayout();
 #dsRow .mltg.on button{color:var(--teal-ink)}
 #dsRow .mltg.on button.fi{border-left-color:color-mix(in srgb,var(--teal-ink) 35%,transparent)}
 @media (min-width:700px){#dsRow{display:flex;flex-wrap:wrap}#dsRow > *{width:auto}#dsRow .mltg button.sw{padding-right:10px}}
-@media (max-width:359px){#dsRow .mltg button.sw{padding-left:8px}#dsRow .mltg button.fi{padding:6px 7px}}`; document.head.appendChild(st); }
+@media (max-width:359px){#dsRow{gap:6px}#dsRow .mltg button.sw,#dsRow .gembtn{font-size:.78rem;gap:4px;padding-left:7px;padding-right:0}#dsRow .mltg button.fi{padding:6px 5px}}`; document.head.appendChild(st); }
 
 S.listMap = store.get("lmView", "list") === "map";
 function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();

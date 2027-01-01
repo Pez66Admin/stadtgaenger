@@ -28,7 +28,7 @@
 #dsRow .mltg.on button{color:var(--teal-ink)}
 #dsRow .mltg.on button.fi{border-left-color:color-mix(in srgb,var(--teal-ink) 35%,transparent)}
 @media (min-width:700px){#dsRow{display:flex;flex-wrap:wrap}#dsRow > *{width:auto}#dsRow .mltg button.sw{padding-right:10px}}
-@media (max-width:359px){#dsRow .mltg button.sw{padding-left:8px}#dsRow .mltg button.fi{padding:6px 7px}}`; document.head.appendChild(st); }
+@media (max-width:359px){#dsRow{gap:6px}#dsRow .mltg button.sw,#dsRow .gembtn{font-size:.78rem;gap:4px;padding-left:7px;padding-right:0}#dsRow .mltg button.fi{padding:6px 5px}}`; document.head.appendChild(st); }
 
 S.listMap = store.get("lmView", "list") === "map";
 function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();
