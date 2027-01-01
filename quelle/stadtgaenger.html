@@ -227,6 +227,8 @@ details.evsec>summary{list-style:none;cursor:pointer;display:flex;align-items:ba
 details.evsec>summary::-webkit-details-marker{display:none}
 details.evsec>summary h2{margin:0;flex:1 1 auto}
 details.evsec .evcount{font-size:.9rem;color:var(--muted,#888);order:3;flex-basis:100%}
+details.evsec .evhint{font-size:.86rem;color:var(--teal);order:4;flex-basis:100%}
+details.evsec[open] .evhint{display:none}
 details.evsec .evchev{font-size:1.5rem;line-height:1;transition:transform .2s;transform:rotate(90deg)}
 details.evsec[open] .evchev{transform:rotate(-90deg)}
 details.evsec[open]>summary{margin-bottom:6px}
@@ -1715,11 +1717,11 @@ function eventsHTML(){
   if (!S.city.events?.length) return "";
   const days = [[0,"Heute"],[1,"Morgen"],[2,"Übermorgen"]], wd = off => { const d = new Date(); d.setDate(d.getDate()+off); return d.toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"}); };
   const m = mustToday();
-  const liveBoxH = window.HOOKS?.liveEvBox?.() || "", liveN = window.HOOKS?.liveEvCount?.() || "";
+  const liveBoxH = window.HOOKS?.liveEvBox?.() || "", liveN = window.HOOKS?.liveEvCount?.() || "", hintH = window.HOOKS?.liveEvHint?.() || "";
   // Zugeklappt starten, Anzahl im Kopf; offen bleibt es, solange man auf der Seite ist (renderHome zeichnet neu)
   const n0 = cityEvents(0).length, nN = [1,2].reduce((s,o) => s + cityEvents(o).filter(e => !e.w.daily).length, 0);
   const open = S.evOpen && S.evOpen === S.city.id;
-  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${liveN ? esc(liveN) : (n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : "Heute keine Termine") + (nN?` · ${nN} in den nächsten Tagen`:"")}</span><span class="evchev" aria-hidden="true">›</span></summary>${liveBoxH}`;
+  let h = `<details class="homesec evsec" id="evSec" ${open?"open":""}><summary><h2>Heute in ${esc(S.city.name)}</h2><span class="evcount">${liveN ? esc(liveN) : (n0 ? `${n0} ${n0===1?"Termin":"Termine"} heute` : hintH ? "Noch keine Termine für heute" : "Heute keine Termine") + (nN?` · ${nN} in den nächsten Tagen`:"")}</span>${hintH}<span class="evchev" aria-hidden="true">›</span></summary>${liveBoxH}`;
   for (const [off, lab] of days){
     const list = cityEvents(off).filter(e => off===0 || !e.w.daily);
     if (!list.length && off) continue;

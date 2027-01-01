@@ -881,6 +881,8 @@ function liveBox(){
 }
 window.HOOKS.liveEvBox = () => { const r = liveRun(); S.city.liveEvents = r.list || []; return liveBox(); };
 window.HOOKS.liveEvCount = () => { const r = liveRun(); return r.busy ? `Suche läuft … ${liveClock(liveSecs(r))}` : ""; };
+// Zugeklappt: solange nicht gesucht wurde, zeigt die Anzahl nur die festen Termine. Darum ein kurzer Hinweis (Pez, 2027-01-01).
+window.HOOKS.liveEvHint = () => { const r = liveRun(); return r.busy || r.at || API.url === null ? "" : `<span class="evhint">🔎 Mehr aktuelle Events per Suche finden</span>`; };
 function liveTick(){ const r = S.city && liveRun(); if (!r?.busy) return; const n = liveSecs(r), box = $("#evLive");
   const c = document.querySelector("#evSec .evcount"); if (c) c.textContent = window.HOOKS.liveEvCount();
   if (!box?.querySelector(".evbar")) return;
@@ -889,7 +891,7 @@ async function searchLiveEvents(){
   const city = S.city, r = liveRun(), key = liveKey(city), day = isoDay(new Date()); if (r.busy) return;
   const fixed = (city.events||[]).flatMap(e => [e.n, e.pid ? poiById(e.pid)?.n : ""]).filter(Boolean).map(x => normN(x).slice(0,10));
   r.busy = true; r.err = ""; r.t0 = Date.now();
-  const box = $("#evLive"); if (box) box.outerHTML = liveBox();
+  const box = $("#evLive"); if (box) box.outerHTML = liveBox(); document.querySelector("#evSec .evhint")?.remove();
   liveTick(); const timer = setInterval(liveTick, 1000);
   let j = null;
   try {
