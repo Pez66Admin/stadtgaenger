@@ -143,8 +143,20 @@ function dsRow(){
       const s = k==="s" ? !sh.sights : sh.sights, f = k==="f" ? !sh.food : sh.food;
       dsSet(s, f); }; }
   if (row.nextElementSibling !== bar) bar.before(row);
-  const gem = $("#fGem"); if (gem && gem.parentElement !== row) row.appendChild(gem);
-  const sh = fShows(), on = {s: sh.sights, f: sh.food, oe: OE.on};
+  // Zusatzfilter neben ihrem Bereich (Pez, 2027-01-01): „Geheimtipps“ bei Sehenswert, „Empfehlungen“ bei Essen.
+  // Beide bleiben stehen, wenn der Bereich aus ist; ein Tipp schaltet ihn dann mit ein.
+  const sh = fShows(), gem = $("#fGem"), cell = k => row.querySelector(`[data-dsw="${k}"]`);
+  let rec = $("#dsRec");
+  if (!rec){ rec = document.createElement("button"); rec.type = "button"; rec.id = "dsRec"; rec.className = "btn gembtn"; rec.setAttribute("aria-label", "Nur Empfehlungen aus Restaurantführern und Tipps");
+    rec.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>Empfehlungen`;
+    rec.onclick = e => { e.stopPropagation(); const s = fShows(); setGuideOnly(!(s.food && GF.only)); if (!s.food) dsSet(s.sights, true); fApplyFood(); };
+    cell("f").after(rec); }
+  rec.hidden = !hasRecs(); rec.setAttribute("aria-pressed", !!(sh.food && GF.only));
+  if (gem){ if (gem.parentElement !== row) cell("s").after(gem);
+    gem.hidden = !S.city.pois.some(p => p.g); gem.setAttribute("aria-pressed", !!(sh.sights && S.gemOnly)); gem.lastChild.textContent = "Geheimtipps"; gem.setAttribute("aria-label", "Nur Geheimtipps");
+    gem.onclick = e => { e.stopPropagation(); const s = fShows(); S.gemOnly = !(s.sights && S.gemOnly); if (!s.sights) dsSet(true, s.food); renderChips(); renderList(); renderMapAll(); }; }
+  row.classList.toggle("solo", rec.hidden && (!gem || gem.hidden));
+  const on = {s: sh.sights, f: sh.food, oe: OE.on};
   let hint = $("#dsNone"); const lst = $("#list");
   if (!hint && lst){ hint = document.createElement("p"); hint.id = "dsNone"; hint.className = "note"; hint.style.margin = "10px 0"; lst.before(hint); }
   const hs = $("#hideSeen")?.closest("label"); if (hs) hs.hidden = !sh.sights;

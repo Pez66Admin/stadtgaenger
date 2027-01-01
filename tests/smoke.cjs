@@ -69,6 +69,31 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       await page.waitForSelector("#v-list.on #list button.item");
       const items = await page.locator("#list button.item").count();
       check(items >= 10, `Entdecken: ${items} Orte`);
+      // Alle Filter ohne seitliches Schieben sichtbar, auch auf dem schmalsten iPhone
+      const vp = page.viewportSize();
+      for (const width of [320, vp.width]){
+        await page.setViewportSize({ width, height: vp.height });
+        check(await page.evaluate(() => { const row = document.querySelector("#dsRow");
+          return row.scrollWidth <= row.clientWidth && [...row.querySelectorAll("button:not([hidden])")].every(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1; }); }), `Entdecken: alle Filter sichtbar bei ${width} px`);
+      }
+
+      // Zusatzfilter neben ihrem Bereich: schalten den Bereich bei Bedarf mit ein und lassen sich wieder ausschalten
+      const pressed = sel => page.locator(sel).getAttribute("aria-pressed");
+      if (await page.locator("#fGem").isVisible()){
+        await page.locator('[data-ds="s"]').click(); await page.locator("#fGem").click();
+        const g = await page.locator("#list button.item").count();
+        check(await pressed('[data-ds="s"]') === "true" && await pressed("#fGem") === "true" && g > 0 && g < items, `Nur Geheimtipps: ${g} von ${items}`);
+        await page.locator("#fGem").click();
+        check(await pressed("#fGem") === "false" && await page.locator("#list button.item").count() >= items, "Geheimtipps wieder aus");
+      }
+      if (await page.locator("#dsRec").isVisible()){
+        await page.locator("#dsRec").click();
+        await page.waitForFunction(() => listFoodVisible().length > 0);
+        check(await pressed('[data-ds="f"]') === "true" && await pressed("#dsRec") === "true" && await page.evaluate(() => { const l = listFoodVisible(); return GF.only && l.length > 0 && l.every(isRec); }), "Nur Empfehlungen beim Essen");
+        await page.locator("#dsRec").click();
+        check(await pressed("#dsRec") === "false" && await pressed('[data-ds="f"]') === "true", "Empfehlungen wieder aus, Essen bleibt an");
+        await page.locator('[data-ds="f"]').click();
+      }
 
       await page.locator('#lmSeg button[data-v="map"]').click();
       await page.locator("#mapList > .fsbtn").click();
