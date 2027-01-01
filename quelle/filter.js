@@ -63,8 +63,7 @@ function fbarRender(){
   const line = (cols, all, allTxt, label) => `<div>${cols.length ? `<span class="dots">${cols.map(c=>`<i style="--cc:${c}"></i>`).join("")}</span>` : ""}<span${cols.length?"":' class="none"'}>${cols.length===all ? allTxt : `${cols.length} von ${all} ${label}`}</span></div>`;
   bar.querySelector("#fSum").innerHTML =
     (sh.sights ? line(sOn.map(k=>`var(--c-${k})`), sk.length, "Alle Sehenswürdigkeiten", "Sehenswürdigkeiten") : "") +
-    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "") +
-    (sh.food && GF.only && hasRecs() ? `<div><span class="gbdg gcnt">Nur Führer-Tipps</span></div>` : "");
+    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "");
 }
 
 function fSheetOpen(){

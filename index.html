@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="7573086f00";
+<script>(function(){var B="71b2b4facc";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -3948,8 +3948,7 @@ function fbarRender(){
   const line = (cols, all, allTxt, label) => `<div>${cols.length ? `<span class="dots">${cols.map(c=>`<i style="--cc:${c}"></i>`).join("")}</span>` : ""}<span${cols.length?"":' class="none"'}>${cols.length===all ? allTxt : `${cols.length} von ${all} ${label}`}</span></div>`;
   bar.querySelector("#fSum").innerHTML =
     (sh.sights ? line(sOn.map(k=>`var(--c-${k})`), sk.length, "Alle Sehenswürdigkeiten", "Sehenswürdigkeiten") : "") +
-    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "") +
-    (sh.food && GF.only && hasRecs() ? `<div><span class="gbdg gcnt">Nur Führer-Tipps</span></div>` : "");
+    (sh.food ? line(fOn.map(x=>x.c), PK.length, "Alles Essen & Trinken", "Arten Essen & Trinken") : "");
 }
 
 function fSheetOpen(){
@@ -4954,8 +4953,20 @@ function dsRow(){
       const s = k==="s" ? !sh.sights : sh.sights, f = k==="f" ? !sh.food : sh.food;
       dsSet(s, f); }; }
   if (row.nextElementSibling !== bar) bar.before(row);
-  const gem = $("#fGem"); if (gem && gem.parentElement !== row) row.appendChild(gem);
-  const sh = fShows(), on = {s: sh.sights, f: sh.food, oe: OE.on};
+  // Zusatzfilter neben ihrem Bereich (Pez, 2027-01-01): „Geheimtipps“ bei Sehenswert, „Empfehlungen“ bei Essen.
+  // Beide bleiben stehen, wenn der Bereich aus ist; ein Tipp schaltet ihn dann mit ein.
+  const sh = fShows(), gem = $("#fGem"), cell = k => row.querySelector(`[data-dsw="${k}"]`);
+  let rec = $("#dsRec");
+  if (!rec){ rec = document.createElement("button"); rec.type = "button"; rec.id = "dsRec"; rec.className = "btn gembtn"; rec.setAttribute("aria-label", "Nur Empfehlungen aus Restaurantführern und Tipps");
+    rec.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>Empfehlungen`;
+    rec.onclick = e => { e.stopPropagation(); const s = fShows(); setGuideOnly(!(s.food && GF.only)); if (!s.food) dsSet(s.sights, true); fApplyFood(); };
+    cell("f").after(rec); }
+  rec.hidden = !hasRecs(); rec.setAttribute("aria-pressed", !!(sh.food && GF.only));
+  if (gem){ if (gem.parentElement !== row) cell("s").after(gem);
+    gem.hidden = !S.city.pois.some(p => p.g); gem.setAttribute("aria-pressed", !!(sh.sights && S.gemOnly)); gem.lastChild.textContent = "Geheimtipps"; gem.setAttribute("aria-label", "Nur Geheimtipps");
+    gem.onclick = e => { e.stopPropagation(); const s = fShows(); S.gemOnly = !(s.sights && S.gemOnly); if (!s.sights) dsSet(true, s.food); renderChips(); renderList(); renderMapAll(); }; }
+  row.classList.toggle("solo", rec.hidden && (!gem || gem.hidden));
+  const on = {s: sh.sights, f: sh.food, oe: OE.on};
   let hint = $("#dsNone"); const lst = $("#list");
   if (!hint && lst){ hint = document.createElement("p"); hint.id = "dsNone"; hint.className = "note"; hint.style.margin = "10px 0"; lst.before(hint); }
   const hs = $("#hideSeen")?.closest("label"); if (hs) hs.hidden = !sh.sights;
@@ -7107,8 +7118,8 @@ szLayout();
    Intern bleibt S.listMap der Schalter, den renderListMap() und show("map") (ohnekarte.js) schon kennen;
    gemerkt wird die Wahl unter „lmView“, damit alle zunächst mit der Liste starten.
    „⤢ Groß“ unten rechts auf der Karte öffnet sie im Vollbild, „✕ Karte verkleinern“ führt zurück (web-extra.js, Abschnitt 13).
-   Dazu: Die Schalterzeile (kartenlagen.js, #dsRow) bleibt einzeilig und lässt sich seitlich wischen;
-   „an“ ist farbig gefüllt statt mit Schiebeschalter. */
+   Dazu: Die Schalter (kartenlagen.js, #dsRow) stehen als festes Raster mit zwei Spalten (Bereich | Zusatzfilter), alle immer sichtbar,
+   kein seitliches Wischen (Pez, 2027-01-01); „an“ ist farbig gefüllt statt mit Schiebeschalter. */
 { const st = document.createElement("style"); st.textContent = `
 #lmSeg button{padding:6px 14px;font-size:.88rem}
 #lmToggle,#lmBig{display:none!important}
@@ -7118,17 +7129,20 @@ szLayout();
 #mapList:not(.mfull):has(.livebar:not([hidden])) > .fsbtn{bottom:84px}
 /* Im Vollbild den Standort-Hinweis nicht verdecken */
 .mapbox.mfull:has(.livebar:not([hidden])) > .fsbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-/* Schalter Sehenswert, Essen, ÖPNV und Geheimtipps in einer wischbaren Zeile statt bis zu drei Zeilen */
-#dsRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-16px;margin-right:-16px;padding:2px 16px;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-#dsRow::-webkit-scrollbar{display:none}
-#dsRow > *{flex:none}
+/* Links die Bereiche, rechts daneben ihr Zusatzfilter (Geheimtipps, Empfehlungen); ab 700 px alles nebeneinander */
+#dsRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dsRow > *{min-width:0;width:100%;box-sizing:border-box}
+#dsRow:not(.solo) > .mltg{grid-column:1}
 #dsRow .mltg button.sw::after{display:none}
-#dsRow .mltg button.sw{padding:7px 10px}
+#dsRow .mltg button.sw{flex:1;min-width:0;padding:10px 0 10px 10px;white-space:nowrap}
+#dsRow .mltg button.fi{flex:none;padding:6px 9px}
+#dsRow .gembtn{justify-content:flex-start;padding:10px;white-space:nowrap}
+#dsRow .gembtn svg{flex:none}
 #dsRow .mltg.on{background:var(--teal);border-color:var(--teal)}
 #dsRow .mltg.on button{color:var(--teal-ink)}
 #dsRow .mltg.on button.fi{border-left-color:color-mix(in srgb,var(--teal-ink) 35%,transparent)}
-#dsRow::after{content:"";flex:none;width:12px}`; document.head.appendChild(st); }
+@media (min-width:700px){#dsRow{display:flex;flex-wrap:wrap}#dsRow > *{width:auto}#dsRow .mltg button.sw{padding-right:10px}}
+@media (max-width:359px){#dsRow{gap:6px}#dsRow .mltg button.sw,#dsRow .gembtn{font-size:.78rem;gap:4px;padding-left:7px;padding-right:0}#dsRow .mltg button.fi{padding:6px 5px}}`; document.head.appendChild(st); }
 
 S.listMap = store.get("lmView", "list") === "map";
 function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();

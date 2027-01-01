@@ -4,8 +4,8 @@
    Intern bleibt S.listMap der Schalter, den renderListMap() und show("map") (ohnekarte.js) schon kennen;
    gemerkt wird die Wahl unter „lmView“, damit alle zunächst mit der Liste starten.
    „⤢ Groß“ unten rechts auf der Karte öffnet sie im Vollbild, „✕ Karte verkleinern“ führt zurück (web-extra.js, Abschnitt 13).
-   Dazu: Die Schalterzeile (kartenlagen.js, #dsRow) bleibt einzeilig und lässt sich seitlich wischen;
-   „an“ ist farbig gefüllt statt mit Schiebeschalter. */
+   Dazu: Die Schalter (kartenlagen.js, #dsRow) stehen als festes Raster mit zwei Spalten (Bereich | Zusatzfilter), alle immer sichtbar,
+   kein seitliches Wischen (Pez, 2027-01-01); „an“ ist farbig gefüllt statt mit Schiebeschalter. */
 { const st = document.createElement("style"); st.textContent = `
 #lmSeg button{padding:6px 14px;font-size:.88rem}
 #lmToggle,#lmBig{display:none!important}
@@ -15,17 +15,20 @@
 #mapList:not(.mfull):has(.livebar:not([hidden])) > .fsbtn{bottom:84px}
 /* Im Vollbild den Standort-Hinweis nicht verdecken */
 .mapbox.mfull:has(.livebar:not([hidden])) > .fsbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-/* Schalter Sehenswert, Essen, ÖPNV und Geheimtipps in einer wischbaren Zeile statt bis zu drei Zeilen */
-#dsRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-16px;margin-right:-16px;padding:2px 16px;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-#dsRow::-webkit-scrollbar{display:none}
-#dsRow > *{flex:none}
+/* Links die Bereiche, rechts daneben ihr Zusatzfilter (Geheimtipps, Empfehlungen); ab 700 px alles nebeneinander */
+#dsRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dsRow > *{min-width:0;width:100%;box-sizing:border-box}
+#dsRow:not(.solo) > .mltg{grid-column:1}
 #dsRow .mltg button.sw::after{display:none}
-#dsRow .mltg button.sw{padding:7px 10px}
+#dsRow .mltg button.sw{flex:1;min-width:0;padding:10px 0 10px 10px;white-space:nowrap}
+#dsRow .mltg button.fi{flex:none;padding:6px 9px}
+#dsRow .gembtn{justify-content:flex-start;padding:10px;white-space:nowrap}
+#dsRow .gembtn svg{flex:none}
 #dsRow .mltg.on{background:var(--teal);border-color:var(--teal)}
 #dsRow .mltg.on button{color:var(--teal-ink)}
 #dsRow .mltg.on button.fi{border-left-color:color-mix(in srgb,var(--teal-ink) 35%,transparent)}
-#dsRow::after{content:"";flex:none;width:12px}`; document.head.appendChild(st); }
+@media (min-width:700px){#dsRow{display:flex;flex-wrap:wrap}#dsRow > *{width:auto}#dsRow .mltg button.sw{padding-right:10px}}
+@media (max-width:359px){#dsRow{gap:6px}#dsRow .mltg button.sw,#dsRow .gembtn{font-size:.78rem;gap:4px;padding-left:7px;padding-right:0}#dsRow .mltg button.fi{padding:6px 5px}}`; document.head.appendChild(st); }
 
 S.listMap = store.get("lmView", "list") === "map";
 function lmSet(v){ S.listMap = v === "map"; store.set("lmView", v); store.set("listMap", S.listMap); renderListMap();
