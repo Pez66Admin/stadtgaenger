@@ -142,6 +142,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
   try {
     check(evCalls === 0, `Städte öffnen startet keine Event-Suche (${evCalls} Anfragen)`);
     await page.goto(base); await page.locator(".ctile").first().click(); await page.waitForSelector("#v-home.on");
+    check(await page.locator("#evSec .evhint").isVisible(), "Zugeklappt: Hinweis auf die Event-Suche");
     await page.locator("#evSec > summary").click();
     evMode = "limit"; await page.locator("[data-livesearch]").click();
     await page.waitForSelector("#evLive .evbar"); check(true, "Laufanzeige erscheint");
@@ -156,6 +157,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     await page.waitForSelector("#evLive.done"); check(await page.locator(".ev:has-text('Testkonzert')").count() === 1, "Ergebnis bleibt nach Neustart erhalten");
     const p2 = await ctx.newPage(); await p2.goto(base + "#tour-gt-i1-r600-2-3");
     await p2.waitForSelector("#v-tour.on", { timeout: 8000 }); check(await p2.evaluate(() => S.city.id === "gt" && S.tour.stops.length === 2), "Geteilter Tour-Link öffnet direkt die Tour"); await p2.close();
+    check(await page.locator("#evSec .evhint").count() === 0, "Nach der Suche kein Hinweis mehr");
     check(evCalls === 2, `Nur Knopfdrücke lösen Anfragen aus (${evCalls} von 2)`);
   } catch (e) { check(false, `Event-Suche: ${e.message.split("\n")[0]}`); }
 
