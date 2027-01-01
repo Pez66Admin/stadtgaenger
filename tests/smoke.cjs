@@ -89,6 +89,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       await page.waitForSelector("#btnGo");
       const stops = await page.locator("li.stop").count();
       check(stops >= 2, `Tour geplant: ${stops} Stopps`);
+      // Stadtseite: Der Pfeil auf der Karte „Deine geplante Tour“ erbt die helle Schrift der Karte und hat keinen Rahmen
+      await page.locator('nav.tabs button[data-v="home"]').click();
+      check(await page.locator("#hResume .arrow").evaluate(a => { const c = getComputedStyle(a); return c.color === getComputedStyle(a.parentElement).color && c.borderTopWidth === "0px"; }), "Pfeil auf der Tour-Karte hell und ohne Strich");
+      await page.locator('nav.tabs button[data-v="tour"]').click();
       await page.locator("#btnGo").click();
       // Erst der Weg zum ersten Stopp, die Stopp-Seite öffnet sich mit „Ich bin da“ (tourstart.js).
       // Liegt der Startpunkt schon am ersten Stopp, geht sie gleich auf.

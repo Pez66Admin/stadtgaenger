@@ -7,14 +7,14 @@
 .arsec .armap .leaflet-container{position:absolute;inset:0}
 .arlist{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:10px;overflow:hidden}
 .arlist .sub{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 4px;border-top:1px solid var(--line)}
-.arrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 12px;cursor:pointer}
-.arlist > .arrow:first-child,.arlist .sub + .arrow{border-top:0}
-.arrow .sw{width:12px;height:12px;border-radius:4px;flex:none;background:var(--ac)}
-.arrow .tx{flex:1;min-width:0}
-.arrow .tx b{display:block;font-size:.97rem}
-.arrow .tx span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:1px}
-.arrow .n{font-size:.78rem;color:var(--muted);white-space:nowrap}
-.arrow .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface);color:var(--ink);font-size:.72rem;padding:0}
+.arow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 12px;cursor:pointer}
+.arlist > .arow:first-child,.arlist .sub + .arow{border-top:0}
+.arow .sw{width:12px;height:12px;border-radius:4px;flex:none;background:var(--ac)}
+.arow .tx{flex:1;min-width:0}
+.arow .tx b{display:block;font-size:.97rem}
+.arow .tx span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:1px}
+.arow .n{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.arow .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface);color:var(--ink);font-size:.72rem;padding:0}
 .arlabel.leaflet-tooltip{background:var(--surface);color:var(--ink);border:1px solid var(--ac);border-radius:8px;padding:1px 6px;font:700 11px Inter,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .arlabel.leaflet-tooltip:before{display:none}
 #arSheet .ah{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
@@ -170,7 +170,7 @@ function arHomeMapDraw(){
 function areasHTML(){
   const A = AREAS(); if (!A.length) return "";
   const row = a => { const n = areaPois(a).length;
-    return `<button class="arrow" type="button" data-area="${a.k}" style="--ac:${a.c}"><span class="sw"></span><span class="tx"><b>${esc(a.n)}</b><span>${esc(a.s)}</span></span><span class="n">${n} ${n===1?"Ort":"Orte"}</span><span class="pl" role="button" data-arplay="${a.k}" aria-label="${esc(a.n)} anhören">▶</span></button>`; };
+    return `<button class="arow" type="button" data-area="${a.k}" style="--ac:${a.c}"><span class="sw"></span><span class="tx"><b>${esc(a.n)}</b><span>${esc(a.s)}</span></span><span class="n">${n} ${n===1?"Ort":"Orte"}</span><span class="pl" role="button" data-arplay="${a.k}" aria-label="${esc(a.n)} anhören">▶</span></button>`; };
   const near = A.filter(a => !a.far), far = A.filter(a => a.far);
   return `<div class="homesec arsec"><h2 style="margin:0">Stadtteile</h2>
     <p class="note" style="margin:6px 0 0">${A.length} Viertel, in denen sich ein Besuch lohnt. Tipp auf ein Viertel für Infos, die besten Orte und eine Tour nur dort.</p>
