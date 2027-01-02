@@ -34,6 +34,8 @@
   }
   const tropical = c => Math.abs(c.center[0]) < 23.5;
 
+  HOOKS.cityTz = () => S.city && WX[key(S.city)]?.data?.timezone || null;
+
   HOOKS.tourWeather = (T) => {
     const city = S.city, name = city.name;
     const out = {warn: [], line: ""};

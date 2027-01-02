@@ -11,7 +11,7 @@ def rep(text, old, new, count=1):
 
 # Zusatzmodule in Ladereihenfolge (Audit B18: Liste statt langer Verkettung). Spätere Module bauen auf früheren auf.
 MODULES = [
-    'stand.js', 'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
+    'stand.js', 'lokaloffen.js', 'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
     'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'tourstart.js', 'kartezu.js',
     'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
     'startziel.js', 'listekarte.js', 'player.js', 'hinweise.js', 'feinschliff.js', 'android.js', 'tastatur.js', 'stadtladen.js',
