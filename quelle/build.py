@@ -13,7 +13,7 @@ def rep(text, old, new, count=1):
 MODULES = [
     'stand.js', 'lokaloffen.js', 'web-extra.js', 'guides.js', 'owntips.js', 'gift.js', 'filter.js', 'tourfilter.js', 'oepnv.js', 'viertel.js',
     'kartenlagen.js', 'umgebung.js', 'wetter.js', 'ohnekarte.js', 'pflicht.js', 'stopptab.js', 'tourstart.js', 'kartezu.js',
-    'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js',
+    'erklaervideo.js', 'entwickler.js', 'reiseplan.js', 'offline.js', 'iosfix.js', 'oeffnungszeiten.js', 'amweg.js',
     'startziel.js', 'listekarte.js', 'player.js', 'hinweise.js', 'feinschliff.js', 'android.js', 'tastatur.js', 'stadtladen.js',
 ]
 # Stadtdaten, die vor allen Funktionen stehen müssen (Startstadt und Rückfallstadt, Audit B19)

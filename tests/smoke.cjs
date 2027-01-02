@@ -114,6 +114,12 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
       await page.waitForSelector("#btnGo");
       const stops = await page.locator("li.stop").count();
       check(stops >= 2, `Tour geplant: ${stops} Stopps`);
+      // Alles am Weg ist eingebaut (amweg.js): kein passender Ort liegt an einer Fußstrecke, ohne Stopp zu sein
+      const aw = await page.evaluate(() => { const T = S.tour, pts = [T.start, ...T.stops.map(x => x.p)], drin = new Set(pts.map(p => p.id)), E = endOf(T.start, T.ret); if (E) pts.push(E); const fehlt = new Set();
+        for (let i = 1; i < pts.length; i++) if (leg(pts[i-1], pts[i]).mode === "walk") S.city.pois.forEach(q => { const d = dist(pts[i-1], pts[i]);
+          if (!drin.has(q.id) && amWegOk(q, T.t0, T.t0 + S.budget) && dist(pts[i-1], q) + dist(q, pts[i]) - d < amWegMax(d)) fehlt.add(q.n); });
+        return {fehlt: [...fehlt], kurz: T.stops.filter(x => x.kurz).length}; });
+      check(!aw.fehlt.length, aw.fehlt.length ? `Am Weg, aber nicht in der Tour: ${aw.fehlt.join(", ")}` : `Nichts am Weg ausgelassen (${aw.kurz} kurze Halte)`);
       // Stadtseite: Der Pfeil auf der Karte „Deine geplante Tour“ erbt die helle Schrift der Karte und hat keinen Rahmen
       await page.locator('nav.tabs button[data-v="home"]').click();
       check(await page.locator("#hResume .arrow").evaluate(a => { const c = getComputedStyle(a); return c.color === getComputedStyle(a.parentElement).color && c.borderTopWidth === "0px"; }), "Pfeil auf der Tour-Karte hell und ohne Strich");
@@ -269,8 +275,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     await page.waitForSelector("#evSec");
     if ((await page.locator("#evSec").getAttribute("open")) === null) await page.locator("#evSec > summary").click();
     await page.waitForSelector("#evLive.done"); check(await page.locator(".ev:has-text('Testkonzert')").count() === 1, "Ergebnis bleibt nach Neustart erhalten");
-    const p2 = await ctx.newPage(); await p2.goto(base + "#tour-gt-i1-r600-2-3");
-    await p2.waitForSelector("#v-tour.on", { timeout: 8000 }); check(await p2.evaluate(() => S.city.id === "gt" && S.tour.stops.length === 2), "Geteilter Tour-Link öffnet direkt die Tour"); await p2.close();
+    const p2 = await ctx.newPage(); await p2.goto(base + "#tour-gt-i1-r600-2-3k");
+    await p2.waitForSelector("#v-tour.on", { timeout: 8000 }); check(await p2.evaluate(() => S.city.id === "gt" && S.tour.stops.length === 2 && !S.tour.stops[0].kurz && S.tour.stops[1].kurz), "Geteilter Tour-Link öffnet direkt die Tour"); await p2.close();
     check(await page.locator("#evSec .evhint").count() === 0, "Nach der Suche kein Hinweis mehr");
     check(evCalls === 2, `Nur Knopfdrücke lösen Anfragen aus (${evCalls} von 2)`);
   } catch (e) { check(false, `Event-Suche: ${e.message.split("\n")[0]}`); }

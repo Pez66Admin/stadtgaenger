@@ -784,15 +784,14 @@ function planCore(){
   const fav = S.tourCats;
   let cands = S.city.pois.filter(p => fav.has(p.c));
   const end = t0 + B;
+  let rand = cands.filter(p => amWegOk(p, t0, end));   // kurze Halte am Weg (amweg.js)
   cands = cands.filter(p => !(p.open==="abends" && end < 18*60) && !(p.open==="morgens" && t0 > 11*60));
   // Öffnungszeiten (oeffnungszeiten.js): Orte, die im ganzen Tourzeitraum zu haben, gar nicht erst einplanen
   const OHON = typeof ohFits==="function"; let ohSkip = new Set();
   if (OHON) cands = cands.filter(p => ohOpenBetween(p, t0, end) !== false);
-  if ($("#skipDone").checked) cands = cands.filter(p => !S.done[S.city.id+":"+p.id]);
-  if (ret && ret.id) cands = cands.filter(p => p.id !== ret.id);
-  const F = S.focus || "mix";
-  if (F==="gem") cands = cands.filter(p => p.g || p.r < 3);
-  if (F==="top") cands = cands.filter(p => !p.g && p.r >= 2);
+  const F = S.focus || "mix", offen = p => !($("#skipDone").checked && S.done[S.city.id+":"+p.id]) && !(ret && ret.id === p.id)
+    && (F==="gem" ? p.g || p.r < 3 : F==="top" ? !p.g && p.r >= 2 : true);
+  cands = cands.filter(offen); rand = rand.filter(p => p.id !== start.id && offen(p));
   const val0 = p => F==="top" ? ({3:30,2:6,1:1})[p.r] + (p.l?2:0)
     : F==="gem" ? (p.g ? 14 + p.r*3 : ({2:4,1:2})[p.r]||0) + (p.sc?2:0)
     : ({3:24,2:7,1:2})[p.r] + (p.sc?2:0) + (p.l?2:0) + (p.g?4:0);
@@ -841,30 +840,37 @@ function planCore(){
       for (const p of order){ t += leg(prev,p).min; if (!ohSkip.has(p.id) && ohOpenAt(p,t) === false){ bad = p; break; } t += visitMin(p); prev = p; }
       if (!bad) break; order = order.filter(q => q !== bad); cands = cands.filter(q => q !== bad); }
     while (insertBest()) {} }
-  // time windows: keep evening food late in the order where possible
-  const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
-  for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
-  let back=null; const E=endOf(start,ret); if (E && order.length){ back=leg(prev,E); t+=back.min; if(back.mode==="walk") walkKm+=back.km; }
+  // Alles am Weg mitnehmen (amweg.js). Mit festem Termin aus „Heute in …“ bleibt die Reihenfolge, wie sie ist.
+  const M = typeof mustToday==="function" && mustToday(), mids = M ? M.ids : [];
+  const fix = new Set([...PF.map(p => p.id), ...mids]); if (start.id) fix.add(start.id);
+  const AW = order.length ? amWeg({start, ret, t0, B, order, voll:cands, rand, val, fix, ohSkip, sort:!mids.length}) : {order, kurz:new Set()};
+  order = AW.order;
+  const {stops, back, t, walkKm, rideMin} = tourStops(start, order, ret, t0, AW.kurz);
   // scenic pass-throughs
   const vias=[]; const pts=[start,...order];
   for (let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; const lg=leg(a,b); if(lg.mode!=="walk") continue;
     const sc = S.city.pois.filter(p=>p.sc && !order.includes(p) && p!==a && p!==b).map(p=>({p, extra: dist(a,p)+dist(p,b)-dist(a,b)})).filter(x=>x.extra < Math.max(.2, dist(a,b)*.3)).sort((x,y)=>x.extra-y.extra)[0];
     if (sc){ stops[i-1].via = sc.p; vias.push(sc.p); } }
-  S.tour = {cityId:S.city.id, start:{lat:start.lat,lon:start.lon,label:start.label,id:start.id}, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias};
+  S.tour = {cityId:S.city.id, start:{lat:start.lat,lon:start.lon,label:start.label,id:start.id}, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias, neu:true};
   store.set("tour-"+S.city.id, serializeTour());
   renderTour();
 }
-function rebuildFromOrder(start, ids, ret, t0){
+// Stopps mit Ankunftszeit aus einer Reihenfolge; kurz = Set der Orte, die nur ein kurzer Halt sind
+function tourStops(start, order, ret, t0, kurz){
+  const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0, back=null;
+  for (const p of order){ const lg=leg(prev,p), x={p, leg:lg}; t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; x.arr=t; if (kurz.has(p.id)) x.kurz=true; stops.push(x); t+=stopMin(x); prev=p; }
+  const E=endOf(start,ret); if (E && order.length){ back=leg(prev,E); t+=back.min; if(back.mode==="walk") walkKm+=back.km; }
+  return {stops, back, t, walkKm, rideMin};
+}
+function rebuildFromOrder(start, ids, ret, t0, kurz=[]){
   // Gespeicherte und geteilte Touren von früher: „nahe …“ neu prüfen
   if (/ \(nahe .+\)$/.test(start?.label||"")){ const k = start.label.replace(/ \(nahe .+\)$/, ""); start = {...start, label: k + nearTxt(start, k)}; }
-  S.ret=ret; const order=ids.map(poiById).filter(Boolean);
-  const stops=[]; let t=t0, prev=start, walkKm=0, rideMin=0;
-  for (const p of order){ const lg=leg(prev,p); t+=lg.min; if(lg.mode==="walk") walkKm+=lg.km; else rideMin+=lg.min; stops.push({p, leg:lg, arr:t}); t+=visitMin(p); prev=p; }
-  let back=null; const E=endOf(start,ret); if(E && order.length){ back=leg(prev,E); t+=back.min; }
+  S.ret=ret;
+  const {stops, back, t, walkKm, rideMin} = tourStops(start, ids.map(poiById).filter(Boolean), ret, t0, new Set(kurz));
   S.start = start;
   S.tour = {cityId:S.city.id, start, stops, back, ret, t0, total:t-t0, walkKm, rideMin, vias:[]};
 }
-function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go, ziel:T.ziel}; }
+function serializeTour(){ const T=S.tour; return {start:T.start, ids:T.stops.map(x=>x.p.id), kurz:T.stops.filter(x=>x.kurz).map(x=>x.p.id), ret:T.ret, t0:T.t0, go:T.go, ziel:T.ziel}; }
 
 // Navigation: Ziel ohne Start, dann nimmt die Karten-App den aktuellen GPS-Standort.
 // mode: "walk" oder ein Etappen-Objekt (mit opt.gm = driving | transit | bicycling)
@@ -879,21 +885,22 @@ function placeQ(b){ const p = b.n ? b : (b.id ? poiById(b.id) : null);
 const appleNav = (a,b,m) => navLink(b,m);
 // Restliche Tour ab Stopp i als eine Google-Route: Start ist der eigene Standort, danach alle folgenden Stopps.
 // Buchstaben wie in Google Maps: A = Start bzw. dein Standort, B = 1. Stopp, C = 2. Stopp ...
-const L = i => String.fromCharCode(66 + i);
+const L = i => i < 25 ? String.fromCharCode(66 + i) : "A" + String.fromCharCode(40 + i);
 // Innenräume (Kirchen, Museen) mit geplanter Ankunft vor 9 oder ab 18 Uhr: vermutlich geschlossen (Audit B1)
 // Sind Öffnungszeiten hinterlegt (oeffnungszeiten.js), zählen diese.
 const ohKnown = p => typeof ohOf==="function" && !!ohOf(p);
-const lateClosed = x => { if (ohKnown(x.p)){ const k = ohOpenAt(x.p, x.arr); if (k !== null) return !k; }
+const lateClosed = x => { if (x.kurz) return false; if (ohKnown(x.p)){ const k = ohOpenAt(x.p, x.arr); if (k !== null) return !k; }
   return ["tempel","museum"].includes(x.p.c) && x.p.open!=="abends" && (x.arr%1440 >= 18*60 || x.arr%1440 < 9*60); };
 function googleRest(T, i){
-  const pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); const E=endOf(T.start,T.ret); if (E) pts.push(E);
+  let pts = T.stops.slice(Math.max(0,i)).map(x=>x.p); const E=endOf(T.start,T.ret); if (E) pts.push(E);
   if (!pts.length) return null;
+  pts = pts.slice(0, 10); // mehr Ziele nimmt Google nicht: die nächsten 10 statt einer Lücke in der Mitte
   const d = pts[pts.length-1], w = pts.slice(0,-1).slice(0,9);
   const ride = T.stops.slice(Math.max(0,i)).some(x=>x.leg.mode==="ride");
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQ(d))}${ride?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
 }
 function googleTour(T){
-  const pts=[T.start,...T.stops.map(x=>x.p)]; const E=endOf(T.start,T.ret); if(E) pts.push(E);
+  let pts=[T.start,...T.stops.map(x=>x.p)]; const E=endOf(T.start,T.ret); if(E) pts.push(E); pts = pts.slice(0, 11);
   const o=pts[0], d=pts[pts.length-1]; const w=pts.slice(1,-1).slice(0,9);
   const origin = (o.id || o.n) ? "&origin="+encodeURIComponent(placeQ(o)) : (o.custom ? "&origin="+encodeURIComponent(placeQ(o)) : ""); // Stadtmitte: Google nimmt den eigenen Standort
   return `https://www.google.com/maps/dir/?api=1${origin}&destination=${encodeURIComponent(placeQ(d))}${T.stops.some(x=>x.leg.mode==="ride")?"":"&travelmode=walking"}${w.length?"&waypoints="+encodeURIComponent(w.map(placeQ).join("|")):""}`;
@@ -910,7 +917,7 @@ function renderTour(){
   if (WXI) warn.push(...WXI.warn);
   else if (Math.abs(S.city.center[0]) < 23.5 && T.stops.some(x => x.arr>=12*60 && x.arr<=15*60 && ["viertel","spaziergang","streetart","aussicht"].includes(x.p.c)))
     warn.push(`Zwischen 12 und 15 Uhr ist es in ${esc(S.city.name)} meist sehr heiß. Trink genug und plane eine Pause in einem Café oder Museum ein.`);
-  T.stops.forEach(x => { if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
+  T.stops.forEach(x => { if (x.kurz) return; if(x.p.open==="abends" && x.arr<17.5*60) warn.push(`${x.p.n} ist vor allem abends lebendig (ab ca. 18 Uhr).`);
     if(x.p.open==="morgens" && x.arr>12*60) warn.push(`${x.p.n} ist am Vormittag am besten.`); });
   // Audit B1 (2026-12-15): Wo Öffnungszeiten hinterlegt sind, gelten sie (siehe oben). Sonst: Kirchen und Museen schließen meist am frühen Abend,
   // darum ein Hinweis, wenn die geplante Ankunft vor 9 oder ab 18 Uhr liegt.
@@ -923,16 +930,18 @@ function renderTour(){
     else if (x.arr > w[1]) warn.push(`${x.p.n}: Der Termin ist um ${fmtClock(w[1]%1440)} vorbei. Starte früher oder nimm weniger Orte mit.`); }); }
   { const pf = typeof pflichtSet==="function" ? pflichtSet() : null;
     if (pf && pf.size && T.total > S.budget + 10 && T.stops.some(x => pf.has(x.p.id))) warn.push(`Deine Pflicht-Orte brauchen mehr Zeit als geplant (ca. ${fmtDur(T.total)} statt ${fmtDur(S.budget)}). Nimm mehr Zeit oder weniger Pflicht-Orte.`); }
-  const ride = T.stops.some(x=>x.leg.mode==="ride");
+  const ride = T.stops.some(x=>x.leg.mode==="ride"), nKurz = T.stops.filter(x=>x.kurz).length;
+  if (T.total > S.budget + 10 && nKurz && !warn.some(w => /^Deine Pflicht-Orte/.test(w)) && T.neu) warn.push(`Mit allem, was am Weg liegt, dauert die Tour ca. ${fmtDur(T.total)} statt ${fmtDur(S.budget)}`);
   let h = `<div class="row" style="margin:0 0 10px"><button class="btn small" id="btnSettings" type="button">← Einstellungen ändern</button>${visited===0?`<button class="btn small" id="btnOther" type="button" style="margin-left:6px">🔀 Anderer Vorschlag</button>`:""}</div><div class="panel">
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Deine Tour</h2><span class="label">${visited}/${T.stops.length} besucht</span></div>
     <div class="summary"><div><b>${T.stops.length}</b><span>Stopps</span></div><div><b>${fmtDur(T.total)}</b><span>${fmtClock(T.t0)} bis ${fmtClock(T.t0+T.total)}</span></div><div><b>${fmtKm(T.walkKm)}</b><span>zu Fuß${ride?", plus Fahrten":""}</span></div></div>
     <div class="prog"><i style="width:${visited/T.stops.length*100}%"></i></div>
     ${WXI&&WXI.line?`<p class="note" style="margin:8px 0 4px">🌤️ ${esc(WXI.line)} <small>(Open-Meteo)</small></p>`:""}
+    ${nKurz?`<p class="note" style="margin:8px 0 4px">${nKurz===1?"Ein Ort liegt":`${nKurz} Orte liegen`} direkt am Weg und ${nKurz===1?"ist als kurzer Halt":"sind als kurze Halte"} eingeplant (je rund ${KURZ_MIN} Min. zum Anschauen). Gefällt dir einer, bleib einfach länger.</p>`:""}
     ${warn.map(w=>`<div class="warnbox">${esc(w)}</div>`).join("")}
     ${S.seenDirty ? `<div class="warnbox" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)">Du hast Orte als gesehen markiert. <button class="btn small primary" id="btnSeenReplan" style="margin-left:6px">Tour anpassen</button></div>` : ""}
     <div class="mapbox" id="mapTour"></div>
-    <div class="links"><button class="btn primary" id="btnGo">${visited===0?"Tour starten":visited===T.stops.length?"Tour ansehen":"Weiter mit Stopp "+(T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id])+1)}</button>${(()=>{ const i=T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i>0 ? `<a class="btn" href="${esc(googleRest(T,i))}" target="_blank" rel="noopener">Restliche Route in Google Maps</a>` : `<a class="btn" href="${esc(googleTour(T))}" target="_blank" rel="noopener">Route in Google Maps</a>`; })()}<button class="btn" id="btnShare">Teilen</button></div>
+    <div class="links"><button class="btn primary" id="btnGo">${visited===0?"Tour starten":visited===T.stops.length?"Tour ansehen":"Weiter mit Stopp "+(T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id])+1)}</button>${(()=>{ const i=T.stops.findIndex(x=>!S.done[S.city.id+":"+x.p.id]); return i>0 ? `<a class="btn" href="${esc(googleRest(T,i))}" target="_blank" rel="noopener">${T.stops.length-i>10?"Nächste 10 Stopps":"Restliche Route"} in Google Maps</a>` : `<a class="btn" href="${esc(googleTour(T))}" target="_blank" rel="noopener">${T.stops.length>10?"Erste 10 Stopps":"Route"} in Google Maps</a>`; })()}<button class="btn" id="btnShare">Teilen</button></div>
     ${window.HOOKS?.pauseBanner?.()||""}
     <div class="links">${window.HOOKS?.openPause?'<button class="btn small primary" type="button" data-pause="">☕ Pause machen</button>':""}<button class="btn small" id="btnReplan">Ab hier neu planen</button><button class="btn small" id="btnRestart">Neu starten</button><button class="btn small" id="btnEnd">Tour beenden</button></div>
     <p class="note">Die Laufzeiten sind geschätzt (Luftlinie plus 30 %, 4,2 km/h). Für die genaue Wegführung nimm den Navi-Link der Etappe.</p>
@@ -943,7 +952,7 @@ function renderTour(){
     const lg=x.leg; const done=S.done[S.city.id+":"+x.p.id];
     if (lg.km >= 0.03) h += `<li class="stop"><span class="rail"></span><div class="leg ${lg.mode}">${lg.mode==="walk"?`Zu Fuß ${lg.min} Min. · ${fmtKm(lg.km)}`:`${esc(lg.label)}, ca. ${lg.min} Min. · ${fmtKm(lg.km)}`}
       ${x.via?`<span class="via">über ${esc(x.via.n)}</span>`:""}<a href="${esc(appleNav(prev,x.p,lg))}" target="_blank" rel="noopener">Navi</a></div></li>
-      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${visitMin(x.p)} Min. vor Ort${lateClosed(x)?` · <span style="color:var(--warn);font-weight:600">${ohKnown(x.p)?"laut Öffnungszeiten geschlossen":"vermutlich geschlossen"}</span>`:""}</div></button></li>`;
+      <li class="stop ${done?"done":""}" style="--cc:var(--c-${x.p.c})"><span class="num">${L(i)}</span><button class="card" data-open="${x.p.id}" style="text-align:left;width:100%"><b><span class="label" style="margin-right:6px">Stopp ${i+1}</span>${esc(x.p.n)}${done?" ✓":""}</b><div class="t">ca. ${fmtClock(x.arr)} · ${x.kurz ? "kurzer Halt am Weg" : stopMin(x)+" Min. vor Ort"}${lateClosed(x)?` · <span style="color:var(--warn);font-weight:600">${ohKnown(x.p)?"laut Öffnungszeiten geschlossen":"vermutlich geschlossen"}</span>`:""}</div></button></li>`;
     prev=x.p;
   });
   const TE = endOf(T.start, T.ret), toStart = TE === T.start;
@@ -993,7 +1002,7 @@ async function shareTour(){
   const T=S.tour; let hash;
   if (S.city.prep){
     const st = T.start.id ? "i"+T.start.id : "p"+Math.round(T.start.lat*1e5)+"x"+Math.round(T.start.lon*1e5);
-    hash = `tour-${S.city.id}-${st}-${T.ret?"r":"o"}${T.t0}-${T.stops.map(x=>x.p.id).join("-")}`;
+    hash = `tour-${S.city.id}-${st}-${T.ret?"r":"o"}${T.t0}-${T.stops.map(x=>x.p.id+(x.kurz?"k":"")).join("-")}`;
   } else {
     if (window.HOOKS?.shareHash){ hash = window.HOOKS.shareHash(T); }
     else if (!db){ hash=null; }
@@ -1015,13 +1024,13 @@ async function loadFromHash(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && h === S.ownHash) return;
   if (startFromHash(h)) return;
-  let m = h.match(/^tour-([a-z]{2})-(i\d+|p\d+x\d+)-([ro])(\d+)-([\d-]+)$/);
+  let m = h.match(/^tour-([a-z]{2})-(i\d+|p\d+x\d+)-([ro])(\d+)-([\dk-]+)$/);
   if (m && prepById(m[1])){
     setCity(prepById(m[1]), true); m = m.slice(1);
     let start;
     if (m[1][0]==="i"){ const p=poiById(+m[1].slice(1)); start={lat:p.lat,lon:p.lon,label:p.n,id:p.id}; }
     else { const [a,b]=m[1].slice(1).split("x"); start={lat:+a/1e5, lon:+b/1e5, label:"Startpunkt"}; }
-    rebuildFromOrder(start, m[4].split("-").map(Number), m[2]==="r", +m[3]);
+    const ids = m[4].split("-"); rebuildFromOrder(start, ids.map(x => parseInt(x)), m[2]==="r", +m[3], ids.filter(x => x.endsWith("k")).map(x => parseInt(x)));
     $("#startTime").value = fmtClock(+m[3]); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen"); return;
   }
   if (window.HOOKS?.loadHash && await window.HOOKS.loadHash(h)) return;
@@ -1198,9 +1207,9 @@ function openDetail(id, inTour){
   <div class="wrap">
     <div class="banner" style="--cc:var(--c-${p.c})"><span class="big">${icon(p.c,96)}</span><a class="btn small photo" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(placeQ(p))}" target="_blank" rel="noopener">Fotos ansehen</a></div>
     <div class="hero" style="--cc:var(--c-${p.c})"><span class="cat">● ${esc(catName(p.c))}${p.g?'<span class="gemtag">Geheimtipp</span>':''}</span><h2>${esc(p.n)}</h2>
-      <div class="facts"><span class="stars">${"●".repeat(p.r)}${"○".repeat(3-p.r)}</span><span>ca. ${p.m} Min. vor Ort</span><span>${fmtKm(dist(ref,p)*DETOUR)} vom Start</span></div></div>
+      <div class="facts"><span class="stars">${"●".repeat(p.r)}${"○".repeat(3-p.r)}</span><span>${idx>=0&&T.stops[idx].kurz?`kurzer Halt am Weg, mit Besuch ca. ${p.m} Min.`:`ca. ${p.m} Min. vor Ort`}</span><span>${fmtKm(dist(ref,p)*DETOUR)} vom Start</span></div></div>
     ${idx>=0 ? `<div class="tip" style="margin:4px 0 14px"><b>Navigation</b>
-      <div class="links" style="margin-top:8px"><a class="btn primary small" href="${esc(googleRest(T,idx))}" target="_blank" rel="noopener">${idx<T.stops.length-1||T.ret?"Hierher + restliche Tour (Google Maps)":"Hierher (Google Maps)"}</a>
+      <div class="links" style="margin-top:8px"><a class="btn primary small" href="${esc(googleRest(T,idx))}" target="_blank" rel="noopener">${idx<T.stops.length-1||T.ret?(T.stops.length-idx>10?"Hierher + nächste Stopps (Google Maps)":"Hierher + restliche Tour (Google Maps)"):"Hierher (Google Maps)"}</a>
       <a class="btn small" href="${esc(navLink(p, T.stops[idx].leg))}" target="_blank" rel="noopener">Nur zu diesem Stopp</a></div>
       <p class="note" style="margin:6px 0 0">Google Maps führt dich dann von Stopp zu Stopp weiter. Bis zu 10 Stopps passen in eine Route.${idx>0?` Google zählt diese Route neu ab A (dein Standort): Dieser Stopp ist dort B, die folgenden C, D und so weiter.`:""}</p></div>` : ""}
     <div class="label">Kurz gesagt</div>
@@ -1487,7 +1496,7 @@ function setCity(city, keepHash){
   renderHome();
   if (!keepHash){ store.set("lastCity", city.prep ? city.id : city.name);
     const saved = store.get("tour-"+city.id, null);
-    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0); S.tour.go=saved.go; S.tour.ziel=saved.ziel; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
+    if (saved && saved.ids?.length){ rebuildFromOrder(saved.start, saved.ids, saved.ret, saved.t0, saved.kurz); S.tour.go=saved.go; S.tour.ziel=saved.ziel; $("#startTime").value=fmtClock(saved.t0); fillStartSel(); renderTour(); } }
 }
 function openCitySheet(){
   const sh=$("#citySheet"); const cached = store.get("cities", []);
