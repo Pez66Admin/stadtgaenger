@@ -98,7 +98,7 @@ Später folgte der Abstieg. 1928 kaufte die Methodistenkirche das Anwesen und ma
 Noch eine Verbindung in die weite Welt: William Light, ein Sohn von Francis, legte später in Australien die Stadt Adelaide an.
 
 Setz dich auf die Veranda, bestell einen Tee und stell dir vor, wie hier vor zweihundert Jahren die Gäste in Kutschen vorfuhren.`},
-{id:53,q:"Asia Camera Museum Penang",n:"Asia Camera Museum",c:"museum",lat:5.41500,lon:100.33750,m:45,r:1,g:1,rain:1,
+{id:53,q:"Asia Camera Museum Penang",n:"Asia Camera Museum",c:"museum",lat:5.41547,lon:100.33670,m:45,r:1,g:1,rain:1,
  chk:"2027-01", src:[["Newswav: Top 10 Museen in Penang 2026","https://newswav.com/article/top-10-museums-in-penang-2026-A2607_mgpAq9"],["Penang Traveltips: Museen","https://penang-traveltips.com/museums.htm"]],
  s:"Liebevolle Sammlung alter Kameras im ersten Stock eines Hauses an der Armenian Street, mit Führung und echter Dunkelkammer.",
  t:"Täglich 10 bis 18 Uhr, 25 RM mit Führung. Nur über eine Treppe erreichbar. Passt gut zum Bummel über die Street-Art in der Armenian Street.",
@@ -109,7 +109,7 @@ Hier stehen alte Kameras aus vielen Jahrzehnten. Die Führung ist im Eintritt en
 Besonders schön ist die Dunkelkammer. Hier wird dir klar, dass ein Foto früher nicht einfach da war. Man musste das Papier belichten, in die Entwicklerflüssigkeit legen und warten. Erst dann tauchte im roten Licht langsam das Bild auf.
 
 Mach danach draußen ein einziges Foto, so als hättest du nur noch eine Aufnahme auf dem Film. Du wirst staunen, wie genau du plötzlich hinschaust.`},
-{id:54,q:"Wonderfood Museum Penang",n:"Wonderfood Museum",c:"museum",lat:5.41650,lon:100.34200,m:45,r:1,rain:1,
+{id:54,q:"Wonderfood Museum Penang",n:"Wonderfood Museum",c:"museum",lat:5.41619,lon:100.34126,m:45,r:1,rain:1,
  chk:"2027-01", src:[["Malay Mail 2015: Wonderfood Museum","https://www.malaymail.com/news/life/2015/12/13/be-warned-a-visit-to-wonderfood-museum-will-make-you-hungry/1021315"],["Newswav: Top 10 Museen in Penang 2026","https://newswav.com/article/top-10-museums-in-penang-2026-A2607_mgpAq9"]],
  s:"Malaysias Küche als Kunst: Hunderte täuschend echte Nachbildungen von Gerichten, manche so groß, dass du dich hineinsetzen könntest.",
  t:"Täglich 9 bis 18 Uhr. Geh hungrig hin oder lieber nicht, auf jeden Fall danach essen. Guter Ort für lustige Fotos und für Regen.",

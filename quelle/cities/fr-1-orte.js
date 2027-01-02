@@ -412,7 +412,7 @@ Von Günterstal führen viele Wanderwege in den Wald, hinauf zum Kybfelsen, wo e
 Seit dem Mittelalter kommen Pilger her, um sich mit dem Wasser die Augen zu waschen. Die heutige Kapelle stammt aus dem frühen 16. Jahrhundert. Innen führt eine Treppe hinunter in die Grotte mit der Quelle.
 
 Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`},
-{id:39, q:"Uniseum Freiburg", n:"Uniseum", c:"museum", lat:47.99520, lon:7.84780, m:45, r:1, rain:1, g:1,
+{id:39, q:"Uniseum Freiburg", n:"Uniseum", c:"museum", lat:47.99541, lon:7.84862, m:45, r:1, rain:1, g:1,
  o:[["visit.freiburg.de: Uniseum","https://visit.freiburg.de/en/uniseum-universitys-museum"],["visit.freiburg.de: Karzer der Universität","https://visit.freiburg.de/en/musste-man-mal-gemacht-haben-die-karzer-der-albert-ludwigs-universitaet-freiburg"]],
  s:"Das Museum der Freiburger Universität in der Alten Universität. Es erzählt von über 560 Jahren Forschung, Lehre und Studentenleben.",
  t:"Nur Donnerstag bis Samstag 14 bis 18 Uhr. Die Karzer sind nur mit Führung zu sehen, meist am zweiten Sonntag im Monat um 11 Uhr, kostenlos mit Anmeldung.",
@@ -439,7 +439,7 @@ Ein guter Tipp ist dieser Ort bei Regen, mit Kindern oder wenn dein Zug erst in 
 Neun Hallen, rund tausend Quadratmeter, viel Weiß und viel Ruhe. Im Mittelpunkt steht die Farbe selbst. Viele Bilder der Sammlung zeigen keinen Gegenstand und erzählen keine Geschichte. Auf den ersten Blick siehst du vielleicht nur eine rote oder blaue Fläche. Bleib trotzdem einen Moment stehen. Geh näher heran, dann wieder zurück, und beobachte, wie sich der Ton im Licht verändert. Genau darum geht es bei dieser Malerei.
 
 Dazu kommen Werke der Minimal Art und der Konzeptkunst sowie wechselnde Ausstellungen mit Künstlerinnen und Künstlern von heute. Wenn du Kunst lieber erklärt bekommst, nimm an einer der kostenlosen Führungen teil.`},
-{id:42, q:"Basler Hof Freiburg", n:"Basler Hof", c:"kolonial", lat:47.99670, lon:7.85220, m:10, r:1,
+{id:42, q:"Basler Hof Freiburg", n:"Basler Hof", c:"kolonial", lat:47.99641, lon:7.85240, m:10, r:1,
  o:[["visit.freiburg.de: Basler Hof","https://visit.freiburg.de/en/attractions/basler-hof-regional-council"],["Wikipedia (englisch): Konrad Stürtzel","https://en.wikipedia.org/wiki/Konrad_St%C3%BCrtzel"]],
  s:"Das prächtige Stadtpalais eines kaiserlichen Kanzlers aus dem späten 15. Jahrhundert. Später residierten hier das Basler Domkapitel und die Regierung Vorderösterreichs.",
  t:"Heute Sitz des Regierungspräsidiums, darum meist nur von außen zu sehen. Liegt an der Einkaufsstraße, ein kurzer Stopp genügt.",

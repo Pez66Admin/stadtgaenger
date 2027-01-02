@@ -364,7 +364,7 @@ Das bekannteste Haus ist das Gasthaus Weißes Rössl, ein traditionsreiches Wirt
 
 ## Am Rathausplatz
 Am östlichen Ende der Lauben öffnet sich der Rathausplatz. Das Rathaus mit seinem Turm entstand Anfang des 20. Jahrhunderts, in einer Zeit, als Bozen schnell wuchs und stolz auf sich war. Dienstags und freitags am Vormittag halten Bauern aus der Umgebung hier Markt. Dann gibt es Obst, Gemüse, Honig, Käse und Brot direkt vom Hof.`},
-{id:28, q:"Stadtmuseum Bozen", n:"Stadtmuseum Bozen", c:"museum", lat:46.50000, lon:11.34900, m:50, r:1, rain:1,
+{id:28, q:"Stadtmuseum Bozen", n:"Stadtmuseum Bozen", c:"museum", lat:46.49980, lon:11.34902, m:50, r:1, rain:1,
  o:[["suedtirolerland.it: Stadtmuseum Bozen","https://www.suedtirolerland.it/en/highlights/museums-and-exhibitions/bolzano-municipal-museum/"]],
  s:"Kunst und Alltag aus zwölf Jahrhunderten: romanische Madonnen, gotische Altäre, Stuben und Trachten. Vom Turm schaust du über Bozen.",
  t:"Eintritt frei, montags geschlossen. Bis 8. Januar 2027 von 10 bis 16 Uhr, ab 1. März bis 18 Uhr. Für die Wochen dazwischen vorher nachfragen. Liegt schräg gegenüber von Ötzi.",

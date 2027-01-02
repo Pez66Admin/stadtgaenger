@@ -605,7 +605,7 @@ Ein Riese wartet aus der Südsee: eine Steinfigur von der Osterinsel. Eine belgi
 
 ## Jugendstil zum Schluss
 Zum Finale gibt es ein Stück altes Brüssel. Victor Horta entwarf einst die Einrichtung für den Juwelier Wolfers. Das ganze Ladengeschäft wurde hier wieder aufgebaut, und in den Vitrinen stehen Jugendstil und Art déco statt Ringe und Ketten.`},
-{id:52, q:"Autoworld Brussels", n:"Autoworld", c:"museum", lat:50.84000, lon:4.39400, m:75, r:2, rain:1,
+{id:52, q:"Autoworld Brussels", n:"Autoworld", c:"museum", lat:50.83946, lon:4.39355, m:75, r:2, rain:1,
  wp:["en:Autoworld (museum)"], o:[["Autoworld: Besuch","https://www.autoworld.be/en/plan-your-visit"]],
  s:"Mehr als 300 Autos, Motorräder und Kutschen in einer riesigen Halle aus Eisen und Glas, von den ersten Motorkutschen bis zu den Limousinen des Königshauses.",
  t:"Täglich ab 10 Uhr, am Wochenende bis 18 Uhr. Für alle drei Museen im Jubelpark gibt es ein Kombiticket zu 30 €.",
@@ -614,7 +614,7 @@ Zum Finale gibt es ein Stück altes Brüssel. Victor Horta entwarf einst die Ein
 Den Grundstock legte der Sammler Ghislain Mahy. 1944 kaufte er seinen ersten Oldtimer, einen Ford T, und konnte danach nicht mehr aufhören. Seine Sammlung wuchs auf rund tausend Fahrzeuge und stand zuerst in einem alten Zirkusgebäude. Seit 1986 ist ein Teil davon hier zu sehen.
 
 Achte auf die Wagen von Minerva. Die belgische Marke baute einst Luxusautos von Weltruf. Dazu kommen ein Bentley von 1928, ein Bugatti von 1930 und mehrere Limousinen der Könige. Ein eigener Bereich gehört dem gezeichneten Rennfahrer Michel Vaillant, und auch die Autos aus Tim und Struppi haben ihren Platz. Ohne Comics geht es in Brüssel eben nicht.`},
-{id:53, q:"Royal Museum of the Armed Forces and Military History Brussels", n:"Armeemuseum", c:"museum", lat:50.84140, lon:4.39300, m:90, r:1, rain:1,
+{id:53, q:"Royal Museum of the Armed Forces and Military History Brussels", n:"Armeemuseum", c:"museum", lat:50.84144, lon:4.39406, m:90, r:1, rain:1,
  wp:["en:Royal Museum of the Armed Forces and Military History"], o:[["War Heritage Institute: Öffnungszeiten","https://klm-mra.be/en/plan-your-visit/opening-hours"]],
  s:"Ritterrüstungen, Panzer und eine gewaltige Halle voller Flugzeuge, direkt am Triumphbogen. Besonders eindrucksvoll ist die Sammlung zum Ersten Weltkrieg.",
  t:"Montags geschlossen, sonst 9 bis 17 Uhr, letzter Einlass 16 Uhr. Am eindrucksvollsten ist die Flugzeughalle.",
@@ -650,7 +650,7 @@ Die Modelle sind erstaunlich genau. An der Kathedrale von Santiago de Compostela
 Vieles bewegt sich: Gondeln fahren durch Venedig, die Berliner Mauer fällt, und der Vesuv bricht aus.
 
 Schon seit Jahren soll das Gelände am Atomium neu bebaut werden. Mehrfach wurde das Ende des Parks angekündigt, und jedes Mal ging es doch weiter. Seit 2021 ist vereinbart, dass Mini-Europe bleiben darf, bis das neue Viertel wirklich gebaut wird.`},
-{id:56, q:"Design Museum Brussels", n:"Design Museum Brussels", c:"museum", lat:50.89750, lon:4.34194, m:60, r:1, rain:1,
+{id:56, q:"Design Museum Brussels", n:"Design Museum Brussels", c:"museum", lat:50.89766, lon:4.34131, m:60, r:1, rain:1,
  wp:["en:Design Museum Brussels"], o:[["Design Museum: Öffnungszeiten","https://designmuseum.brussels/en/?p=7952"]],
  s:"Knallbunte Stühle, Lampen und Möbel aus Plastik von den 1960er Jahren bis heute, dazu belgisches Design. Nur wenige Schritte vom Atomium.",
  t:"Täglich 11 bis 19 Uhr, 11 €. Vom 18. bis 22. Januar 2027 geschlossen. Am ersten Sonntag im Monat ist die Dauerausstellung frei.",

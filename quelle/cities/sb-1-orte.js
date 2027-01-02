@@ -481,7 +481,7 @@ Bleib erst einmal im Innenhof stehen und schau dir die Arkaden an. Dieses Haus w
 Heute geht es hier fröhlicher zu. Du findest Puppenküchen, Teddybären und Spielzeug vom Barock bis ins 19. Jahrhundert. Aber das Beste ist: Anfassen ist an vielen Stellen erlaubt. Es gibt Murmelbahnen, große Baukästen aus Holz, eine Autorennbahn und ein Kasperltheater.
 
 Erwachsene kommen übrigens oft später wieder heraus als geplant. Fast jeder findet hier irgendein Stück, bei dem er sagt: Das hatte ich auch.`},
-{id:35, q:"Rupertinum Salzburg", n:"Museum der Moderne – Rupertinum", c:"museum", lat:47.79850, lon:13.04250, m:50, r:1, rain:1,
+{id:35, q:"Rupertinum Salzburg", n:"Museum der Moderne – Rupertinum", c:"museum", lat:47.79820, lon:13.04328, m:50, r:1, rain:1,
  o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
  s:"Das Altstadthaus des Museums der Moderne, mit Fotografie, Grafik und wechselnden Ausstellungen in einem ehemaligen Studentenhaus. An der Fassade hat sich Hundertwasser verewigt.",
  t:"Dienstag bis Sonntag 10 bis 18 Uhr, montags nur zur Festspielzeit. Mit dem Kombiticket kommst du auch ins Museum auf dem Mönchsberg.",

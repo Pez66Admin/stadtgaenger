@@ -369,7 +369,7 @@ Im Sommer stehen Tische draußen, im Winter ist es in den gewölbten Räumen gem
 Bis heute steigen Studenten vor Prüfungen hier herauf und hoffen auf Glück. Für die meisten Innsbrucker ist es aber einfach ein schöner Spaziergang: durch Föhren- und Fichtenwald, mit Blicken hinunter auf die Stadt.
 
 Auf dem Weg liegt der Planötzenhof, ein alter Bauernhof mit Gaststube. Bei einer Brettljause oder einem Kaiserschmarrn schaust du über das ganze Inntal.`},
-{id:34, q:"Audioversum Innsbruck", n:"Audioversum", c:"museum", lat:47.26400, lon:11.39600, m:75, r:1, rain:1,
+{id:34, q:"Audioversum Innsbruck", n:"Audioversum", c:"museum", lat:47.26347, lon:11.39678, m:75, r:1, rain:1,
  o:[["Audioversum: Besucherinfo","https://www.audioversum.at/en/besucherinfo"],["tyrol.tl: Audioversum","https://tyrol.tl/en/highlights/museums-and-exhibitions/audioversum-science-center-innsbruck"]],
  s:"Ein Mitmachmuseum rund ums Hören: Du reist durch das Innere des Ohrs, spielst mit Klängen und erfährst, warum Stille so wertvoll ist.",
  t:"Montags geschlossen, sonst 10 bis 18 Uhr. 14 €, mit der Innsbruck Card frei. Gut bei Regen und mit Kindern.",
@@ -380,7 +380,7 @@ Dahinter steht die Innsbrucker Firma MED-EL, die Hörimplantate herstellt. Kein 
 Du reist in bewegten Bildern durch das Ohr und siehst, wie ein Ton seinen Weg nach innen findet. Dort sitzen winzige Haarzellen. Sie verwandeln Schwingungen in Signale für das Gehirn. Gehen sie durch zu viel Lärm kaputt, wachsen sie nicht nach. An einer Station werden sie riesengroß und zum Anfassen nah.
 
 Nimm dir am Ende noch einen Moment draußen auf der Straße. Nach dem Besuch klingt Innsbruck anders: die Straßenbahn, die Schritte, die Stimmen und vielleicht irgendwo eine Glocke.`},
-{id:35, q:"Taxispalais Kunsthalle Tirol Innsbruck", n:"Taxispalais Kunsthalle Tirol", c:"museum", lat:47.26400, lon:11.39440, m:45, r:1, rain:1,
+{id:35, q:"Taxispalais Kunsthalle Tirol Innsbruck", n:"Taxispalais Kunsthalle Tirol", c:"museum", lat:47.26425, lon:11.39502, m:45, r:1, rain:1,
  wp:["de:Taxispalais"], o:[["innsbruck.info: Taxispalais Kunsthalle Tirol","https://www.innsbruck.info/sehenswuerdigkeiten/i/taxispalais-kunsthalle-tirol.html"],["discover-innsbruck.at: Palais Fugger-Taxis","https://www.discover-innsbruck.at/en/palais-fugger-taxis/"]],
  s:"Zeitgenössische Kunst hinter einer barocken Palastfassade an der Maria-Theresien-Straße, mit einer Ausstellungshalle unter dem Innenhof.",
  t:"Montags geschlossen, sonst 11 bis 18 Uhr, donnerstags bis 20 Uhr. Die Ausstellungen wechseln, vorher ins Programm schauen.",
