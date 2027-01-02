@@ -789,8 +789,8 @@ function listFoodRender(){
         <small>${fmtKm(x.d*DETOUR)} · ca. ${walk(x.d)} Min.${openTxt(x)}</small></div>
       <div class="pzl"><a class="btn small primary" href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin</a><a class="btn small" href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google":"Bewertungen"}</a></div></div>`).join("") +
     (l.length ? `<p class="note">Ohne Google-Bewertung, mit unter 5 Bewertungen, Tipps und Lokale aus Restaurantführern werden immer gezeigt. Mehr Auswahl und Filter unter <button class="linkbtn" type="button" data-pause="${[...LF.cats].join(",")}">☕ Pause machen</button>.</p>` : "");
-  const ms = $("#lfMin"); if (ms) ms.onchange = e => { setMin(e.target.value); listFoodRender(); renderListMap(); };
-  const oo = $("#lfOpen"); if (oo) oo.onchange = e => { setOpenOnly(e.target.checked); listFoodRender(); renderListMap(); };
+  const ms = $("#lfMin"); if (ms) ms.onchange = e => { setMin(e.target.value); renderListMap(); listFoodRender(); };
+  const oo = $("#lfOpen"); if (oo) oo.onchange = e => { setOpenOnly(e.target.checked); renderListMap(); listFoodRender(); };
 }
 { const baseRL = renderList, baseRLM = renderListMap, baseRC = renderChips;
   renderChips = function(){ baseRC(); listFoodChips(); };
@@ -827,7 +827,7 @@ function lmApply(){
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen: Lokal, Gericht, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : (S.city.searchHint ? "Suchen, z. B. "+S.city.searchHint : "Suchen: Ort, Kategorie oder Stichwort");
   if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible(Infinity).length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${LF.shut ? ` · ${shutNote(LF.shut)}` : ""}`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible(Infinity).length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale${S.listMap && LF.shut ? ` · ${shutNote(LF.shut)}` : ""}`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */

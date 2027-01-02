@@ -224,6 +224,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     check(/Öffnungszeiten unbekannt/.test(await row("#flist", "Testlokal Unbekannt").innerText()), "Unbekannte Zeiten sind beschriftet");
     await p3.locator("#lfOpen").click();
     check(await shown("#flist") === "1111" && /jetzt geschlossen, öffnet um 17:30/.test(await row("#flist", "Testlokal Pause").innerText()), "Ausgeschaltet: geschlossene Lokale sind markiert");
+    check(/^[4-9]\d* Lokale$|^\d\d+ Lokale$/.test(await p3.locator("#lmNote").innerText()), "Anzahl oben stimmt nach dem Umschalten");
     await p3.evaluate(() => openPause()); await row("#pzList", "Testlokal Offen").waitFor();
     check(await shown("#pzList") === "1111" && !await p3.locator("#pzOpen").isChecked(), "Pause machen übernimmt die Einstellung");
     await p3.locator("#pzOpen").click(); check(await shown("#pzList") === "1001", "Pause machen: nur geöffnete");
