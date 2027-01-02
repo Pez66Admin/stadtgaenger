@@ -43,6 +43,7 @@ const OH = {
     41: ["Tu-Su 11:00-18:00; We 11:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/villa-stuck"],
     42: ["Mo-Su 11:00-24:00", "https://orte.muenchen.de/121350.html"],
     44: ["Mo-Th,Sa 09:30-19:00; Fr 09:30-19:30; Su off", "https://www.dallmayr.com/deen/opening-hours/delicatessen/"],
+    45: ["Tu-Su 09:30-17:30; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-fuenf-kontinente"], // geprüft 2027-01-02
   },
   ro: {
     6:  ["Tu-Su 12:00-17:00; Mo off", "https://www.alpen-guide.de/reisefuehrer/poi/holztechnisches-museum-rosenheim"],
