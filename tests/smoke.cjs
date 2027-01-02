@@ -153,7 +153,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     const gps = (latitude, longitude, accuracy) => page.evaluate(c => { sessionStorage.setItem("testGps", JSON.stringify(c)); }, { latitude, longitude, accuracy });
     await page.addInitScript(() => {
       const get = ok => { const c = sessionStorage.getItem("testGps"); if (c) setTimeout(() => ok({ coords: JSON.parse(c), timestamp: Date.now() }), 50); };
-      Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition: get, watchPosition: ok => { get(ok); return 1; }, clearWatch(){} } });
+      Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition: get, watchPosition: ok => { get(ok); return 1; }, clearWatch(){} } });
     });
     await gps(47.8500, 12.1105, 15);   // rund 1 km vom nächsten Ort entfernt
     await openRo();
@@ -165,7 +165,41 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
     await openRo();   // gespeicherte Tour ist geladen
     l = await plan(); check(l === "Mein Standort (ungefähr, auf 2.0 km genau)".replace(".", ","), `Ungenauer Standort wird gesagt, auch nach gespeicherter Tour: ${l}`);
   } catch (e) { check(false, `Startpunkt: ${e.message.split("\n")[0]}`); }
-  await page.evaluate(() => { localStorage.clear(); sessionStorage.removeItem("testGps"); });
+
+  console.log("\nLokale rund um den Standort (München)");
+  try {
+    // Dichte Innenstadt nachstellen: alle 40 m ein Café rund um den angefragten Punkt
+    let asked = [];
+    const grid = (lat, lon, R) => { const out = [], dy = 0.04/111.2, dx = dy/Math.cos(lat*Math.PI/180), la0 = Math.round(lat/dy), lo0 = Math.round(lon/dx), n = Math.ceil(R/40);
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (Math.hypot(i, j)*40 <= R) out.push({ type: "node", id: (la0+i)*100000 + lo0+j, lat: (la0+i)*dy, lon: (lo0+j)*dx, tags: { amenity: "cafe", name: `Café ${la0+i}/${lo0+j}` } });
+      return out; };
+    await ctx.route(/overpass|maps\.mail\.ru/, r => { const m = decodeURIComponent(r.request().postData() || "").match(/around:(\d+),([\d.]+),([\d.]+)/); if (!m) return r.abort();
+      asked.push([+m[2], +m[3]]); return r.fulfill({ json: { elements: grid(+m[2], +m[3], +m[1]) }, headers: { "Access-Control-Allow-Origin": "*" } }); });
+    await page.addInitScript(() => { let cb = null; const pos = c => ({ coords: { latitude: c[0], longitude: c[1], accuracy: 15 }, timestamp: Date.now() }), at = () => JSON.parse(sessionStorage.getItem("testWalk") || "null");
+      if (!at()) return;
+      Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition: ok => setTimeout(() => ok(pos(at())), 20), watchPosition: ok => { cb = ok; setTimeout(() => ok(pos(at())), 20); return 1; }, clearWatch(){} } });
+      window.testWalk = c => { sessionStorage.setItem("testWalk", JSON.stringify(c)); cb(pos(c)); }; });
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.setItem("testWalk", "[48.1373,11.5754]"); localStorage.setItem("rg-lmode", '"food"'); localStorage.setItem("rg-lmView", '"map"'); });
+    await page.goto(base); await page.locator(".ctile", { hasText: "München" }).click(); await page.waitForSelector("#v-home.on");
+    await page.locator('nav.tabs button[data-v="list"]').click(); await page.waitForSelector("#mapList .pzpin");
+    // Wie weit reichen die Symbole vom Standort in jede Himmelsrichtung? Und welches Lokal steht zuerst in der Liste?
+    const seen = () => page.evaluate(() => { const me = window.livePos(), d = [0,0,0,0]; mapList.food.eachLayer(k => { const q = k.getLatLng(), y = (q.lat-me.lat)*111200, x = (q.lng-me.lon)*74200; d[0] = Math.max(d[0], y); d[1] = Math.max(d[1], x); d[2] = Math.max(d[2], -y); d[3] = Math.max(d[3], -x); });
+      return { min: Math.round(Math.min(...d)), first: Math.round(listFoodVisible()[0].d*1000) }; });
+    await page.waitForFunction(() => window.livePos() && !LF.loading);
+    await page.waitForTimeout(8500); let w = await seen(); check(w.min > 600, `Lokale reichen in jede Richtung mindestens ${w.min} m weit`);
+    await page.evaluate(() => testWalk([48.1361, 11.5737])); const n0 = asked.length; await page.waitForTimeout(8500);   // rund 180 m weiter, noch ohne neue Abfrage
+    w = await seen(); check(w.first < 45 && w.min > 450 && asked.length === n0, `Nach kurzem Weg: nächstes Lokal ${w.first} m, Lokale bis ${w.min} m in jede Richtung (${asked.length - n0} neue Abfragen)`);
+    await page.evaluate(() => testWalk([48.1290, 11.5600])); await page.waitForTimeout(8800);
+    w = await seen(); check(w.first < 45 && w.min > 600, `Nach 1 km: Lokale sind um den neuen Standort geladen (${w.min} m)`);
+    check(await page.evaluate(() => mapList.map.getBounds().contains([48.1290, 11.5600])), "Karte zeigt den neuen Standort");
+    // „Hier suchen“ gilt nur, bis man weitergeht
+    await page.evaluate(() => mapList.map.setView([48.1500, 11.5800], 16, { animate: false })); await page.locator(".herebtn").click(); await page.waitForFunction(() => !LF.loading && LF.ref.lat > 48.149);
+    check(await page.evaluate(() => Math.abs(mapList.map.getCenter().lat - 48.15) < 0.002), "„Lokale hier suchen“ lässt den Ausschnitt stehen");
+    await page.evaluate(() => testWalk([48.1320, 11.5600])); await page.waitForTimeout(8800);
+    w = await seen(); check(w.first < 45, `Nach „Hier suchen“ weitergegangen: wieder Lokale am Standort (${w.first} m)`);
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  } catch (e) { check(false, `Lokale am Standort: ${e.message.split("\n")[0]}`); }
+  await page.evaluate(() => { localStorage.clear(); sessionStorage.removeItem("testGps"); sessionStorage.removeItem("testWalk"); });
 
   console.log("\nSuche mit Bildschirmtastatur");
   try {
