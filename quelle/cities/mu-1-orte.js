@@ -498,7 +498,29 @@ Rund um den Markt lohnt ein Spaziergang durch die Seitenstraßen. In der Ainmill
 
 Wenn du eintrittst, siehst du die prächtige Halle mit Marmorsäulen, einem Brunnen und Theken voller Pralinen, Käse, Wurst, Fisch und Wein. Bekannt ist Dallmayr vor allem für Kaffee. In der Kaffeeabteilung stehen große Porzellangefäße, aus denen die Bohnen frisch abgewogen werden.
 
-Im ersten Stock gibt es ein Café und das Restaurant Alois, das zu den besten Restaurants der Stadt gehört. Auch wenn du nichts kaufst: Ein Rundgang durch die Hallen ist ein Stück altes, feines München.`}
+Im ersten Stock gibt es ein Café und das Restaurant Alois, das zu den besten Restaurants der Stadt gehört. Auch wenn du nichts kaufst: Ein Rundgang durch die Hallen ist ein Stück altes, feines München.`},
+{id:45, q:"Museum Fünf Kontinente München", n:"Museum Fünf Kontinente", c:"museum", lat:48.13765, lon:11.58560, m:90, r:2,
+ wp:["de:Museum Fünf Kontinente"], o:[["muenchen.de: Museum Fünf Kontinente","https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-fuenf-kontinente"],["LMU Kunstgeschichte: Stadtführer Völkerkundemuseum","https://www.projekte.kunstgeschichte.uni-muenchen.de/stadtfuehrer/maximiliansstrasse/voelkerundemuseum.html"],["Bayerisches Nationalmuseum: Geschichte","https://bayerisches-nationalmuseum.de/en/museum/history"],["Goethe-Institut: Der Blaue-Reiter-Pfosten","https://www.goethe.de/prj/zei/de/art/22656808.html"],["Zentrum Kulturgutverluste: Sammlung Max von Stetten","https://kulturgutverluste.de/en/projects/blue-rider-post-and-max-von-stetten-collection-1893-1896-cameroon-museum-funf-kontinente"],["Restauro: Kolonialismus in den Dingen","https://www.restauro.de/museum-fuenf-kontinente/"],["MUCBOOK: München und die Dekolonialisierung","https://www.mucbook.de/probleme-im-stadtbild-warum-sich-muenchen-mit-der-dekolonialisierung-so-schwertut/"]],
+ s:"Kunst und Alltag aus Afrika, Amerika, Asien, Ozeanien und dem Orient in einem Prachtbau an der Maximilianstraße. 1862 gegründet, das erste ethnologische Museum Deutschlands.",
+ t:"Montags geschlossen, sonntags 1 € (sonst 5 €, Sonderausstellungen extra). Am Faschingsdienstag und an einigen Feiertagen zu. U-Bahn Lehel oder Tram Maxmonument.",
+ l:`## Vor der Fassade
+Du stehst an der Maximilianstraße vor einem langen Bau, der ein wenig an englische Gotik erinnert. König Max der Zweite ließ ihn ab Ende der 1850er Jahre nach Plänen von Eduard Riedel errichten. Gedacht war er nicht für Schätze aus aller Welt, sondern für bayerische Kunst: Hier eröffnete 1867 das Bayerische Nationalmuseum.
+
+Schau auf den mittleren Teil. Die Figuren im Hauptgeschoss verkörpern Tugenden, die man dem bayerischen Volk zuschrieb, darunter Vaterlandsliebe, Fleiß und Tapferkeit. Dazu gehört die Inschrift: Meinem Volk zu Ehr und Vorbild.
+
+Dem Nationalmuseum wurde das Haus bald zu klein. Es zog an die Prinzregentenstraße. Seit Mitte der 1920er Jahre ist hier die völkerkundliche Sammlung zu Hause.
+
+## Die Sammlung
+Gegründet wurde das Museum 1862, als erstes ethnologisches Museum in Deutschland. Lange hieß es Museum für Völkerkunde, seit 2014 trägt es seinen heutigen Namen. Es besitzt rund 160.000 Objekte und 135.000 Fotografien. Zu sehen ist davon immer nur ein kleiner Teil.
+
+Die Dauerausstellungen führen dich nach Myanmar, Ozeanien und Nordamerika, nach Mittel- und Südamerika, in das Afrika südlich der Sahara und in die islamisch geprägten Länder von Nordafrika bis Südwestasien. Nimm dir lieber zwei oder drei Abteilungen in Ruhe vor als alle auf einmal.
+
+## Der Blaue Reiter und Kamerun
+Franz Marc und Wassily Kandinsky fanden in diesem Museum Anregungen für ihre eigene Kunst. In ihrem berühmten Almanach Der Blaue Reiter von 1912 bildeten sie einen geschnitzten Holzpfosten aus Kamerun ab. Er gehört bis heute zur Sammlung und heißt seitdem Blauer-Reiter-Pfosten.
+
+Nach München brachte ihn der Kolonialoffizier Max von Stetten in den 1890er Jahren. Forschende aus Kamerun und Deutschland haben untersucht, wie er an seine Sammlung kam. Der kamerunische Wissenschaftler Albert Gouaffo geht davon aus, dass der Pfosten bei einem Militärzug geraubt wurde.
+
+Umstritten ist auch der Tangué, ein geschnitzter und bemalter Schiffsschnabel aus Duala. Max Buchner, der spätere Direktor des Museums, nahm ihn 1884 bei einem gewaltsamen Angriff an sich. Das Museum spricht sich inzwischen selbst für die Rückgabe aus. Anfang 2026 war sie noch nicht erfolgt.`}
   ]
 };
 // Quellen je Ort: deutsche Wikipedia-Artikel aus wp plus weitere Quellen aus o

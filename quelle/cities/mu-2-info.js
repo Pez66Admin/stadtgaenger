@@ -53,7 +53,7 @@ Zwischen Karlsplatz und Marienplatz verläuft die Fußgängerzone mit Geschäfte
 Im Kunstareal drängen sich auf wenigen hundert Metern über ein Dutzend Museen: die Alte Pinakothek, die Pinakothek der Moderne, das Museum Brandhorst, das Lenbachhaus, die Glyptothek und das NS-Dokumentationszentrum. Mittendrin liegt der Königsplatz mit seinen griechischen Tempeln.
 
 Zwischen den Museen findest du kleine Cafés, Buchläden und günstige Lokale, besonders in der Amalienstraße und der Türkenstraße. Im Osten bildet die prachtvolle Ludwigstraße die Grenze, die vom Odeonsplatz bis zum Siegestor führt.`},
-{k:"eng", n:"Englischer Garten & Lehel", c:"#4FA36B", s:"Eisbachwelle, Chinesischer Turm, Monopteros, Haus der Kunst", tags:["Natur","Biergarten"], top:[13,14,15,40],
+{k:"eng", n:"Englischer Garten & Lehel", c:"#4FA36B", s:"Eisbachwelle, Chinesischer Turm, Monopteros, Haus der Kunst", tags:["Natur","Biergarten"], top:[13,14,15,40,45],
  poly:[[48.1430,11.5850],[48.1440,11.5830],[48.1600,11.5830],[48.1625,11.5965],[48.1460,11.5945],[48.1400,11.5920],[48.1350,11.5895],[48.1350,11.5820]],
  x:`Gleich östlich der Altstadt beginnt das Grüne. Der Englische Garten ist einer der größten Stadtparks der Welt und Münchens Lieblingsort für Spaziergänge, Sport und Biergarten. Am Haus der Kunst surfen Menschen auf der Eisbachwelle, vom Monopteros blickst du über die Stadt, und am Chinesischen Turm sitzen Tausende im Biergarten.
 
