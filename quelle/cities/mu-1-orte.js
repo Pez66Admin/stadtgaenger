@@ -312,7 +312,7 @@ Am Mittag dieses Tages marschierten Adolf Hitler und seine Anhänger durch die S
 Nach 1933 machten die Nationalsozialisten daraus einen Heldenkult. An der Seite zur Residenzstraße hing eine Gedenktafel, bewacht von der SS, und wer vorbeiging, musste den Arm zum Hitlergruß heben.
 
 Viele Münchner wollten das nicht und bogen vorher in die kleine Viscardigasse ab. Die Leute nannten sie bald Drückebergergassl. Geh die paar Schritte dorthin und schau auf den Boden: Seit 1995 zieht sich eine Spur aus bronzenen Pflastersteinen durch die Gasse, ein Kunstwerk von Bruno Wank. Und gegenüber, an der Residenz, erinnert eine Tafel an die vier getöteten Polizisten.`},
-{id:58, q:"Theatinerkirche München", n:"Theatinerkirche", c:"tempel", lat:48.14190, lon:11.57670, m:20, r:3,
+{id:58, q:"Theatinerkirche München", n:"Theatinerkirche", c:"tempel", lat:48.14203, lon:11.57661, m:20, r:3,
  wp:["de:Theatinerkirche (München)"], o:[["muenchen.de: Theatinerkirche","https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/theatinerkirche-st-kajetan"],["Süddeutscher Barock: Kloster und Kirche der Theatiner (PDF)","https://www.sueddeutscher-barock.ch/PDF_Bau/Muenchen_Theatiner.pdf"]],
  s:"Außen leuchtend gelb, innen ganz in Weiß: die erste Kirche des italienischen Hochbarock in München, gestiftet zum Dank für die Geburt des Thronfolgers Max Emanuel. In der Gruft ruhen viele Wittelsbacher.",
  t:"Der Eintritt in die Kirche ist frei. Die Fürstengruft ist nur samstags offen und kostet wenige Euro.",
@@ -523,7 +523,7 @@ Das Museum wird gründlich modernisiert. Eine Hälfte ist seit Juli 2022 neu er�
 
 Offen ist trotzdem mehr, als du an einem Tag schaffst. In der großen Halle für Luftfahrt und Raumfahrt siehst du historische Flugzeuge wie die Ju 52. Bei den Musikinstrumenten und in der Chemie gibt es Vorführungen. Such auch den ersten Dieselmotor.
 
-Ein unscheinbares Stück hat die Welt verändert: ein einfacher Tisch mit Messgeräten. Mit diesem Aufbau wiesen Otto Hahn und Fritz Straßmann 1938 in Berlin die Spaltung des Atomkerns nach, Lise Meitner lieferte kurz darauf die Erklärung dafür.
+Ein unscheinbares Stück hat die Welt verändert: ein einfacher Tisch mit Messgeräten. Mit solchen Geräten, damals auf mehrere Räume verteilt, wiesen Otto Hahn und Fritz Straßmann 1938 in Berlin die Spaltung des Atomkerns nach, Lise Meitner lieferte kurz darauf die Erklärung dafür.
 
 Such dir zwei oder drei Bereiche aus, die dich interessieren. Zum Museum gehören auch das Verkehrszentrum auf der Theresienhöhe und die Flugwerft in Schleißheim.`},
 {id:24, q:"Schloss Nymphenburg", n:"Schloss Nymphenburg", c:"kolonial", lat:48.15830, lon:11.50330, m:150, r:3, sc:1,
@@ -550,9 +550,9 @@ Ein paar Räume weiter liegt das Schlafzimmer der Königin. Hier kam am 25. Augu
 ## Im Park
 Hinter dem Schloss beginnt ein Park von rund 180 Hektar. Nah am Schloss ist er streng und französisch, mit geraden Linien und Fontänen. Weiter hinten machte Friedrich Ludwig von Sckell ab 1804 eine englische Landschaft daraus, mit Seen, Wiesen und Wald.
 
-Zwischen den Bäumen verstecken sich vier kleine Schlösser. Das schönste ist die Amalienburg, die François Cuvilliés von 1734 bis 1739 als Jagdschlösschen für die Kurfürstin Maria Amalia baute. Die Gäste jagten hier Fasanen. Im runden Spiegelsaal schimmert alles in Silber und Blau, und die Spiegel holen den Park herein. Gleich daneben gibt es sogar ein eigenes Zimmer für die Jagdhunde.
+Zwischen den Bäumen verstecken sich vier kleine Schlösser. Das schönste ist die Amalienburg, die François Cuvilliés von 1734 bis 1739 als Jagdschlösschen für die Kurfürstin Maria Amalia baute. Im runden Spiegelsaal schimmert alles in Silber und Blau, und die Spiegel holen den Park herein. Gleich daneben gibt es sogar ein eigenes Zimmer für die Jagdhunde.
 
-Die Badenburg war ein Badehaus, mit einem Becken so groß wie ein kleines Schwimmbad, über zwei Stockwerke. Die Pagodenburg spielt mit chinesischen Motiven, sie ist voraussichtlich bis April 2027 geschlossen. Und die Magdalenenklause wurde von Anfang an als Ruine gebaut, samt Rissen in der Wand. Hierher zog sich der Kurfürst zurück, um über die Vergänglichkeit nachzudenken.
+Die Badenburg war ein Badehaus, mit einem gekachelten Becken, das groß genug zum Schwimmen ist. Von einer Galerie darüber konnte man zusehen. Die Pagodenburg spielt mit chinesischen Motiven, sie ist voraussichtlich bis April 2027 geschlossen. Und die Magdalenenklause wurde von Anfang an als Ruine gebaut, samt Rissen in der Wand. Hier wollte sich Max Emanuel vom Hofleben zurückziehen und über die Vergänglichkeit nachdenken. Er starb 1726, bevor sie fertig war.
 
 Alle vier Schlösschen sind nur von April bis Mitte Oktober offen. Der Park selbst kostet nichts.`},
 {id:25, q:"Olympiaberg München", n:"Olympiapark", c:"aussicht", lat:48.16950, lon:11.55180, m:90, r:3, sc:1,
