@@ -167,6 +167,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
   } catch (e) { check(false, `Startpunkt: ${e.message.split("\n")[0]}`); }
   await page.evaluate(() => { localStorage.clear(); sessionStorage.removeItem("testGps"); });
 
+  console.log("\nSuche mit Bildschirmtastatur");
+  try {
+    await page.goto(base); await page.locator(".ctile").first().click(); await page.waitForSelector("#v-home.on");
+    await page.locator('nav.tabs button[data-v="tour"]').click();
+    // Tastatur nachstellen: der sichtbare Bereich (visualViewport) wird 330 px niedriger
+    const visible = await page.evaluate(() => { const h = innerHeight - 330; Object.defineProperty(visualViewport, "height", { configurable: true, get: () => h }); return h; });
+    for (const [open, sheet, field, hit] of [["#tsPfBtn", "#tsPf", "#pfQ", "#pfList .pfrow"], ["#szStartBtn", "#tsStart", "#tsStart .szs input", "#tsStart .szlist .szrow"]]){
+      await page.locator(open).tap(); await page.waitForTimeout(450); await page.locator(field).tap();
+      await page.evaluate(() => visualViewport.dispatchEvent(new Event("resize")));
+      const word = await page.evaluate(() => S.city.pois[0].n.slice(0, 5));
+      await page.keyboard.type(word); await page.waitForTimeout(100);
+      const f = await page.locator(field).boundingBox(), t = await page.locator(hit).first().boundingBox();
+      check(f.y >= 0 && f.y < 120 && t.y >= f.y + f.height && t.y + t.height <= visible, `${sheet}: Suchfeld und erster Treffer über der Tastatur (${Math.round(t.y + t.height)} von ${visible} px)`);
+      await page.locator(`${sheet} .done`).tap(); await page.waitForSelector(sheet, { state: "hidden" });
+      check(!await page.locator(sheet).evaluate(e => e.classList.contains("kb")), `${sheet}: nach dem Schließen wieder normal`);
+    }
+  } catch(e){ check(false, "Suche mit Tastatur: " + e.message.split("\n")[0]); }
+
   console.log("\nEvent-Suche");
   try {
     check(evCalls === 0, `Städte öffnen startet keine Event-Suche (${evCalls} Anfragen)`);
