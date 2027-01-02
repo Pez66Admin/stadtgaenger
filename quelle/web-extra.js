@@ -251,7 +251,7 @@ HOOKS.genCity = async (name, here) => {
 const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
 HOOKS.shareHash = (T) => "tw-" + b64e(JSON.stringify({c:{n:S.city.name, r:S.city.region, ce:S.city.center, tr:S.city.transport||null},
-  p:T.stops.map(x=>[x.p.n, +x.p.lat.toFixed(5), +x.p.lon.toFixed(5), x.p.c, x.p.m, x.p.q||"", x.p.wp||"", x.p.s||""]),
+  p:T.stops.map(x=>[x.p.n, +x.p.lat.toFixed(5), +x.p.lon.toFixed(5), x.p.c, x.p.m, x.p.q||"", x.p.wp||"", x.p.s||"", ...(x.kurz?[1]:[])]),
   s:[+T.start.lat.toFixed(5), +T.start.lon.toFixed(5), T.start.label||"Start"], ret: T.ret && typeof T.ret==="object" ? {lat:+T.ret.lat.toFixed(5), lon:+T.ret.lon.toFixed(5), label:T.ret.label||"Ziel"} : (T.ret?1:0), t0:T.t0}));
 HOOKS.loadHash = async (h) => {
   if (!h.startsWith("tw-")) return false;
@@ -261,7 +261,7 @@ HOOKS.loadHash = async (h) => {
     const city = {id:"s-"+b64e(x.c.n).slice(0,12), name:x.c.n, region:x.c.r, center:x.c.ce, transport:x.c.tr, intro:"Geteilte Tour.", pois};
     setCity(city, true);
     const start = {lat:x.s[0], lon:x.s[1], label:x.s[2], custom:true}; S.start = start;
-    rebuildFromOrder(start, pois.map(p=>p.id), x.ret && typeof x.ret==="object" ? x.ret : !!x.ret, x.t0); $("#startTime").value = fmtClock(x.t0); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen");
+    rebuildFromOrder(start, pois.map(p=>p.id), x.ret && typeof x.ret==="object" ? x.ret : !!x.ret, x.t0, pois.filter((p,i)=>x.p[i][8]).map(p=>p.id)); $("#startTime").value = fmtClock(x.t0); fillStartSel(); renderTour(); show("tour"); toast("Geteilte Tour geladen");
   } catch(e){ toast("Dieser Tour-Link ist beschädigt."); }
   return true;
 };
