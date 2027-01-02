@@ -39,7 +39,7 @@ In Kirchen bitte während Gottesdiensten nicht herumlaufen. Im Biergarten sind T
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 MU.areas = [
-{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5], ids:[53,57],
+{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5], ids:[53,57,58],
  poly:[[48.1390,11.5655],[48.1430,11.5700],[48.1440,11.5770],[48.1430,11.5850],[48.1350,11.5820],[48.1335,11.5750],[48.1340,11.5670]],
  x:`Die Altstadt liegt innerhalb des Altstadtrings, dort, wo früher die Stadtmauer verlief. Von ihr sind noch drei Tore erhalten: Karlstor, Sendlinger Tor und Isartor.
 
