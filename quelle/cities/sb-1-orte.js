@@ -469,7 +469,7 @@ Damals gab es noch keine Fotos und kein Kino. Wer eine fremde Stadt sehen wollte
 Such die Orte, die du schon kennst: den Dom, die Salzach, den Mirabellgarten. Achte auch auf das, was fehlt. Wo heute ganze Viertel stehen, lagen damals noch Wiesen und Felder.
 
 ## Zurück am Mirabell
-Das Bild war früher schon einmal für Jahrzehnte im Mirabellgarten zu Hause. Nun ist es dorthin zurückgekehrt, in die Orangerie. Digitale Stationen helfen dir, das alte und das neue Salzburg zu vergleichen.`},
+Das Bild war früher schon einmal für Jahrzehnte hier beim Mirabellgarten zu Hause. Später hing es in der Neuen Residenz. Nun ist es zurückgekehrt, in die Orangerie. Digitale Stationen helfen dir, das alte und das neue Salzburg zu vergleichen.`},
 {id:34, q:"Spielzeug Museum Salzburg", n:"Spielzeug Museum im Bürgerspital", c:"museum", lat:47.79965, lon:13.03992, m:60, r:1, rain:1,
  o:[["Salzburg Museum: Spielzeug Museum","https://salzburgmuseum.at/index.php?id=1833"],["visit-salzburg.net: Bürgerspital","https://visit-salzburg.net/sights/buergerspital-hospital.htm"],["visit-salzburg.net: Spielzeugmuseum","https://visit-salzburg.net/sights/toymuseum.htm"]],
  s:"Altes Spielzeug ansehen und neues ausprobieren: Murmelbahnen, Kasperltheater, Autorennbahn. Im alten Bürgerspital mit seinem schönen Arkadenhof.",
@@ -485,9 +485,9 @@ Erwachsene kommen übrigens oft später wieder heraus als geplant. Fast jeder fi
  wp:["de:Rupertinum"], o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
  s:"Das Altstadthaus des Museums der Moderne, mit Fotografie, Grafik und wechselnden Ausstellungen in einem ehemaligen Studentenhaus. An der Fassade hat sich Hundertwasser verewigt.",
  t:"Dienstag bis Sonntag 10 bis 18 Uhr, montags nur zur Festspielzeit. Mit dem Kombiticket kommst du auch ins Museum auf dem Mönchsberg.",
- l:`Schau zuerst an der Fassade hinauf. Unter einigen Fenstern hängen bunte Keramikstreifen heraus, als würde das Haus dir die Zunge zeigen. Friedensreich Hundertwasser hat sie Zungenbärte genannt. Sie kamen Anfang der 1980er Jahre an die alte Fassade.
+ l:`Schau zuerst an der Fassade hinauf. Unter einigen Fenstern hängen bunte Streifen heraus, als würde das Haus dir die Zunge zeigen. Friedensreich Hundertwasser hat sie Zungenbärte genannt. Sie kamen Anfang der 1980er Jahre an die alte Fassade.
 
-Das Gebäude selbst ist viel älter. Schon 1350 wird es erwähnt. 1653 richtete Erzbischof Paris Lodron hier ein Haus für Studenten ein, das Collegium Rupertinum, benannt nach dem Stadtheiligen Rupert. Mehr als dreihundert Jahre lang wohnten hier junge Leute, bis 1974. 1983 zog die moderne Kunst ein. Den Grundstock bildete der Nachlass des Galeristen Friedrich Welz.
+Das Gebäude selbst ist viel älter. Schon 1350 wird es erwähnt. Im 17. Jahrhundert ließ Erzbischof Paris Lodron es umbauen, und es entstand das Collegium Rupertinum, ein Haus für Studenten, benannt nach dem Stadtheiligen Rupert. Noch bis 1974 wohnten hier junge Leute. 1983 zog die moderne Kunst ein. Den Grundstock bildete die Sammlung des Galeristen Friedrich Welz.
 
 Heute gehört das Rupertinum zum Museum der Moderne, dessen großer Bau oben auf dem Mönchsberg steht. Hier unten ist es kleiner und ruhiger. Oft geht es um Fotografie, denn auch die Fotosammlung des Bundes wird von diesem Museum betreut. Die Ausstellungen wechseln, darum lohnt vorher ein Blick ins Programm.`},
 {id:36, q:"Zoo Salzburg Hellbrunn", n:"Zoo Salzburg Hellbrunn", c:"spaziergang", lat:47.75683, lon:13.06408, m:150, r:1,
@@ -498,7 +498,7 @@ Heute gehört das Rupertinum zum Museum der Moderne, dessen großer Bau oben auf
 
 Rund 150 Arten leben auf 14 Hektar, eingeklemmt zwischen Felswand und Wiesen. Viele Gehege nutzen die Steilwand als natürliche Kulisse.
 
-Und nun schau nach oben. Mit etwas Glück kreisen dort riesige Gänsegeier. Sie sitzen nicht in einer Voliere, sondern fliegen seit 1966 frei und kommen immer wieder an den Hellbrunner Berg zurück. Auch im Zoo selbst kommst du manchen Tieren nah: Die Kattas, Halbaffen mit geringeltem Schwanz, laufen in ihrem Bereich frei zwischen den Besuchern herum.`}
+Und nun schau nach oben. Mit etwas Glück kreisen dort riesige Gänsegeier. Sie sitzen nicht in einer Voliere, sondern fliegen frei und kommen immer wieder an den Hellbrunner Berg zurück. Die Kolonie gibt es seit 1966. Auch im Zoo selbst kommst du manchen Tieren nah: Die Kattas, Halbaffen mit geringeltem Schwanz, dürfen sich frei im Zoo bewegen.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

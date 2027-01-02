@@ -89,7 +89,7 @@ Einmal im Jahr, meist im Januar oder Februar, ist es hier mit der Ruhe vorbei. Z
  wp:["en:Suffolk House, Penang"], chk:"2027-01", src:[["Wikipedia: Suffolk House","https://en.wikipedia.org/wiki/Suffolk_House,_Penang"],["Suffolk House: Geschichte","https://www.suffolkhouse.com.my/blog/suffolk-house-penang-history-georgian-mansion-heritage"]],
  s:"Herrschaftliche Villa aus der frühen Kolonialzeit auf der einstigen Pfefferplantage von Francis Light, dem Gründer George Towns. Heute ein Restaurant mit Garten.",
  t:"Als Restaurant täglich 12 bis 22.30 Uhr, schön zum Nachmittagstee. Mit Grab etwa 15 Minuten ab Altstadt.",
- l:`Weiße Säulen, breite Veranden und ein großer Rasen: So wollten die Briten in den Tropen leben. Auf diesem Land baute Francis Light, der 1786 George Town gründete, Pfeffer an. Er nannte den Besitz nach seiner Heimat Suffolk in England. Light starb 1794. Die Villa, die du siehst, entstand später, unter Gouverneur William Edward Phillips.
+ l:`Weiße Säulen, breite Veranden und ein großer Rasen: So wollten die Briten in den Tropen leben. Auf diesem Land baute Francis Light, der 1786 George Town gründete, Pfeffer an. Er nannte den Besitz nach seiner Heimat Suffolk in England. Light starb 1794. Die Villa, die du siehst, ließ sehr wahrscheinlich erst William Edward Phillips bauen, der das Land 1805 kaufte.
 
 Damals wurde hier Politik gemacht. Das Haus diente als Sitz der Gouverneure, und auch Stamford Raffles war zu Gast. Hier soll über die Gründung von Singapur gesprochen worden sein.
 

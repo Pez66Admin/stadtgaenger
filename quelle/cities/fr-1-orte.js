@@ -447,9 +447,9 @@ Dazu kommen Werke der Minimal Art und der Konzeptkunst sowie wechselnde Ausstell
 
 Ende des 15. Jahrhunderts kaufte Konrad Stürtzel sieben Häuser und ließ daraus ein einziges großes Palais machen, damals das größte Privathaus Freiburgs. Stürtzel hatte an der Universität gelehrt und war zum Kanzler Kaiser Maximilians des Ersten aufgestiegen.
 
-Der Name kam erst später. Als in Basel die Reformation siegte, zog das katholische Domkapitel nach Freiburg. 1587 übernahm es dieses Haus, und seitdem heißt es Basler Hof. In der Zeit der französischen Besatzung übernachtete 1687 sogar König Ludwig der Vierzehnte hier. Auch die Regierung der vorderösterreichischen Lande hatte hier ihren Sitz.
+Der Name kam erst später. Als in Basel die Reformation siegte, zog das katholische Domkapitel nach Freiburg. 1587 übernahm es dieses Haus, und seitdem heißt es Basler Hof. In der Zeit der französischen Herrschaft übernachtete 1681 sogar König Ludwig der Vierzehnte hier. Nach dem Abzug der Franzosen zog die Regierung der vorderösterreichischen Lande ein.
 
-Es gibt auch ein dunkles Kapitel. Von 1933 bis 1941 nutzte die Gestapo das Gebäude. Im Keller wurden Gegner des Regimes misshandelt und gefoltert. Beim Bombenangriff am 27. November 1944 wurde der Basler Hof zerstört und danach originalgetreu wieder aufgebaut. Heute arbeitet hier das Regierungspräsidium.`}
+Es gibt auch ein dunkles Kapitel. Von 1933 bis 1941 nutzte die Gestapo das Gebäude. Hier wurden Gegner des Regimes misshandelt und gefoltert. Beim Bombenangriff am 27. November 1944 wurde der Basler Hof zerstört und danach originalgetreu wieder aufgebaut. Heute arbeitet hier das Regierungspräsidium.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
