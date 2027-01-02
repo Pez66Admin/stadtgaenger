@@ -207,6 +207,40 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); console.log((ok ? "  ok  
   } catch (e) { check(false, `Lokale am Standort: ${e.message.split("\n")[0]}`); }
   await page.evaluate(() => { localStorage.clear(); sessionStorage.removeItem("testGps"); sessionStorage.removeItem("testWalk"); });
 
+  console.log("\nNur jetzt geöffnete Lokale");
+  try {
+    // Montag, 4.1.2027, 15:00 Uhr in München
+    const p3 = await ctx.newPage(); p3.setDefaultTimeout(8000); p3.on("pageerror", e => errors.push(e.message));
+    await p3.clock.setFixedTime(new Date("2027-01-04T14:00:00Z"));
+    const el = (id, name, oh) => ({ type: "node", id, lat: 48.1395 + id*0.0002, lon: 11.5760, tags: { amenity: "restaurant", name, ...(oh ? { opening_hours: oh } : {}) } });
+    await p3.route(/overpass|maps\.mail\.ru/, r => r.fulfill({ headers: { "Access-Control-Allow-Origin": "*" }, json: { elements: [
+      el(1, "Testlokal Offen", "Mo-Su 11:00-23:00"), el(2, "Testlokal Ruhetag", "Mo-Su 11:00-23:00; Mo off"), el(3, "Testlokal Pause", "Mo-Fr 11:00-14:00,17:30-22:00; PH off"), el(4, "Testlokal Unbekannt", "") ] } }));
+    await p3.goto(base); await p3.locator(".ctile", { hasText: "München" }).click(); await p3.waitForSelector("#v-home.on");
+    await p3.evaluate(() => { S.lmode = "food"; }); await p3.locator('nav.tabs button[data-v="list"]').click();
+    const row = (box, n) => p3.locator(`${box} .pz`, { hasText: n });
+    await row("#flist", "Testlokal Offen").waitFor();
+    const shown = async box => [await row(box, "Testlokal Offen").count(), await row(box, "Testlokal Ruhetag").count(), await row(box, "Testlokal Pause").count(), await row(box, "Testlokal Unbekannt").count()].join("");
+    check(await shown("#flist") === "1001", "Entdecken: offene und unbekannte Lokale, keine geschlossenen");
+    check(/Öffnungszeiten unbekannt/.test(await row("#flist", "Testlokal Unbekannt").innerText()), "Unbekannte Zeiten sind beschriftet");
+    await p3.locator("#lfOpen").click();
+    check(await shown("#flist") === "1111" && /jetzt geschlossen, öffnet um 17:30/.test(await row("#flist", "Testlokal Pause").innerText()), "Ausgeschaltet: geschlossene Lokale sind markiert");
+    check(/^[4-9]\d* Lokale$|^\d\d+ Lokale$/.test(await p3.locator("#lmNote").innerText()), "Anzahl oben stimmt nach dem Umschalten");
+    await p3.evaluate(() => openPause()); await row("#pzList", "Testlokal Offen").waitFor();
+    check(await shown("#pzList") === "1111" && !await p3.locator("#pzOpen").isChecked(), "Pause machen übernimmt die Einstellung");
+    await p3.locator("#pzOpen").click(); check(await shown("#pzList") === "1001", "Pause machen: nur geöffnete");
+    // Auswertung der Zeiten: [Angabe, Zeit in München, offen?]
+    const bad = await p3.evaluate(list => list.filter(([oh, t, on]) => { const r = osmRules(oh), s = r && spanState(d => ohSpans(r, d) || [], new Date(t)); return (s ? s.on : null) !== on; }).map(x => x.join(" | ")), [
+      ["Tu-Su 11:00-23:00", "2027-01-04T15:00", false], ["24/7", "2027-01-04T03:00", true], ["Fr,Sa 18:00-02:00", "2027-01-03T01:00", true], ["Fr,Sa 18:00-02:00", "2027-01-03T03:00", false],
+      ["Mo-Fr 11:00-14:00, Sa 12:00-22:00", "2027-01-09T13:00", true], ["Sa,Su,PH 10:00-18:00; Mo-Fr 12:00-18:00", "2027-01-04T11:00", false], ["Apr-Oct: Mo-Su 10:00-22:00", "2027-01-04T12:00", false],
+      ["Mo-Su 10:00-22:00+", "2027-01-04T12:00", true], ["sunrise-sunset", "2027-01-04T12:00", null], ["Mo-Fr 10:00-14:00; \"nach Vereinbarung\"", "2027-01-04T20:00", null], ["PH off", "2027-01-04T12:00", null], ["Mo[1] off; Tu-Su 10:00-20:00", "2027-01-04T12:00", null]]);
+    check(bad.length === 0, "Öffnungszeiten richtig ausgewertet" + (bad.length ? ": " + bad.join(" / ") : ""));
+    // Google: Wochenzeiten gelten, ein alter Status vom Server nicht
+    const g = await p3.evaluate(() => { const week = ["Montag: 11:30–14:30 Uhr, 17:30–22:00 Uhr", "Dienstag: Geschlossen", ...["Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"].map(d => d + ": 24 Stunden geöffnet")];
+      const old = foodState({ g: { on: true, at: Date.now() - 5*3600e3, week } }), neu = foodState({ g: { on: true, at: Date.now() - 60e3, week } }); S.city = { ...S.city, id: "gt" }; return [old.on, old.t, neu.on, cityNow().getHours()].join("|"); });
+    check(g === "false|öffnet um 17:30|true|22", `Google-Zeiten und Uhrzeit der Stadt (${g})`);
+    await p3.close();
+  } catch (e) { check(false, `Nur geöffnete Lokale: ${e.message.split("\n")[0]}`); }
+
   console.log("\nSuche mit Bildschirmtastatur");
   try {
     await page.goto(base); await page.locator(".ctile").first().click(); await page.waitForSelector("#v-home.on");

@@ -79,7 +79,8 @@ function fSheetOpen(){
       else if (t.dataset.all==="s"){ const sk = fSightKeys(), all = sk.every(k => S.cats.has(k)); sk.forEach(k => all ? S.cats.delete(k) : S.cats.add(k)); fApplySights(); }
       else if (t.dataset.all==="f"){ const all = PK.every(x => LF.cats.has(x.k)); LF.cats = new Set(all ? [] : PK.map(x=>x.k)); fApplyFood(); }
       fSheetRender(); };
-    fs.onchange = e => { if (e.target.id==="fsMin"){ setMin(e.target.value); listFoodRender(); renderListMap(); }
+    fs.onchange = e => { if (e.target.id==="fsMin"){ setMin(e.target.value); renderListMap(); listFoodRender(); }
+      if (e.target.id==="fsOpen"){ setOpenOnly(e.target.checked); renderListMap(); listFoodRender(); }
       if (e.target.id==="fsGuide"){ setGuideOnly(e.target.checked); fApplyFood(); fSheetRender(); } };
     document.addEventListener("keydown", e => { if (e.key==="Escape" && $("#fSheet") && !$("#fSheet").hidden) fSheetClose(); }); }
   fs.hidden = false; fs.classList.add("op"); fSheetRender(); setTimeout(() => fs.classList.remove("op"), 400);
@@ -98,6 +99,7 @@ function fSheetRender(){
     ${sh.food && hasRecs() ? `<label class="gswitch"><span>Nur Lokale aus Restaurantführern und Tipps</span><input type="checkbox" id="fsGuide" ${GF.only?"checked":""}></label>
       ${GF.only ? `<div class="gh">Empfohlen von</div><div class="fgrid">${[...guideSrcs(), ...((S.city.food||[]).length?["tip"]:[])].map(k => { const G = GSRC[k] || {n:"Tipps", i:"✎", c:"#D99A12"};
         return `<button class="ftile" type="button" data-gs="${k}" style="--cc:${G.c}" aria-pressed="${!GF.off.has(k)}"><span class="e">${G.i}</span><span>${esc(G.n)}</span></button>`; }).join("")}</div>` : ""}` : ""}
+    ${sh.food ? `<label class="gswitch"><span>Nur jetzt geöffnete Lokale</span><input type="checkbox" id="fsOpen" ${PAUSE.open?"checked":""}></label>` : ""}
     ${sh.food && LF.hasG ? `<div class="foot">${minSel("fsMin")}</div>` : ""}</div>`;
   fs.querySelector(".pan").scrollTop = y;
 }

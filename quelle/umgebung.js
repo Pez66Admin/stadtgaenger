@@ -398,7 +398,7 @@ async function rgGoogle(lat, lon, box){
   if (!items || !items.length){ box.innerHTML = `<p class="note" style="margin:6px 0 0">${items ? "Keine weiteren Lokale gefunden." : "Die Suche hat gerade nicht geklappt. Versuche es später noch einmal."}</p>`; return; }
   const cur = rgFood().map(f => normN(f.n));
   const L = items.filter(x => x.r && !cur.some(c => c.length > 4 && normN(x.n).includes(c))).sort((a,b) => (b.r - a.r) || ((b.rn||0) - (a.rn||0))).slice(0, 8);
-  box.innerHTML = `<div class="rgg">${L.map(x => `<div class="row1"><span><b>${esc(x.n)}</b><br><small>★ ${String(x.r).replace(".",",")}${x.rn ? ` (${x.rn})` : ""} · ${Math.round(kmBetween({lat,lon},{lat:x.lat,lon:x.lon})*10)/10} km</small></span><a href="${esc(x.url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(x.n)))}" target="_blank" rel="noopener">Google Maps ›</a></div>`).join("")}</div>
+  box.innerHTML = `<div class="rgg">${L.map(x => `<div class="row1"><span><b>${esc(x.n)}</b><br><small>★ ${String(x.r).replace(".",",")}${x.rn ? ` (${x.rn})` : ""} · ${Math.round(kmBetween({lat,lon},{lat:x.lat,lon:x.lon})*10)/10} km${openTxt(foodMark({g:x}))}</small></span><a href="${esc(x.url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(x.n)))}" target="_blank" rel="noopener">Google Maps ›</a></div>`).join("")}</div>
     <p class="note" style="margin:6px 0 0">Aus Google, nicht aus Führern. Nach Bewertung sortiert.</p>`;
 }
 function rgNearHTML(lat, lon, skip){

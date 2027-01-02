@@ -73,7 +73,7 @@ function mlDraw(m, items){
   items.slice(0, 250).forEach(x => { const k = x.kinds.find(k => PAUSE.cats.has(k)) || x.kinds[0], big = isRec(x), s = big ? 26 : 20;
     const mk = LEAF.marker([x.lat, x.lon], {title: x.n || "", zIndexOffset: big ? 400 : 0, icon: LEAF.divIcon({className:"", iconSize:[s,s], iconAnchor:[s/2,s/2],
       html:`<span class="pzpin" style="background:${PKN[k].c};width:${s}px;height:${s}px;font-size:${big?14:11}px;${gRing(x)}">${PICON[k]}</span>`})}).addTo(m.pzL);
-    const on = x.oh ? openNow(x.oh) : null;
+    const on = foodMark(x).on;
     mk.bindTooltip(esc(x.n), {direction:"right", offset:[10,0], className:"pinlabel"});
     mk.bindPopup(() => `<div class="mlpop"><b>${esc(x.n)}</b><small>${x.kinds.map(k => PKN[k].n).join(" · ")}${x.cu ? " · " + esc(x.cu) : ""}</small>
       ${x.gd?.length || x.mich || x.tip ? `<small>${x.mich ? esc(MICH[x.mich]) : x.gd?.length ? "Empfohlen im Restaurantführer" : "Unser Tipp"}</small>` : ""}
