@@ -1,0 +1,378 @@
+[
+ {
+  "id": "mu46",
+  "n": "Ägyptisches Museum",
+  "q": "Staatliches Museum Ägyptischer Kunst München",
+  "lat": 48.14725,
+  "lon": 11.5685,
+  "wp": [
+   "de:Staatliches Museum Ägyptischer Kunst"
+  ]
+ },
+ {
+  "id": "mu47",
+  "n": "Archäologische Staatssammlung",
+  "q": "Archäologische Staatssammlung München",
+  "lat": 48.14389,
+  "lon": 11.59111,
+  "wp": [
+   "de:Archäologische Staatssammlung"
+  ]
+ },
+ {
+  "id": "mu48",
+  "n": "Sammlung Schack",
+  "q": "Sammlung Schack München",
+  "lat": 48.14228,
+  "lon": 11.59342,
+  "wp": [
+   "de:Sammlung Schack"
+  ]
+ },
+ {
+  "id": "mu49",
+  "n": "Haus der Kunst",
+  "q": "Haus der Kunst München",
+  "lat": 48.14417,
+  "lon": 11.58583,
+  "wp": [
+   "de:Haus der Kunst"
+  ]
+ },
+ {
+  "id": "mu50",
+  "n": "Glyptothek und Antikensammlungen",
+  "q": "Glyptothek München",
+  "lat": 48.14631,
+  "lon": 11.56564,
+  "wp": [
+   "de:Glyptothek (München)",
+   "de:Staatliche Antikensammlungen"
+  ]
+ },
+ {
+  "id": "mu51",
+  "n": "Museum Mensch und Natur",
+  "q": "Museum Mensch und Natur München",
+  "lat": 48.16028,
+  "lon": 11.50384,
+  "wp": [
+   "de:Museum Mensch und Natur"
+  ]
+ },
+ {
+  "id": "mu52",
+  "n": "Verkehrszentrum des Deutschen Museums",
+  "q": "Deutsches Museum Verkehrszentrum München",
+  "lat": 48.13253,
+  "lon": 11.54297,
+  "wp": [
+   "de:Deutsches Museum Verkehrszentrum"
+  ]
+ },
+ {
+  "id": "mu53",
+  "n": "Jagd- und Fischereimuseum",
+  "q": "Deutsches Jagd- und Fischereimuseum München",
+  "lat": 48.13842,
+  "lon": 11.57108,
+  "wp": [
+   "de:Deutsches Jagd- und Fischereimuseum"
+  ]
+ },
+ {
+  "id": "mu54",
+  "n": "Tierpark Hellabrunn",
+  "q": "Tierpark Hellabrunn München",
+  "lat": 48.09722,
+  "lon": 11.55417,
+  "wp": [
+   "de:Tierpark Hellabrunn"
+  ]
+ },
+ {
+  "id": "mu55",
+  "n": "Allianz Arena und FC Bayern Museum",
+  "q": "Allianz Arena München",
+  "lat": 48.21879,
+  "lon": 11.62363,
+  "wp": [
+   "de:Allianz Arena"
+  ]
+ },
+ {
+  "id": "mu56",
+  "n": "Botanischer Garten",
+  "q": "Botanischer Garten München-Nymphenburg",
+  "lat": 48.1625,
+  "lon": 11.50167,
+  "wp": [
+   "de:Botanischer Garten München-Nymphenburg"
+  ]
+ },
+ {
+  "id": "mu57",
+  "n": "Karlsplatz (Stachus) und Karlstor",
+  "q": "Karlsplatz Stachus München",
+  "lat": 48.1392,
+  "lon": 11.5658,
+  "wp": [
+   "de:Karlsplatz (Stachus)",
+   "de:Karlstor (München)"
+  ]
+ },
+ {
+  "id": "bx51",
+  "n": "Museum für Kunst und Geschichte",
+  "q": "Musée Art et Histoire Bruxelles",
+  "lat": 50.83917,
+  "lon": 4.39194,
+  "wp": [
+   "en:Art & History Museum"
+  ]
+ },
+ {
+  "id": "bx52",
+  "n": "Autoworld",
+  "q": "Autoworld Brussels",
+  "lat": 50.83946,
+  "lon": 4.39355,
+  "wp": [
+   "en:Autoworld (museum)"
+  ]
+ },
+ {
+  "id": "bx53",
+  "n": "Armeemuseum",
+  "q": "Royal Museum of the Armed Forces and Military History Brussels",
+  "lat": 50.84144,
+  "lon": 4.39406,
+  "wp": [
+   "en:Royal Museum of the Armed Forces and Military History"
+  ]
+ },
+ {
+  "id": "bx54",
+  "n": "Bozar – Palast der Schönen Künste",
+  "q": "Bozar Brussels",
+  "lat": 50.84361,
+  "lon": 4.35972,
+  "wp": [
+   "en:Centre for Fine Arts, Brussels"
+  ]
+ },
+ {
+  "id": "bx55",
+  "n": "Mini-Europe",
+  "q": "Mini-Europe Brussels",
+  "lat": 50.89389,
+  "lon": 4.33889,
+  "wp": [
+   "en:Mini-Europe"
+  ]
+ },
+ {
+  "id": "bx56",
+  "n": "Design Museum Brussels",
+  "q": "Design Museum Brussels",
+  "lat": 50.89766,
+  "lon": 4.34131,
+  "wp": [
+   "en:Design Museum Brussels"
+  ]
+ },
+ {
+  "id": "bx57",
+  "n": "Villa Empain",
+  "q": "Villa Empain Brussels",
+  "lat": 50.80748,
+  "lon": 4.3842,
+  "wp": [
+   "en:Villa Empain"
+  ]
+ },
+ {
+  "id": "bx58",
+  "n": "Museum und Gärten van Buuren",
+  "q": "Musée Van Buuren Bruxelles",
+  "lat": 50.81005,
+  "lon": 4.35381,
+  "wp": [
+   "en:Museum van Buuren"
+  ]
+ },
+ {
+  "id": "bx59",
+  "n": "Hôtel Solvay",
+  "q": "Hôtel Solvay Bruxelles",
+  "lat": 50.82632,
+  "lon": 4.36528,
+  "wp": [
+   "en:Hôtel Solvay"
+  ]
+ },
+ {
+  "id": "sb33",
+  "n": "Orangerie mit Sattler-Panorama",
+  "q": "Orangerie Mirabellgarten Salzburg",
+  "lat": 47.80442,
+  "lon": 13.04282,
+  "wp": []
+ },
+ {
+  "id": "sb34",
+  "n": "Spielzeug Museum im Bürgerspital",
+  "q": "Spielzeug Museum Salzburg",
+  "lat": 47.79965,
+  "lon": 13.03992,
+  "wp": []
+ },
+ {
+  "id": "sb35",
+  "n": "Museum der Moderne – Rupertinum",
+  "q": "Rupertinum Salzburg",
+  "lat": 47.7982,
+  "lon": 13.04328,
+  "wp": []
+ },
+ {
+  "id": "sb36",
+  "n": "Zoo Salzburg Hellbrunn",
+  "q": "Zoo Salzburg Hellbrunn",
+  "lat": 47.75683,
+  "lon": 13.06408,
+  "wp": [
+   "de:Zoo Salzburg"
+  ]
+ },
+ {
+  "id": "fr39",
+  "n": "Uniseum",
+  "q": "Uniseum Freiburg",
+  "lat": 47.99541,
+  "lon": 7.84862,
+  "wp": []
+ },
+ {
+  "id": "fr40",
+  "n": "Planetarium",
+  "q": "Planetarium Freiburg",
+  "lat": 47.99933,
+  "lon": 7.84314,
+  "wp": [
+   "de:Planetarium Freiburg"
+  ]
+ },
+ {
+  "id": "fr41",
+  "n": "PEAC Museum",
+  "q": "PEAC Museum Freiburg",
+  "lat": 48.02965,
+  "lon": 7.85043,
+  "wp": []
+ },
+ {
+  "id": "fr42",
+  "n": "Basler Hof",
+  "q": "Basler Hof Freiburg",
+  "lat": 47.99641,
+  "lon": 7.8524,
+  "wp": []
+ },
+ {
+  "id": "ib34",
+  "n": "Audioversum",
+  "q": "Audioversum Innsbruck",
+  "lat": 47.26347,
+  "lon": 11.39678,
+  "wp": []
+ },
+ {
+  "id": "ib35",
+  "n": "Taxispalais Kunsthalle Tirol",
+  "q": "Taxispalais Kunsthalle Tirol Innsbruck",
+  "lat": 47.26425,
+  "lon": 11.39502,
+  "wp": [
+   "de:Taxispalais"
+  ]
+ },
+ {
+  "id": "bz28",
+  "n": "Stadtmuseum Bozen",
+  "q": "Stadtmuseum Bozen",
+  "lat": 46.4998,
+  "lon": 11.34902,
+  "wp": []
+ },
+ {
+  "id": "bz29",
+  "n": "Bunker H",
+  "q": "Bunker H Bozen, Fagenstraße 14",
+  "lat": 46.50878,
+  "lon": 11.3424,
+  "wp": []
+ },
+ {
+  "id": "bz30",
+  "n": "Stiftung Antonio Dalle Nogare",
+  "q": "Stiftung Antonio Dalle Nogare Bozen",
+  "lat": 46.51581,
+  "lon": 11.35206,
+  "wp": []
+ },
+ {
+  "id": "gt51",
+  "n": "Hügeltempel Balathandayuthapani",
+  "q": "Arulmigu Balathandayuthapani Temple, Penang",
+  "lat": 5.43404,
+  "lon": 100.29581,
+  "wp": [
+   "en:Balathandayuthapani Temple"
+  ]
+ },
+ {
+  "id": "gt52",
+  "n": "Suffolk House",
+  "q": "Suffolk House Penang",
+  "lat": 5.41083,
+  "lon": 100.30556,
+  "wp": [
+   "en:Suffolk House, Penang"
+  ]
+ },
+ {
+  "id": "gt53",
+  "n": "Asia Camera Museum",
+  "q": "Asia Camera Museum Penang",
+  "lat": 5.41547,
+  "lon": 100.3367,
+  "wp": []
+ },
+ {
+  "id": "gt54",
+  "n": "Wonderfood Museum",
+  "q": "Wonderfood Museum Penang",
+  "lat": 5.41619,
+  "lon": 100.34126,
+  "wp": []
+ },
+ {
+  "id": "mk36",
+  "n": "U-Boot-Museum in Klebang",
+  "q": "Submarine Museum Klebang Melaka",
+  "lat": 2.21088,
+  "lon": 102.19712,
+  "wp": [
+   "en:Submarine Museum"
+  ]
+ },
+ {
+  "id": "ro24",
+  "n": "Rundkirche Westerndorf am Wasen",
+  "q": "Am Wasen 70, Rosenheim",
+  "lat": 47.82235,
+  "lon": 12.07835,
+  "wp": []
+ }
+]

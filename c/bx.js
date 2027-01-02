@@ -592,13 +592,121 @@ Nach dem Tod der beiden geriet alles in Vergessenheit. Die Wandbilder im Inneren
 
 An der Ecke wölbt sich ein großer Erker mit buntem Glas, darüber sitzt ein Relief mit einer spinnenden Frau. Drinnen zieht das Treppenhaus alle Blicke auf sich. Ein riesiges Gemälde von Paul-Albert Baudouin begleitet dich die Stufen hinauf, mit Figuren wie aus einem Traum.
 
-Bis 1965 wohnte hier die Familie. Nach langer Restaurierung ist das Haus seit Juni 2023 ein Museum.`}
+Bis 1965 wohnte hier die Familie. Nach langer Restaurierung ist das Haus seit Juni 2023 ein Museum.`},
+{id:51, q:"Musée Art et Histoire Bruxelles", n:"Museum für Kunst und Geschichte", c:"museum", lat:50.83917, lon:4.39194, m:120, r:2, rain:1,
+ wp:["en:Art & History Museum"], o:[["Art & History Museum: Besuch","https://artandhistory.museum/en/practical-information"]],
+ s:"Eines der großen Universalmuseen Europas im Jubelpark: Ägypten, Amerika, Asien, Mittelalter und Jugendstil unter einem Dach.",
+ t:"Montags geschlossen. 10 €, am ersten Mittwoch im Monat ab 13 Uhr frei. Der Flügel mit der griechischen und römischen Antike ist wegen Sanierung zu. Such dir zwei Abteilungen aus.",
+ l:`## Von der Stadtmauer in den Park
+Die ältesten Stücke dieser Sammlung gehörten schon den Herzögen von Burgund und den Habsburgern. Im 19. Jahrhundert standen sie in der Hallepoort, dem alten Stadttor. Als es dort zu eng wurde, zog die Sammlung 1889 in den Jubelpark. Bis 2018 hieß das Haus Cinquantenaire-Museum.
+
+## Einmal um die Welt
+Besonders stark ist die Abteilung zum alten Ägypten mit über 11.000 Objekten. Such nach dem feinen Relief der Königin Teje. Ganz anders ist die Stimmung in der Amerika-Sammlung, mit Totempfahl und Kunst aus leuchtenden Federn.
+
+Ein Riese wartet aus der Südsee: eine Steinfigur von der Osterinsel. Eine belgische Expedition brachte sie in den 1930er Jahren mit dem Schulschiff Mercator hierher.
+
+## Jugendstil zum Schluss
+Zum Finale gibt es ein Stück altes Brüssel. Victor Horta entwarf einst die Einrichtung für den Juwelier Wolfers. Das ganze Ladengeschäft wurde hier wieder aufgebaut, und in den Vitrinen stehen Jugendstil und Art déco statt Ringe und Ketten.`},
+{id:52, q:"Autoworld Brussels", n:"Autoworld", c:"museum", lat:50.83946, lon:4.39355, m:75, r:2, rain:1,
+ wp:["en:Autoworld (museum)"], o:[["Autoworld: Besuch","https://www.autoworld.be/en/plan-your-visit"]],
+ s:"Mehr als 300 Autos, Motorräder und Kutschen in einer riesigen Halle aus Eisen und Glas, von den ersten Motorkutschen bis zu den Limousinen des Königshauses.",
+ t:"Täglich ab 10 Uhr, am Wochenende bis 18 Uhr. Für alle drei Museen im Jubelpark gibt es ein Kombiticket zu 30 €.",
+ l:`Schau zuerst nach oben. Diese Halle entstand für die großen Ausstellungen zum Jubiläum der belgischen Unabhängigkeit. Gédéon Bordiau hat sie geplant. Das Mittelschiff ist 120 Meter lang und 48 Meter breit, getragen von einem Gerüst aus Metall. Schon von 1902 bis 1936 fanden hier Autosalons statt. Die Wagen stehen also genau dort, wo sie hingehören.
+
+Den Grundstock legte der Sammler Ghislain Mahy. 1944 kaufte er seinen ersten Oldtimer, einen Ford T, und konnte danach nicht mehr aufhören. Seine Sammlung wuchs auf rund tausend Fahrzeuge und stand zuerst in einem alten Zirkusgebäude. Seit 1986 ist ein Teil davon hier zu sehen.
+
+Achte auf die Wagen von Minerva. Die belgische Marke baute einst Luxusautos von Weltruf. Dazu kommen ein Bentley von 1928, ein Bugatti von 1930 und mehrere Limousinen der Könige. Ein eigener Bereich gehört dem gezeichneten Rennfahrer Michel Vaillant, und auch die Autos aus Tim und Struppi haben ihren Platz. Ohne Comics geht es in Brüssel eben nicht.`},
+{id:53, q:"Royal Museum of the Armed Forces and Military History Brussels", n:"Armeemuseum", c:"museum", lat:50.84144, lon:4.39406, m:90, r:1, rain:1,
+ wp:["en:Royal Museum of the Armed Forces and Military History"], o:[["War Heritage Institute: Öffnungszeiten","https://klm-mra.be/en/plan-your-visit/opening-hours"]],
+ s:"Ritterrüstungen, Panzer und eine gewaltige Halle voller Flugzeuge, direkt am Triumphbogen. Besonders eindrucksvoll ist die Sammlung zum Ersten Weltkrieg.",
+ t:"Montags geschlossen, sonst 9 bis 17 Uhr, letzter Einlass 16 Uhr. Am eindrucksvollsten ist die Flugzeughalle.",
+ l:`## Wie alles begann
+1910 zeigte die Weltausstellung in Brüssel eine Abteilung zur Militärgeschichte, und die Menschen strömten hinein. Ein Jahr später wurde das Museum gegründet. Nach dem Ersten Weltkrieg trug der Offizier Louis Leconte zusammen, was die deutschen Truppen 1918 zurückgelassen hatten. 1923 eröffnete König Albert der Erste das Museum hier im Jubelpark.
+
+## Unter den Flugzeugen
+Geh auf jeden Fall in die große Flugzeughalle. Unter dem Dach aus Eisen und Glas drängen sich Flugzeuge aus allen Zeiten, vom Dreidecker von 1911 über die Sopwith Camel aus dem Ersten Weltkrieg bis zum Kampfjet F-16.
+
+## Zum Nachdenken
+In der Abteilung zum Ersten Weltkrieg stehen frühe Panzer, zwei davon noch in ihrer ursprünglichen Bemalung. Belgien war damals fast vollständig besetzt, und die Front verlief jahrelang durch das Land. Zwischen all dem Gerät geht es hier auch um die Menschen, die es bedienen oder ertragen mussten.`},
+{id:54, q:"Bozar Brussels", n:"Bozar – Palast der Schönen Künste", c:"museum", lat:50.84361, lon:4.35972, m:60, r:2, rain:1,
+ wp:["en:Centre for Fine Arts, Brussels"], o:[["Bozar: Öffnungszeiten","https://www.bozar.be/en/opening-hours"]],
+ s:"Brüssels großes Kunst- und Konzerthaus von Victor Horta aus den 1920er Jahren, mit wechselnden Ausstellungen und einem Konzertsaal von Weltruf.",
+ t:"Ausstellungen Dienstag bis Sonntag 10 bis 18 Uhr. Programm vorher online ansehen. Die Eingangshalle lohnt auch ohne Ticket einen Blick.",
+ l:`## Ein Bau mit vielen Regeln
+Von außen wirkt das Haus fast bescheiden, und das hat Gründe. Victor Horta musste hier gleich mehrere Aufgaben lösen. Das Grundstück ist steil, und der Blick vom Königspalast zum Turm des Rathauses durfte nicht verbaut werden. Außerdem verlangte die Stadt Läden an der Straße. Horta legte große Teile des Gebäudes einfach in den Hang hinein.
+
+Wer Horta vom Jugendstil kennt, wird staunen. Hier gibt es keine Ranken mehr, sondern klare, strenge Formen, die schon zum Art déco gehören. 1928 wurde der noch unfertige Bau eröffnet.
+
+## Der große Saal
+Das Herz ist der Henry-Le-Bœuf-Saal mit rund 2200 Plätzen, geformt wie ein Hufeisen. Hier findet das Finale des Königin-Elisabeth-Wettbewerbs statt, eines der wichtigsten Musikwettbewerbe der Welt.
+
+Im Januar 2021 brannte das Dach. Feuer und Löschwasser beschädigten den Saal und die Orgel, doch nach hundert Tagen konnte wieder gespielt werden. Und der Name? Sprich Bozar laut aus, dann hörst du das französische Beaux-Arts, die schönen Künste.`},
+{id:55, q:"Mini-Europe Brussels", n:"Mini-Europe", c:"streetart", lat:50.89389, lon:4.33889, m:90, r:2,
+ wp:["en:Mini-Europe"], o:[["visit.brussels: Top 10 der Attraktionen","https://www.visit.brussels/en/visitors/what-to-do/top-10-museums-and-attractions"]],
+ s:"Europas berühmteste Bauwerke im Maßstab eins zu fünfundzwanzig zu Füßen des Atomiums, vom Eiffelturm bis zum Vesuv, der hier tatsächlich ausbricht.",
+ t:"Hat eine Winterpause, aktuell bis 5. März 2027. Gut mit Atomium und Design Museum zu verbinden. Metro Heysel.",
+ l:`In anderthalb Stunden durch ganz Europa, und das zu Fuß: Seit 1989 stehen hier Nachbauen aus rund 80 Städten, alle fünfundzwanzigmal kleiner als in Wirklichkeit. Der Eiffelturm ragt trotzdem weit über dich hinaus.
+
+Die Modelle sind erstaunlich genau. An der Kathedrale von Santiago de Compostela wurde mehr als 24.000 Stunden gearbeitet. Der Schiefe Turm von Pisa ist sogar aus echtem Marmor. Auch den Grand-Place kannst du hier noch einmal in klein bestaunen und mit dem Original vergleichen.
+
+Vieles bewegt sich: Gondeln fahren durch Venedig, die Berliner Mauer fällt, und der Vesuv bricht aus.
+
+Schon seit Jahren soll das Gelände am Atomium neu bebaut werden. Mehrfach wurde das Ende des Parks angekündigt, und jedes Mal ging es doch weiter. Seit 2021 ist vereinbart, dass Mini-Europe bleiben darf, bis das neue Viertel wirklich gebaut wird.`},
+{id:56, q:"Design Museum Brussels", n:"Design Museum Brussels", c:"museum", lat:50.89766, lon:4.34131, m:60, r:1, rain:1,
+ wp:["en:Design Museum Brussels"], o:[["Design Museum: Öffnungszeiten","https://designmuseum.brussels/en/?p=7952"]],
+ s:"Knallbunte Stühle, Lampen und Möbel aus Plastik von den 1960er Jahren bis heute, dazu belgisches Design. Nur wenige Schritte vom Atomium.",
+ t:"Täglich 11 bis 19 Uhr, 11 €. Vom 18. bis 22. Januar 2027 geschlossen. Am ersten Sonntag im Monat ist die Dauerausstellung frei.",
+ l:`Die Geschichte dieses Museums beginnt mit Sperrmüll. 1987 fand Philippe Decelle einen weggeworfenen Stuhl aus Plastik. Andere wären vorbeigegangen. Er erkannte ein Stück des italienischen Designers Joe Colombo, nahm es mit und fing an zu sammeln.
+
+Aus dem einen Stuhl wurden mehr als tausend Objekte. Jahrelang füllten sie drei Stockwerke seines Hauses in der Innenstadt. 2015 kaufte das Atomium die Sammlung und gab ihr hier einen großen Raum.
+
+Plastik war in den 1960er Jahren ein Versprechen: billig, leicht, in jeder Farbe und jeder Form. Du siehst runde Sessel, in denen man fast verschwindet, und geschwungene Stühle, etwa von Verner Panton und Eero Aarnio. Heute sehen wir das Material mit anderen Augen. Genau das macht den Rundgang spannend.
+
+Seit 2020 zeigt ein eigener Bereich, was belgische Gestalter entworfen haben.`},
+{id:57, q:"Villa Empain Brussels", n:"Villa Empain", c:"kolonial", lat:50.80748, lon:4.38420, m:60, r:2, g:1, rain:1,
+ wp:["en:Villa Empain"], o:[["Boghossian-Stiftung: Villa Empain","https://villaempain.com/en/contact/"]],
+ s:"Eine Art-déco-Villa aus Granit, Marmor und Bronze mit Schwimmbecken im Garten, einst Botschaft und Fernsehstudio, heute Kunstzentrum der Boghossian-Stiftung.",
+ t:"Dienstag bis Sonntag 11 bis 18 Uhr. Liegt am Rand des Bois de la Cambre, am besten mit Tram oder Bus.",
+ l:`## Ein Haus für einen jungen Baron
+Louis Empain war der Sohn eines sehr reichen belgischen Industriellen, als er ab 1930 diese Villa bauen ließ. Der Architekt Michel Polak entwarf sie im Stil des Art déco: strenge Linien, polierter Granit, Marmor und Bronze. Doch der Baron wohnte fast nie hier, er lebte lieber in Kanada. 1937 schenkte er das Haus dem belgischen Staat, der ein Museum daraus machen sollte.
+
+## Ein wechselvolles Leben
+Es kam anders. Im Krieg beschlagnahmten deutsche Truppen die Villa. Danach zog die Botschaft der Sowjetunion ein. Später gehörte sie einem Tabakunternehmer, und von 1980 bis 1993 saß hier der Fernsehsender RTL. Dann stand sie leer. Bei illegalen Partys wurde der Marmor mit Graffiti besprüht, und manches Stück der Einrichtung verschwand.
+
+## Gerettet
+2007 kaufte die Stiftung der Familie Boghossian das Haus und ließ es sorgfältig restaurieren. Dafür gab es einen europäischen Denkmalpreis. Heute zeigt sie hier Ausstellungen, die Ost und West ins Gespräch bringen. Schau auch hinten hinaus zum großen Schwimmbecken.`},
+{id:58, q:"Musée Van Buuren Bruxelles", n:"Museum und Gärten van Buuren", c:"museum", lat:50.81005, lon:4.35381, m:75, r:2, g:1,
+ wp:["en:Museum van Buuren"], o:[["Museum van Buuren: Besuch","https://www.museumvanbuuren.be/en/visit"]],
+ s:"Das vollständig erhaltene Art-déco-Haus eines Bankiers, voller Kunst, mit einem verwunschenen Garten samt Labyrinth. Einer der schönsten ruhigen Orte der Stadt.",
+ t:"Vorher reservieren. Dienstags geschlossen, sonst meist erst nachmittags offen, sonntags ab 10 Uhr. 18 €, nur Kartenzahlung. Liegt im Stadtteil Uccle, am besten mit Tram oder Taxi.",
+ l:`## Zu Gast bei den van Buurens
+Klingeln, eintreten, staunen: Dieses Haus fühlt sich an, als wären die Besitzer nur kurz spazieren. Der Bankier David van Buuren kam aus den Niederlanden. Mit seiner Frau Alice ließ er die Villa zwischen 1924 und 1928 bauen. Außen ist sie im Stil der Amsterdamer Schule gebaut, innen reines Art déco.
+
+Nichts ist hier Zufall. Teppiche, Möbel und Lampen wurden für genau diese Räume entworfen. Der Leuchter in der Eingangshalle wiegt 500 Kilo. Zu den Gästen gehörten der Maler René Magritte, der Komponist Erik Satie und der spätere israelische Staatsgründer David Ben-Gurion.
+
+## Die Bilder
+An den Wänden hängen Werke von James Ensor, Vincent van Gogh und Pieter Bruegel dem Älteren. Am stärksten vertreten ist Gustave van de Woestijne, den David van Buuren förderte. 2013 brachen Diebe ein und stahlen mehrere Gemälde.
+
+## Im Garten
+Geh unbedingt hinaus. Ein Labyrinth aus Hecken erzählt in sieben Skulpturen vom Hohelied der Liebe aus der Bibel. Auch der Garten der Herzen gehört dazu, den der Gartenarchitekt René Pechère 1970 entwarf.`},
+{id:59, q:"Hôtel Solvay Bruxelles", n:"Hôtel Solvay", c:"kolonial", lat:50.82632, lon:4.36528, m:60, r:2, rain:1,
+ wp:["en:Hôtel Solvay"], o:[["visit.brussels: Art-Nouveau-Pass","https://www.visit.brussels/en/visitors/what-to-do/art-nouveau-pass"],["Nomado: Hôtel Solvay besuchen","https://www.nomadotravel.app/en/attractions/hotel-solvay"]],
+ s:"Victor Hortas prachtvollstes Stadthaus, bis zur Türklingel vom Meister selbst entworfen. UNESCO-Welterbe und erst seit 2021 für Besucher offen.",
+ t:"Nur an wenigen Tagen und mit vorher gebuchter Zeit, meist donnerstags und samstags. Kinder unter 10 dürfen nicht mit auf die Führung. Die Fassade siehst du jederzeit.",
+ l:`## Vor dem Haus
+Geld spielte hier keine Rolle. Armand Solvay, der Sohn des Chemie-Industriellen Ernest Solvay, gab dem jungen Architekten Victor Horta freie Hand. Von 1895 bis 1900 entstand dieses Haus an der vornehmen Avenue Louise. Die Fassade scheint sich zu bewegen: Stein wölbt sich, Eisen wächst wie eine Pflanze an den Balkonen empor. Bis 2024 wurde sie gründlich restauriert.
+
+## Drinnen
+Horta entwarf alles selbst: Möbel, Teppiche, Lampen, das Geschirr und sogar die Türklingel. Er verwendete Marmor, Onyx, Bronze und tropische Hölzer. Das Licht fällt von oben in das große Treppenhaus. An dessen Ausmalung arbeitete der Maler Théo van Rysselberghe mit, der sein Bild aus lauter kleinen Farbpunkten zusammensetzte.
+
+## Die Rettung
+In den 1950er Jahren, als viele Häuser dieser Art abgerissen wurden, kaufte die Familie Wittamer das Gebäude. Sie pflegte es und bewahrte fast die ganze Einrichtung. Seit 2000 gehört es mit drei weiteren Häusern von Horta zum Welterbe der UNESCO. Im Januar 2021 öffnete es zum ersten Mal regelmäßig seine Türen.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 BX.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 51 ? "2027-01" : "2026-12"; delete p.o;
 });
 
 /* ---------- Brüssel: Stadt-Infos, Viertel, Essen, Termine, Skyline, Anmeldung ---------- */
@@ -672,7 +780,7 @@ Tagsüber ist es oft voll. Früh am Morgen und spät am Abend gehört dir der Pl
 Die Rue Antoine Dansaert ist die Straße der belgischen Mode. Gleich daneben, an der Place Saint-Géry, wird es abends laut und lustig. Hier soll Brüssel vor über tausend Jahren entstanden sein.
 
 Weiter nördlich erreichst du den Kanal. In der alten Citroën-Werkstatt hat Ende November 2026 das große Kunstmuseum KANAL eröffnet, und bei Tour und Taxis isst du unter den Dächern eines Güterbahnhofs.`},
-{k:"royal", n:"Königsviertel & Sablon", c:"#B24A3A", s:"Museen, Mont des Arts, Königspalast, Chocolatiers am Sablon", tags:["Museen","Elegant"], top:[14,18,17,22,16], ids:[31],
+{k:"royal", n:"Königsviertel & Sablon", c:"#B24A3A", s:"Museen, Mont des Arts, Königspalast, Chocolatiers am Sablon", tags:["Museen","Elegant"], top:[14,18,17,22,16], ids:[31,54],
  poly:[[50.8455,4.3580],[50.8480,4.3622],[50.8520,4.3630],[50.8552,4.3640],[50.8552,4.3685],[50.8500,4.3690],[50.8420,4.3690],[50.8380,4.3610],[50.8385,4.3560],[50.8412,4.3530],[50.8425,4.3510],[50.8447,4.3553]],
  x:`Oben auf dem Hügel wohnten die Mächtigen. Heute findest du hier den Königspalast, den schnurgeraden Park und die besten Museen der Stadt: Magritte, Bruegel und die Musikinstrumente im schwarzen Jugendstilhaus Old England.
 
@@ -686,14 +794,14 @@ Danach ist der Sablon genau richtig. An dem eleganten Platz sitzen berühmte Cho
 Über dem Viertel thront der riesige Justizpalast. Für ihn mussten viele Bewohner ihre Häuser verlassen, das hat man hier nie vergessen. Ein gläserner Aufzug bringt dich kostenlos hinauf zur Aussichtsterrasse.
 
 Am besten kommst du am Vormittag, wenn der Markt läuft. Danach trinkst du einen Kaffee am Platz und hörst mit etwas Glück noch ein paar Worte im alten Brüsseler Dialekt.`},
-{k:"eu", n:"Europaviertel & Jubelpark", c:"#5B8DD6", s:"EU-Parlament, Museen, Triumphbogen, Jugendstil am Square Ambiorix", tags:["EU","Museen","Parks"], top:[32,34,35,33,36],
+{k:"eu", n:"Europaviertel & Jubelpark", c:"#5B8DD6", s:"EU-Parlament, Museen, Triumphbogen, Jugendstil am Square Ambiorix", tags:["EU","Museen","Parks"], top:[32,34,35,33,36], ids:[51,52,53],
  poly:[[50.8500,4.3690],[50.8500,4.3900],[50.8480,4.4020],[50.8350,4.4020],[50.8340,4.3850],[50.8345,4.3720],[50.8375,4.3690],[50.8420,4.3690]],
  x:`Glas, Beton und viele Menschen mit Ausweis um den Hals: Hier wird Europa gemacht. Das Viertel wirkt am Wochenende etwas leer, hat aber mehr zu bieten, als man denkt.
 
 Das Haus der Europäischen Geschichte und das Parlamentarium kosten keinen Eintritt. Nebenan stehen im Museum der Naturwissenschaften die berühmten Iguanodons. Im Jubelpark erhebt sich ein gewaltiger Triumphbogen mit drei weiteren Museen.
 
 Zwischendurch lohnt der Weg zum Square Ambiorix mit seinen Teichen und der verspielten Maison Saint-Cyr. Und an der Place Jourdan stehen die Leute Schlange für die Fritten von Maison Antoine.`},
-{k:"ixelles", n:"Ixelles & Châtelain", c:"#4FA36B", s:"Teiche, Place Flagey, Abtei La Cambre, Matongé, Jugendstil", tags:["Cafés","Jugendstil","Grün"], top:[38,39,40,48],
+{k:"ixelles", n:"Ixelles & Châtelain", c:"#4FA36B", s:"Teiche, Place Flagey, Abtei La Cambre, Matongé, Jugendstil", tags:["Cafés","Jugendstil","Grün"], top:[38,39,40,48], ids:[57,59],
  poly:[[50.8380,4.3610],[50.8420,4.3690],[50.8375,4.3690],[50.8345,4.3720],[50.8340,4.3850],[50.8250,4.3850],[50.8140,4.3780],[50.8160,4.3650],[50.8260,4.3590],[50.8330,4.3565]],
  x:`Ixelles ist das Brüssel zum Wohnen und Ausgehen. An der Place Flagey steht das Radiohaus, das wie ein Schiff aussieht, dahinter ziehen sich zwei Teiche bis zu den stillen Gärten der Abtei La Cambre.
 
@@ -707,7 +815,7 @@ Im Norden, an der Porte de Namur, liegt Matongé, das kongolesische Viertel mit 
 Weiter oben am Hang wird es vornehmer. Dort steht das Wohnhaus von Victor Horta mit seinem goldenen Treppenhaus, nicht weit davon die Maison Hannon. Fast jede Straße hat hier eine schöne Fassade.
 
 Unten Richtung Südbahnhof, schon in der Gemeinde Anderlecht, braut die Familie von Cantillon ihr saures Lambic wie vor hundert Jahren. Rund um den Bahnhof solltest du abends gut auf deine Sachen achten.`},
-{k:"nord", n:"Laeken, Atomium & der Norden", c:"#7C8B2F", far:1, s:"Atomium, Mini-Europe, Gewächshäuser, Basilika, Train World", tags:["Halber Tag","Mit der Metro"], top:[43,45,46,47],
+{k:"nord", n:"Laeken, Atomium & der Norden", c:"#7C8B2F", far:1, s:"Atomium, Mini-Europe, Gewächshäuser, Basilika, Train World", tags:["Halber Tag","Mit der Metro"], top:[43,45,46,47], ids:[55,56],
  poly:[[50.8680,4.3500],[50.8660,4.3420],[50.8580,4.3300],[50.8600,4.3050],[50.8800,4.3050],[50.9050,4.3250],[50.9050,4.3600],[50.8900,4.3950],[50.8740,4.3950],[50.8720,4.3650]],
  x:`Für den Norden brauchst du Metro, Tram oder Zug, denn die Ziele liegen weit auseinander. Das bekannteste ist das Atomium auf dem Gelände der Weltausstellung von 1958. Direkt daneben zeigt Mini-Europe die Bauwerke des Kontinents im Kleinformat.
 

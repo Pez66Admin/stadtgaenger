@@ -520,11 +520,167 @@ Franz Marc und Wassily Kandinsky fanden in diesem Museum Anregungen für ihre ei
 
 Nach München brachte ihn der Kolonialoffizier Max von Stetten in den 1890er Jahren. Forschende aus Kamerun und Deutschland haben untersucht, wie er an seine Sammlung kam. Der kamerunische Wissenschaftler Albert Gouaffo geht davon aus, dass der Pfosten bei einem Militärzug geraubt wurde.
 
-Umstritten ist auch der Tangué, ein geschnitzter und bemalter Schiffsschnabel aus Duala. Max Buchner, der spätere Direktor des Museums, nahm ihn 1884 bei einem gewaltsamen Angriff an sich. Das Museum spricht sich inzwischen selbst für die Rückgabe aus. Anfang 2026 war sie noch nicht erfolgt.`}
+Umstritten ist auch der Tangué, ein geschnitzter und bemalter Schiffsschnabel aus Duala. Max Buchner, der spätere Direktor des Museums, nahm ihn 1884 bei einem gewaltsamen Angriff an sich. Das Museum spricht sich inzwischen selbst für die Rückgabe aus. Anfang 2026 war sie noch nicht erfolgt.`},
+{id:46, q:"Staatliches Museum Ägyptischer Kunst München", n:"Ägyptisches Museum", c:"museum", lat:48.14725, lon:11.56850, m:75, r:2, rain:1,
+ wp:["de:Staatliches Museum Ägyptischer Kunst"], o:[["muenchen.de: Museum Ägyptischer Kunst","https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-aegyptischer-kunst"]],
+ s:"Rund 5000 Jahre Kunst vom Nil in einem Museum, das komplett unter der Erde liegt. Schon der Weg hinunter erinnert an den Gang in eine Grabkammer.",
+ t:"Montags geschlossen, dienstags bis 20 Uhr offen. Sonntags nur 1 € Eintritt, sonst 7 €. Liegt gegenüber der Alten Pinakothek.",
+ l:`## Der Abstieg
+Du stehst vor einer hohen Betonwand mit einem schmalen Portal, und vom Museum ist fast nichts zu sehen. Das ist Absicht. Der Architekt Peter Böhm hat alle Ausstellungsräume unter die Erde gelegt. 2013 wurde der Neubau eröffnet, das Haus teilt sich das Museum mit der Hochschule für Fernsehen und Film. Vorher war die Sammlung in der Residenz untergebracht.
+
+Die Ursprünge reichen weit zurück. Schon Herzog Albrecht der Fünfte besaß im 16. Jahrhundert Stücke aus Ägypten. Später kaufte Kronprinz Ludwig in Paris Kunstwerke, die Napoleon aus Rom mitgenommen hatte.
+
+## Die Höhepunkte
+Such nach dem kleinen Glaskelch von Pharao Thutmosis dem Dritten. Er entstand um 1450 vor Christus und gilt als das älteste sicher datierbare Glasgefäß der Welt.
+
+Ungewöhnlich ist auch die Doppelstatue des Königs Niuserre: Sie zeigt denselben Herrscher zweimal nebeneinander, einmal jung und einmal alt. Und aus Babylon stammt ein schreitender Löwe aus glasierten Ziegeln, von der Prozessionsstraße am berühmten Ischtar-Tor.
+
+## Achte auf die Wände
+Die Einführungstexte stehen hier direkt auf dem nackten Beton. Licht, Stein und Stille machen viel vom Zauber aus. Nimm dir Zeit und geh nah an die Figuren heran.`},
+{id:47, q:"Archäologische Staatssammlung München", n:"Archäologische Staatssammlung", c:"museum", lat:48.14389, lon:11.59111, m:75, r:1, rain:1,
+ wp:["de:Archäologische Staatssammlung"], o:[["muenchen.de: Archäologische Staatssammlung","https://www.muenchen.de/sehenswuerdigkeiten/museen/archaeologische-staatssammlung"]],
+ s:"Bayerns Geschichte aus dem Boden: Steinzeit, Kelten, Römer und frühes Mittelalter. Seit der Wiedereröffnung 2024 modern und spannend inszeniert, direkt am Englischen Garten.",
+ t:"Montags geschlossen, sonntags 1 € Eintritt, sonst 7 €. Oben gibt es eine Dachterrasse mit Bar.",
+ l:`## Das rostige Haus
+Keine Sorge, das Gebäude verfällt nicht. Die Fassade besteht aus Stahl, der absichtlich rostet und dadurch eine schützende Schicht bekommt. Der Bau stammt von 1976. Ab 2016 war er geschlossen und wurde für 66 Millionen Euro saniert. Seit April 2024 ist er wieder offen, mit einer neuen Ausstellungshalle unter der Erde.
+
+## Aus dem Boden Bayerns
+Rund 20 Millionen Funde gehören zur Sammlung, zu sehen sind etwa 15.000. Die Reise beginnt in der Altsteinzeit. Achte auf die Rote von Mauern, eine rund 27.000 Jahre alte Figur aus Kalkstein, und auf eine Flöte aus Rehknochen, rund 15.000 Jahre alt.
+
+Dann kommen die Kelten mit ihren kleinen gewölbten Goldmünzen. Im Volksmund heißen sie Regenbogenschüsselchen, weil man glaubte, sie lägen dort, wo ein Regenbogen die Erde berührt. Es folgen die Römer mit ihren Lagern und Göttern und die reichen Gräber des frühen Mittelalters.
+
+## Ein Irrtum im Museum
+Eine Mumie galt hier lange als Mädchen aus dem Dachauer Moos. Erst 2007 stellte sich heraus: Sie ist eine Inka und kommt aus Südamerika.`},
+{id:48, q:"Sammlung Schack München", n:"Sammlung Schack", c:"museum", lat:48.14228, lon:11.59342, m:50, r:1, g:1, rain:1,
+ wp:["de:Sammlung Schack"], o:[["muenchen.de: Sammlung Schack","https://www.muenchen.de/sehenswuerdigkeiten/museen/sammlung-schack"]],
+ s:"Die private Galerie des Grafen Schack mit deutscher Malerei der Romantik und des 19. Jahrhunderts: Böcklin, Feuerbach, Schwind, Lenbach. Ruhig und stimmungsvoll.",
+ t:"Offen Mittwoch bis Sonntag. 4 €, sonntags 1 €. Während der Sanierung der Neuen Pinakothek hängen auch von dort Bilder hier. Nicht rollstuhlgerecht.",
+ l:`## Der Graf und seine Maler
+Adolf Friedrich von Schack war Dichter und Sammler. 1856 kam er nach München. Originale kaufte er bewusst nur von deutschen Malern, und mit dem Realismus seiner Zeit konnte er wenig anfangen. Bei ihm hängen Sagen, Sehnsucht und Italien.
+
+Als Schack 1894 starb, erbte Kaiser Wilhelm der Zweite die Sammlung. Er ließ sie in München und gab ihr dieses Haus, das 1909 eröffnet wurde. Der Architekt war Max Littmann. Nebenan, im selben Gebäudekomplex, saß die preußische Gesandtschaft.
+
+## In den Räumen
+Such nach der Villa am Meer von Arnold Böcklin, einem der geheimnisvollsten Bilder des Hauses, und nach dem Hirtenknaben von Franz von Lenbach, der rücklings im Gras liegt und in den Himmel blinzelt. Moritz von Schwind führt dich in eine Welt aus Märchen und stillen Abschieden.
+
+Schack ließ außerdem berühmte italienische Gemälde kopieren, etwa von Tizian. So konnten die Münchner Meisterwerke aus Venedig und Florenz sehen, ohne über die Alpen zu reisen.`},
+{id:49, q:"Haus der Kunst München", n:"Haus der Kunst", c:"museum", lat:48.14417, lon:11.58583, m:75, r:2, rain:1,
+ wp:["de:Haus der Kunst"], o:[["muenchen.de: Haus der Kunst","https://www.muenchen.de/sehenswuerdigkeiten/museen/haus-der-kunst"]],
+ s:"Große Ausstellungen zeitgenössischer Kunst in einem Bau mit schwerer Vergangenheit: 1937 eröffnete ihn Hitler als Vorzeigemuseum. Gleich daneben liegt die Eisbachwelle.",
+ t:"Dienstags geschlossen, sonst 10 bis 20 Uhr. Am letzten Freitag im Monat ab 16 Uhr freier Eintritt. Die Archiv-Galerie zur Geschichte des Hauses ist kostenlos.",
+ l:`## Vor den Säulen
+Lang, schwer und einschüchternd: So sollte dieses Haus wirken. Hitler beauftragte den Architekten Paul Ludwig Troost, legte 1933 den Grundstein und eröffnete es im Juli 1937 mit der Großen Deutschen Kunstausstellung. Gezeigt wurde, was dem Regime gefiel.
+
+Nur einen Tag später begann wenige Schritte entfernt, am Hofgarten, die Ausstellung Entartete Kunst. Dort wurden Künstler der Moderne öffentlich verhöhnt.
+
+## Die Wende
+Den Krieg überstand das Gebäude fast unbeschädigt, danach nutzten es amerikanische Soldaten als Offizierskasino. Dann kehrte die verfemte Kunst zurück. 1955 war hier sogar Picassos Guernica zu sehen, sein großes Bild gegen den Krieg.
+
+Heute hat das Haus keine eigene Sammlung. Es zeigt wechselnde Ausstellungen, Musik und Performances aus aller Welt. Das ist vielleicht die beste Antwort auf seine Geschichte.
+
+## Die Goldene Bar
+Wirf einen Blick in die Goldene Bar am östlichen Ende der Nordseite. Die Landkarten auf Blattgold malte Karl Heinz Dallinger. Sie erzählen, woher Getränke und Genussmittel kommen. Im Untergeschoss des Westflügels liegt der bekannte Club P1.`},
+{id:50, q:"Glyptothek München", n:"Glyptothek und Antikensammlungen", c:"museum", lat:48.14631, lon:11.56564, m:90, r:2, rain:1,
+ wp:["de:Glyptothek (München)","de:Staatliche Antikensammlungen"], o:[["muenchen.de: Glyptothek","https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/glyptothek"],["muenchen.de: Staatliche Antikensammlungen","https://www.muenchen.de/sehenswuerdigkeiten/museen/staatliche-antikensammlungen"]],
+ s:"Griechische und römische Skulpturen von Weltrang in stillen Backsteinräumen, dazu gegenüber Vasen, Gold und Glas der Antike. Zwei Tempel am Königsplatz.",
+ t:"Beide montags geschlossen. Die Glyptothek hat donnerstags bis 20 Uhr offen, die Antikensammlungen mittwochs. Je 6 €, sonntags je 1 €.",
+ l:`## Ludwigs teure Leidenschaft
+Kronprinz Ludwig wollte München zur Kunststadt machen und kaufte in ganz Europa antike Skulpturen. Sein Vater, König Max Joseph, schimpfte über den verrückten Sohn, der sein Geld für alten Plunder ausgebe. Ludwig ließ sich nicht beirren. Von 1816 bis 1830 baute Leo von Klenze für die Sammlung dieses Haus.
+
+Im Krieg wurde es schwer getroffen, die Fresken wurden beschädigt und nicht wiederhergestellt. Seit der Wiedereröffnung 1972 stehen die Figuren vor schlichtem, hellem Mauerwerk.
+
+## In der Glyptothek
+Der Star ist der Barberinische Faun, ein schlafender Satyr, der sich ohne jede Scham auf einem Felsen räkelt. Er ist über 2200 Jahre alt. Ludwig erwarb ihn 1813, doch der Vatikan hielt ihn jahrelang fest. Erst 1820 kam er in München an.
+
+Sieh dir auch die Giebelfiguren vom Tempel der Insel Ägina an, kämpfende und sterbende Krieger, und die Trunkene Alte, die selig ihre Weinflasche umklammert.
+
+## Gegenüber
+Im Tempel auf der anderen Seite des Platzes zeigen die Antikensammlungen kleinere Schätze. Berühmt ist die Trinkschale des Malers Exekias: Der Weingott Dionysos segelt in einem Boot, aus dem Weinreben wachsen, umringt von Delfinen. Auf einem römischen Glas aus Köln steht ein guter Rat: Trinke noch viele Jahre.`},
+{id:51, q:"Museum Mensch und Natur München", n:"Museum Mensch und Natur", c:"museum", lat:48.16028, lon:11.50384, m:75, r:1, rain:1,
+ wp:["de:Museum Mensch und Natur"], o:[["muenchen.de: Museum Mensch und Natur","https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-mensch-und-natur"]],
+ s:"Naturkunde zum Anfassen im Nordflügel von Schloss Nymphenburg, von der Entstehung der Erde bis zum menschlichen Gehirn. Hier steht auch der berühmte Bär Bruno.",
+ t:"Montags geschlossen. 3,50 €, unter 18 frei. Ein großer Umbau ist geplant, dann schließt das Haus länger. Ideal mit Kindern und bei Regen.",
+ l:`Im Nordflügel von Schloss Nymphenburg wird es überraschend bunt. Seit 1990 erzählt das Museum hier, wie die Erde entstand, wie sich das Leben entwickelte und wie der Mensch funktioniert. Bei den Mineralien funkelt ein 760 Kilo schwerer Bergkristall aus Arkansas, und für Kinder gibt es eine eigene Abteilung zum spielerischen Entdecken.
+
+Der bekannteste Bewohner steht ausgestopft in einer Szene: der Braunbär mit dem amtlichen Namen JJ1, den alle nur Bruno nennen. 2006 wanderte er aus den Alpen nach Bayern ein, als erster wilder Bär seit rund 170 Jahren. Er riss Schafe und plünderte Bienenstöcke, wurde zum Medienstar und schließlich erschossen. Darüber wurde im ganzen Land gestritten. Seit 2008 ist er hier zu sehen.
+
+Für die Zukunft plant der Freistaat ein viel größeres Naturkundemuseum an diesem Ort. Wann der Umbau beginnt, steht noch nicht fest. Das Museum lässt sich wunderbar mit dem Schlosspark und dem nahen Botanischen Garten verbinden.`},
+{id:52, q:"Deutsches Museum Verkehrszentrum München", n:"Verkehrszentrum des Deutschen Museums", c:"museum", lat:48.13253, lon:11.54297, m:90, r:2, rain:1,
+ wp:["de:Deutsches Museum Verkehrszentrum"], o:[["muenchen.de: Verkehrszentrum","https://www.muenchen.de/sehenswuerdigkeiten/museen/deutsches-museum-verkehrszentrum"]],
+ s:"Lokomotiven, Straßenbahnen, Kutschen, Fahrräder und Autos in drei großen alten Messehallen, darunter der erste Motorwagen von Carl Benz.",
+ t:"Täglich 9 bis 17 Uhr, auch montags. Kein Restaurant, nur Automaten und Tische. U-Bahn Schwanthalerhöhe, gleich bei der Bavaria.",
+ l:`## Die Hallen
+Diese drei Hallen sind selbst ein Denkmal. Sie wurden 1908 für das neue Münchner Messegelände eröffnet und gehören zu den frühen großen Bauten aus Stahlbeton. In Halle eins gab es auch Konzerte: Am 12. September 1910 erklang hier zum ersten Mal die achte Sinfonie von Gustav Mahler. 1936 saßen in derselben Halle Schachspieler aus vielen Ländern an den Brettern.
+
+## Was du siehst
+Seit 2003 zeigt das Deutsche Museum hier seine Fahrzeuge, rund 275 Stück. Jede Halle hat ihr Thema: Stadtverkehr, Reisen sowie Mobilität und Technik. Du gehst zwischen Dampflokomotiven, Straßenbahnen, Kutschen und Rennwagen umher.
+
+Der wichtigste Schatz steht in Halle drei: der Motorwagen von Carl Benz aus dem Jahr 1886. Das zarte Gefährt mit drei Rädern gilt als das erste moderne Auto der Welt.
+
+## Mit Kindern
+Es gibt eine Röhrenrutsche und einen Simulator, an dem du selbst eine S-Bahn steuern kannst. Draußen lädt der Bavariapark zu einer Pause ein.`},
+{id:53, q:"Deutsches Jagd- und Fischereimuseum München", n:"Jagd- und Fischereimuseum", c:"museum", lat:48.13842, lon:11.57108, m:60, r:1, rain:1,
+ wp:["de:Deutsches Jagd- und Fischereimuseum"], o:[["muenchen.de: Jagd- und Fischereimuseum","https://www.muenchen.de/sehenswuerdigkeiten/museen/jagd-und-fischereimuseum"]],
+ s:"Tiere, Jagdschlitten, Angeln und echte Wolpertinger in der ehemaligen Augustinerkirche, mitten in der Fußgängerzone. Vor der Tür wartet ein Wildschwein aus Bronze.",
+ t:"Täglich 9.30 bis 17 Uhr, letzter Einlass 16.15 Uhr. 7 €. Nur über Treppen erreichbar, kein Aufzug.",
+ l:`Vor dir steht eine Kirche, in der niemand mehr betet. Die Augustinerkirche gehörte einst zu einem Kloster. Heute wohnen hier Hirsche, Bären und Fische. Das Museum begann 1938 in Schloss Nymphenburg, unter der Schirmherrschaft von Hermann Göring. Im Krieg wurde vieles ausgelagert, und was in München blieb, wurde geplündert. Seit dem Hubertustag 1966 ist es in der alten Kirche zu Hause. Die Fischerei kam erst 1982 in den Namen.
+
+Drinnen findest du rund 1000 präparierte Tiere, manche darfst du anfassen. Dazu kommen alte Jagdwaffen, prunkvolle Schlitten und ein Riesenhirsch, eine Art, die längst ausgestorben ist. Ein Waldpfad mit Bildschirmen führt dich ohne lange Texttafeln durch die Natur.
+
+Und dann sind da die Wolpertinger: bayerische Fabelwesen, zusammengesetzt aus Hase, Ente, Reh und allem, was dem Präparator gerade einfiel. Einheimische erzählen Gästen gern mit ernster Miene, man könne sie nachts bei Vollmond fangen. Hier ist der Beweis, dass es sie gibt. Oder eben nicht.`},
+{id:54, q:"Tierpark Hellabrunn München", n:"Tierpark Hellabrunn", c:"spaziergang", lat:48.09722, lon:11.55417, m:180, r:2,
+ wp:["de:Tierpark Hellabrunn"], o:[["muenchen.de: Tierpark Hellabrunn","https://www.muenchen.de/sehenswuerdigkeiten/tierpark-hellabrunn/besucherservice"]],
+ s:"Münchens Zoo in den grünen Isarauen, mit Elefanten, Eisbären und einer riesigen begehbaren Vogelvoliere. Er gilt als erster Zoo der Welt, der Tiere nach Erdteilen ordnete.",
+ t:"Ganzjährig täglich ab 9 Uhr, im Winter bis 17 Uhr. U-Bahn Thalkirchen, dann über die Isarbrücke. Plane mindestens drei Stunden ein.",
+ l:`## Ein Zoo am Fluss
+Du bist in den Isarauen, und das merkst du überall: Bäche und Kanäle ziehen sich durch das Gelände, rund 25 Brücken führen darüber. Manche nennen Hellabrunn deshalb das Venedig unter den Zoos. Oft trennt dich nur ein Wassergraben von den Tieren.
+
+Eröffnet wurde der Tierpark 1911. Nach dem Ersten Weltkrieg ging ihm das Geld aus, 1922 musste er schließen. Sechs Jahre später startete Direktor Heinz Heck neu, mit einer neuen Idee: Die Tiere sollten nach ihrer Heimat geordnet sein, Asien bei Asien, Afrika bei Afrika. So wurde Hellabrunn zum ersten Geozoo der Welt.
+
+## Darauf solltest du achten
+Das Elefantenhaus von 1914 sieht mit seiner Kuppel aus wie eine byzantinische Kirche. Entworfen hat es Emanuel von Seidl. Die Kuppel musste erneuert werden: Die alte wurde 2014 gesprengt.
+
+An der Großvoliere von 1980 hat Frei Otto mitgeplant, der auch am Zeltdach des Olympiastadions beteiligt war. Ein feines Netz aus Edelstahl spannt sich bis 18 Meter hoch über Bäume und Wasser, und du gehst mitten zwischen den Vögeln hindurch.
+
+In der Polarwelt leben Eisbären und Pinguine, im Urwaldhaus Gorillas und Schimpansen.`},
+{id:55, q:"Allianz Arena München", n:"Allianz Arena und FC Bayern Museum", c:"streetart", lat:48.21879, lon:11.62363, m:120, r:2,
+ wp:["de:Allianz Arena"], o:[["muenchen.de: FC Bayern Museum","https://www.muenchen.de/sehenswuerdigkeiten/museen/fc-bayern-museum"]],
+ s:"Das Stadion des FC Bayern mit seiner leuchtenden Hülle aus Luftkissen, entworfen von Herzog & de Meuron. Drinnen das große Vereinsmuseum und Führungen durch die Arena.",
+ t:"Museum täglich 10 bis 18 Uhr, an Spieltagen andere Zeiten. Arena-Touren vorher online buchen. U-Bahn U6 bis Fröttmaning, dann ein Stück zu Fuß.",
+ l:`## Das Schlauchboot
+Schlauchboot, Autoreifen, Luftkissen: Die Münchner haben viele Spitznamen für dieses Stadion. Das Schweizer Büro Herzog und de Meuron hat es entworfen, 2005 wurde es eröffnet. Der Bau kostete rund 340 Millionen Euro, wenn man die Finanzierung mitrechnet.
+
+Die Hülle besteht aus 2784 Kissen aus Folie, nur 0,2 Millimeter dick und mit Luft gefüllt. Gut tausend davon können leuchten. Spielt der FC Bayern, strahlt die Arena rot. An klaren Abenden soll man sie sogar von österreichischen Berggipfeln aus sehen.
+
+## Drinnen
+Bei Spielen der Bundesliga passen rund 75.000 Menschen hinein. Die Ränge sind steil, damit alle nah am Rasen sitzen. Seit 2022 wird hier sogar American Football gespielt, mit Partien der nordamerikanischen Profiliga NFL.
+
+Im Museum des FC Bayern siehst du die Pokale und Geschichten aus über 120 Jahren Verein. Auf der Arena-Tour kommst du an Orte, die sonst den Spielern vorbehalten sind.`},
+{id:56, q:"Botanischer Garten München-Nymphenburg", n:"Botanischer Garten", c:"spaziergang", lat:48.16250, lon:11.50167, m:90, r:2,
+ wp:["de:Botanischer Garten München-Nymphenburg"], o:[["muenchen.de: Botanischer Garten","https://www.muenchen.de/en/sights/museums/botanical-garden"]],
+ s:"Ein 21 Hektar großer Garten neben dem Nymphenburger Schlosspark, mit historischen Gewächshäusern, Alpinum und Rhododendronhain. Im Winter fliegen hier tropische Schmetterlinge.",
+ t:"Täglich ab 9 Uhr, im Sommer bis 18, im Winter bis 16.30 Uhr. Die Gewächshäuser schließen eine halbe Stunde früher. 5,50 €, unter 18 frei. Tram 17.",
+ l:`## Warum gerade hier?
+Münchens erster Botanischer Garten lag seit 1812 mitten in der Stadt, am heutigen Stachus. Doch die Stadt wuchs, und die Luft wurde schlechter. Darum plante man draußen in Nymphenburg einen neuen Garten. Im Mai 1914 wurde er eröffnet.
+
+## Draußen
+Hinter dem Hauptgebäude liegt der Schmuckhof mit seinen Blumenbeeten. Von dort kannst du dich treiben lassen: im Mai und Juni zum Rhododendronhain, im Sommer in den Rosengarten mit seinem Café, und jederzeit ins Alpinum am großen Teich, wo Bergpflanzen aus aller Welt zwischen Felsen wachsen.
+
+## Im Glashaus
+Die Gewächshäuser aus Eisen, Holz und Glas sind über hundert Jahre alt und rund 4500 Quadratmeter groß. Du gehst durch feuchten Regenwald, kühlen Bergwald und trockene Wüste. In den Wintermonaten flattern tropische Schmetterlinge frei um dich herum. Wer eine Brille trägt, sieht an kalten Tagen beim Eintreten erst einmal gar nichts.`},
+{id:57, q:"Karlsplatz Stachus München", n:"Karlsplatz (Stachus) und Karlstor", c:"viertel", lat:48.13920, lon:11.56580, m:15, r:2,
+ wp:["de:Stachus","de:Karlstor (München)"], o:[["muenchen.de: Karlsplatz (Stachus)","https://www.muenchen.de/sehenswuerdigkeiten/sehenswerte-plaetze/karlsplatz-stachus"],["Wikipedia (englisch): Karlsplatz (Stachus)","https://en.wikipedia.org/wiki/Karlsplatz_(Stachus)"]],
+ s:"Das westliche Tor zur Altstadt, mit dem gotischen Karlstor, einem halbrunden Platz und einem großen Brunnen. Im Winter wird hier Schlittschuh gelaufen.",
+ t:"Im Sommer kühlt dich der Brunnen, im Winter steht hier eine Eisbahn. Unter dem Platz liegen Läden und der Knoten von S-Bahn und U-Bahn.",
+ l:`Offiziell heißt dieser Platz seit 1797 Karlsplatz, nach Kurfürst Karl Theodor. Nur sagt das kaum ein Münchner. Der Kurfürst war unbeliebt, und so blieb man beim Stachus. Das war der Wirt Eustachius Föderl, der hier eine Gaststätte mit Garten hatte. Sogar in der U-Bahn wird der Platz so angesagt.
+
+Das Karlstor vor dir ist viel älter als sein Name. Schon 1301 wird es erwähnt, damals als Neuhauser Tor in der Stadtmauer. Die halbrunden Häuser links und rechts baute Gabriel von Seidl um 1900. Zusammen mit dem Isartor und dem Sendlinger Tor ist es eines der drei großen Stadttore, die noch stehen.
+
+Der Brunnen davor stammt aus dem Jahr 1972. Rund 200 Düsen formen eine Glocke aus Wasser und übertönen den Verkehr. Dreh dich einmal um: Auf der anderen Straßenseite steht der mächtige neubarocke Justizpalast. Und unter deinen Füßen liegt ein Bauwerk, das bei der Eröffnung 1970 als größtes unterirdisches Gebäude Europas galt.`}
   ]
 };
 // Quellen je Ort: deutsche Wikipedia-Artikel aus wp plus weitere Quellen aus o
 MU.pois.forEach(p => {
   p.src = [...(p.wp||[]).filter(w => w.startsWith("de:")).map(w => { const t = w.slice(3); return ["Wikipedia: " + t, "https://de.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 45 ? "2027-01" : "2026-12"; delete p.o;
 });

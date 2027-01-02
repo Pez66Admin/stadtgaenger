@@ -69,7 +69,7 @@ Tagsüber ist es oft voll. Früh am Morgen und spät am Abend gehört dir der Pl
 Die Rue Antoine Dansaert ist die Straße der belgischen Mode. Gleich daneben, an der Place Saint-Géry, wird es abends laut und lustig. Hier soll Brüssel vor über tausend Jahren entstanden sein.
 
 Weiter nördlich erreichst du den Kanal. In der alten Citroën-Werkstatt hat Ende November 2026 das große Kunstmuseum KANAL eröffnet, und bei Tour und Taxis isst du unter den Dächern eines Güterbahnhofs.`},
-{k:"royal", n:"Königsviertel & Sablon", c:"#B24A3A", s:"Museen, Mont des Arts, Königspalast, Chocolatiers am Sablon", tags:["Museen","Elegant"], top:[14,18,17,22,16], ids:[31],
+{k:"royal", n:"Königsviertel & Sablon", c:"#B24A3A", s:"Museen, Mont des Arts, Königspalast, Chocolatiers am Sablon", tags:["Museen","Elegant"], top:[14,18,17,22,16], ids:[31,54],
  poly:[[50.8455,4.3580],[50.8480,4.3622],[50.8520,4.3630],[50.8552,4.3640],[50.8552,4.3685],[50.8500,4.3690],[50.8420,4.3690],[50.8380,4.3610],[50.8385,4.3560],[50.8412,4.3530],[50.8425,4.3510],[50.8447,4.3553]],
  x:`Oben auf dem Hügel wohnten die Mächtigen. Heute findest du hier den Königspalast, den schnurgeraden Park und die besten Museen der Stadt: Magritte, Bruegel und die Musikinstrumente im schwarzen Jugendstilhaus Old England.
 
@@ -83,14 +83,14 @@ Danach ist der Sablon genau richtig. An dem eleganten Platz sitzen berühmte Cho
 Über dem Viertel thront der riesige Justizpalast. Für ihn mussten viele Bewohner ihre Häuser verlassen, das hat man hier nie vergessen. Ein gläserner Aufzug bringt dich kostenlos hinauf zur Aussichtsterrasse.
 
 Am besten kommst du am Vormittag, wenn der Markt läuft. Danach trinkst du einen Kaffee am Platz und hörst mit etwas Glück noch ein paar Worte im alten Brüsseler Dialekt.`},
-{k:"eu", n:"Europaviertel & Jubelpark", c:"#5B8DD6", s:"EU-Parlament, Museen, Triumphbogen, Jugendstil am Square Ambiorix", tags:["EU","Museen","Parks"], top:[32,34,35,33,36],
+{k:"eu", n:"Europaviertel & Jubelpark", c:"#5B8DD6", s:"EU-Parlament, Museen, Triumphbogen, Jugendstil am Square Ambiorix", tags:["EU","Museen","Parks"], top:[32,34,35,33,36], ids:[51,52,53],
  poly:[[50.8500,4.3690],[50.8500,4.3900],[50.8480,4.4020],[50.8350,4.4020],[50.8340,4.3850],[50.8345,4.3720],[50.8375,4.3690],[50.8420,4.3690]],
  x:`Glas, Beton und viele Menschen mit Ausweis um den Hals: Hier wird Europa gemacht. Das Viertel wirkt am Wochenende etwas leer, hat aber mehr zu bieten, als man denkt.
 
 Das Haus der Europäischen Geschichte und das Parlamentarium kosten keinen Eintritt. Nebenan stehen im Museum der Naturwissenschaften die berühmten Iguanodons. Im Jubelpark erhebt sich ein gewaltiger Triumphbogen mit drei weiteren Museen.
 
 Zwischendurch lohnt der Weg zum Square Ambiorix mit seinen Teichen und der verspielten Maison Saint-Cyr. Und an der Place Jourdan stehen die Leute Schlange für die Fritten von Maison Antoine.`},
-{k:"ixelles", n:"Ixelles & Châtelain", c:"#4FA36B", s:"Teiche, Place Flagey, Abtei La Cambre, Matongé, Jugendstil", tags:["Cafés","Jugendstil","Grün"], top:[38,39,40,48],
+{k:"ixelles", n:"Ixelles & Châtelain", c:"#4FA36B", s:"Teiche, Place Flagey, Abtei La Cambre, Matongé, Jugendstil", tags:["Cafés","Jugendstil","Grün"], top:[38,39,40,48], ids:[57,59],
  poly:[[50.8380,4.3610],[50.8420,4.3690],[50.8375,4.3690],[50.8345,4.3720],[50.8340,4.3850],[50.8250,4.3850],[50.8140,4.3780],[50.8160,4.3650],[50.8260,4.3590],[50.8330,4.3565]],
  x:`Ixelles ist das Brüssel zum Wohnen und Ausgehen. An der Place Flagey steht das Radiohaus, das wie ein Schiff aussieht, dahinter ziehen sich zwei Teiche bis zu den stillen Gärten der Abtei La Cambre.
 
@@ -104,7 +104,7 @@ Im Norden, an der Porte de Namur, liegt Matongé, das kongolesische Viertel mit 
 Weiter oben am Hang wird es vornehmer. Dort steht das Wohnhaus von Victor Horta mit seinem goldenen Treppenhaus, nicht weit davon die Maison Hannon. Fast jede Straße hat hier eine schöne Fassade.
 
 Unten Richtung Südbahnhof, schon in der Gemeinde Anderlecht, braut die Familie von Cantillon ihr saures Lambic wie vor hundert Jahren. Rund um den Bahnhof solltest du abends gut auf deine Sachen achten.`},
-{k:"nord", n:"Laeken, Atomium & der Norden", c:"#7C8B2F", far:1, s:"Atomium, Mini-Europe, Gewächshäuser, Basilika, Train World", tags:["Halber Tag","Mit der Metro"], top:[43,45,46,47],
+{k:"nord", n:"Laeken, Atomium & der Norden", c:"#7C8B2F", far:1, s:"Atomium, Mini-Europe, Gewächshäuser, Basilika, Train World", tags:["Halber Tag","Mit der Metro"], top:[43,45,46,47], ids:[55,56],
  poly:[[50.8680,4.3500],[50.8660,4.3420],[50.8580,4.3300],[50.8600,4.3050],[50.8800,4.3050],[50.9050,4.3250],[50.9050,4.3600],[50.8900,4.3950],[50.8740,4.3950],[50.8720,4.3650]],
  x:`Für den Norden brauchst du Metro, Tram oder Zug, denn die Ziele liegen weit auseinander. Das bekannteste ist das Atomium auf dem Gelände der Weltausstellung von 1958. Direkt daneben zeigt Mini-Europe die Bauwerke des Kontinents im Kleinformat.
 

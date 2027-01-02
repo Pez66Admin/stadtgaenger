@@ -39,7 +39,7 @@ Kaffee an der Theke ist günstiger als am Tisch. Trinkgeld ist nicht Pflicht, ma
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 BZ.areas = [
-{k:"alt", n:"Altstadt", c:"#D99A12", s:"Waltherplatz, Dom, Lauben, Obstplatz, Ötzi", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,2,5,4],
+{k:"alt", n:"Altstadt", c:"#D99A12", s:"Waltherplatz, Dom, Lauben, Obstplatz, Ötzi", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,2,5,4], ids:[28],
  poly:[[46.4962,11.3492],[46.5022,11.3492],[46.5022,11.3592],[46.4985,11.3622],[46.4960,11.3592]],
  x:`Die Altstadt liegt zwischen Talfer und Eisack und ist so klein, dass du sie an einem Vormittag zu Fuß durchstreifen kannst. Ihr Rückgrat sind die Lauben, die lange Bogengasse aus dem Mittelalter.
 
@@ -53,7 +53,7 @@ Am westlichen Rand, schon nah an der Talfer, liegt das Archäologiemuseum mit Ö
 Auf der anderen Seite der Talferbrücke beginnt die Neustadt aus der Zeit des Faschismus. Hier stehen das Siegesdenkmal mit der Ausstellung über die Jahre 1918 bis 1945 und am Gerichtsplatz das Relief mit Mussolini, über das heute ein Satz von Hannah Arendt läuft.
 
 In den breiten Straßen rund um den Siegesplatz ist Bozen sehr italienisch, mit Bars, Pizzerien und dem Wochenmarkt am Samstag.`},
-{k:"gries", n:"Gries", c:"#4FA36B", s:"Grieser Platz, Kloster Muri-Gries, Pacher-Altar, Guntschnapromenade", tags:["Ruhiger","Kurort"], top:[18,17,16],
+{k:"gries", n:"Gries", c:"#4FA36B", s:"Grieser Platz, Kloster Muri-Gries, Pacher-Altar, Guntschnapromenade", tags:["Ruhiger","Kurort"], top:[18,17,16], ids:[29],
  poly:[[46.4990,11.3240],[46.5110,11.3240],[46.5110,11.3400],[46.5030,11.3370],[46.4990,11.3370]],
  x:`Gries war bis 1925 eine eigene Gemeinde und im 19. Jahrhundert ein berühmter Kurort. Gäste aus ganz Europa kamen wegen des milden Klimas, und aus dieser Zeit stammen Villen, Parks und Hotels.
 
@@ -67,7 +67,7 @@ Von hier steigt die Guntschnapromenade zwischen Palmen und Olivenbäumen den Han
 Die Oswaldpromenade führt von St. Anton hinauf an den sonnigen Hang und weiter zu den Weinhöfen, in denen du verkosten kannst. Am Fuß des Hügels liegt die Talstation der Rittner Seilbahn, mit der du in zwölf Minuten auf über 1200 Meter Höhe schwebst.
 
 Im Herbst, zur Zeit der Weinlese und des Törggelen, ist dieses Viertel besonders schön.`},
-{k:"nord", n:"Runkelstein & Jenesien", c:"#C9A227", s:"Bilderburg Runkelstein, Seilbahn Jenesien", tags:["Halber Tag","Burg und Berg"], top:[14,26], far:1,
+{k:"nord", n:"Runkelstein & Jenesien", c:"#C9A227", s:"Bilderburg Runkelstein, Seilbahn Jenesien", tags:["Halber Tag","Burg und Berg"], top:[14,26], ids:[30], far:1,
  poly:[[46.5120,11.3495],[46.5200,11.3495],[46.5200,11.3640],[46.5120,11.3640]],
  x:`Im Norden, wo die Talfer aus dem Sarntal kommt, liegt Schloss Runkelstein auf seinem Felsen. Über die Wassermauerpromenade bist du in etwa vierzig Minuten zu Fuß dort, werktags fährt auch ein Bus.
 

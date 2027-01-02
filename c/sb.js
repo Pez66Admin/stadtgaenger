@@ -82,7 +82,7 @@ Dreimal am Tag erklingt es, um 7, 11 und 18 Uhr. Die Melodien wechseln je nach M
 ## Das Museum
 In der Neuen Residenz wohnten früher Gäste der Erzbischöfe. Heute ist hier das Salzburg Museum, 2009 wurde es zum Europäischen Museum des Jahres gewählt. Es erzählt die Geschichte von Stadt und Land: von den Kelten, die am Dürrnberg Salz abbauten, über die Römerstadt Iuvavum bis zu den Fürsterzbischöfen und den Festspielen.
 
-Im Untergeschoss liegt das Panorama Museum mit dem großen Rundbild von Johann Michael Sattler aus dem Jahr 1829. Es zeigt Salzburg so, wie es damals von der Festung aus aussah. Es ist spannend zu vergleichen, was sich seitdem verändert hat, und was nicht.`},
+Das berühmte Rundbild von Johann Michael Sattler aus dem Jahr 1829 war früher hier im Untergeschoss zu sehen. Heute findest du es in der Orangerie am Mirabellgarten. Es zeigt Salzburg so, wie es damals von der Festung aus aussah.`},
 {id:6, q:"DomQuartier, Salzburg", n:"DomQuartier", c:"museum", lat:47.79831, lon:13.04564, m:90, r:2, rain:1,
  wp:["de:DomQuartier","de:Salzburger Residenz"], o:[SB_TS, ["DomQuartier Salzburg","https://www.domquartier.at/"]],
  s:"Ein Rundgang durch die Prunkräume der Residenz, über die Dombögen mit Blick auf den Domplatz, hinauf auf die Orgelempore des Doms und weiter ins Museum von St. Peter. Hier siehst du, wie die Fürsterzbischöfe lebten.",
@@ -457,13 +457,56 @@ Die Stieglbrauerei wird 1492 zum ersten Mal erwähnt, im selben Jahr, in dem Kol
 Bei der Ausstellung gehst du durch die Welt des Bieres: Hopfen, Malz, Wasser und Hefe, die Geschichte der Brauerei und die Kunst des Brauens. Du siehst alte Sudkessel und Bierflaschen aus aller Welt. Am Ende wartet die Verkostung, mit zwei kleinen Gläsern frisch gezapftem Bier.
 
 ## Ausgezeichnet
-Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`}
+Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`},
+{id:33, q:"Orangerie Mirabellgarten Salzburg", n:"Orangerie mit Sattler-Panorama", c:"museum", lat:47.80442, lon:13.04282, m:45, r:2, rain:1,
+ wp:["de:Sattler-Panorama"], o:[["salzburg.info: Orangerie Salzburg – Panorama | Welterbe","https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum"]],
+ s:"Ein riesiges Rundgemälde zeigt Salzburg um 1829, gesehen von der Festung. Du stehst mittendrin. Dazu erfährst du, was die Altstadt zum Welterbe macht.",
+ t:"Täglich 9 bis 17 Uhr, 8 €. Direkt am Mirabellgarten. Am schönsten, wenn du vorher oder nachher selbst auf der Festung stehst.",
+ l:`## Mitten im Bild
+Stell dich in die Mitte und dreh dich langsam einmal um dich selbst. Du siehst Salzburg, wie es vor rund zweihundert Jahren aussah, an einem Septembernachmittag gegen vier Uhr. Der Maler Johann Michael Sattler hat die Stadt von der Festung aus aufgenommen und von 1825 bis 1829 an dem Gemälde gearbeitet. Es ist etwa fünf Meter hoch und rund 26 Meter lang.
+
+## Auf großer Reise
+Damals gab es noch keine Fotos und kein Kino. Wer eine fremde Stadt sehen wollte, ging in ein Panorama. Sattler packte sein Riesenbild zusammen und zog damit zehn Jahre lang durch Europa. Eine bessere Werbung hätte sich Salzburg nicht wünschen können.
+
+Such die Orte, die du schon kennst: den Dom, die Salzach, den Mirabellgarten. Achte auch auf das, was fehlt. Wo heute ganze Viertel stehen, lagen damals noch Wiesen und Felder.
+
+## Zurück am Mirabell
+Das Bild war früher schon einmal für Jahrzehnte hier beim Mirabellgarten zu Hause. Später hing es in der Neuen Residenz. Nun ist es zurückgekehrt, in die Orangerie. Digitale Stationen helfen dir, das alte und das neue Salzburg zu vergleichen.`},
+{id:34, q:"Spielzeug Museum Salzburg", n:"Spielzeug Museum im Bürgerspital", c:"museum", lat:47.79965, lon:13.03992, m:60, r:1, rain:1,
+ o:[["Salzburg Museum: Spielzeug Museum","https://salzburgmuseum.at/index.php?id=1833"],["visit-salzburg.net: Bürgerspital","https://visit-salzburg.net/sights/buergerspital-hospital.htm"],["visit-salzburg.net: Spielzeugmuseum","https://visit-salzburg.net/sights/toymuseum.htm"]],
+ s:"Altes Spielzeug ansehen und neues ausprobieren: Murmelbahnen, Kasperltheater, Autorennbahn. Im alten Bürgerspital mit seinem schönen Arkadenhof.",
+ t:"Montags geschlossen, sonst 9 bis 17 Uhr, 5 €. Ideal mit Kindern und bei Regen. Der Arkadenhof lohnt auch ohne Museumsbesuch.",
+ l:`## Im Hof
+Bleib erst einmal im Innenhof stehen und schau dir die Arkaden an. Dieses Haus war kein Palast, sondern ein Spital. Erzbischof Friedrich der Dritte gründete es 1327, um Kranke und Alte zu versorgen. Gleich daneben steht bis heute die Spitalskirche St. Blasius. Dahinter steigt die Felswand des Mönchsbergs auf.
+
+## Drinnen wird gespielt
+Heute geht es hier fröhlicher zu. Du findest Puppenküchen, Teddybären und Spielzeug vom Barock bis ins 19. Jahrhundert. Aber das Beste ist: Anfassen ist an vielen Stellen erlaubt. Es gibt Murmelbahnen, große Baukästen aus Holz, eine Autorennbahn und ein Kasperltheater.
+
+Erwachsene kommen übrigens oft später wieder heraus als geplant. Fast jeder findet hier irgendein Stück, bei dem er sagt: Das hatte ich auch.`},
+{id:35, q:"Rupertinum Salzburg", n:"Museum der Moderne – Rupertinum", c:"museum", lat:47.79820, lon:13.04328, m:50, r:1, rain:1,
+ wp:["de:Rupertinum"], o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
+ s:"Das Altstadthaus des Museums der Moderne, mit Fotografie, Grafik und wechselnden Ausstellungen in einem ehemaligen Studentenhaus. An der Fassade hat sich Hundertwasser verewigt.",
+ t:"Dienstag bis Sonntag 10 bis 18 Uhr, montags nur zur Festspielzeit. Mit dem Kombiticket kommst du auch ins Museum auf dem Mönchsberg.",
+ l:`Schau zuerst an der Fassade hinauf. Unter einigen Fenstern hängen bunte Streifen heraus, als würde das Haus dir die Zunge zeigen. Friedensreich Hundertwasser hat sie Zungenbärte genannt. Sie kamen Anfang der 1980er Jahre an die alte Fassade.
+
+Das Gebäude selbst ist viel älter. Schon 1350 wird es erwähnt. Im 17. Jahrhundert ließ Erzbischof Paris Lodron es umbauen, und es entstand das Collegium Rupertinum, ein Haus für Studenten, benannt nach dem Stadtheiligen Rupert. Noch bis 1974 wohnten hier junge Leute. 1983 zog die moderne Kunst ein. Den Grundstock bildete die Sammlung des Galeristen Friedrich Welz.
+
+Heute gehört das Rupertinum zum Museum der Moderne, dessen großer Bau oben auf dem Mönchsberg steht. Hier unten ist es kleiner und ruhiger. Oft geht es um Fotografie, denn auch die Fotosammlung des Bundes wird von diesem Museum betreut. Die Ausstellungen wechseln, darum lohnt vorher ein Blick ins Programm.`},
+{id:36, q:"Zoo Salzburg Hellbrunn", n:"Zoo Salzburg Hellbrunn", c:"spaziergang", lat:47.75683, lon:13.06408, m:150, r:1,
+ wp:["de:Zoo Salzburg"], o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
+ s:"Ein schmaler Zoo unter den Felsen des Hellbrunner Bergs, mit rund 150 Tierarten und Gänsegeiern, die frei über dem Gelände kreisen.",
+ t:"Ganzjährig täglich ab 9 Uhr, im Winter bis 16.30 Uhr. 17 €, ab März 2027 18 €. Gut mit Schloss Hellbrunn zu verbinden.",
+ l:`Tiere gibt es an diesem Berg schon seit sechshundert Jahren. 1421 wird hier ein Tiergarten der Erzbischöfe erwähnt. Als Markus Sittikus 1612 Schloss Hellbrunn baute, gehörte auch ein Jagdpark dazu. Der heutige Zoo begann 1961 als kleiner Alpenzoo und wuchs mit der Zeit weit über die Alpen hinaus.
+
+Rund 150 Arten leben auf 14 Hektar, eingeklemmt zwischen Felswand und Wiesen. Viele Gehege nutzen die Steilwand als natürliche Kulisse.
+
+Und nun schau nach oben. Mit etwas Glück kreisen dort riesige Gänsegeier. Sie sitzen nicht in einer Voliere, sondern fliegen frei und kommen immer wieder an den Hellbrunner Berg zurück. Die Kolonie gibt es seit 1966. Auch im Zoo selbst kommst du manchen Tieren nah: Die Kattas, Halbaffen mit geringeltem Schwanz, dürfen sich frei im Zoo bewegen.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 SB.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 33 ? "2027-01" : "2026-12"; delete p.o;
 });
 
 /* ---------- Salzburg: Stadt-Infos, Viertel, Essen, Termine, Skyline, Anmeldung ---------- */
@@ -507,7 +550,7 @@ Viele Geschäfte schließen am Samstag früher und haben sonntags zu. Viele Muse
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 SB.areas = [
-{k:"alt", n:"Altstadt links der Salzach", c:"#D99A12", s:"Dom, Residenz, Getreidegasse, St. Peter, Festspielhäuser", tags:["Erster Tag","Alles zu Fuß"], top:[7,1,2,4,9], ids:[10,14],
+{k:"alt", n:"Altstadt links der Salzach", c:"#D99A12", s:"Dom, Residenz, Getreidegasse, St. Peter, Festspielhäuser", tags:["Erster Tag","Alles zu Fuß"], top:[7,1,2,4,9], ids:[10,14,34,35],
  poly:[[47.8030,13.0385],[47.8018,13.0422],[47.8010,13.0447],[47.7988,13.0488],[47.7970,13.0500],[47.7968,13.0475],[47.7962,13.0450],[47.7975,13.0410],[47.7990,13.0395],[47.8010,13.0380]],
  x:`Zwischen Mönchsberg und Salzach liegt das Herz Salzburgs. Im Süden die Fürstenstadt der Erzbischöfe mit Dom, Residenz und weiten Plätzen, im Norden das Bürgerviertel mit Getreidegasse, Altem Markt und Universitätsplatz.
 
@@ -528,14 +571,14 @@ Nonntal ist ein ruhiges Wohnviertel mit kleinen Lokalen und einigen der besten R
 Oben führen Waldwege an alten Mauern und Türmen vorbei, zur Richterhöhe mit Blick auf die Berge und bis hinüber zur Festung. Hier ist es ruhig, nur Spaziergänger und Läufer sind unterwegs.
 
 Am Nordende liegt Mülln, ein altes Vorstadtviertel mit der Müllner Kirche und dem Augustiner Bräustübl, dem größten Bräustübl Österreichs. In der Müllner Hauptstraße findest du außerdem eine feine Patisserie und das Sternerestaurant Esszimmer.`},
-{k:"rechts", n:"Rechte Altstadt & Mirabell", c:"#5B8DD6", s:"Mirabellgarten, Mozart-Wohnhaus, Linzer Gasse, Steingasse, Kapuzinerberg", tags:["Gärten","Abends"], top:[19,20,21,24,25], ids:[22],
+{k:"rechts", n:"Rechte Altstadt & Mirabell", c:"#5B8DD6", s:"Mirabellgarten, Mozart-Wohnhaus, Linzer Gasse, Steingasse, Kapuzinerberg", tags:["Gärten","Abends"], top:[19,20,21,24,25], ids:[22,33],
  poly:[[47.8080,13.0355],[47.8060,13.0375],[47.8035,13.0398],[47.8018,13.0422],[47.8010,13.0447],[47.7988,13.0488],[47.7955,13.0560],[47.7990,13.0580],[47.8050,13.0560],[47.8085,13.0480],[47.8095,13.0400]],
  x:`Auf der rechten Seite der Salzach liegt die Neustadt mit dem Schloss Mirabell und seinem barocken Garten, wo Maria in „The Sound of Music“ mit den Kindern „Do-Re-Mi“ sang. Am Makartplatz steht das Mozart-Wohnhaus, gegenüber das Landestheater.
 
 Die Linzer Gasse ist die Hauptstraße der rechten Altstadt, ruhiger als die Getreidegasse, mit Cafés und Eisdielen. Hinter der Sebastianskirche liegt der Friedhof mit den Gräbern von Mozarts Vater und Constanze.
 
 Darüber erhebt sich der Kapuzinerberg mit Kloster und Aussichtspunkten. Unten schlängelt sich die mittelalterliche Steingasse am Fels entlang. Abends öffnen hier kleine Bars, und am Giselakai siehst du die Altstadt im Licht.`},
-{k:"sued", n:"Leopoldskron & Hellbrunn", c:"#8A6BC9", s:"Schloss Leopoldskron, Schloss Hellbrunn mit Wasserspielen", tags:["Schlösser","Sound of Music"], top:[30,29], far:1,
+{k:"sued", n:"Leopoldskron & Hellbrunn", c:"#8A6BC9", s:"Schloss Leopoldskron, Schloss Hellbrunn mit Wasserspielen", tags:["Schlösser","Sound of Music"], top:[30,29], ids:[36], far:1,
  poly:[[47.7920,13.0300],[47.7920,13.0560],[47.7700,13.0750],[47.7560,13.0700],[47.7560,13.0500],[47.7800,13.0250]],
  x:`Südlich der Altstadt wird Salzburg grün. Am Leopoldskroner Weiher steht das Rokokoschloss Leopoldskron, einst Wohnsitz von Max Reinhardt und Kulisse für „The Sound of Music“. Vom Ufer siehst du das Schloss mit dem Untersberg dahinter.
 

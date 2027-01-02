@@ -46,7 +46,7 @@ IB.areas = [
 Am Rand liegen die Bauten der Habsburger: die Hofburg mit ihren Prunkräumen, die Hofkirche mit dem Grabmal Maximilians und der Dom mit dem Gnadenbild von Cranach. Dahinter beginnt der Hofgarten, der große Park der Stadt.
 
 Tagsüber ist es voll mit Gruppen. Früh am Morgen und am Abend wird es ruhig. Dann gehst du durch die Seitengassen und siehst die Altstadt so, wie die Innsbrucker sie kennen.`},
-{k:"neu", n:"Maria-Theresien-Straße & Neustadt", c:"#B24A3A", s:"Annasäule, Triumphpforte, Landhausplatz, Geschäfte und Cafés", tags:["Bummeln","Cafés"], top:[12,13,14],
+{k:"neu", n:"Maria-Theresien-Straße & Neustadt", c:"#B24A3A", s:"Annasäule, Triumphpforte, Landhausplatz, Geschäfte und Cafés", tags:["Bummeln","Cafés"], top:[12,13,14], ids:[34,35],
  poly:[[47.2672,11.3925],[47.2674,11.3945],[47.2678,11.3967],[47.2660,11.3990],[47.2630,11.3985],[47.2610,11.3960],[47.2612,11.3930],[47.2640,11.3922]],
  x:`Südlich der Altstadt öffnet sich die Maria-Theresien-Straße, die breite Prachtstraße von Innsbruck. Barocke Paläste, Kaufhäuser und Cafés säumen die Fußgängerzone, und in der Mitte steht die Annasäule. Über allem ragt die Nordkette auf.
 
