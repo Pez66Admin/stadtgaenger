@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="3d06901f65";
+<script>(function(){var B="83a6835bf9";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -2643,15 +2643,20 @@ async function overpass(q, ms=12000){
 async function pauseFetch(c, R){
   const key = `${c.lat.toFixed(3)},${c.lon.toFixed(3)},${R}`;
   if (PAUSE.cache[key]) return PAUSE.cache[key];
-  const st = store.get("pc-"+key, null); if (st && Date.now()-st.at < 864e5){ PAUSE.cache[key] = st.items; return st.items; }
+  const st = store.get("pc2-"+key, null); if (st && Date.now()-st.at < 864e5){ PAUSE.cache[key] = st.items; return st.items; }
   const a = `around:${R},${c.lat},${c.lon}`;
-  const q = `[out:json][timeout:20];(nwr(${a})[amenity~"^(restaurant|cafe|fast_food|food_court|ice_cream|bar|pub|biergarten)$"][name];nwr(${a})[shop~"^(bakery|pastry|confectionery|chocolate|ice_cream|wine|coffee|tea)$"][name];nwr(${a})[amenity=marketplace][name];);out center tags 400;`;
+  const q = `[out:json][timeout:20];(nwr(${a})[amenity~"^(restaurant|cafe|fast_food|food_court|ice_cream|bar|pub|biergarten)$"][name];nwr(${a})[shop~"^(bakery|pastry|confectionery|chocolate|ice_cream|wine|coffee|tea)$"][name];nwr(${a})[amenity=marketplace][name];);out center tags 1200;`;   // 400 reichten in dichten Innenstädten (München) nicht, dann fehlten zufällig Lokale
   const j = await overpass(q);
   const items = j.elements.map(e => { const t = e.tags||{}, p = e.center || e; const kinds = pauseKinds(t); if (!kinds.length) return null;
     return {id:"o"+e.id, n:t["name:de"]||t["name:en"]||t.name, n2: t["name:en"] && t.name!==t["name:en"] ? t.name : "", lat:+p.lat, lon:+p.lon, kinds,
       cu:(t.cuisine||"").replace(/_/g," ").replace(/;/g,", "), oh:t.opening_hours||"", web:t.website||t["contact:website"]||"", veg:t["diet:vegetarian"]==="yes"||t["diet:vegetarian"]==="only"}; }).filter(Boolean);
-  PAUSE.cache[key] = items; store.set("pc-"+key, {at:Date.now(), items}); return items;
+  PAUSE.cache[key] = items; pcTrim(); store.set("pc2-"+key, {at:Date.now(), items}); return items;
 }
+// Gespeicherte Umkreise begrenzen (höchstens 4, höchstens 1 Tag alt), damit der Speicher des Handys nicht vollläuft
+function pcTrim(){ try {
+  const old = Object.keys(localStorage).filter(k => k.startsWith("rg-pc-")), own = Object.keys(localStorage).filter(k => k.startsWith("rg-pc2-"))
+    .map(k => ({k, at: store.get(k.slice(3), null)?.at || 0})).sort((a,b) => b.at - a.at);
+  [...old, ...own.filter((x,i) => i >= 3 || Date.now() - x.at > 864e5).map(x => x.k)].forEach(k => localStorage.removeItem(k)); } catch(e){} }
 function pauseCenter(){
   const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};
   if (lp && dist(lp, cc) < 15) return {c:lp, label:"bei dir", me:true};
@@ -2764,7 +2769,7 @@ function pauseRender(){
   if (hasG && PAUSE.price){ list = list.filter(x => { const p = x.g?.pr; return p==null || (PAUSE.price===3 ? p>=3 : p===PAUSE.price); }); }
   const score = x => (x.g?.r || 0) * Math.log10(10 + (x.g?.rn||0)) + (x.mich==="star"?6:x.mich?3:0) + (x.gd?.length||0)*2 + (x.tip?2:0);
   list.sort(PAUSE.sort==="best" ? (a,b) => score(b)-score(a) : nx ? (a,b) => a.um-b.um : (a,b) => a.d-b.d);
-  list = list.slice(0, 60);
+  list = list.slice(0, 150);   // 60 deckten in dichten Innenstädten nur rund 200 m ab
   $("#pzCount").innerHTML = PAUSE.loading ? '<span class="spin"></span> Suche …' : list.length ? `${list.length} ${list.length===1?"Ort":"Orte"} ${nx ? "auf dem Weg zu "+nx.p.n+", sortiert nach Umweg" : ctr.label+", sortiert nach "+(PAUSE.sort==="best"?"Bewertung":"Entfernung")}${hidden?` · ${hidden} schwächer bewertete ausgeblendet`:""}${GF.only?` · nur Führer-Tipps`:""}` : "";
   const box = $("#pzList"), T = S.tour && S.tour.stops.length;
   const kindOf = x => x.kinds.find(k=>PAUSE.cats.has(k)) || x.kinds[0];
@@ -2901,31 +2906,59 @@ $("#mapPause") && ($("#mapPause").hidden = false);
 
 /* ---- 10. Essen & Trinken auf „Entdecken“: eigene Filter, Liste und Symbole auf der Karte ---- */
 const LF = {cats: new Set(PK.map(x => x.k)), items:[], key:"", loading:false};  // beim Öffnen alle Arten an
+// Mittelpunkt: von Hand gewählt („Hier suchen“), sonst dein Standort in der Stadt, sonst Startpunkt oder Stadtmitte.
+// „Hier suchen“ gilt 30 Min. und endet, sobald du mehr als 250 m weitergegangen bist.
+function foodCenter(){
+  const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};
+  if (LF.at && (LF.at.city !== S.city.id || Date.now() - LF.at.t > 1800e3 || (LF.at.me && lp && dist(lp, LF.at.me) > 0.25))) LF.at = null;
+  return LF.at || (lp && dist(lp, cc) < 15 ? lp : (S.start || cc));
+}
 async function listFoodLoad(){
   if (!LF.cats.size || !S.city) { LF.items = []; return; }
-  const lp = window.livePos?.() || S.here, cc = {lat:S.city.center[0], lon:S.city.center[1]};
-  // Mittelpunkt: von Hand gewählt („Hier suchen“), sonst dein Standort in der Stadt, sonst Startpunkt oder Stadtmitte
-  const c = (LF.at && LF.at.city === S.city.id && Date.now() - LF.at.t < 1800e3) ? LF.at : lp && dist(lp, cc) < 15 ? lp : (S.start || cc), R = 800;
+  const c = {...foodCenter()}, R = 800;
   const groups = [...new Set([...LF.cats].map(groupOf))].sort();
   const key = `${S.city.id}|${groups}`;
-  // Erst neu laden, wenn du dich mehr als 250 m bewegt hast (spart Abfragen)
-  if (key === LF.key && LF.ref && dist(c, LF.ref) < 0.25) return;
-  LF.key = key; LF.loading = true; LF.ref = c; listFoodRender(); const bz = busyStart(groups);
+  // Erst neu laden, wenn du dich mehr als 250 m bewegt hast (spart Abfragen), nach einem Fehler frühestens nach 30 Sek.
+  if (key === LF.key && LF.ref && dist(c, LF.ref) < 0.25 && !(LF.err && !LF.loading && Date.now() - LF.t > 30000)) return;
+  const seq = LF.seq = (LF.seq||0) + 1, neu = LF.city !== S.city.id; LF.city = S.city.id;
+  LF.key = key; LF.loading = true; LF.t = Date.now(); LF.ref = c; listFoodRender(); const bz = busyStart(groups);
   const tips = curatedFood(); tips.forEach(tagGuides);
   const [o, g] = await Promise.allSettled([pauseFetch(c, R), gNearby(c, R, groups)]);
+  if (seq !== LF.seq) return;   // inzwischen läuft eine neuere Suche (weitergegangen, andere Stadt)
   const goo = g.status==="fulfilled" ? g.value : null; LF.hasG = !!goo;
   LF.items = foodMerge(tips, o.status==="fulfilled" ? o.value : [], goo).filter(x => dist(c, x) <= 1.2);
   LF.err = o.status!=="fulfilled" && !goo; LF.loading = false;
-  busyEnd(bz, LF.err && !LF.items.length ? "err" : listFoodVisible().length); listFoodRender(); renderListMap();
+  busyEnd(bz, LF.err && !LF.items.length ? "err" : listFoodVisible(Infinity).length); listFoodRender();
+  // Ausschnitt nur anpassen, wenn du die Karte nicht selbst verschoben hast
+  listFoodDraw(neu || !(LF.at || LF.moved));
 }
-function listFoodVisible(){
+// Lokale auf die Entdecken-Karte zeichnen: alle im geladenen Umkreis. Wo sie sich überdecken würden, bleibt das nächste
+// (Empfehlungen immer); beim Hineinzoomen erscheinen die übrigen. fit: Ausschnitt auf die nächsten 60 legen.
+function listFoodDraw(fit){
+  const m = mapList; if (!S.listMap || !m?.map || !window.LEAF || !$("#v-list").classList.contains("on")) return;
+  if (!m.foodHook){ m.foodHook = true; m.map.on("zoomend", () => listFoodDraw()); m.map.on("dragstart", () => LF.moved = true); }
+  m.food ??= LEAF.layerGroup().addTo(m.map);
+  const all = listFoodVisible(Infinity);
+  if (fit && all.length){ const c = foodCenter(), b = LEAF.latLngBounds([[c.lat,c.lon], ...all.slice(0, 60).map(x => [x.lat,x.lon])]), old = m.map.getBounds();
+    if (S.lmode==="food") m.map.fitBounds(b, {padding:[20,20], maxZoom:17, animate:false});
+    else if (!old.contains(b)) m.map.fitBounds(old.extend(b), {padding:[20,20], maxZoom:17, animate:false}); }
+  m.food.clearLayers(); if (!all.length) return;
+  const px = [], l = [...all.filter(isRec), ...all.filter(x => !isRec(x))].filter(x => { const p = m.map.project([x.lat,x.lon]);
+    if (!isRec(x) && px.some(q => Math.abs(q.x-p.x) < 16 && Math.abs(q.y-p.y) < 16)) return false; px.push(p); return true; });
+  const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${all.length} Lokale im Umkreis` : `${n} ${n===1?"Ort":"Orte"} und ${all.length} Lokale im Umkreis`;
+  l.forEach(x => { const k = x.kinds.find(k=>LF.cats.has(k)) || x.kinds[0], ring = gRing(x);
+    LEAF.marker([x.lat,x.lon], {icon: LEAF.divIcon({className:"", iconSize:[24,24], iconAnchor:[12,12], html:`<span class="pzpin" style="background:${PKN[k].c};width:24px;height:24px;font-size:13px;${ring}">${PICON[k]}</span>`})})
+      .addTo(m.food).bindPopup(`<b>${esc(x.n)}</b>${x.g?.r?"<br>★ "+x.g.r.toFixed(1).replace(".",","):""}<br><a href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a> · <a href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google Maps":"Bewertungen"}</a>`); });
+}
+function listFoodVisible(max=60){
   if (!LF.cats.size) return [];
-  const q = (S.q||"").trim().toLowerCase(), ref = LF.ref || {lat:S.city.center[0], lon:S.city.center[1]};
+  const q = (S.q||"").trim().toLowerCase(), ref = foodCenter();   // Entfernungen immer ab deinem jetzigen Standort
+  LF.drawn = {lat:ref.lat, lon:ref.lon};
   let l = LF.items.filter(x => x.kinds.some(k => LF.cats.has(k)) && (!q || (x.n+" "+(x.cu||"")).toLowerCase().includes(q)));
   if (LF.hasG && PAUSE.min) l = l.filter(goodEnough);
   l = l.filter(guidePass);
   l.forEach(x => { x.d = dist(ref, x); x.on = x.g && x.g.on !== null ? x.g.on : x.oh ? openNow(x.oh) : null; });
-  return l.sort((a,b) => a.d-b.d).slice(0, 60);
+  return l.sort((a,b) => a.d-b.d).slice(0, max);
 }
 function listFoodChips(){
   let box = $("#fchips");
@@ -2955,13 +2988,7 @@ function listFoodRender(){
   renderChips = function(){ baseRC(); listFoodChips(); };
   renderList = function(){ baseRL(); listFoodRender(); listFoodLoad(); };
   renderListMap = function(){ baseRLM(); if (S.lmode==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet"; if (S.lmode==="food" && $("#lmNote")) $("#lmNote").textContent = LF.loading ? "Suche Lokale …" : "0 Lokale"; if (!S.listMap || !mapList || !$("#v-list").classList.contains("on")) return;
-    const m = mapList; m.food ??= LEAF.layerGroup().addTo(m.map); m.food.clearLayers();
-    const l = listFoodVisible(); if (!l.length) return;
-    const n = visiblePois().length; $("#lmNote").textContent = S.lmode==="food" ? `${l.length} Lokale auf der Karte` : `${n} ${n===1?"Ort":"Orte"} und ${l.length} Lokale auf der Karte`;
-    l.forEach(x => { const k = x.kinds.find(k=>LF.cats.has(k)) || x.kinds[0], ring = gRing(x);
-      LEAF.marker([x.lat,x.lon], {icon: LEAF.divIcon({className:"", iconSize:[24,24], iconAnchor:[12,12], html:`<span class="pzpin" style="background:${PKN[k].c};width:24px;height:24px;font-size:13px;${ring}">${PICON[k]}</span>`})})
-        .addTo(m.food).bindPopup(`<b>${esc(x.n)}</b>${x.g?.r?"<br>★ "+x.g.r.toFixed(1).replace(".",","):""}<br><a href="${esc(navLink(x,"walk"))}" target="_blank" rel="noopener">Hin zu Fuß</a> · <a href="${esc(x.g?.url || gmSearch(x))}" target="_blank" rel="noopener">${x.g?"Google Maps":"Bewertungen"}</a>`); });
-    if (LF.ref) { const b = LEAF.latLngBounds(l.map(x=>[x.lat,x.lon])); m.map.getBounds().contains(b) || m.map.fitBounds(m.map.getBounds().extend(b), {padding:[20,20], maxZoom:17}); }
+    LF.moved = false; listFoodDraw(true);
   };
   if ($("#chips")?.children.length) listFoodChips();
 }
@@ -2971,7 +2998,7 @@ S.lmode = store.get("lmode", "sights");
 { const baseVP = visiblePois;
   visiblePois = function(){ return (S.lmode==="food" || S.lmode==="none") && $("#v-list")?.classList.contains("on") ? [] : baseVP(); };
   const baseLV = listFoodVisible;
-  listFoodVisible = function(){ return S.lmode==="sights" || S.lmode==="none" ? [] : baseLV(); };
+  listFoodVisible = function(max){ return S.lmode==="sights" || S.lmode==="none" ? [] : baseLV(max); };
   const baseLFL = listFoodLoad;
   listFoodLoad = function(){ return S.lmode==="sights" || S.lmode==="none" ? Promise.resolve() : baseLFL(); };
   const baseLFR = listFoodRender;
@@ -2992,7 +3019,7 @@ function lmApply(){
   $("#fchips .label") && ($("#fchips .label").hidden = m==="food");
   $("#q").placeholder = m==="food" ? "Suchen: Lokal, Gericht, Kaffee, Bar" : m==="both" ? "Suchen: Orte, Lokale, Gerichte" : (S.city.searchHint ? "Suchen, z. B. "+S.city.searchHint : "Suchen: Ort, Kategorie oder Stichwort");
   if (m==="none" && $("#lmNote")) $("#lmNote").textContent = (() => { try { return OE.on; } catch(e){ return false; } })() ? "Nur ÖPNV auf der Karte" : "Alles ausgeblendet";
-  if (m==="food" && $("#lmNote")){ const n = listFoodVisible().length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale`; }
+  if (m==="food" && $("#lmNote")){ const n = listFoodVisible(Infinity).length; $("#lmNote").textContent = LF.loading && !n ? "Suche Lokale …" : `${n} Lokale`; }
 }
 
 /* ---- 12. Eigener Server (Cloudflare Worker): Google-Bewertungen, Live-Events, gemeinsame Gesehen-Liste ---- */
@@ -3323,7 +3350,12 @@ window.GIFT = window.GIFT || {active:false, after:[]};
 
 
 /* ---------- 16. Essen & Trinken: um deinen Standort laden und „Hier suchen“ auf der Karte ---------- */
-setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && S.lmode !== "none" && !LF.loading) listFoodLoad(); } catch(e){} }, 8000);
+// Alle 8 Sek.: über 250 m weiter = neu laden. Ab 50 m nur Liste und Karte neu ordnen (ohne Abfrage), aber nicht, während etwas offen ist.
+setInterval(() => { try {
+  if (S.view !== "list" || S.lmode === "sights" || S.lmode === "none" || document.hidden) return;
+  if (!LF.loading || Date.now() - LF.t > 60000){ if (LF.loading) LF.key = ""; listFoodLoad(); }
+  if (!LF.loading && LF.drawn && dist(foodCenter(), LF.drawn) > 0.05 && !document.querySelector("#mapList .leaflet-popup") && document.activeElement?.id !== "lfMin"){ listFoodRender(); listFoodDraw(); }
+} catch(e){} }, 8000);
 { const base = renderListMap; renderListMap = function(){ base.apply(this, arguments);
     const m = mapList; if (!m?.map || m.hereHooked) return; m.hereHooked = true;
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "herebtn"; btn.textContent = "🔍 Lokale hier suchen"; btn.hidden = true;
@@ -3331,7 +3363,9 @@ setInterval(() => { try { if (S.view === "list" && S.lmode !== "sights" && S.lmo
     ["click","pointerdown","touchstart","mousedown","dblclick"].forEach(ev => btn.addEventListener(ev, e => e.stopPropagation()));
     m.map.getContainer().parentElement.appendChild(btn);
     m.map.on("moveend", () => { const c = m.map.getCenter(); btn.hidden = S.lmode === "sights" || S.lmode === "none" || !LF.ref || dist({lat:c.lat, lon:c.lng}, LF.ref) < 0.35; });
-    btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now()}; btn.hidden = true; LF.keepView = true; listFoodLoad(); };
+    btn.onclick = () => { const c = m.map.getCenter(); LF.at = {lat:c.lat, lon:c.lng, city:S.city.id, t:Date.now(), me: window.livePos?.() || null}; btn.hidden = true; listFoodLoad(); };
+    // Standort-Knopf: zurück zu den Lokalen rund um dich
+    m.liveBtn?.addEventListener("click", () => { if (!LF.at) return; LF.at = null; listFoodLoad(); });
   }; }
 
 /* ---------- 17. Dezente Suchanzeige für Essen & Trinken (kleine Pille über der Tab-Leiste) ---------- */
