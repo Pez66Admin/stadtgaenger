@@ -39,21 +39,21 @@ In Kirchen bitte während Gottesdiensten nicht herumlaufen. Im Biergarten sind T
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 MU.areas = [
-{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5],
+{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5], ids:[53,57],
  poly:[[48.1390,11.5655],[48.1430,11.5700],[48.1440,11.5770],[48.1430,11.5850],[48.1350,11.5820],[48.1335,11.5750],[48.1340,11.5670]],
  x:`Die Altstadt liegt innerhalb des Altstadtrings, dort, wo früher die Stadtmauer verlief. Von ihr sind noch drei Tore erhalten: Karlstor, Sendlinger Tor und Isartor.
 
 Hier steht fast alles, wofür München berühmt ist: der Marienplatz mit dem Rathaus, die Frauenkirche, der Alte Peter, der Viktualienmarkt und das Hofbräuhaus. Im Norden liegen die Residenz der Wittelsbacher, der Odeonsplatz und der Hofgarten.
 
 Zwischen Karlsplatz und Marienplatz verläuft die Fußgängerzone mit Geschäften und Kirchen. Ruhiger wird es in den Seitengassen, etwa im Hackenviertel rund um die Asamkirche oder im Graggenauer Viertel hinter dem Hofbräuhaus.`},
-{k:"max", n:"Maxvorstadt & Kunstareal", c:"#8E6CC2", s:"Pinakotheken, Königsplatz, Universität, Lenbachhaus", tags:["Museen","Studentenviertel"], top:[18,17,21,19,34],
+{k:"max", n:"Maxvorstadt & Kunstareal", c:"#8E6CC2", s:"Pinakotheken, Königsplatz, Universität, Lenbachhaus", tags:["Museen","Studentenviertel"], top:[18,17,21,19,34], ids:[46,50],
  poly:[[48.1390,11.5655],[48.1395,11.5600],[48.1440,11.5560],[48.1560,11.5600],[48.1560,11.5830],[48.1440,11.5830],[48.1430,11.5850],[48.1440,11.5770],[48.1430,11.5700]],
  x:`Die Maxvorstadt war die erste geplante Stadterweiterung Münchens, angelegt ab 1805 unter König Max dem Ersten. Hier wohnen viele Studierende, denn die Ludwig-Maximilians-Universität und die Technische Universität liegen im Viertel.
 
 Im Kunstareal drängen sich auf wenigen hundert Metern über ein Dutzend Museen: die Alte Pinakothek, die Pinakothek der Moderne, das Museum Brandhorst, das Lenbachhaus, die Glyptothek und das NS-Dokumentationszentrum. Mittendrin liegt der Königsplatz mit seinen griechischen Tempeln.
 
 Zwischen den Museen findest du kleine Cafés, Buchläden und günstige Lokale, besonders in der Amalienstraße und der Türkenstraße. Im Osten bildet die prachtvolle Ludwigstraße die Grenze, die vom Odeonsplatz bis zum Siegestor führt.`},
-{k:"eng", n:"Englischer Garten & Lehel", c:"#4FA36B", s:"Eisbachwelle, Chinesischer Turm, Monopteros, Haus der Kunst", tags:["Natur","Biergarten"], top:[13,14,15,40,45],
+{k:"eng", n:"Englischer Garten & Lehel", c:"#4FA36B", s:"Eisbachwelle, Chinesischer Turm, Monopteros, Haus der Kunst", tags:["Natur","Biergarten"], top:[13,14,15,40,45], ids:[47,48,49],
  poly:[[48.1430,11.5850],[48.1440,11.5830],[48.1600,11.5830],[48.1625,11.5965],[48.1460,11.5945],[48.1400,11.5920],[48.1350,11.5895],[48.1350,11.5820]],
  x:`Gleich östlich der Altstadt beginnt das Grüne. Der Englische Garten ist einer der größten Stadtparks der Welt und Münchens Lieblingsort für Spaziergänge, Sport und Biergarten. Am Haus der Kunst surfen Menschen auf der Eisbachwelle, vom Monopteros blickst du über die Stadt, und am Chinesischen Turm sitzen Tausende im Biergarten.
 
@@ -81,7 +81,7 @@ Am Isarhang liegen das Maximilianeum, der Sitz des Landtags, der goldene Frieden
 Von dieser Zeit erzählen noch viele prächtige Jugendstilhäuser, besonders in der Ainmillerstraße und der Franz-Joseph-Straße. Die breite Leopoldstraße ist die Hauptachse, mit Cafés unter Pappeln.
 
 Heute ist Schwabing ein gepflegtes Wohnviertel. Am kleinen Elisabethmarkt kaufen die Nachbarn ein, und vom Viertel aus bist du in wenigen Minuten im nördlichen Englischen Garten.`},
-{k:"nym", n:"Nymphenburg", c:"#C9A227", s:"Schloss, Schlosspark, Amalienburg", tags:["Halber Tag","Schloss und Park"], top:[24], far:1,
+{k:"nym", n:"Nymphenburg", c:"#C9A227", s:"Schloss, Schlosspark, Amalienburg", tags:["Halber Tag","Schloss und Park"], top:[24], ids:[51,56], far:1,
  poly:[[48.1610,11.4920],[48.1610,11.5080],[48.1545,11.5080],[48.1545,11.4920]],
  x:`Im Westen der Stadt liegt Schloss Nymphenburg, die Sommerresidenz der Wittelsbacher. Mit der Tram bist du in etwa zwanzig Minuten vom Hauptbahnhof dort.
 

@@ -411,7 +411,45 @@ Von Günterstal führen viele Wanderwege in den Wald, hinauf zum Kybfelsen, wo e
 
 Seit dem Mittelalter kommen Pilger her, um sich mit dem Wasser die Augen zu waschen. Die heutige Kapelle stammt aus dem frühen 16. Jahrhundert. Innen führt eine Treppe hinunter in die Grotte mit der Quelle.
 
-Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`}
+Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`},
+{id:39, q:"Uniseum Freiburg", n:"Uniseum", c:"museum", lat:47.99520, lon:7.84780, m:45, r:1, rain:1, g:1,
+ o:[["visit.freiburg.de: Uniseum","https://visit.freiburg.de/en/uniseum-universitys-museum"],["visit.freiburg.de: Karzer der Universität","https://visit.freiburg.de/en/musste-man-mal-gemacht-haben-die-karzer-der-albert-ludwigs-universitaet-freiburg"]],
+ s:"Das Museum der Freiburger Universität in der Alten Universität. Es erzählt von über 560 Jahren Forschung, Lehre und Studentenleben.",
+ t:"Nur Donnerstag bis Samstag 14 bis 18 Uhr. Die Karzer sind nur mit Führung zu sehen, meist am zweiten Sonntag im Monat um 11 Uhr, kostenlos mit Anmeldung.",
+ l:`Freiburg ohne seine Universität ist kaum vorstellbar. 1457 wurde sie gegründet, und seitdem prägen Studenten die Stadt. Hier in der Alten Universität saß fast 150 Jahre lang die Verwaltung. Heute zeigt das Uniseum im ersten Stock, wie sich Forschung und Lehre seit der Gründung verändert haben.
+
+Eine wichtige Jahreszahl ist 1900. Da ließ die Universität zum ersten Mal Frauen zum Studium zu. Und zehn Nobelpreisträger haben hier studiert oder gelehrt.
+
+Die schönste Geschichte erzählen aber die Karzer, die Arrestzellen der Universität. In den frühen Jahrhunderten sperrte sie Studenten, die sich danebenbenommen hatten, hier selbst ein. Mit der Zeit wurde aus der Strafe eine Auszeichnung. Wer etwas auf sich hielt, musste um 1900 wenigstens einmal eingesessen und sich auf der Wand verewigt haben. Das Gästebuch aus Farbe und Übermut ist bis heute erhalten. Einmal im Monat kannst du es bei einer Führung ansehen.`},
+{id:40, q:"Planetarium Freiburg", n:"Planetarium", c:"museum", lat:47.99933, lon:7.84314, m:70, r:1, rain:1,
+ wp:["de:Planetarium Freiburg"], o:[["visit.freiburg.de: Planetarium","https://visit.freiburg.de/en/planetarium-freiburg"]],
+ s:"Sternenhimmel und Reisen durchs All unter einer 13 Meter großen Kuppel, direkt am Hauptbahnhof. Mit eigenen Programmen für Kinder.",
+ t:"Nur zu den Vorstellungen offen. Programm und Karten vorher online ansehen. Der Eingang liegt direkt beim Hauptbahnhof.",
+ l:`Zurücklehnen und nach oben schauen, mehr musst du hier nicht tun. Über dir wölbt sich eine Kuppel mit 13 Metern Durchmesser. Wenn das Licht ausgeht, erscheint darauf der Nachthimmel, so klar, wie du ihn in keiner Stadt zu sehen bekommst. Ein Projektor von Zeiss zaubert die Sterne an die Decke, und mit weiteren Projektoren fliegst du zu Planeten und fernen Galaxien.
+
+Das Planetarium gibt es seit 1975. An seinem heutigen Platz am Hauptbahnhof ist es seit Dezember 2002, in einem ehemaligen Kino. 2013 wurde es modernisiert. 140 Besucher finden Platz.
+
+Ein guter Tipp ist dieser Ort bei Regen, mit Kindern oder wenn dein Zug erst in zwei Stunden fährt. Und wenn du danach an einem klaren Abend auf den Schlossberg steigst, erkennst du vielleicht ein paar der Sternbilder wieder.`},
+{id:41, q:"PEAC Museum Freiburg", n:"PEAC Museum", c:"museum", lat:48.02965, lon:7.85043, m:60, r:1, g:1, rain:1,
+ o:[["visit.freiburg.de: PEAC Museum","https://visit.freiburg.de/en/peac-museum"],["e-flux: PEAC Museum","https://www.e-flux.com/directory/598315/peac-museum"]],
+ s:"Zeitgenössische Kunst in neun hellen Hallen, mitten im Gewerbegebiet. Gezeigt werden Farbmalerei, Minimal Art und wechselnde Ausstellungen aus der Sammlung Paul Ege.",
+ t:"Dienstag bis Sonntag 11 bis 17 Uhr. Liegt im Industriegebiet Nord. Es gibt kostenlose Führungen.",
+ l:`Ein Kunstmuseum auf einem Firmengelände: Das erwartet man hier nicht. Das PEAC Museum liegt bei der Firma Alexander Bürkle im Freiburger Norden. 2004 eröffneten die Räume als Kunstraum Alexander Bürkle. Seit Herbst 2019 heißt das Haus PEAC Museum. Die vier Buchstaben stehen für Paul Ege Art Collection.
+
+Neun Hallen, rund tausend Quadratmeter, viel Weiß und viel Ruhe. Im Mittelpunkt steht die Farbe selbst. Viele Bilder der Sammlung zeigen keinen Gegenstand und erzählen keine Geschichte. Auf den ersten Blick siehst du vielleicht nur eine rote oder blaue Fläche. Bleib trotzdem einen Moment stehen. Geh näher heran, dann wieder zurück, und beobachte, wie sich der Ton im Licht verändert. Genau darum geht es bei dieser Malerei.
+
+Dazu kommen Werke der Minimal Art und der Konzeptkunst sowie wechselnde Ausstellungen mit Künstlerinnen und Künstlern von heute. Wenn du Kunst lieber erklärt bekommst, nimm an einer der kostenlosen Führungen teil.`},
+{id:42, q:"Basler Hof Freiburg", n:"Basler Hof", c:"kolonial", lat:47.99670, lon:7.85220, m:10, r:1,
+ o:[["visit.freiburg.de: Basler Hof","https://visit.freiburg.de/en/attractions/basler-hof-regional-council"],["Wikipedia (englisch): Konrad Stürtzel","https://en.wikipedia.org/wiki/Konrad_St%C3%BCrtzel"]],
+ s:"Das prächtige Stadtpalais eines kaiserlichen Kanzlers aus dem späten 15. Jahrhundert. Später residierten hier das Basler Domkapitel und die Regierung Vorderösterreichs.",
+ t:"Heute Sitz des Regierungspräsidiums, darum meist nur von außen zu sehen. Liegt an der Einkaufsstraße, ein kurzer Stopp genügt.",
+ l:`Zwischen den Schaufenstern der Kaiser-Joseph-Straße übersieht man dieses Haus leicht. Dabei hat hier fast jede Epoche der Stadt ihre Spuren hinterlassen.
+
+Ende des 15. Jahrhunderts kaufte Konrad Stürtzel sieben Häuser und ließ daraus ein einziges großes Palais machen, damals das größte Privathaus Freiburgs. Stürtzel hatte an der Universität gelehrt und war zum Kanzler Kaiser Maximilians des Ersten aufgestiegen.
+
+Der Name kam erst später. Als in Basel die Reformation siegte, zog das katholische Domkapitel nach Freiburg. 1587 übernahm es dieses Haus, und seitdem heißt es Basler Hof. In der Zeit der französischen Besatzung übernachtete 1687 sogar König Ludwig der Vierzehnte hier. Auch die Regierung der vorderösterreichischen Lande hatte hier ihren Sitz.
+
+Es gibt auch ein dunkles Kapitel. Von 1933 bis 1941 nutzte die Gestapo das Gebäude. Im Keller wurden Gegner des Regimes misshandelt und gefoltert. Beim Bombenangriff am 27. November 1944 wurde der Basler Hof zerstört und danach originalgetreu wieder aufgebaut. Heute arbeitet hier das Regierungspräsidium.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

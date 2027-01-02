@@ -283,6 +283,18 @@ add({id:23, q:"Wallfahrtskirche Heilig Blut, Zugspitzstraße, Rosenheim", n:"Hei
  l:`Die Wallfahrtskirche Heilig Blut liegt etwas außerhalb im Süden der Stadt. Sie ist im Kern spätgotisch, Anfang des 17. Jahrhunderts kam ein Langhaus dazu, und 1686 und 1687 wurde sie barock umgestaltet.
 
 Drinnen ist der Stuck gut erhalten. Sehenswert ist eine spätgotische Schnitzgruppe, ein sogenannter Gnadenstuhl: Gottvater hält seinen gekreuzigten Sohn, darüber schwebt die Taube des Heiligen Geistes. Draußen steht eine kleine, achteckige Brunnenkapelle.`});
+
+add({id:24, q:"Am Wasen 70, Rosenheim", n:"Rundkirche Westerndorf am Wasen", c:"tempel", lat:47.82235, lon:12.07835, m:25, r:2, g:1,
+ s:"Eine barocke Rundkirche unter einer gewaltigen Zwiebelhaube, rund 20 Meter breit und 20 Meter hoch. Sie soll die größte in ganz Deutschland sein.",
+ t:"Liegt am südwestlichen Stadtrand, am besten mit Rad oder Auto. Öffnungszeiten sind nicht bekannt, der Blick von außen lohnt auf jeden Fall.",
+ src:[["ausflugsziele.jetzt: Kirche am Wasen","https://www.ausflugsziele.jetzt/ausflugsziel/kirche-st-johann-baptist-heilig-kreuz-am-wasen-rosenheim/"],["ADAC Maps: St. Johann Baptist und Heilig Kreuz","https://maps.adac.de/poi/st-johann-baptist-und-heilig-kreuz-rosenheim"],Q.wv],
+ l:`## Draußen
+Was für eine Haube! Diese Kirche scheint fast nur aus Dach zu bestehen. Die Zwiebel ist rund 20 Meter breit und 20 Meter hoch und soll die größte in Deutschland sein. Darunter steckt ein kunstvolles Gerüst aus Holz. Früher war sie mit Holzschindeln gedeckt, heute mit Schiefer.
+
+Eine Kirche gab es hier schon 1315. Als sie baufällig wurde, ließ Pfarrer Kaspar Waldherr ab 1668 eine neue bauen. Die Pläne zeichnete der Münchner Baumeister Konstantin Bader, und Georg Zwerger aus Schliersee leitete den Bau. Statt eines langen Kirchenschiffs wählten sie einen Rundbau, das war im Barock etwas Besonderes. Der untere Teil des Turms stammt noch von der alten gotischen Kirche.
+
+## Drinnen
+Falls die Tür offen ist, stell dich genau in die Mitte des runden Raums und dreh dich langsam um. Auf dem schwarz und rot gefassten Hochaltar steht Maria mit zwölf Sternen auf einer Mondsichel. An ihrer Seite stehen Johannes der Täufer und der Evangelist Johannes. Das älteste Stück ist eine Pietà von 1520, also älter als die Kirche, in der sie steht.`});
 }
 
 /* ---------- Über Rosenheim (7 Themen, vorab eingesprochen) ---------- */

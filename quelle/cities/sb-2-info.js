@@ -39,7 +39,7 @@ Viele Geschäfte schließen am Samstag früher und haben sonntags zu. Viele Muse
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 SB.areas = [
-{k:"alt", n:"Altstadt links der Salzach", c:"#D99A12", s:"Dom, Residenz, Getreidegasse, St. Peter, Festspielhäuser", tags:["Erster Tag","Alles zu Fuß"], top:[7,1,2,4,9], ids:[10,14],
+{k:"alt", n:"Altstadt links der Salzach", c:"#D99A12", s:"Dom, Residenz, Getreidegasse, St. Peter, Festspielhäuser", tags:["Erster Tag","Alles zu Fuß"], top:[7,1,2,4,9], ids:[10,14,34,35],
  poly:[[47.8030,13.0385],[47.8018,13.0422],[47.8010,13.0447],[47.7988,13.0488],[47.7970,13.0500],[47.7968,13.0475],[47.7962,13.0450],[47.7975,13.0410],[47.7990,13.0395],[47.8010,13.0380]],
  x:`Zwischen Mönchsberg und Salzach liegt das Herz Salzburgs. Im Süden die Fürstenstadt der Erzbischöfe mit Dom, Residenz und weiten Plätzen, im Norden das Bürgerviertel mit Getreidegasse, Altem Markt und Universitätsplatz.
 
@@ -60,14 +60,14 @@ Nonntal ist ein ruhiges Wohnviertel mit kleinen Lokalen und einigen der besten R
 Oben führen Waldwege an alten Mauern und Türmen vorbei, zur Richterhöhe mit Blick auf die Berge und bis hinüber zur Festung. Hier ist es ruhig, nur Spaziergänger und Läufer sind unterwegs.
 
 Am Nordende liegt Mülln, ein altes Vorstadtviertel mit der Müllner Kirche und dem Augustiner Bräustübl, dem größten Bräustübl Österreichs. In der Müllner Hauptstraße findest du außerdem eine feine Patisserie und das Sternerestaurant Esszimmer.`},
-{k:"rechts", n:"Rechte Altstadt & Mirabell", c:"#5B8DD6", s:"Mirabellgarten, Mozart-Wohnhaus, Linzer Gasse, Steingasse, Kapuzinerberg", tags:["Gärten","Abends"], top:[19,20,21,24,25], ids:[22],
+{k:"rechts", n:"Rechte Altstadt & Mirabell", c:"#5B8DD6", s:"Mirabellgarten, Mozart-Wohnhaus, Linzer Gasse, Steingasse, Kapuzinerberg", tags:["Gärten","Abends"], top:[19,20,21,24,25], ids:[22,33],
  poly:[[47.8080,13.0355],[47.8060,13.0375],[47.8035,13.0398],[47.8018,13.0422],[47.8010,13.0447],[47.7988,13.0488],[47.7955,13.0560],[47.7990,13.0580],[47.8050,13.0560],[47.8085,13.0480],[47.8095,13.0400]],
  x:`Auf der rechten Seite der Salzach liegt die Neustadt mit dem Schloss Mirabell und seinem barocken Garten, wo Maria in „The Sound of Music“ mit den Kindern „Do-Re-Mi“ sang. Am Makartplatz steht das Mozart-Wohnhaus, gegenüber das Landestheater.
 
 Die Linzer Gasse ist die Hauptstraße der rechten Altstadt, ruhiger als die Getreidegasse, mit Cafés und Eisdielen. Hinter der Sebastianskirche liegt der Friedhof mit den Gräbern von Mozarts Vater und Constanze.
 
 Darüber erhebt sich der Kapuzinerberg mit Kloster und Aussichtspunkten. Unten schlängelt sich die mittelalterliche Steingasse am Fels entlang. Abends öffnen hier kleine Bars, und am Giselakai siehst du die Altstadt im Licht.`},
-{k:"sued", n:"Leopoldskron & Hellbrunn", c:"#8A6BC9", s:"Schloss Leopoldskron, Schloss Hellbrunn mit Wasserspielen", tags:["Schlösser","Sound of Music"], top:[30,29], far:1,
+{k:"sued", n:"Leopoldskron & Hellbrunn", c:"#8A6BC9", s:"Schloss Leopoldskron, Schloss Hellbrunn mit Wasserspielen", tags:["Schlösser","Sound of Music"], top:[30,29], ids:[36], far:1,
  poly:[[47.7920,13.0300],[47.7920,13.0560],[47.7700,13.0750],[47.7560,13.0700],[47.7560,13.0500],[47.7800,13.0250]],
  x:`Südlich der Altstadt wird Salzburg grün. Am Leopoldskroner Weiher steht das Rokokoschloss Leopoldskron, einst Wohnsitz von Max Reinhardt und Kulisse für „The Sound of Music“. Vom Ufer siehst du das Schloss mit dem Untersberg dahinter.
 

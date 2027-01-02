@@ -1,5 +1,5 @@
 /* ---------- Öffnungszeiten (Audit B1 Stufe 2) ----------
-   Daten je Stadt und Ort-ID: [Zeiten im OSM-Format, Quelle]. Nur Orte, deren Besuch wirklich drinnen stattfindet
+   Daten je Stadt und Ort-ID: [Zeiten im OSM-Format, Quelle, geprüft am (sonst gilt OH_AT)]. Nur Orte, deren Besuch wirklich drinnen stattfindet
    (Museen, Kirchen, Türme, Lokale). Plätze, Parks und Fassaden bekommen keine Zeiten.
    Format: Regeln mit „;“ getrennt, spätere Regeln überschreiben frühere für denselben Tag (wie bei OpenStreetMap).
    Eine Regel: [Zeitraum] [Wochentage] Zeiten|off, z. B. „Apr-Oct 09:00-18:00; Nov-Mar 10:00-17:00“ oder „Tu-Su 10:00-18:00; Th 10:00-20:00“.
@@ -20,7 +20,9 @@ const OH = {
     16: ["Mo off; Tu-Su 10:00-17:00; Th 10:00-19:00", "https://museen.freiburg.de/your-visit"],
     17: ["Mo-Th 08:00-20:00; Fr,Sa 08:00-24:00; Su off", "https://visit.freiburg.de/en/markthalle-freiburg-market-place-freiburg"],
     20: ["Mo off; Tu-Su 10:00-17:00; Tu 10:00-19:00", "https://museen.freiburg.de/your-visit"],
-    21: ["Mo off; Tu-Su 10:00-17:00; We 10:00-19:00", "https://museen.freiburg.de/your-visit"]
+    21: ["Mo off; Tu-Su 10:00-17:00; We 10:00-19:00", "https://museen.freiburg.de/your-visit"],
+    39: ["Th-Sa 14:00-18:00; Mo-We,Su off", "https://visit.freiburg.de/en/uniseum-universitys-museum", "2027-01-02"],
+    41: ["Tu-Su 11:00-17:00; Mo off", "https://visit.freiburg.de/en/peac-museum", "2027-01-02"],
   },
   mu: {
     3:  ["Mo-Su 08:00-20:00", "https://www.muenchen.de/int/en/sights/churches/cathedral-church-of-our-lady.html"],
@@ -44,6 +46,16 @@ const OH = {
     42: ["Mo-Su 11:00-24:00", "https://orte.muenchen.de/121350.html"],
     44: ["Mo-Th,Sa 09:30-19:00; Fr 09:30-19:30; Su off", "https://www.dallmayr.com/deen/opening-hours/delicatessen/"],
     45: ["Tu-Su 09:30-17:30; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-fuenf-kontinente"], // geprüft 2027-01-02
+    46: ["Tu 10:00-20:00; We-Su 10:00-18:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-aegyptischer-kunst", "2027-01-02"],
+    47: ["Tu-Sa 10:00-17:00; Su 10:00-19:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/archaeologische-staatssammlung", "2027-01-02"],
+    48: ["We-Su 10:00-18:00; Mo,Tu off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/sammlung-schack", "2027-01-02"],
+    49: ["Mo,We-Su 10:00-20:00; Tu off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/haus-der-kunst", "2027-01-02"],
+    50: ["Tu-Su 10:00-17:00; Th 10:00-20:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/glyptothek", "2027-01-02"],
+    51: ["Tu-Fr 09:00-17:00; Sa,Su 10:00-18:00; Mo off", "https://www.muenchen.de/sehenswuerdigkeiten/museen/museum-mensch-und-natur", "2027-01-02"],
+    52: ["Mo-Su 09:00-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/museen/deutsches-museum-verkehrszentrum", "2027-01-02"],
+    53: ["Mo-Su 09:30-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/museen/jagd-und-fischereimuseum", "2027-01-02"],
+    54: ["Mo-Su 09:00-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/tierpark-hellabrunn/besucherservice", "2027-01-02"],
+    55: ["Mo-Su 10:00-18:00", "https://www.muenchen.de/sehenswuerdigkeiten/museen/fc-bayern-museum", "2027-01-02"],
   },
   ro: {
     6:  ["Tu-Su 12:00-17:00; Mo off", "https://www.alpen-guide.de/reisefuehrer/poi/holztechnisches-museum-rosenheim"],
@@ -62,6 +74,10 @@ const OH = {
     27: ["Mo-Su 09:00-17:00", "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/haus-der-natur_az_15117"],
     31: ["Mo-Sa 09:00-22:00; Su 09:00-17:00", "https://www.falter.at/location/4309/red-bull-hangar-7"],
     32: ["Mo-Su 10:00-18:00", "https://www.brauwelt.at/en/oeffnungszeiten-museum/"],
+    33: ["Mo-Su 09:00-17:00", "https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum", "2027-01-02"],
+    34: ["Tu-Su 09:00-17:00; Mo off", "https://salzburgmuseum.at/index.php?id=1833", "2027-01-02"],
+    35: ["Tu-Su 10:00-18:00; Mo off", "https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf", "2027-01-02"],
+    36: ["Jan-Feb 09:00-16:30; Mar 09:00-17:30; Apr-Sep 09:00-18:00; Oct 09:00-17:30; Nov-Dec 09:00-16:30", "https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf", "2027-01-02"],
   },
   ib: {
     3:  ["Mo-Su 10:00-17:00; Jun-Sep 10:00-20:00; Nov 15-Dec 23 10:00-20:00; Dec 31 10:00-20:00", "https://www.innsbruck.info/sehenswuerdigkeiten/i/stadtturm.html"],
@@ -75,6 +91,8 @@ const OH = {
     23: ["Jun-Oct 09:00-18:00; Nov-May We-Mo 09:00-17:00; Nov-May Tu off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/bergisel-sprungschanze.html"],
     24: ["We-Mo 09:00-17:00; Tu off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/das-tirol-panorama-mit-kaiserjaegermuseum.html"],
     29: ["Tu-Su 09:00-17:00; Mo off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/zeughaus.html"],
+    34: ["Tu-Su 10:00-18:00; Mo off", "https://www.audioversum.at/en/besucherinfo", "2027-01-02"],
+    35: ["Tu-Su 11:00-18:00; Th 11:00-20:00; Mo off", "https://www.innsbruck.info/sehenswuerdigkeiten/i/taxispalais-kunsthalle-tirol.html", "2027-01-02"],
   },
   bz: {
     5:  ["Tu-Su 10:00-18:00; Mo off; Jul-Aug Mo 10:00-18:00; Dec Mo 10:00-18:00", "https://www.iceman.it/en/opening-times-and-fees-2/"],
@@ -86,6 +104,8 @@ const OH = {
     19: ["Mo-Sa 06:30-22:45; Su 07:10-22:45", "https://maps.adac.de/poi/rittner-seilbahn-bozen"],
     // MMM Firmian: Saison 2026 vom 15.3. bis 8.11., Start 2027 am dritten Sonntag im März (21.3.)
     24: ["Mo-Su off; Mar 21-Nov 08 Fr-We 10:00-18:00", "https://www.messner-mountain-museum.it/en/firmian/visit/"],
+    28: ["Dec 01-Jan 08 Tu-Su 10:00-16:00; Mar 01-Jun 02 Tu-Su 10:00-18:00; Mo off", "https://www.suedtirolerland.it/en/highlights/museums-and-exhibitions/bolzano-municipal-museum/", "2027-01-02"],
+    30: ["Mo-Su off; Sa 09:30-19:30", "https://www.suedtirolerland.it/de/highlights/museen-ausstellungen/stiftung-antonio-dalle-nogare/", "2027-01-02"],
   },
   bx: {
     // Stadtmuseum: Schließung 4.1. bis 1.3.2027
@@ -111,6 +131,16 @@ const OH = {
     47: ["Tu-Su 10:00-17:00; Mo off", "https://www.brusselsmuseums.be/assets/files/Brussels-Museums_Guide-des-musees-2026_BAT-web.pdf"],
     49: ["Sa 10:00-17:00; Su-Fr off", "https://cauchie.be/"],
     50: ["Mo-We off; Th 13:00-18:00; Fr 11:00-18:00; Sa,Su 10:00-18:00", "https://maisonhannon.be/en/node/34"],
+    51: ["Tu-Fr 09:30-17:00; Sa,Su 10:00-17:00; Mo off", "https://artandhistory.museum/en/practical-information", "2027-01-02"],
+    52: ["Mo-Fr 10:00-17:00; Sa,Su 10:00-18:00", "https://www.autoworld.be/en/plan-your-visit", "2027-01-02"],
+    53: ["Tu-Su 09:00-17:00; Mo off", "https://klm-mra.be/en/plan-your-visit/opening-hours", "2027-01-02"],
+    54: ["Tu-Su 10:00-18:00; Mo off", "https://www.bozar.be/en/opening-hours", "2027-01-02"],
+    56: ["Mo-Su 11:00-19:00; Jan 18-Jan 22 off", "https://designmuseum.brussels/en/?p=7952", "2027-01-02"],
+    57: ["Tu-Su 11:00-18:00; Mo off", "https://villaempain.com/en/contact/", "2027-01-02"],
+    58: ["Mo,We-Fr 14:00-17:30; Sa 13:00-17:30; Su 10:00-17:30; Tu off", "https://www.museumvanbuuren.be/en/visit", "2027-01-02"],
+  },
+  mk: {
+    36: ["Mo-Th 09:00-17:00; Fr-Su 09:00-18:30", "https://malaysia-traveller.com/melaka-submarine-museum.html", "2027-01-02"],
   },
   gt: {
     1:  ["Mo-Su 09:00-17:00", "https://www.timeout.com/penang/attractions/khoo-kongsi"],
@@ -119,9 +149,12 @@ const OH = {
     // Quellen nennen 17:00 oder 17:30 als Ende, hier das frühere
     11: ["Mo-Su 09:30-17:00", "https://timeout.com/penang/museums/pinang-peranakan-mansion"],
     37: ["Mo-Su 08:30-17:30", "https://www.malaysia-traveller.com/kek-lok-si.html"],
+    52: ["Mo-Su 12:00-22:30", "https://www.suffolkhouse.com.my/blog/suffolk-house-penang-history-georgian-mansion-heritage", "2027-01-02"],
+    53: ["Mo-Su 10:00-18:00", "https://newswav.com/article/top-10-museums-in-penang-2026-A2607_mgpAq9", "2027-01-02"],
+    54: ["Mo-Su 09:00-18:00", "https://newswav.com/article/top-10-museums-in-penang-2026-A2607_mgpAq9", "2027-01-02"],
   },
 };
-function ohOf(p, cid){ cid = cid || S.city?.id; const e = p && OH[cid]?.[p.id]; return e ? {oh:e[0], src:e[1], at:OH_AT[cid]} : null; }
+function ohOf(p, cid){ cid = cid || S.city?.id; const e = p && OH[cid]?.[p.id]; return e ? {oh:e[0], src:e[1], at:e[2] || OH_AT[cid]} : null; }
 
 const OH_DAYS = ["Su","Mo","Tu","We","Th","Fr","Sa"], OH_MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 // Zeitspannen des Tages d als [[von,bis],…] in Minuten (bis kann über 1440 liegen), [] = geschlossen, null = keine Regel passt

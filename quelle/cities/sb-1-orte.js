@@ -80,7 +80,7 @@ Dreimal am Tag erklingt es, um 7, 11 und 18 Uhr. Die Melodien wechseln je nach M
 ## Das Museum
 In der Neuen Residenz wohnten früher Gäste der Erzbischöfe. Heute ist hier das Salzburg Museum, 2009 wurde es zum Europäischen Museum des Jahres gewählt. Es erzählt die Geschichte von Stadt und Land: von den Kelten, die am Dürrnberg Salz abbauten, über die Römerstadt Iuvavum bis zu den Fürsterzbischöfen und den Festspielen.
 
-Im Untergeschoss liegt das Panorama Museum mit dem großen Rundbild von Johann Michael Sattler aus dem Jahr 1829. Es zeigt Salzburg so, wie es damals von der Festung aus aussah. Es ist spannend zu vergleichen, was sich seitdem verändert hat, und was nicht.`},
+Das berühmte Rundbild von Johann Michael Sattler aus dem Jahr 1829 war früher hier im Untergeschoss zu sehen. Heute findest du es in der Orangerie am Mirabellgarten. Es zeigt Salzburg so, wie es damals von der Festung aus aussah.`},
 {id:6, q:"DomQuartier, Salzburg", n:"DomQuartier", c:"museum", lat:47.79831, lon:13.04564, m:90, r:2, rain:1,
  wp:["de:DomQuartier","de:Salzburger Residenz"], o:[SB_TS, ["DomQuartier Salzburg","https://www.domquartier.at/"]],
  s:"Ein Rundgang durch die Prunkräume der Residenz, über die Dombögen mit Blick auf den Domplatz, hinauf auf die Orgelempore des Doms und weiter ins Museum von St. Peter. Hier siehst du, wie die Fürsterzbischöfe lebten.",
@@ -455,7 +455,50 @@ Die Stieglbrauerei wird 1492 zum ersten Mal erwähnt, im selben Jahr, in dem Kol
 Bei der Ausstellung gehst du durch die Welt des Bieres: Hopfen, Malz, Wasser und Hefe, die Geschichte der Brauerei und die Kunst des Brauens. Du siehst alte Sudkessel und Bierflaschen aus aller Welt. Am Ende wartet die Verkostung, mit zwei kleinen Gläsern frisch gezapftem Bier.
 
 ## Ausgezeichnet
-Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`}
+Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`},
+{id:33, q:"Orangerie Mirabellgarten Salzburg", n:"Orangerie mit Sattler-Panorama", c:"museum", lat:47.80630, lon:13.04300, m:45, r:2, rain:1,
+ o:[["salzburg.info: Orangerie Salzburg – Panorama | Welterbe","https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum"]],
+ s:"Ein riesiges Rundgemälde zeigt Salzburg um 1829, gesehen von der Festung. Du stehst mittendrin. Dazu erfährst du, was die Altstadt zum Welterbe macht.",
+ t:"Täglich 9 bis 17 Uhr, 8 €. Direkt am Mirabellgarten. Am schönsten, wenn du vorher oder nachher selbst auf der Festung stehst.",
+ l:`## Mitten im Bild
+Stell dich in die Mitte und dreh dich langsam einmal um dich selbst. Du siehst Salzburg, wie es vor rund zweihundert Jahren aussah, an einem Septembernachmittag gegen vier Uhr. Der Maler Johann Michael Sattler hat die Stadt von der Festung aus aufgenommen und von 1825 bis 1829 an dem Gemälde gearbeitet. Es ist etwa fünf Meter hoch und rund 26 Meter lang.
+
+## Auf großer Reise
+Damals gab es noch keine Fotos und kein Kino. Wer eine fremde Stadt sehen wollte, ging in ein Panorama. Sattler packte sein Riesenbild zusammen und zog damit zehn Jahre lang durch Europa. Eine bessere Werbung hätte sich Salzburg nicht wünschen können.
+
+Such die Orte, die du schon kennst: den Dom, die Salzach, den Mirabellgarten. Achte auch auf das, was fehlt. Wo heute ganze Viertel stehen, lagen damals noch Wiesen und Felder.
+
+## Zurück am Mirabell
+Das Bild war früher schon einmal für Jahrzehnte im Mirabellgarten zu Hause. Nun ist es dorthin zurückgekehrt, in die Orangerie. Digitale Stationen helfen dir, das alte und das neue Salzburg zu vergleichen.`},
+{id:34, q:"Spielzeug Museum Salzburg", n:"Spielzeug Museum im Bürgerspital", c:"museum", lat:47.80090, lon:13.03850, m:60, r:1, rain:1,
+ o:[["Salzburg Museum: Spielzeug Museum","https://salzburgmuseum.at/index.php?id=1833"],["visit-salzburg.net: Bürgerspital","https://visit-salzburg.net/sights/buergerspital-hospital.htm"],["visit-salzburg.net: Spielzeugmuseum","https://visit-salzburg.net/sights/toymuseum.htm"]],
+ s:"Altes Spielzeug ansehen und neues ausprobieren: Murmelbahnen, Kasperltheater, Autorennbahn. Im alten Bürgerspital mit seinem schönen Arkadenhof.",
+ t:"Montags geschlossen, sonst 9 bis 17 Uhr, 5 €. Ideal mit Kindern und bei Regen. Der Arkadenhof lohnt auch ohne Museumsbesuch.",
+ l:`## Im Hof
+Bleib erst einmal im Innenhof stehen und schau dir die Arkaden an. Dieses Haus war kein Palast, sondern ein Spital. Erzbischof Friedrich der Dritte gründete es 1327, um Kranke und Alte zu versorgen. Gleich daneben steht bis heute die Spitalskirche St. Blasius. Dahinter steigt die Felswand des Mönchsbergs auf.
+
+## Drinnen wird gespielt
+Heute geht es hier fröhlicher zu. Du findest Puppenküchen, Teddybären und Spielzeug vom Barock bis ins 19. Jahrhundert. Aber das Beste ist: Anfassen ist an vielen Stellen erlaubt. Es gibt Murmelbahnen, große Baukästen aus Holz, eine Autorennbahn und ein Kasperltheater.
+
+Erwachsene kommen übrigens oft später wieder heraus als geplant. Fast jeder findet hier irgendein Stück, bei dem er sagt: Das hatte ich auch.`},
+{id:35, q:"Rupertinum Salzburg", n:"Museum der Moderne – Rupertinum", c:"museum", lat:47.79850, lon:13.04250, m:50, r:1, rain:1,
+ o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
+ s:"Das Altstadthaus des Museums der Moderne, mit Fotografie, Grafik und wechselnden Ausstellungen in einem ehemaligen Studentenhaus. An der Fassade hat sich Hundertwasser verewigt.",
+ t:"Dienstag bis Sonntag 10 bis 18 Uhr, montags nur zur Festspielzeit. Mit dem Kombiticket kommst du auch ins Museum auf dem Mönchsberg.",
+ l:`Schau zuerst an der Fassade hinauf. Unter einigen Fenstern hängen bunte Keramikstreifen heraus, als würde das Haus dir die Zunge zeigen. Friedensreich Hundertwasser hat sie Zungenbärte genannt. Sie kamen Anfang der 1980er Jahre an die alte Fassade.
+
+Das Gebäude selbst ist viel älter. Schon 1350 wird es erwähnt. 1653 richtete Erzbischof Paris Lodron hier ein Haus für Studenten ein, das Collegium Rupertinum, benannt nach dem Stadtheiligen Rupert. Mehr als dreihundert Jahre lang wohnten hier junge Leute, bis 1974. 1983 zog die moderne Kunst ein. Den Grundstock bildete der Nachlass des Galeristen Friedrich Welz.
+
+Heute gehört das Rupertinum zum Museum der Moderne, dessen großer Bau oben auf dem Mönchsberg steht. Hier unten ist es kleiner und ruhiger. Oft geht es um Fotografie, denn auch die Fotosammlung des Bundes wird von diesem Museum betreut. Die Ausstellungen wechseln, darum lohnt vorher ein Blick ins Programm.`},
+{id:36, q:"Zoo Salzburg Hellbrunn", n:"Zoo Salzburg Hellbrunn", c:"spaziergang", lat:47.75683, lon:13.06408, m:150, r:1,
+ wp:["de:Zoo Salzburg"], o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
+ s:"Ein schmaler Zoo unter den Felsen des Hellbrunner Bergs, mit rund 150 Tierarten und Gänsegeiern, die frei über dem Gelände kreisen.",
+ t:"Ganzjährig täglich ab 9 Uhr, im Winter bis 16.30 Uhr. 17 €, ab März 2027 18 €. Gut mit Schloss Hellbrunn zu verbinden.",
+ l:`Tiere gibt es an diesem Berg schon seit sechshundert Jahren. 1421 wird hier ein Tiergarten der Erzbischöfe erwähnt. Als Markus Sittikus 1612 Schloss Hellbrunn baute, gehörte auch ein Jagdpark dazu. Der heutige Zoo begann 1961 als kleiner Alpenzoo und wuchs mit der Zeit weit über die Alpen hinaus.
+
+Rund 150 Arten leben auf 14 Hektar, eingeklemmt zwischen Felswand und Wiesen. Viele Gehege nutzen die Steilwand als natürliche Kulisse.
+
+Und nun schau nach oben. Mit etwas Glück kreisen dort riesige Gänsegeier. Sie sitzen nicht in einer Voliere, sondern fliegen seit 1966 frei und kommen immer wieder an den Hellbrunner Berg zurück. Auch im Zoo selbst kommst du manchen Tieren nah: Die Kattas, Halbaffen mit geringeltem Schwanz, laufen in ihrem Bereich frei zwischen den Besuchern herum.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

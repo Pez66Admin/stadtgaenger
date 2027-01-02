@@ -368,7 +368,31 @@ Im Sommer stehen Tische draußen, im Winter ist es in den gewölbten Räumen gem
 
 Bis heute steigen Studenten vor Prüfungen hier herauf und hoffen auf Glück. Für die meisten Innsbrucker ist es aber einfach ein schöner Spaziergang: durch Föhren- und Fichtenwald, mit Blicken hinunter auf die Stadt.
 
-Auf dem Weg liegt der Planötzenhof, ein alter Bauernhof mit Gaststube. Bei einer Brettljause oder einem Kaiserschmarrn schaust du über das ganze Inntal.`}
+Auf dem Weg liegt der Planötzenhof, ein alter Bauernhof mit Gaststube. Bei einer Brettljause oder einem Kaiserschmarrn schaust du über das ganze Inntal.`},
+{id:34, q:"Audioversum Innsbruck", n:"Audioversum", c:"museum", lat:47.26400, lon:11.39600, m:75, r:1, rain:1,
+ o:[["Audioversum: Besucherinfo","https://www.audioversum.at/en/besucherinfo"],["tyrol.tl: Audioversum","https://tyrol.tl/en/highlights/museums-and-exhibitions/audioversum-science-center-innsbruck"]],
+ s:"Ein Mitmachmuseum rund ums Hören: Du reist durch das Innere des Ohrs, spielst mit Klängen und erfährst, warum Stille so wertvoll ist.",
+ t:"Montags geschlossen, sonst 10 bis 18 Uhr. 14 €, mit der Innsbruck Card frei. Gut bei Regen und mit Kindern.",
+ l:`Hör einmal genau hin: Was nimmst du gerade alles wahr? Meist merken wir gar nicht, wie viel unsere Ohren leisten. In diesem Museum spielen sie die Hauptrolle.
+
+Dahinter steht die Innsbrucker Firma MED-EL, die Hörimplantate herstellt. Kein Wunder also, dass hier viel Wissen über das Ohr zusammenkommt. Trocken ist das nicht, denn fast überall darfst du etwas ausprobieren.
+
+Du reist in bewegten Bildern durch das Ohr und siehst, wie ein Ton seinen Weg nach innen findet. Dort sitzen winzige Haarzellen. Sie verwandeln Schwingungen in Signale für das Gehirn. Gehen sie durch zu viel Lärm kaputt, wachsen sie nicht nach. An einer Station werden sie riesengroß und zum Anfassen nah.
+
+Nimm dir am Ende noch einen Moment draußen auf der Straße. Nach dem Besuch klingt Innsbruck anders: die Straßenbahn, die Schritte, die Stimmen und vielleicht irgendwo eine Glocke.`},
+{id:35, q:"Taxispalais Kunsthalle Tirol Innsbruck", n:"Taxispalais Kunsthalle Tirol", c:"museum", lat:47.26400, lon:11.39440, m:45, r:1, rain:1,
+ wp:["de:Taxispalais"], o:[["innsbruck.info: Taxispalais Kunsthalle Tirol","https://www.innsbruck.info/sehenswuerdigkeiten/i/taxispalais-kunsthalle-tirol.html"],["discover-innsbruck.at: Palais Fugger-Taxis","https://www.discover-innsbruck.at/en/palais-fugger-taxis/"]],
+ s:"Zeitgenössische Kunst hinter einer barocken Palastfassade an der Maria-Theresien-Straße, mit einer Ausstellungshalle unter dem Innenhof.",
+ t:"Montags geschlossen, sonst 11 bis 18 Uhr, donnerstags bis 20 Uhr. Die Ausstellungen wechseln, vorher ins Programm schauen.",
+ l:`## Vor dem Palais
+Diese Fassade gehörte einst zu den vornehmsten Adressen der Stadt. Graf Hans Otto Fugger ließ das Palais nach einem Brand errichten, entworfen von Johann Martin Gumpp dem Älteren. 1679 war es fertig. Etwa zehn Jahre später beschädigte ein schweres Erdbeben den Bau.
+
+Der heutige Name kommt von der Familie Thurn und Taxis, die mit der Post reich wurde. 1784 kaufte sie das Haus und brachte hier auch die Poststation unter. Wo heute Kunst hängt, kamen also einmal Briefe und Reisende an. Seit 1905 gehört das Palais dem Land Tirol.
+
+## Kunst unter dem Hof
+1964 entstand hier eine Galerie für moderne Kunst. Zu den Gründern gehörte der Zeichner Paul Flora. Schon 1973 zeigte sie Bilder von Gerhard Richter, in seiner ersten Ausstellung in Österreich.
+
+Ende der 1990er Jahre brauchte man mehr Platz. Der Architekt Hanno Schlögl ließ den Innenhof offen und baute die neue Halle einfach darunter. Seit 2017 heißt das Haus Kunsthalle Tirol. Geh auch ohne großes Kunstinteresse kurz in den Hof. Der Wechsel zwischen Barock und Moderne ist schon für sich sehenswert.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

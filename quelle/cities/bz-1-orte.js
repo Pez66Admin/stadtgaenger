@@ -363,7 +363,38 @@ In dieser Gasse arbeiteten früher die Binder, die Fassmacher. In einer Weinstad
 Das bekannteste Haus ist das Gasthaus Weißes Rössl, ein traditionsreiches Wirtshaus, in dem Einheimische mittags Knödel und Gulasch essen. Am nördlichen Ende der Gasse steht das alte Amtshaus, heute das Naturmuseum.
 
 ## Am Rathausplatz
-Am östlichen Ende der Lauben öffnet sich der Rathausplatz. Das Rathaus mit seinem Turm entstand Anfang des 20. Jahrhunderts, in einer Zeit, als Bozen schnell wuchs und stolz auf sich war. Dienstags und freitags am Vormittag halten Bauern aus der Umgebung hier Markt. Dann gibt es Obst, Gemüse, Honig, Käse und Brot direkt vom Hof.`}
+Am östlichen Ende der Lauben öffnet sich der Rathausplatz. Das Rathaus mit seinem Turm entstand Anfang des 20. Jahrhunderts, in einer Zeit, als Bozen schnell wuchs und stolz auf sich war. Dienstags und freitags am Vormittag halten Bauern aus der Umgebung hier Markt. Dann gibt es Obst, Gemüse, Honig, Käse und Brot direkt vom Hof.`},
+{id:28, q:"Stadtmuseum Bozen", n:"Stadtmuseum Bozen", c:"museum", lat:46.50000, lon:11.34900, m:50, r:1, rain:1,
+ o:[["suedtirolerland.it: Stadtmuseum Bozen","https://www.suedtirolerland.it/en/highlights/museums-and-exhibitions/bolzano-municipal-museum/"]],
+ s:"Kunst und Alltag aus zwölf Jahrhunderten: romanische Madonnen, gotische Altäre, Stuben und Trachten. Vom Turm schaust du über Bozen.",
+ t:"Eintritt frei, montags geschlossen. Bis 8. Januar 2027 von 10 bis 16 Uhr, ab 1. März bis 18 Uhr. Für die Wochen dazwischen vorher nachfragen. Liegt schräg gegenüber von Ötzi.",
+ l:`Alle wollen zu Ötzi, und an diesem Haus gleich um die Ecke laufen die meisten vorbei. Das ist schade, denn es erzählt die Geschichte der Stadt, und der Eintritt ist frei.
+
+1882 gründeten Bozner Bürger einen Museumsverein. Sie wollten bewahren, was sonst verkauft oder weggeworfen worden wäre. Das Gebäude entstand auf den Fundamenten eines mittelalterlichen Ansitzes namens Hurlach. 1905 wurde das Museum eröffnet. Es ist im Überetscher Stil gebaut, einer Mischung aus später Gotik und italienischer Renaissance, die du auch in den Weindörfern südlich von Bozen findest.
+
+2003 musste das Haus schließen, weil die Räume den alten Stücken nicht guttaten. Acht Jahre später kehrte ein Teil der Sammlung zurück, rund 200 Werke vom achten bis zum 20. Jahrhundert. Du siehst Madonnen aus der Romanik, geschnitzte Altäre, getäfelte Stuben, Kachelöfen und Trachten aus den Tälern.
+
+Zum Schluss steig auf den Turm. Von oben überblickst du die Dächer der Altstadt und die Berge, die Bozen von allen Seiten umgeben.`},
+{id:29, q:"Bunker H Bozen, Fagenstraße 14", n:"Bunker H", c:"museum", lat:46.50830, lon:11.34240, m:90, r:1, g:1, rain:1,
+ o:[["suedtirol.info: Bunker H","https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif3c3bdbdbc55ddb1f0439233f8a44ef9.bunker-h.gries"],["Audiala: Bunker H","https://audiala.com/de/italien/bozen/bunker-h"]],
+ s:"Der größte Luftschutzbunker Bozens, rund 7000 Quadratmeter Gänge und Räume, im Zweiten Weltkrieg in den Porphyrfelsen von Gries getrieben.",
+ t:"Nur mit Führung, mittwochs 18 Uhr, etwa 1,5 Stunden, 10 €. Anmeldung unter +39 353 4746100. Drinnen hat es immer 13 Grad, nimm eine Jacke mit.",
+ l:`Hinter diesem Eingang beginnt eine andere Stadt, still, dunkel und kühl. Der Bunker wurde 1943 und 1944 in den harten Porphyr unter dem Guntschnaberg getrieben. Italien hatte im September 1943 einen Waffenstillstand geschlossen, und deutsche Truppen besetzten das Land. Bozen lag an der wichtigen Bahnlinie über den Brenner und wurde immer wieder bombardiert.
+
+Beim Bau mussten auch Zwangsarbeiter schuften. So entstanden rund 7000 Quadratmeter Gänge und Räume. Es war der größte Luftschutzbunker der Stadt.
+
+Nach dem Krieg geriet die Anlage in Vergessenheit. In den 1970er Jahren war sie verwahrlost, und es rankten sich allerlei Legenden um sie. Später kümmerten sich engagierte Leute aus der Stadt darum, den Bunker wieder zugänglich zu machen. Heute gibt es hier Führungen und manchmal auch Kultur unter der Erde.
+
+Wenn du nachher wieder ins Freie trittst, geh ein Stück die Guntschnapromenade hinauf. Der Gegensatz zwischen dem dunklen Stollen und dem weiten Blick über Bozen bleibt in Erinnerung.`},
+{id:30, q:"Stiftung Antonio Dalle Nogare Bozen", n:"Stiftung Antonio Dalle Nogare", c:"museum", lat:46.51500, lon:11.35600, m:60, r:1, g:1, rain:1,
+ o:[["suedtirolerland.it: Stiftung Antonio Dalle Nogare","https://www.suedtirolerland.it/de/highlights/museen-ausstellungen/stiftung-antonio-dalle-nogare/"]],
+ s:"Eine private Sammlung zeitgenössischer Kunst in einem Bau, der mit dem Porphyrfelsen verwächst. Ruhig am Stadtrand unterhalb der Ruine Rafenstein.",
+ t:"Nur samstags 9.30 bis 19.30 Uhr, Eintritt frei. Um 11 Uhr kostenlose Führung ohne Anmeldung. Bus 156 bis Rafensteiner Weg.",
+ l:`Du hast den Stadtrand erreicht, über dir liegt die Ruine Rafenstein. Und hier am Hang steht ein Haus, das sich nicht in den Vordergrund drängt. Die Architekten Walter Angonese und Andrea Marastoni haben beim Bau auch Porphyr aus dem Felsen gleich nebenan verwendet, den rötlichen Stein, aus dem rund um Bozen vieles gebaut ist.
+
+Seit 2011 ist hier die Kunstsammlung von Antonio Dalle Nogare zu Hause. Eine kleine Auswahl reicht, um neugierig zu werden. Jedes Jahr lädt die Stiftung außerdem internationale Künstlerinnen und Künstler ein, Werke eigens für diesen Ort zu schaffen. Manche wohnen dafür sogar eine Zeit lang hier.
+
+Zeitgenössische Kunst kann sperrig sein. Darum ist die kostenlose Führung am Samstag um 11 Uhr eine gute Idee. Plane danach noch etwas Zeit für die Umgebung ein: Zur Burg Runkelstein ist es von hier nicht weit.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o

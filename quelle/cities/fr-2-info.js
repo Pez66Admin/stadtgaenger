@@ -43,7 +43,7 @@ Das Pflaster ist holprig, also trag bequeme Schuhe und achte auf die Bächle, be
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 FR.areas = [
-{k:"muenster", n:"Münster & nördliche Altstadt", c:"#B5483A", s:"Münster, Markt, Rathausplatz, Haus zum Walfisch, Colombipark", tags:["Erster Tag","Alles zu Fuß"], top:[1,2,3,6,7], ids:[1,2,3,4,6,7,21],
+{k:"muenster", n:"Münster & nördliche Altstadt", c:"#B5483A", s:"Münster, Markt, Rathausplatz, Haus zum Walfisch, Colombipark", tags:["Erster Tag","Alles zu Fuß"], top:[1,2,3,6,7], ids:[1,2,3,4,6,7,21,42],
  poly:[[47.9990,7.8470],[47.9992,7.8520],[47.9975,7.8550],[47.9950,7.8558],[47.9942,7.8540],[47.9945,7.8510],[47.9953,7.8497],[47.9958,7.8480],[47.9970,7.8478],[47.9972,7.8455],[47.9985,7.8452]],
  x:`Hier schlägt das Herz der Stadt. Am Vormittag ist Markt rund um das Münster, es duftet nach Bratwurst und Blumen. Ein paar Schritte weiter liegen der Rathausplatz mit seinen Kastanien und das rote Haus zum Walfisch.
 
@@ -57,7 +57,7 @@ Tagsüber ist es voll, am Abend werden die Gassen schnell ruhig. Richtung Bahnho
 Am Augustinerplatz sitzen an warmen Abenden alle auf den Stufen. Gleich daneben zeigt das Augustinermuseum die Figuren vom Münsterturm, und im Biergarten Feierling trinkst du unter Kastanien.
 
 Geh unbedingt durch die Konviktstraße und über die kleine Insel hinter der Gerberau. Beides liegt nur ein paar Schritte abseits, und schon wird es still.`},
-{k:"uni", n:"Universitätsviertel", c:"#5B6DB5", s:"Universitätsbibliothek, Platz der Alten Synagoge, NS-Dokumentationszentrum", tags:["Jung","Architektur"], top:[19,18,20,36], ids:[18,19,20,36],
+{k:"uni", n:"Universitätsviertel", c:"#5B6DB5", s:"Universitätsbibliothek, Platz der Alten Synagoge, NS-Dokumentationszentrum", tags:["Jung","Architektur"], top:[19,18,20,36], ids:[18,19,20,36,39,40],
  poly:[[47.9972,7.8455],[47.9970,7.8478],[47.9958,7.8480],[47.9953,7.8497],[47.9945,7.8485],[47.9925,7.8480],[47.9912,7.8460],[47.9915,7.8400],[47.9950,7.8415]],
  x:`Westlich der Kaiser-Joseph-Straße gehört die Stadt den Studenten. Rund um den Platz der Alten Synagoge stehen Theater, alte Universität und die Bibliothek, die wie ein schwarzer Kristall aussieht.
 
@@ -92,7 +92,7 @@ Komm am späten Nachmittag und bleib zum Abendessen.`},
 Weiter nördlich, in Herdern, stehen Villen in großen Gärten am Hang. Hier hat die Universität ihren Botanischen Garten, mit Pflanzen aus aller Welt und freiem Eintritt.
 
 Ein schöner Spaziergang für alle, die genug vom Trubel haben. Zurück gehst du in einer Viertelstunde in die Altstadt.`},
-{k:"aussen", n:"Grüner Ring: Vauban, Seepark & mehr", c:"#6E8B3D", far:1, s:"Vauban, Seepark, Mundenhof, Waldsee, Günterstal", tags:["Mit der Tram","Halber Tag","Familie"], top:[32,31,35,34,37], ids:[31,32,34,35,37],
+{k:"aussen", n:"Grüner Ring: Vauban, Seepark & mehr", c:"#6E8B3D", far:1, s:"Vauban, Seepark, Mundenhof, Waldsee, Günterstal", tags:["Mit der Tram","Halber Tag","Familie"], top:[32,31,35,34,37], ids:[31,32,34,35,37,41],
  poly:[[47.9790,7.8600],[47.9840,7.8680],[47.9900,7.8680],[47.9915,7.8830],[47.9780,7.8870],[47.9600,7.8700],[47.9580,7.8500],[47.9680,7.8180],[47.9850,7.7700],[48.0190,7.7650],[48.0190,7.7950],[48.0110,7.8290],[47.9980,7.8290],[47.9920,7.8330],[47.9850,7.8350],[47.9740,7.8350],[47.9720,7.8480]],
  x:`Rund um die Innenstadt liegen Ziele, die du leicht mit der Straßenbahn erreichst. Im Vauban siehst du, wie ein Stadtteil fast ohne Autos funktioniert, mit bunten Solarhäusern und spielenden Kindern auf der Straße.
 
