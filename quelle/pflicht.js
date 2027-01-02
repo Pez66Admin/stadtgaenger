@@ -39,7 +39,7 @@ function pfRender(){
     f.innerHTML = `<span>Muss dabei sein</span><button class="tsum" type="button" id="tsPfBtn"><span class="tx"></span><span class="go">Auswählen</span></button>`;
     const sh = tSheet("tsPf", "Muss dabei sein"), body = sh.querySelector(".tbody");
     body.innerHTML = `<p class="note" style="margin:4px 0 0">Diese Orte kommen auf jeden Fall in die Tour, auch wenn ihre Art oder ihr Viertel nicht gewählt ist. Die übrigen Stopps plant die App drumherum.</p>
-      <input class="pfsearch" id="pfQ" type="search" placeholder="Ort suchen …" autocomplete="off"><div class="pflist" id="pfList"></div>`;
+      <input class="pfsearch" id="pfQ" type="search" enterkeyhint="search" placeholder="Ort suchen …" autocomplete="off"><div class="pflist" id="pfList"></div>`;
     body.addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if (!b) return; e.stopPropagation();
       if (b.dataset.pf === "*"){ S.pflicht.clear(); pfSave(); pfRender(); } else pfToggle(+b.dataset.pf); });
     body.querySelector("#pfQ").addEventListener("input", pfList);
