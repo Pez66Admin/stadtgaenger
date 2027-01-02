@@ -54,8 +54,8 @@
   "id": "mu51",
   "n": "Museum Mensch und Natur",
   "q": "Museum Mensch und Natur München",
-  "lat": 48.15861,
-  "lon": 11.50361,
+  "lat": 48.16028,
+  "lon": 11.50384,
   "wp": [
    "de:Museum Mensch und Natur"
   ]
@@ -94,8 +94,8 @@
   "id": "mu55",
   "n": "Allianz Arena und FC Bayern Museum",
   "q": "Allianz Arena München",
-  "lat": 48.2188,
-  "lon": 11.6247,
+  "lat": 48.21879,
+  "lon": 11.62363,
   "wp": [
    "de:Allianz Arena"
   ]
@@ -135,8 +135,8 @@
   "id": "bx52",
   "n": "Autoworld",
   "q": "Autoworld Brussels",
-  "lat": 50.84,
-  "lon": 4.394,
+  "lat": 50.83946,
+  "lon": 4.39355,
   "wp": [
    "en:Autoworld (museum)"
   ]
@@ -145,8 +145,8 @@
   "id": "bx53",
   "n": "Armeemuseum",
   "q": "Royal Museum of the Armed Forces and Military History Brussels",
-  "lat": 50.8414,
-  "lon": 4.393,
+  "lat": 50.84144,
+  "lon": 4.39406,
   "wp": [
    "en:Royal Museum of the Armed Forces and Military History"
   ]
@@ -175,8 +175,8 @@
   "id": "bx56",
   "n": "Design Museum Brussels",
   "q": "Design Museum Brussels",
-  "lat": 50.8975,
-  "lon": 4.34194,
+  "lat": 50.89766,
+  "lon": 4.34131,
   "wp": [
    "en:Design Museum Brussels"
   ]
@@ -215,24 +215,24 @@
   "id": "sb33",
   "n": "Orangerie mit Sattler-Panorama",
   "q": "Orangerie Mirabellgarten Salzburg",
-  "lat": 47.8063,
-  "lon": 13.043,
+  "lat": 47.80442,
+  "lon": 13.04282,
   "wp": []
  },
  {
   "id": "sb34",
   "n": "Spielzeug Museum im Bürgerspital",
   "q": "Spielzeug Museum Salzburg",
-  "lat": 47.8009,
-  "lon": 13.0385,
+  "lat": 47.79965,
+  "lon": 13.03992,
   "wp": []
  },
  {
   "id": "sb35",
   "n": "Museum der Moderne – Rupertinum",
   "q": "Rupertinum Salzburg",
-  "lat": 47.7985,
-  "lon": 13.0425,
+  "lat": 47.7982,
+  "lon": 13.04328,
   "wp": []
  },
  {
@@ -249,8 +249,8 @@
   "id": "fr39",
   "n": "Uniseum",
   "q": "Uniseum Freiburg",
-  "lat": 47.9952,
-  "lon": 7.8478,
+  "lat": 47.99541,
+  "lon": 7.84862,
   "wp": []
  },
  {
@@ -275,24 +275,24 @@
   "id": "fr42",
   "n": "Basler Hof",
   "q": "Basler Hof Freiburg",
-  "lat": 47.9967,
-  "lon": 7.8522,
+  "lat": 47.99641,
+  "lon": 7.8524,
   "wp": []
  },
  {
   "id": "ib34",
   "n": "Audioversum",
   "q": "Audioversum Innsbruck",
-  "lat": 47.264,
-  "lon": 11.396,
+  "lat": 47.26347,
+  "lon": 11.39678,
   "wp": []
  },
  {
   "id": "ib35",
   "n": "Taxispalais Kunsthalle Tirol",
   "q": "Taxispalais Kunsthalle Tirol Innsbruck",
-  "lat": 47.264,
-  "lon": 11.3944,
+  "lat": 47.26425,
+  "lon": 11.39502,
   "wp": [
    "de:Taxispalais"
   ]
@@ -301,15 +301,15 @@
   "id": "bz28",
   "n": "Stadtmuseum Bozen",
   "q": "Stadtmuseum Bozen",
-  "lat": 46.5,
-  "lon": 11.349,
+  "lat": 46.4998,
+  "lon": 11.34902,
   "wp": []
  },
  {
   "id": "bz29",
   "n": "Bunker H",
   "q": "Bunker H Bozen, Fagenstraße 14",
-  "lat": 46.5083,
+  "lat": 46.50878,
   "lon": 11.3424,
   "wp": []
  },
@@ -317,16 +317,16 @@
   "id": "bz30",
   "n": "Stiftung Antonio Dalle Nogare",
   "q": "Stiftung Antonio Dalle Nogare Bozen",
-  "lat": 46.515,
-  "lon": 11.356,
+  "lat": 46.51581,
+  "lon": 11.35206,
   "wp": []
  },
  {
   "id": "gt51",
   "n": "Hügeltempel Balathandayuthapani",
   "q": "Arulmigu Balathandayuthapani Temple, Penang",
-  "lat": 5.4338,
-  "lon": 100.2967,
+  "lat": 5.43404,
+  "lon": 100.29581,
   "wp": [
    "en:Balathandayuthapani Temple"
   ]
@@ -345,16 +345,16 @@
   "id": "gt53",
   "n": "Asia Camera Museum",
   "q": "Asia Camera Museum Penang",
-  "lat": 5.415,
-  "lon": 100.3375,
+  "lat": 5.41547,
+  "lon": 100.3367,
   "wp": []
  },
  {
   "id": "gt54",
   "n": "Wonderfood Museum",
   "q": "Wonderfood Museum Penang",
-  "lat": 5.4165,
-  "lon": 100.342,
+  "lat": 5.41619,
+  "lon": 100.34126,
   "wp": []
  },
  {

@@ -456,7 +456,7 @@ Bei der Ausstellung gehst du durch die Welt des Bieres: Hopfen, Malz, Wasser und
 
 ## Ausgezeichnet
 Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`},
-{id:33, q:"Orangerie Mirabellgarten Salzburg", n:"Orangerie mit Sattler-Panorama", c:"museum", lat:47.80630, lon:13.04300, m:45, r:2, rain:1,
+{id:33, q:"Orangerie Mirabellgarten Salzburg", n:"Orangerie mit Sattler-Panorama", c:"museum", lat:47.80442, lon:13.04282, m:45, r:2, rain:1,
  wp:["de:Sattler-Panorama"], o:[["salzburg.info: Orangerie Salzburg – Panorama | Welterbe","https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum"]],
  s:"Ein riesiges Rundgemälde zeigt Salzburg um 1829, gesehen von der Festung. Du stehst mittendrin. Dazu erfährst du, was die Altstadt zum Welterbe macht.",
  t:"Täglich 9 bis 17 Uhr, 8 €. Direkt am Mirabellgarten. Am schönsten, wenn du vorher oder nachher selbst auf der Festung stehst.",
@@ -504,5 +504,5 @@ Und nun schau nach oben. Mit etwas Glück kreisen dort riesige Gänsegeier. Sie 
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 SB.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 33 ? "2027-01" : "2026-12"; delete p.o;
 });

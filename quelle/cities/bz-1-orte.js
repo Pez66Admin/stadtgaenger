@@ -400,5 +400,5 @@ Zeitgenössische Kunst kann sperrig sein. Darum ist die kostenlose Führung am S
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 BZ.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 28 ? "2027-01" : "2026-12"; delete p.o;
 });

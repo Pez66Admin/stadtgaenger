@@ -413,13 +413,51 @@ Von Günterstal führen viele Wanderwege in den Wald, hinauf zum Kybfelsen, wo e
 
 Seit dem Mittelalter kommen Pilger her, um sich mit dem Wasser die Augen zu waschen. Die heutige Kapelle stammt aus dem frühen 16. Jahrhundert. Innen führt eine Treppe hinunter in die Grotte mit der Quelle.
 
-Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`}
+Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`},
+{id:39, q:"Uniseum Freiburg", n:"Uniseum", c:"museum", lat:47.99541, lon:7.84862, m:45, r:1, rain:1, g:1,
+ wp:["de:Uniseum"], o:[["visit.freiburg.de: Uniseum","https://visit.freiburg.de/en/uniseum-universitys-museum"],["visit.freiburg.de: Karzer der Universität","https://visit.freiburg.de/en/musste-man-mal-gemacht-haben-die-karzer-der-albert-ludwigs-universitaet-freiburg"]],
+ s:"Das Museum der Freiburger Universität in der Alten Universität. Es erzählt von über 560 Jahren Forschung, Lehre und Studentenleben.",
+ t:"Nur Donnerstag bis Samstag 14 bis 18 Uhr. Die Karzer sind nur mit Führung zu sehen, meist am zweiten Sonntag im Monat um 11 Uhr, kostenlos mit Anmeldung.",
+ l:`Freiburg ohne seine Universität ist kaum vorstellbar. 1457 wurde sie gegründet, und seitdem prägen Studenten die Stadt. Hier in der Alten Universität saß fast 150 Jahre lang die Verwaltung. Heute zeigt das Uniseum im ersten Stock, wie sich Forschung und Lehre seit der Gründung verändert haben.
+
+Eine wichtige Jahreszahl ist 1900. Da ließ die Universität zum ersten Mal Frauen zum Studium zu. Und zehn Nobelpreisträger haben hier studiert oder gelehrt.
+
+Die schönste Geschichte erzählen aber die Karzer, die Arrestzellen der Universität. In den frühen Jahrhunderten sperrte sie Studenten, die sich danebenbenommen hatten, hier selbst ein. Mit der Zeit wurde aus der Strafe eine Auszeichnung. Wer etwas auf sich hielt, musste um 1900 wenigstens einmal eingesessen und sich auf der Wand verewigt haben. Das Gästebuch aus Farbe und Übermut ist bis heute erhalten. Einmal im Monat kannst du es bei einer Führung ansehen.`},
+{id:40, q:"Planetarium Freiburg", n:"Planetarium", c:"museum", lat:47.99933, lon:7.84314, m:70, r:1, rain:1,
+ wp:["de:Planetarium Freiburg"], o:[["visit.freiburg.de: Planetarium","https://visit.freiburg.de/en/planetarium-freiburg"]],
+ s:"Sternenhimmel und Reisen durchs All unter einer 13 Meter großen Kuppel, direkt am Hauptbahnhof. Mit eigenen Programmen für Kinder.",
+ t:"Nur zu den Vorstellungen offen. Programm und Karten vorher online ansehen. Der Eingang liegt direkt beim Hauptbahnhof.",
+ l:`Zurücklehnen und nach oben schauen, mehr musst du hier nicht tun. Über dir wölbt sich eine Kuppel mit 13 Metern Durchmesser. Wenn das Licht ausgeht, erscheint darauf der Nachthimmel, so klar, wie du ihn in keiner Stadt zu sehen bekommst. Ein Projektor von Zeiss zaubert die Sterne an die Decke, und mit weiteren Projektoren fliegst du zu Planeten und fernen Galaxien.
+
+Das Planetarium gibt es seit 1975. An seinem heutigen Platz am Hauptbahnhof ist es seit Dezember 2002, in einem ehemaligen Kino. 2013 wurde es modernisiert. 140 Besucher finden Platz.
+
+Ein guter Tipp ist dieser Ort bei Regen, mit Kindern oder wenn dein Zug erst in zwei Stunden fährt. Und wenn du danach an einem klaren Abend auf den Schlossberg steigst, erkennst du vielleicht ein paar der Sternbilder wieder.`},
+{id:41, q:"PEAC Museum Freiburg", n:"PEAC Museum", c:"museum", lat:48.02965, lon:7.85043, m:60, r:1, g:1, rain:1,
+ o:[["visit.freiburg.de: PEAC Museum","https://visit.freiburg.de/en/peac-museum"],["e-flux: PEAC Museum","https://www.e-flux.com/directory/598315/peac-museum"]],
+ s:"Zeitgenössische Kunst in neun hellen Hallen, mitten im Gewerbegebiet. Gezeigt werden Farbmalerei, Minimal Art und wechselnde Ausstellungen aus der Sammlung Paul Ege.",
+ t:"Dienstag bis Sonntag 11 bis 17 Uhr. Liegt im Industriegebiet Nord. Es gibt kostenlose Führungen.",
+ l:`Ein Kunstmuseum auf einem Firmengelände: Das erwartet man hier nicht. Das PEAC Museum liegt bei der Firma Alexander Bürkle im Freiburger Norden. 2004 eröffneten die Räume als Kunstraum Alexander Bürkle. Seit Herbst 2019 heißt das Haus PEAC Museum. Die vier Buchstaben stehen für Paul Ege Art Collection.
+
+Neun Hallen, rund tausend Quadratmeter, viel Weiß und viel Ruhe. Im Mittelpunkt steht die Farbe selbst. Viele Bilder der Sammlung zeigen keinen Gegenstand und erzählen keine Geschichte. Auf den ersten Blick siehst du vielleicht nur eine rote oder blaue Fläche. Bleib trotzdem einen Moment stehen. Geh näher heran, dann wieder zurück, und beobachte, wie sich der Ton im Licht verändert. Genau darum geht es bei dieser Malerei.
+
+Dazu kommen Werke der Minimal Art und der Konzeptkunst sowie wechselnde Ausstellungen mit Künstlerinnen und Künstlern von heute. Wenn du Kunst lieber erklärt bekommst, nimm an einer der kostenlosen Führungen teil.`},
+{id:42, q:"Basler Hof Freiburg", n:"Basler Hof", c:"kolonial", lat:47.99641, lon:7.85240, m:10, r:1,
+ wp:["de:Basler Hof"], o:[["visit.freiburg.de: Basler Hof","https://visit.freiburg.de/en/attractions/basler-hof-regional-council"],["Wikipedia (englisch): Konrad Stürtzel","https://en.wikipedia.org/wiki/Konrad_St%C3%BCrtzel"]],
+ s:"Das prächtige Stadtpalais eines kaiserlichen Kanzlers aus dem späten 15. Jahrhundert. Später residierten hier das Basler Domkapitel und die Regierung Vorderösterreichs.",
+ t:"Heute Sitz des Regierungspräsidiums, darum meist nur von außen zu sehen. Liegt an der Einkaufsstraße, ein kurzer Stopp genügt.",
+ l:`Zwischen den Schaufenstern der Kaiser-Joseph-Straße übersieht man dieses Haus leicht. Dabei hat hier fast jede Epoche der Stadt ihre Spuren hinterlassen.
+
+Ende des 15. Jahrhunderts kaufte Konrad Stürtzel sieben Häuser und ließ daraus ein einziges großes Palais machen, damals das größte Privathaus Freiburgs. Stürtzel hatte an der Universität gelehrt und war zum Kanzler Kaiser Maximilians des Ersten aufgestiegen.
+
+Der Name kam erst später. Als in Basel die Reformation siegte, zog das katholische Domkapitel nach Freiburg. 1587 übernahm es dieses Haus, und seitdem heißt es Basler Hof. In der Zeit der französischen Herrschaft übernachtete 1681 sogar König Ludwig der Vierzehnte hier. Nach dem Abzug der Franzosen zog die Regierung der vorderösterreichischen Lande ein.
+
+Es gibt auch ein dunkles Kapitel. Von 1933 bis 1941 nutzte die Gestapo das Gebäude. Hier wurden Gegner des Regimes misshandelt und gefoltert. Beim Bombenangriff am 27. November 1944 wurde der Basler Hof zerstört und danach originalgetreu wieder aufgebaut. Heute arbeitet hier das Regierungspräsidium.`}
   ]
 };
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 FR.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 39 ? "2027-01" : "2026-12"; delete p.o;
 });
 
 /* ---------- Freiburg: Stadt-Infos, Viertel, Essen, Termine, Skyline, Anmeldung ---------- */
@@ -467,7 +505,7 @@ Das Pflaster ist holprig, also trag bequeme Schuhe und achte auf die Bächle, be
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 FR.areas = [
-{k:"muenster", n:"Münster & nördliche Altstadt", c:"#B5483A", s:"Münster, Markt, Rathausplatz, Haus zum Walfisch, Colombipark", tags:["Erster Tag","Alles zu Fuß"], top:[1,2,3,6,7], ids:[1,2,3,4,6,7,21],
+{k:"muenster", n:"Münster & nördliche Altstadt", c:"#B5483A", s:"Münster, Markt, Rathausplatz, Haus zum Walfisch, Colombipark", tags:["Erster Tag","Alles zu Fuß"], top:[1,2,3,6,7], ids:[1,2,3,4,6,7,21,42],
  poly:[[47.9990,7.8470],[47.9992,7.8520],[47.9975,7.8550],[47.9950,7.8558],[47.9942,7.8540],[47.9945,7.8510],[47.9953,7.8497],[47.9958,7.8480],[47.9970,7.8478],[47.9972,7.8455],[47.9985,7.8452]],
  x:`Hier schlägt das Herz der Stadt. Am Vormittag ist Markt rund um das Münster, es duftet nach Bratwurst und Blumen. Ein paar Schritte weiter liegen der Rathausplatz mit seinen Kastanien und das rote Haus zum Walfisch.
 
@@ -481,7 +519,7 @@ Tagsüber ist es voll, am Abend werden die Gassen schnell ruhig. Richtung Bahnho
 Am Augustinerplatz sitzen an warmen Abenden alle auf den Stufen. Gleich daneben zeigt das Augustinermuseum die Figuren vom Münsterturm, und im Biergarten Feierling trinkst du unter Kastanien.
 
 Geh unbedingt durch die Konviktstraße und über die kleine Insel hinter der Gerberau. Beides liegt nur ein paar Schritte abseits, und schon wird es still.`},
-{k:"uni", n:"Universitätsviertel", c:"#5B6DB5", s:"Universitätsbibliothek, Platz der Alten Synagoge, NS-Dokumentationszentrum", tags:["Jung","Architektur"], top:[19,18,20,36], ids:[18,19,20,36],
+{k:"uni", n:"Universitätsviertel", c:"#5B6DB5", s:"Universitätsbibliothek, Platz der Alten Synagoge, NS-Dokumentationszentrum", tags:["Jung","Architektur"], top:[19,18,20,36], ids:[18,19,20,36,39,40],
  poly:[[47.9972,7.8455],[47.9970,7.8478],[47.9958,7.8480],[47.9953,7.8497],[47.9945,7.8485],[47.9925,7.8480],[47.9912,7.8460],[47.9915,7.8400],[47.9950,7.8415]],
  x:`Westlich der Kaiser-Joseph-Straße gehört die Stadt den Studenten. Rund um den Platz der Alten Synagoge stehen Theater, alte Universität und die Bibliothek, die wie ein schwarzer Kristall aussieht.
 
@@ -516,7 +554,7 @@ Komm am späten Nachmittag und bleib zum Abendessen.`},
 Weiter nördlich, in Herdern, stehen Villen in großen Gärten am Hang. Hier hat die Universität ihren Botanischen Garten, mit Pflanzen aus aller Welt und freiem Eintritt.
 
 Ein schöner Spaziergang für alle, die genug vom Trubel haben. Zurück gehst du in einer Viertelstunde in die Altstadt.`},
-{k:"aussen", n:"Grüner Ring: Vauban, Seepark & mehr", c:"#6E8B3D", far:1, s:"Vauban, Seepark, Mundenhof, Waldsee, Günterstal", tags:["Mit der Tram","Halber Tag","Familie"], top:[32,31,35,34,37], ids:[31,32,34,35,37],
+{k:"aussen", n:"Grüner Ring: Vauban, Seepark & mehr", c:"#6E8B3D", far:1, s:"Vauban, Seepark, Mundenhof, Waldsee, Günterstal", tags:["Mit der Tram","Halber Tag","Familie"], top:[32,31,35,34,37], ids:[31,32,34,35,37,41],
  poly:[[47.9790,7.8600],[47.9840,7.8680],[47.9900,7.8680],[47.9915,7.8830],[47.9780,7.8870],[47.9600,7.8700],[47.9580,7.8500],[47.9680,7.8180],[47.9850,7.7700],[48.0190,7.7650],[48.0190,7.7950],[48.0110,7.8290],[47.9980,7.8290],[47.9920,7.8330],[47.9850,7.8350],[47.9740,7.8350],[47.9720,7.8480]],
  x:`Rund um die Innenstadt liegen Ziele, die du leicht mit der Straßenbahn erreichst. Im Vauban siehst du, wie ein Stadtteil fast ohne Autos funktioniert, mit bunten Solarhäusern und spielenden Kindern auf der Straße.
 

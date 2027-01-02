@@ -682,5 +682,5 @@ Der Brunnen davor stammt aus dem Jahr 1972. Rund 200 Düsen formen eine Glocke a
 // Quellen je Ort: deutsche Wikipedia-Artikel aus wp plus weitere Quellen aus o
 MU.pois.forEach(p => {
   p.src = [...(p.wp||[]).filter(w => w.startsWith("de:")).map(w => { const t = w.slice(3); return ["Wikipedia: " + t, "https://de.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 45 ? "2027-01" : "2026-12"; delete p.o;
 });

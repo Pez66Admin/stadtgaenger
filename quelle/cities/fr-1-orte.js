@@ -455,5 +455,5 @@ Es gibt auch ein dunkles Kapitel. Von 1933 bis 1941 nutzte die Gestapo das Gebä
 // Quellen je Ort: Wikipedia-Artikel aus wp plus weitere Quellen aus o
 FR.pois.forEach(p => {
   p.src = [...(p.wp||[]).map(w => { const i = w.indexOf(":"), lang = w.slice(0, i), t = w.slice(i+1); return ["Wikipedia: " + t, "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"))]; }), ...(p.o||[])];
-  p.chk = "2026-12"; delete p.o;
+  p.chk = p.id >= 39 ? "2027-01" : "2026-12"; delete p.o;
 });

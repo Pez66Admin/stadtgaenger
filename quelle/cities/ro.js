@@ -30,7 +30,7 @@ const RO = {
   catNames: {tempel:"Kirchen & Kapellen", kolonial:"Geschichte & Bauwerke", streetart:"Kunst & Skulpturen", essen:"Wirtshäuser & Märkte", viertel:"Plätze & Gassen", spaziergang:"Parks & Flussufer", aussicht:"Aussicht & Natur"},
   pois: []
 };
-{ const Q = RO_Q, add = p => { p.chk = "2026-12"; RO.pois.push(p); };
+{ const Q = RO_Q, add = p => { p.chk = p.id >= 24 ? "2027-01" : "2026-12"; RO.pois.push(p); };
 
 add({id:1, q:"Max-Josefs-Platz, Rosenheim", n:"Max-Josefs-Platz", c:"viertel", lat:47.8557, lon:12.1274, m:25, r:3, sc:1,
  s:"Die gute Stube der Stadt: ein langer Platz mit bunten Bürgerhäusern im Inn-Salzach-Stil, Laubengängen und Cafés. Früher war hier der Getreidemarkt.",
