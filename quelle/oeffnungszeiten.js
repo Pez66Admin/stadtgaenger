@@ -56,6 +56,7 @@ const OH = {
     53: ["Mo-Su 09:30-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/museen/jagd-und-fischereimuseum", "2027-01-02"],
     54: ["Mo-Su 09:00-17:00", "https://www.muenchen.de/sehenswuerdigkeiten/tierpark-hellabrunn/besucherservice", "2027-01-02"],
     55: ["Mo-Su 10:00-18:00", "https://www.muenchen.de/sehenswuerdigkeiten/museen/fc-bayern-museum", "2027-01-02"],
+    58: ["Mo-Su 06:30-19:30", "https://www.in-muenchen.de/locations/theatinerkirche-st-kajetan.html", "2027-01-02"]
   },
   ro: {
     6:  ["Tu-Su 12:00-17:00; Mo off", "https://www.alpen-guide.de/reisefuehrer/poi/holztechnisches-museum-rosenheim"],

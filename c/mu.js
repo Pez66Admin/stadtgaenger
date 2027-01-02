@@ -15,154 +15,335 @@ const MU = {
  s:"Das Herz der Stadt seit der Gründung: Hier kreuzten sich die alten Handelswege, hier stehen Neues und Altes Rathaus. In der Mitte die Mariensäule von 1638.",
  t:"Morgens vor 10 Uhr ist der Platz noch ruhig. Unter dem Platz liegt der wichtigste Umsteigebahnhof von U- und S-Bahn.",
  l:`## Auf dem Platz
-Du stehst dort, wo München begonnen hat. Hier kreuzte die Salzstraße von Reichenhall nach Augsburg den Weg nach Norden, und genau hier ließ Herzog Heinrich der Löwe 1158 eine Brücke und einen Markt anlegen. Jahrhundertelang hieß der Platz einfach Schrannenplatz, nach der Schranne, dem Getreidemarkt, der hier stattfand. Erst 1854 bekam er seinen heutigen Namen.
+Du stehst dort, wo München begonnen hat. Hier kreuzte die Salzstraße, die von Salzburg und Reichenhall nach Westen führte, den Weg von Schwabing nach Sendling. Seit der Stadtgründung um 1158 war das der große Marktplatz der Stadt. 1315 verlieh Ludwig der Bayer den Münchnern die Marktfreiheit, mit einer Bedingung: Der Platz sollte für alle Zeiten unbebaut bleiben. Daran hat man sich bis heute gehalten.
 
-Rundherum siehst du die ganze Geschichte der Stadt: im Osten das Alte Rathaus mit seinem spätgotischen Turm, im Norden die lange, dunkle Fassade des Neuen Rathauses, dahinter die Türme der Frauenkirche, und im Süden der Alte Peter.
+Verkauft wurden hier Getreide, Wein, Eier und Fisch. Der Platz war aber auch Bühne: Ritter trugen Turniere aus, und Verurteilte wurden hier hingerichtet. Lange hieß er einfach Markt oder Schrannenplatz, nach der Schranne, dem Getreidemarkt.
+
+Seinen heutigen Namen trägt er seit Oktober 1854. Der Getreidemarkt war gerade in eine eigene Halle umgezogen, und in München wütete die Cholera. Die Stadt stellte sich mit dem neuen Namen unter den Schutz der Muttergottes.
+
+## Die Häuser ringsum
+Im Osten steht das Alte Rathaus mit seinem spitzen Turm, im Norden die lange Fassade des Neuen Rathauses. Dahinter ragen die Türme der Frauenkirche auf, und im Süden schaut der Alte Peter über die Dächer. Im Zweiten Weltkrieg wurde die Bebauung am Platz schwer beschädigt, vor allem die Südseite ist deshalb heute modern.
+
+Bis Anfang der 1970er Jahre fuhren hier noch Autos. Mit dem Bau von U-Bahn und S-Bahn für die Olympischen Spiele wurde der Platz zur Fußgängerzone.
 
 ## An der Mariensäule
-Die Säule in der Mitte ließ Kurfürst Maximilian der Erste 1638 aufstellen. Er hatte gelobt, ein Denkmal zu errichten, wenn München und Landshut im Dreißigjährigen Krieg von der Zerstörung verschont blieben. Die Schweden besetzten München 1632 zwar, plünderten die Stadt aber nicht völlig.
+Die Säule in der Mitte ließ Kurfürst Maximilian der Erste aufstellen, eingeweiht wurde sie am 7. November 1638. Er hatte im Dreißigjährigen Krieg gelobt, ein gottgefälliges Werk zu stiften, wenn München und Landshut von der Zerstörung verschont blieben. Die Schweden besetzten München 1632 und verlangten viel Geld, doch sie brannten die Stadt nicht nieder.
 
-Ganz oben steht die vergoldete Muttergottes als Schutzpatronin Bayerns. Unten an den Ecken kämpfen vier Engel, sogenannte Putten, gegen vier Tiere. Sie stehen für die Plagen der Zeit: Der Löwe ist der Krieg, der Basilisk die Pest, der Drache der Hunger und die Schlange der Unglaube. Von dieser Säule aus wurden früher alle Entfernungen in Bayern gemessen.
+Die vergoldete Maria ganz oben ist älter als die Säule. Sie entstand um 1593, wird dem Bildhauer Hubert Gerhard zugeschrieben und stand vorher in der Frauenkirche. Als Schutzherrin Bayerns trägt sie Krone und Zepter.
+
+Schau jetzt nach unten, an die Ecken des Sockels. Dort kämpfen vier Kinderfiguren in Rüstung gegen vier Tiere, die Plagen der Zeit: Der Löwe steht für den Krieg, der Basilisk für die Pest, der Drache für den Hunger und die Schlange für den Unglauben.
+
+Die Säule galt als Mittelpunkt des Landes. Von hier aus wurden die Straßen in Bayern vermessen.
 
 ## Der Fischbrunnen
-An der Nordostecke steht der Fischbrunnen. Am Aschermittwoch waschen hier der Oberbürgermeister und die Stadträte traditionell den leeren Geldbeutel der Stadt, damit er sich wieder füllt. Viele Münchner tun es ihnen gleich.`},
+An der Nordostecke, wo früher der Fischmarkt war, steht der Fischbrunnen. Der Bildhauer Josef Henselmann hat ihn 1954 gestaltet und dafür Bronzefiguren aus dem Vorgänger von 1865 verwendet, der im Krieg zerstört worden war. Die drei Burschen mit den Eimern sind Metzgerlehrlinge. Sie erinnern an den Metzgersprung: Wer ausgelernt hatte, sprang zur Freisprechung in den Brunnen. Den Brauch gibt es noch heute, alle drei Jahre.
+
+Am Aschermittwoch wird hier der leere Geldbeutel gewaschen, damit er sich wieder füllt. Ursprünglich wollten Dienstboten ihre Herrschaft damit an eine Lohnerhöhung erinnern. Seit den 1950er Jahren wäscht auch der Oberbürgermeister mit, für die Stadtkasse.`},
 {id:2, q:"Neues Rathaus München", n:"Neues Rathaus mit Glockenspiel", c:"kolonial", lat:48.13779, lon:11.57536, m:20, r:3,
  wp:["de:Neues Rathaus (München)"], o:[["muenchen.de: Glockenspiel","https://www.muenchen.de/sehenswuerdigkeiten/glockenspiel"],["muenchen.de: Neues Rathaus","https://www.muenchen.de/sehenswuerdigkeiten/neues-rathaus"]],
  s:"Neugotischer Prachtbau von 1867 bis 1909. Täglich um 11 und 12 Uhr, von März bis Oktober auch um 17 Uhr, spielt das Glockenspiel im Turm mit 43 Glocken und tanzenden Figuren.",
  t:"Für das Glockenspiel 5 Minuten vorher da sein. Der Innenhof ist frei zugänglich und viel ruhiger als der Platz.",
  l:`## Vor der Fassade
-Das Neue Rathaus sieht aus wie aus dem Mittelalter, ist aber gerade einmal gut hundert Jahre alt. Gebaut wurde es in drei Abschnitten zwischen 1867 und 1909 nach Plänen des Architekten Georg von Hauberrisser, im Stil der Neugotik. Die Stadt war im 19. Jahrhundert schnell gewachsen, und die Bürger wollten ein Rathaus, das so stolz wirkt wie die Paläste der Könige.
+Das Neue Rathaus sieht aus wie aus dem Mittelalter, ist aber erst gut hundert Jahre alt. Gebaut wurde es in drei Abschnitten zwischen 1867 und 1909, nach Plänen von Georg von Hauberrisser und im Stil der Neugotik. Die Stadt war im 19. Jahrhundert schnell gewachsen, das Alte Rathaus reichte nicht mehr. Ein Vorbild war das Rathaus von Brüssel.
 
-Schau dir die Fassade genau an: Sie ist übersät mit Figuren von Herzögen, Königen, Heiligen und Fabelwesen. An der Ecke zur Weinstraße klettert ein kleiner Drache die Wand hinauf, ein Lindwurm, der an die Pest erinnern soll. Ganz oben auf dem Turm steht das Münchner Kindl, das Wappenfigur der Stadt ist.
+Fast hundert Meter ist die Front am Marienplatz lang, und sie ist nicht einheitlich. Schau auf das Material: Der ältere Teil rechts ist aus rotem Backstein, der jüngere links mit dem Turm aus hellem Tuffstein. An der Nahtstelle sitzt Prinzregent Luitpold auf seinem Pferd.
+
+Rund 40 Figuren bayerischer Herrscher stehen an der Fassade, von Heinrich dem Löwen bis zu den Wittelsbachern. So eine lange Fürstenreihe hat sonst kein Rathaus in Deutschland.
+
+## Der Drache am Wurmeck
+Geh zur linken Ecke, an der Weinstraße. Dort klettert ein Drache aus Kupfer die Wand hinauf, die Münchner nennen die Stelle Wurmeck. Die Sage erzählt von einem Lindwurm, der aus der Erde kroch und der Stadt mit seinem giftigen Atem die Pest brachte, bis mutige Bürger ihn töteten. Die Steinreliefs daneben zeigen die Geschichte.
 
 ## Das Glockenspiel
-Im Erker des Turms spielt seit 1908 das Glockenspiel mit 43 Glocken. Im oberen Teil siehst du die Hochzeit von Herzog Wilhelm dem Fünften mit Renata von Lothringen im Jahr 1568, mit einem Ritterturnier, bei dem der bayerische Ritter jedes Mal gewinnt. Darunter tanzen die Schäffler, die Fassmacher. Ihr Tanz erinnert an die Zeit nach einer Pest, als sie die Menschen wieder auf die Straße locken wollten. Am Ende kräht ein kleiner goldener Hahn dreimal.
+Im Erker des Turms hängt eines der größten Glockenspiele Europas. 43 Glocken wiegen zusammen etwa sieben Tonnen, dazu bewegen sich 32 Figuren. Ein Durchgang dauert rund zwölf Minuten.
 
-## Im Innenhof
-Geh durch das große Tor in den Prunkhof. Hier ist es still, und du siehst die Türmchen und Erker von innen. Im Turm fährt ein Aufzug auf etwa 85 Meter Höhe, von wo du direkt auf die Frauenkirche und bei Föhn bis zu den Alpen blickst. Öffnungszeiten und Tickets für den Turm bitte vorher prüfen.`},
+Oben wird Hochzeit gefeiert: Herzog Wilhelm der Fünfte heiratete im Februar 1568 Renata von Lothringen, und zu ihren Ehren gab es auf dem Platz unter dir ein Ritterturnier. Achte auf die beiden Reiter: Der bayerische Ritter gewinnt, jeden Tag.
+
+Darunter tanzen die Schäffler, also die Fassmacher. Nach einer Pest sollen sie sich als Erste wieder auf die Straße gewagt und getanzt haben, um den Menschen Mut zu machen. Echte Schäffler tanzen noch immer, alle sieben Jahre im Fasching. Ganz zum Schluss kräht oben ein goldener Hahn dreimal.
+
+Abends um neun gibt es ein kleines Nachtspiel: Ein Nachtwächter dreht seine Runde, und ein Engel bringt das Münchner Kindl zu Bett.
+
+## Im Prunkhof
+Geh durch das Tor unter dem Turm in den Innenhof, das kostet nichts. Hier ist es stiller, und die Details sind aus der Nähe zu sehen. Am Treppenturm zeigen Figuren die Lebensalter, vom kleinen Buben bis zum gebeugten Greis. Am Eingang zur ehemaligen Kassenhalle sitzen zwei Hunde aus Stein: Der eine begrüßt freundlich das Geld, das hereinkommt, der andere, ein Mops, knurrt dem Geld hinterher, das hinausgeht.
+
+Das Haus hat rund 400 Räume und sechs Innenhöfe. Der schönste Raum ist die Juristische Bibliothek von 1906, fast zehn Meter hoch, mit vergoldeten Wendeltreppen im Jugendstil.
+
+## Auf dem Turm
+Der Turm ist 85 Meter hoch. Ganz oben auf der Spitze steht das Münchner Kindl, für das der Sohn des Bildhauers Anton Schmid Modell stand. Mit dem Aufzug kommst du zur Aussichtsplattform, von der du direkt auf die Frauenkirche und bei Föhn bis zu den Alpen schaust. Dafür brauchst du ein Ticket mit fester Uhrzeit.`},
 {id:3, q:"Frauenkirche München", n:"Frauenkirche", c:"tempel", lat:48.13864, lon:11.57349, m:30, r:3,
  wp:["de:Frauenkirche (München)"], o:[["muenchen.de: Frauenkirche","https://www.muenchen.de/sehenswuerdigkeiten/frauenkirche"]],
  s:"Der spätgotische Dom mit den zwei Zwiebeltürmen ist das Wahrzeichen Münchens. Gebaut ab 1468 aus Backstein, Platz für rund 1100 Menschen. In der Vorhalle der berühmte Teufelstritt.",
  t:"Eintritt frei. Der Südturm mit Aussicht hat Mo–Sa 10–17 Uhr, So ab 11.30 Uhr offen, ca. 7,50 €.",
  l:`## Vor dem Dom
-Die beiden Türme sind knapp 99 Meter hoch und seit über 500 Jahren das Erkennungszeichen Münchens. Den Grundstein legte Herzog Sigmund 1468, und schon nach rund 20 Jahren stand die Kirche. Das war nur möglich, weil man in Backstein baute, nicht in teurem Naturstein. Baumeister war Jörg von Halsbach. Die runden Hauben kamen erst um 1525 dazu. Man nennt sie welsche Hauben, und sie sollen vom Felsendom in Jerusalem inspiriert sein, den man damals für den Tempel Salomons hielt.
+Die beiden Türme sind seit über 500 Jahren das Erkennungszeichen Münchens. Sie sehen gleich aus, sind es aber nicht ganz: Der Nordturm ist 98 Meter und 57 Zentimeter hoch, der Südturm zwölf Zentimeter niedriger.
 
-Lange durfte in der Innenstadt kein Gebäude höher sein als die Frauentürme. Nach einem Bürgerentscheid 2004 gilt für Hochhäuser in der Stadt bis heute eine Grenze von etwa 99 Metern, an die sich viele Bauherren halten.
+Den Grundstein legte Herzog Sigmund 1468. Baumeister war Jörg von Halsbach, und schon nach rund 20 Jahren stand die Kirche. Das war für die Zeit sehr schnell. Man baute in Backstein, denn einen Steinbruch gab es in der Nähe nicht. 1479 ging das Geld aus. Da half der Papst: Sixtus der Vierte gewährte allen einen Ablass, die nach München pilgerten und für den Bau spendeten.
+
+München hatte damals nur etwa 13000 Einwohner. In die neue Kirche passten stehend rund 20000 Menschen, mehr als die ganze Stadt.
+
+Die runden Hauben kamen erst um 1525 auf die Türme. Man nennt sie welsche Hauben, und ihr Vorbild war vermutlich der Felsendom in Jerusalem, den man damals für den Tempel Salomons hielt. 2004 entschieden die Münchner in einer Abstimmung, dass Hochhäuser die Türme nicht überragen sollen.
 
 ## In der Vorhalle: der Teufelstritt
-Gleich hinter dem Eingang siehst du im Boden einen schwarzen Fußabdruck. Die Legende sagt: Der Teufel wettete mit dem Baumeister, dass er eine Kirche ohne Fenster bauen solle. Von genau dieser Stelle aus sieht man tatsächlich kein einziges Fenster, weil die Säulen sie verdecken. Der Teufel stampfte triumphierend auf, ging weiter, sah die Fenster und tobte vor Wut. Er verwandelte sich in einen Sturm, der seitdem um die Kirche fegt.
+Gleich hinter dem Haupteingang siehst du im Boden einen dunklen Fußabdruck. Stell dich hinein und schau nach vorne.
+
+Die Legende erzählt: Der Teufel schloss mit dem Baumeister eine Wette, dass die Kirche kein einziges Fenster haben dürfe. Als sie fertig war, kam er herein, blieb hier stehen und sah tatsächlich keines. Vor Freude stampfte er auf. Dann ging er einen Schritt weiter, entdeckte die Fenster und tobte vor Wut. Mit einem Sturm wollte er den Bau umwerfen. Deshalb, sagen die Münchner, pfeift der Wind hier so oft um die Türme.
+
+Das Kunststück hat einen echten Kern. Die mächtigen Pfeiler stehen so, dass sie die Seitenfenster verdecken. Das große Fenster ganz vorne siehst du heute trotzdem. Jahrhundertelang war es von einem hohen Barockaltar verstellt.
 
 ## Im Kirchenschiff
-Der Innenraum ist eine Hallenkirche, alle drei Schiffe sind gleich hoch, getragen von 22 schlanken Achteckpfeilern. Im Krieg wurde das Gewölbe zerstört, darum wirkt der Raum heute hell und schlicht. Im Kirchenschiff steht das prunkvolle Kenotaph, ein Scheingrab für Kaiser Ludwig den Bayern aus dem frühen 17. Jahrhundert. In der Gruft darunter ruhen Wittelsbacher und Münchner Erzbischöfe.
+Der Raum ist 109 Meter lang, 40 Meter breit und 37 Meter hoch, und doch wirkt er schlicht. 22 achteckige Pfeiler tragen das Sterngewölbe. Die Seitenschiffe sind fast so hoch wie die Mitte, deshalb spricht man von einer Hallenkirche.
+
+Die Ruhe hat auch einen traurigen Grund. Bei Luftangriffen zwischen 1943 und 1945 stürzten Teile des Gewölbes ein, und der Innenraum brannte aus. Die Türme blieben stehen. Die wichtigsten Kunstwerke hatte man vorher in Sicherheit gebracht.
+
+Geh ganz nach vorne in den Chor. Die Figuren am Chorgestühl schnitzte Erasmus Grasser um 1500, die Bänke selbst verbrannten im Krieg und wurden erneuert. In der mittleren Kapelle hinter dem Altar leuchtet das Scharfzandtfenster von 1493, ein Meisterwerk der Glasmalerei. Und suche die Automatenuhr aus dem 16. Jahrhundert, mit ihren beweglichen Figuren.
+
+## Das Grabmal des Kaisers
+Unübersehbar ist das Denkmal aus schwarzem Marmor für Kaiser Ludwig den Bayern, der 1347 starb. Der Bildhauer Hans Krumpper vollendete es 1622. Schau dir die vier Männer aus Bronze an, die an den Ecken knien und Fahnen halten, und die Kaiserkrone obenauf.
+
+Das Grabmal ist leer. Kaiser Ludwig liegt unter dir in der Gruft, zusammen mit anderen Wittelsbachern und den Münchner Erzbischöfen. Die Kirche ist seit 1821 ihr Dom. Auch Joseph Ratzinger, der spätere Papst Benedikt der Sechzehnte, war hier Erzbischof.
 
 ## Auf dem Südturm
-Wenn er offen ist, steigst du rund 90 Stufen und fährst dann mit dem Aufzug zur verglasten Aussichtsstube. Von oben siehst du die Dächer der Altstadt, das Rathaus und an klaren Tagen die Alpenkette.`},
+Zuerst steigst du rund 90 Stufen einer engen Wendeltreppe hinauf, dann bringt dich ein Aufzug zur verglasten Aussichtsstube. Von oben siehst du die Dächer der Altstadt, das Rathaus und an klaren Tagen die Alpenkette.`},
 {id:4, q:"St. Peter München", n:"Alter Peter", c:"aussicht", lat:48.13642, lon:11.57571, m:40, r:3, sc:1,
  wp:["de:St. Peter (München)"], o:[["muenchen.de: St. Peter","https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/st-peter"]],
  s:"Münchens älteste Pfarrkirche. Über rund 300 Stufen kommst du auf den Turm und hast in 56 Metern Höhe den schönsten Blick auf Marienplatz, Rathaus und Frauenkirche.",
  t:"Turm ca. 5 €, nur bar und ohne Reservierung. Im Winter wochentags bis 18.30 Uhr. Enge Treppe, Gegenverkehr.",
  l:`## Am Fuß des Turms
-Die Münchner nennen ihre älteste Pfarrkirche liebevoll den Alten Peter. Schon bevor München 1158 gegründet wurde, stand hier auf dem kleinen Petersbergl eine Kirche. Der heutige Bau geht auf eine gotische Kirche von 1278 zurück, die nach einem Stadtbrand im 14. Jahrhundert wieder aufgebaut und später barock umgestaltet wurde.
+Die Münchner nennen ihre älteste Pfarrkirche liebevoll den Alten Peter. Sie steht auf dem Petersbergl, einem kleinen Hügel. Schon im 12. Jahrhundert gab es hier eine Kirche. 1278 begann man einen gotischen Neubau, der 1327 bei einem großen Stadtbrand schwer beschädigt und wieder aufgebaut wurde. Damals hatte die Kirche zwei Türme, erst danach fasste man sie zu einem zusammen. 1607 zerstörte ein Blitz die Spitze, seither trägt der Turm die Haube, die du heute siehst.
 
-Im Zweiten Weltkrieg blieb vom Alten Peter kaum mehr als ein Turmstumpf. Die Münchner haben ihn in Jahrzehnten Stück für Stück wieder aufgebaut, fertig wurde das erst im Jahr 2000. Daher kommt das Lied vom Alten Peter, das in München jedes Kind kennt: Solange der Alte Peter steht, geht die Gemütlichkeit nicht unter.
+Zähl einmal die Zifferblätter am Turm: Es sind acht, zwei auf jeder Seite. Der Komiker Karl Valentin hatte dafür eine Erklärung. So könnten eben acht Leute gleichzeitig auf die Uhr schauen.
 
-## Auf dem Turm
-Etwa 300 Stufen führen hinauf, über enge Holztreppen, vorbei an den Glocken. Oben läufst du auf einem schmalen Umgang einmal rund um den Turm. Direkt unter dir liegt der Marienplatz mit dem Neuen Rathaus, dahinter die Frauenkirche. Im Süden siehst du den Viktualienmarkt, und an Föhntagen scheinen die Alpen zum Greifen nah.
+Hinten an der Außenwand des Chors steckt noch etwas Kurioses: eine Kanonenkugel. Österreichische Truppen sollen sie in den Kriegen gegen Napoleon vom Gasteig herübergeschossen haben. Man hat sie zur Erinnerung eingemauert.
+
+## Fast für immer verloren
+Im Februar 1945 trafen Bomben die Kirche. Übrig blieben ein ausgebrannter Turmstumpf und die Außenmauern des Chors. Die Ruine galt als kaum noch zu retten, der Abriss war schon geplant. Doch die Kirche kämpfte um den Alten Peter, und die Münchner spendeten für den Wiederaufbau.
+
+Der Bayerische Rundfunk spielte damals als Pausenzeichen das Lied vom Alten Peter, aber nur unvollständig, der Schluss fehlte. Erst als der Turm 1951 wieder stand, erklang die Melodie ganz. Das letzte Deckenbild im Inneren wurde sogar erst im Jahr 2000 fertig.
 
 ## In der Kirche
-Der Eintritt in die Kirche ist frei. Der goldene Hochaltar entstand in den 1730er Jahren, in der Mitte sitzt eine Figur des heiligen Petrus, die Erasmus Grasser um 1492 geschnitzt hat. Stirbt ein Papst, nimmt man Petrus die Tiara ab, bis ein neuer gewählt ist. In einer Seitenkapelle liegt das reich geschmückte Skelett der heiligen Munditia in einem Glasschrein, ein Geschenk aus Rom aus dem 17. Jahrhundert.`},
+Drinnen ist der Alte Peter hell, golden und barock. Der Eintritt ist frei. Der riesige Hochaltar entstand zwischen 1730 und 1734. In der Mitte thront der heilige Petrus. Diese Figur ist viel älter als der Altar, Erasmus Grasser hat sie schon Ende des 15. Jahrhunderts geschnitzt. Die vier Kirchenlehrer zu seinen Füßen sind von Egid Quirin Asam, dem Erbauer der Asamkirche.
+
+Petrus trägt die dreifache Papstkrone. Stirbt ein Papst, nimmt man sie ihm ab, und er bekommt sie erst wieder, wenn ein neuer gewählt ist.
+
+Such auch den Schrenk-Altar, um 1400 aus Stein gehauen und damit der älteste erhaltene Altar Münchens. Die Deckenbilder erzählen das Leben des Petrus, Johann Baptist Zimmermann malte sie um 1755.
+
+## Die heilige Munditia
+In einer Seitenkapelle liegt ein Skelett in einem Glasschrein, geschmückt mit Gold und Steinen und mit Augen aus Glas. Das ist die heilige Munditia. Sie soll in der Zeit der Christenverfolgung in Rom gestorben sein. Ihre Gebeine holte man aus den Katakomben, und ein Münchner Kaufmann brachte sie um 1677 als Reliquie hierher. Munditia gilt als Schutzpatronin der alleinstehenden Frauen. An ihrem Gedenktag, dem 17. November, brennen hier viele Kerzen.
+
+## Auf dem Turm
+306 Stufen führen hinauf, über enge Treppen und vorbei an den Glocken. Die kleinste heißt Arme-Sünder-Glocke, sie läutete früher bei Hinrichtungen auf dem Marienplatz. Bis 1901 wohnte oben noch ein Türmer, der Alarm schlug, wenn er irgendwo Rauch sah.
+
+In 56 Metern Höhe läufst du auf einem schmalen Umgang rund um den Turm. Direkt unter dir liegt der Marienplatz mit dem Neuen Rathaus, daneben stehen die Türme der Frauenkirche. Auf der anderen Seite schaust du auf den Viktualienmarkt, und bei Föhn scheinen die Alpen zum Greifen nah.`},
 {id:5, q:"Viktualienmarkt München", n:"Viktualienmarkt", c:"essen", lat:48.13510, lon:11.57630, m:40, r:3, fk:["street","lokal"],
  wp:["de:Viktualienmarkt"], o:[["muenchen.de: Viktualienmarkt","https://www.muenchen.de/maerkte/viktualienmarkt"]],
  s:"Münchens berühmtester Markt seit 1807, mit über 100 Ständen für Obst, Käse, Fisch, Blumen und Feinkost. In der Mitte ein Biergarten unter Kastanien, der Maibaum und die Brunnen der Volkssänger.",
  t:"Mo bis Sa geöffnet, sonntags zu. Im Biergarten darfst du eigenes Essen vom Markt mitbringen.",
- l:`Der Viktualienmarkt entstand 1807, als der Bauernmarkt auf dem Marienplatz zu eng wurde. König Max der Erste ließ ihn hierher verlegen. Viktualien ist ein altes Wort für Lebensmittel. Heute gibt es hier über hundert Stände, viele seit Generationen in Familienbesitz, und die Stadt sorgt dafür, dass es ein echter Markt für Lebensmittel bleibt und kein Souvenirmarkt.
+ l:`## Zwischen den Ständen
+Am 2. Mai 1807 ordnete König Max der Erste an, einen Teil des Marktes hierher zu verlegen, weil es auf dem heutigen Marienplatz zu eng geworden war. Anfangs hieß er einfach grüner Markt. Viktualien ist ein altes, gelehrtes Wort für Lebensmittel, das im 19. Jahrhundert in Mode kam.
 
-Schlendere zwischen den Ständen: Obst und Gemüse, Kräuter, Käse aus dem Allgäu, Fisch, Wurst, Honig, Blumen. In der Mitte steht der Maibaum mit den Zunftzeichen der Händler, Metzger und Brauer. Daneben liegt der Biergarten unter Kastanien. Dort wird das Bier der sechs großen Münchner Brauereien abwechselnd ausgeschenkt.
+Heute verkaufen hier über hundert Händler Obst, Gemüse, Käse, Fisch, Wurst, Honig und Blumen. Dass der Markt noch da ist, war nicht selbstverständlich. Nach den Bomben des Zweiten Weltkriegs dachte man daran, ihn aufzugeben und auf dem teuren Grund Hochhäuser zu bauen. Die Stadt entschied sich für den Wiederaufbau. Seit 2014 zählt der Markt in Bayern zum immateriellen Kulturerbe.
 
-Achte auf die kleinen Brunnen mit Bronzefiguren. Sie erinnern an Münchner Volkssänger und Komiker, darunter Karl Valentin und Liesl Karlstadt. Oft stecken frische Blumen in ihren Händen, die Marktleute bringen sie mit.
+Die lange Reihe der Metzger oben am Petersbergl ist älter als der Markt selbst. Metzger hatten hier schon vor 1807 ihren Platz.
 
-Ein Tipp: Hol dir an einem Stand eine Brotzeit, etwa Leberkäs, Obatzda oder Fisch, und setz dich damit in den Biergarten. Das ist hier ausdrücklich erlaubt, nur Getränke kaufst du vor Ort.`},
+## Maibaum und Biergarten
+Der Maibaum in der Mitte steht hier seit 1962. Er wird alle paar Jahre erneuert, seine Schilder zeigen Bilder aus dem Münchner Leben. Daneben liegt der Biergarten unter Kastanien. Weil keine Brauerei bevorzugt werden soll, schenken die sechs großen Münchner Brauereien abwechselnd aus. Welche gerade dran ist, steht an der Schänke.
+
+Hol dir an einem Stand eine Brotzeit, etwa Leberkäs, Obatzda oder Fisch, und setz dich damit in den Biergarten. Das ist ausdrücklich erlaubt, nur die Getränke kaufst du dort.
+
+## Die Brunnen der Volkssänger
+Sechs kleine Brunnen mit Figuren erinnern an Münchner Komiker und Volkssänger. Such zuerst Karl Valentin, lang und dünn, aufgestellt 1953. Für seinen Brunnen wurde Bronze von einem der Löwen des Siegestors verwendet, die im Krieg beschädigt worden waren. Seit 1961 steht auch seine Bühnenpartnerin Liesl Karlstadt hier. Dazu kommen Weiß Ferdl, Ida Schumacher, Elise Aulinger und der Roider Jackl. Oft stecken ihnen Marktleute frische Blumen in die Hände.
+
+Am Faschingsdienstag gehört der Platz den Marktfrauen. Dann tanzen sie in fantasievollen Kostümen vor Tausenden Zuschauern.`},
 {id:6, q:"Altes Rathaus München", n:"Altes Rathaus", c:"kolonial", lat:48.13685, lon:11.57735, m:15, r:2,
  wp:["de:Altes Rathaus (München)"], o:[["muenchen.de: Altes Rathaus","https://www.muenchen.de/sehenswuerdigkeiten/altes-rathaus"]],
  s:"Das gotische Rathaus am Ostende des Marienplatzes, um 1470 von Jörg von Halsbach umgebaut. Im Turm ein kleines Spielzeugmuseum.",
  t:"Der Festsaal ist nur bei Veranstaltungen offen. Das Spielzeugmuseum im Turm kostet wenige Euro.",
  l:`## Vor dem Rathaus
-Bis ins 19. Jahrhundert regierte die Stadt von hier aus. Das Gebäude geht auf das 14. Jahrhundert zurück und wurde nach einem Blitzschlag um 1470 von Jörg von Halsbach neu gestaltet, demselben Baumeister, der auch die Frauenkirche plante. Der Turm war ursprünglich ein Stadttor der ersten Stadtmauer, das Talburgtor. Durch den Bogen fahren heute die Autos ins Tal.
+Bis 1874 wurde München von hier aus regiert. Erstmals erwähnt wird das Rathaus 1310. Nach einem Blitzschlag brannte es 1460 ab, und ab 1470 baute Jörg von Halsbach es neu. Zur selben Zeit arbeitete er an der Frauenkirche.
 
-Im Krieg wurde das Alte Rathaus schwer beschädigt. Den Turm baute man erst 1975 wieder auf, nach alten Ansichten. Darum sieht er heute wieder so aus wie im späten Mittelalter.
+Der Turm war ursprünglich ein Stadttor der ersten Stadtmauer, das Talburgtor. Was du siehst, ist allerdings eine Rekonstruktion. 1944 wurde der beschädigte Turm wegen Einsturzgefahr gesprengt. Erst Anfang der 1970er Jahre baute man ihn wieder auf, 56 Meter hoch und so, wie er im 15. Jahrhundert ausgesehen hatte. Durch die Bögen darunter gehst du vom Marienplatz ins Tal.
 
-## Im Inneren
-Im großen Saal im ersten Stock hingen einst die berühmten Moriskentänzer von Erasmus Grasser, geschnitzte Figuren, die sich wild verrenken. Die Originale stehen heute im Stadtmuseum. Der Saal wird für Empfänge genutzt. Am 9. November 1938 hielt Joseph Goebbels hier die Hetzrede, die das Signal zu den Novemberpogromen gab. Daran erinnert eine Tafel.
+## Der Saal
+Im ersten Stock liegt einer der schönsten gotischen Säle Süddeutschlands, mit einer gewölbten Holzdecke, 31 Meter lang und 17 Meter breit. Der Tischler Hans Wengler hat sie um 1476 gebaut. Nach dem Krieg war sie fast ganz verloren und wurde genau nachgebaut. Hier tanzten die Bürger, hier tagte der Landtag, hier zog man Lotteriezahlen, und 1805 wurde im Saal erstmals gegen die Pocken geimpft.
 
-Im Turm zeigt ein kleines Spielzeugmuseum Puppen, Blechspielzeug und Teddys aus zwei Jahrhunderten, ein schöner Abstecher mit Kindern.`},
+Berühmt wurden die Moriskentänzer, die Erasmus Grasser 1480 für den Saal schnitzte: kleine Figuren, die sich wild drehen und verrenken. 16 sollen es gewesen sein, zehn sind erhalten. Wohin die anderen sechs verschwunden sind, weiß niemand. Im Saal hängen Kopien, die Originale gehören dem Stadtmuseum.
+
+## Der 9. November 1938
+An diesem Abend feierte die Führung der Nationalsozialisten im Saal den Jahrestag des Hitlerputsches. Joseph Goebbels hielt eine Hetzrede gegen die Juden. Sie war das Signal für die Pogrome in der folgenden Nacht, als in ganz Deutschland Synagogen brannten und jüdische Menschen verschleppt und ermordet wurden.
+
+## Im Turm
+Heute ist im Turm ein kleines Spielzeugmuseum, seit 1983. Auf vier engen Stockwerken siehst du Puppen, Blechspielzeug und Teddys, die ältesten Stücke sind über 200 Jahre alt.`},
 {id:7, q:"Hofbräuhaus München", n:"Hofbräuhaus", c:"essen", lat:48.13764, lon:11.57997, m:45, r:3, fk:["lokal"],
  wp:["de:Hofbräuhaus am Platzl"], o:[["Hofbräuhaus München","https://www.hofbraeuhaus.de"]],
  s:"Das berühmteste Bierhaus der Welt am Platzl, seit 1589 Hofbrauerei der Wittelsbacher. In der Schwemme sitzen Einheimische an ihren Stammtischen neben Gästen aus aller Welt.",
  t:"Täglich ab 9 Uhr. Am Vormittag findest du leichter einen Platz. Stammtische mit Schild bitte frei lassen.",
  l:`## Am Platzl
-Herzog Wilhelm der Fünfte gründete 1589 ein eigenes Hofbräuhaus, weil ihm das Bier aus Einbeck in Niedersachsen, das der Hof teuer importierte, zu viel kostete. Zuerst wurde Braunbier gebraut, später auch Weißbier, auf das der Herzog jahrhundertelang ein Monopol hatte. Das heutige Gebäude am Platzl stammt von 1897. Gebraut wird seit Langem nicht mehr hier, sondern in einer modernen Brauerei am Stadtrand. Die Brauerei gehört bis heute dem Freistaat Bayern.
+Das Hofbräuhaus entstand, weil dem Herzog das Bier zu teuer war. Wilhelm der Fünfte ließ für seinen Hof viel Bier aus Einbeck in Norddeutschland kommen. Im September 1589 befahl er, eine eigene Brauerei zu bauen. Sie stand zuerst beim Alten Hof, in einem ehemaligen Hühnerhaus, und zog 1607 hierher ans Platzl.
+
+Gutes Starkbier konnten die Münchner anfangs trotzdem nicht. Also holte Herzog Maximilian einen Braumeister aus Einbeck, Elias Pichler. Sein Bier nach Einbecker Art hieß in der Münchner Mundart bald Bock, und so kam das Bockbier zu seinem Namen.
+
+Für die Herrscher war das ein glänzendes Geschäft. Nur das Hofbräuhaus durfte Weißbier und Bockbier brauen, das Weißbiermonopol fiel erst 1798, das für Bockbier 1810. Das Geld aus dem Bier half sogar, den Dreißigjährigen Krieg zu bezahlen. Als die Schweden 1632 die Stadt besetzten, musste München ihnen neben viel Geld auch über 20000 Liter Bier liefern.
+
+## Das Haus von heute
+Erst 1828 erlaubte König Ludwig der Erste, dass hier auch das Volk einkehren durfte. Das heutige Wirtshaus stammt von 1897, der Architekt war Max Littmann. Die Brauerei war kurz zuvor ausgezogen, heute wird am Stadtrand in Riem gebraut. Das Unternehmen gehört dem Freistaat Bayern.
+
+1945 zerstörten Bomben fast alles außer der großen Halle im Erdgeschoss. Der Festsaal wurde 1958 wieder eröffnet, zum 800. Geburtstag der Stadt.
 
 ## In der Schwemme
-Die große Halle im Erdgeschoss heißt Schwemme. Schau an die gewölbte Decke: Sie ist bemalt mit Hopfenranken, weiß-blauen Rauten und Sprüchen. An vielen Tischen hängen Schilder, das sind Stammtische, an denen seit Jahrzehnten dieselben Runden sitzen. Manche Stammgäste haben sogar ein eigenes Schließfach für ihren Maßkrug. Eine Blaskapelle spielt fast den ganzen Tag.
+Die Halle im Erdgeschoss heißt Schwemme und hat rund tausend Plätze. Schau zur bemalten Gewölbedecke hinauf und dann auf die Schilder über den Tischen. Über 125 Stammtische treffen sich hier regelmäßig. Such auch den Krugtresor: 616 kleine Fächer mit Schloss, in denen Stammgäste ihre eigenen Maßkrüge aufbewahren. Eine Blaskapelle spielt fast jeden Tag.
 
-Es lohnt sich, auch einen Blick in den Festsaal im ersten Stock und den Innenhof mit dem Kastanienbiergarten zu werfen. Das Hofbräuhaus hat auch dunkle Kapitel: 1920 verkündete Adolf Hitler im Festsaal das Parteiprogramm der NSDAP.
+Das Lied vom Hofbräuhaus, das hier jeder mitsingt, hat übrigens ein Berliner komponiert, Wilhelm Gabriel, im Jahr 1935.
 
-Probier eine Maß Helles und dazu Weißwürste, aber nur am Vormittag. Die alte Regel sagt, eine Weißwurst darf das Zwölf-Uhr-Läuten nicht hören.`},
+## Ein Ort der Politik
+In großen Wirtshäusern wurde in München immer auch Politik gemacht. Im April 1919 rief man im Hofbräuhaus die kommunistische Räterepublik aus. Und am 24. Februar 1920 verkündete Adolf Hitler im Festsaal vor rund 2000 Menschen das Programm der Partei, die sich bald darauf NSDAP nannte.
+
+Zum Essen noch ein Tipp: Weißwürste bestellt man am Vormittag. Die alte Regel sagt, eine Weißwurst darf das Zwölf-Uhr-Läuten nicht hören.`},
 {id:8, q:"Asamkirche München", n:"Asamkirche", c:"tempel", lat:48.13502, lon:11.56963, m:15, r:2, g:1,
  wp:["de:Asamkirche (München)"], o:[["muenchen.de: Asamkirche","https://www.muenchen.de/sehenswuerdigkeiten/asamkirche"]],
  s:"Winzige Kirche voller Gold, Marmor und Licht, die sich die Brüder Asam ab 1733 als private Kirche neben ihr Wohnhaus bauten. Eines der Hauptwerke des Spätbarock.",
  t:"Eintritt frei, sehr klein, bitte leise sein. Am besten am späten Vormittag, wenn Licht durch das obere Fenster fällt.",
  l:`## Vor der Kirche
-Zwischen den Ladenfassaden der Sendlinger Straße fällt die Fassade kaum auf, sie ist nur etwa acht Meter breit. Gebaut haben die Kirche die Brüder Cosmas Damian Asam, ein Maler, und Egid Quirin Asam, ein Bildhauer und Stuckateur. Sie waren die gefragtesten Kirchenkünstler ihrer Zeit. Hier, neben dem eigenen Wohnhaus, bauten sie ab 1733 eine Kirche ganz nach ihrem eigenen Geschmack und auf eigene Kosten. Geweiht ist sie dem heiligen Johann Nepomuk, der als Brückenheiliger gilt.
+Zwischen den Häusern der Sendlinger Straße ist diese Kirche nur etwa acht Meter breit, und doch gehört sie zu den Hauptwerken des Spätbarock. Gebaut haben sie zwei Brüder: Cosmas Damian Asam war Maler, Egid Quirin Asam Bildhauer und Stuckateur. Sie hatten in ganz Süddeutschland Kirchen ausgestattet. Hier waren sie ab 1733 zum ersten Mal ihre eigenen Auftraggeber. Niemand redete ihnen hinein.
 
-Über dem Portal siehst du Nepomuk, wie er von der Prager Karlsbrücke in die Moldau gestürzt wird. Unten am Fels sind Engel und die Felsen fast wie Theaterkulisse gestaltet.
+Geweiht ist die Kirche dem heiligen Johannes Nepomuk, der wenige Jahre zuvor heiliggesprochen worden war. Nach der Legende war er Beichtvater der Königin von Böhmen. Weil er dem König nicht verriet, was sie gebeichtet hatte, ließ der ihn in Prag in die Moldau werfen. Über dem Portal siehst du ihn, von Engeln umgeben. Die rohen Felsen unten sehen aus, als wachse die Kirche aus dem Stein.
+
+Links daneben steht das Wohnhaus von Egid Quirin Asam, mit einer Fassade voller Stuckfiguren.
 
 ## Im Innenraum
-Drinnen ist der Raum nur etwa 30 Meter lang, aber er wirkt wie ein ganzer Himmel. Der Blick wird von unten nach oben geführt: Unten ist es dunkel und schwer, das steht für die Erde. In der Mitte wird es heller, und ganz oben strahlt Licht durch ein verborgenes Fenster auf die Gnadenstuhl-Gruppe mit Gottvater und Christus am Kreuz. Fast alles schimmert in Gold, Rot und Marmor, vieles davon ist aber bemalter Stuck.
+Bleib hinter dem Eingang kurz stehen, bis sich deine Augen an das Dunkel gewöhnt haben. Der Raum ist nur 22 Meter lang und acht Meter breit. An kaum einer Stelle bleibt die Wand ruhig. Alles schwingt, glänzt und bewegt sich.
 
-Vom Wohnhaus aus konnte Egid Quirin Asam durch ein Fenster direkt auf den Altar schauen. Die Kirche war zuerst also eine Hauskapelle, die Bürger setzten aber durch, dass sie öffentlich zugänglich wurde.`},
+Lass den Blick von unten nach oben wandern, denn so ist die Kirche gedacht. Unten, wo die Menschen sitzen, ist es dunkel. Das ist die Welt mit ihrem Leid. In der Mitte wird es heller, dieser Bereich in Weiß und Blau war dem Kaiser zugedacht. Und ganz oben, im Licht, öffnet sich der Himmel: Das Deckenbild erzählt das Leben des heiligen Nepomuk.
+
+## Am Hochaltar
+Vier gedrehte Säulen rahmen den Altar. Sie sind ein Gruß nach Rom, an Berninis berühmten Baldachin im Petersdom. Darüber schwebt Gottvater mit der dreifachen Papstkrone und hält den gekreuzigten Christus. Woher das Licht auf diese Gruppe fällt, siehst du nicht, denn das Fenster ist versteckt. Solche Theatereffekte hatten die Brüder in Italien gelernt.
+
+Unter dem Altar liegt in einem gläsernen Schrein eine Reliquie des heiligen Nepomuk.
+
+Beachte auch die Beichtstühle. Nepomuk ist der Patron des Beichtgeheimnisses, darum spielen sie hier eine so große Rolle.
+
+## Ein Fenster zum Altar
+Aus dem Schlafzimmer seines Hauses konnte Egid Quirin Asam direkt auf den Hochaltar schauen. Die Kirche war als Privatkirche geplant. Erst auf Drängen der Bürger wurde sie für alle geöffnet.
+
+Fertig gesehen hat sie keiner der beiden Brüder. Cosmas Damian starb 1739. Bei der Weihe 1746 war noch nicht alles vollendet, und 1750 starb auch Egid Quirin. Er hatte sich gewünscht, in der Gruft seiner Kirche zu liegen, begraben wurde er aber in Mannheim.
+
+1944 traf eine Bombe den Chor. Erst 1983 war die große Restaurierung abgeschlossen.`},
 {id:9, q:"St. Michael München Neuhauser Straße", n:"Michaelskirche", c:"tempel", lat:48.13893, lon:11.57003, m:20, r:2,
  wp:["de:St. Michael (München)"], o:[["muenchen.de: Michaelskirche","https://www.muenchen.de/sehenswuerdigkeiten/michaelskirche"]],
  s:"Die größte Renaissancekirche nördlich der Alpen, gebaut ab 1583 für die Jesuiten. In der Fürstengruft liegt König Ludwig der Zweite.",
  t:"Kirche frei. Die Fürstengruft kostet wenige Euro und hat kürzere Öffnungszeiten.",
  l:`## An der Fassade
-Mitten in der Fußgängerzone steht diese mächtige, helle Kirche. Herzog Wilhelm der Fünfte ließ sie ab 1583 für die Jesuiten bauen. Sie war ein Zeichen der Gegenreformation: Bayern blieb katholisch, und das sollte jeder sehen. Die Fassade ist wie ein großes Schaubild aufgebaut. Ganz oben thront Christus, darunter stehen in Nischen bayerische Herrscher, vom Agilolfinger Herzog bis zu Wilhelm selbst. In der Mitte zwischen den beiden Portalen kämpft der Erzengel Michael in Bronze gegen den Teufel, ein Werk von Hubert Gerhard.
+Mitten in der Fußgängerzone steht diese mächtige, helle Kirche. Herzog Wilhelm der Fünfte ließ sie ab 1583 für die Jesuiten bauen. Der Orden sollte Bayern katholisch halten, während sich im Norden die Reformation ausbreitete. Die Kirche wurde größer als ihr Vorbild, die Mutterkirche der Jesuiten in Rom. Der fromme Herzog baute so viel, dass sein Staat am Ende fast pleite war.
+
+Lies die Fassade wie ein Plakat. Ganz oben im Giebel steht Christus. Darunter, in drei Reihen, siehst du 15 Herrscher, die sich um den Glauben verdient gemacht haben sollen. Auch der Bauherr selbst ist dabei. Und unten zwischen den beiden Portalen besiegt der Erzengel Michael den Teufel. Die Bronzefigur schuf Hubert Gerhard 1588. Die Botschaft war damals jedem klar: Der Glaube siegt über die Ketzerei.
 
 ## Im Kirchenraum
-Drinnen überrascht das riesige Tonnengewölbe. Es war nach dem Petersdom in Rom lange das zweitgrößte freitragende Gewölbe der Welt, über 20 Meter weit. Damals glaubten viele nicht, dass es halten würde, und tatsächlich stürzte der erste Turm 1590 ein. Das Gewölbe aber hielt, bis es 1944 von Bomben zerstört wurde.
+Geh hinein und schau nach oben. Über dir spannt sich ein Tonnengewölbe, rund 20 Meter breit und 28 Meter hoch, ohne eine einzige Säule im Raum. Nach dem Petersdom in Rom galt es als das größte seiner Art.
+
+Viele zweifelten, ob das halten würde. 1590 stürzte tatsächlich etwas ein, aber nicht das Gewölbe, sondern der neue Turm. Er begrub den gerade fertigen Chor unter sich. Wilhelm gab nicht auf. Er ließ einen noch längeren Chor bauen, 1597 wurde die Kirche geweiht. Das Gewölbe hielt über 350 Jahre, bis es im November 1944 nach Bombentreffern einstürzte. Nach dem Krieg wurde es neu gemauert.
+
+Geh langsam nach vorne. Die Bilder und der Stuck erzählen das Leben Jesu, vom Kind am Eingang bis zur Auferstehung im Chor. Am Hochaltar von 1589 siehst du noch einmal Michael im Kampf mit dem Teufel, gemalt von Christoph Schwarz.
+
+Achte auf den Bronzeengel mit dem Weihwasserbecken, auch er ist ein Werk von Hubert Gerhard. Im rechten Querarm steht ein großes Kreuz von Giovanni da Bologna, einem der berühmtesten Bildhauer seiner Zeit. Und in einem kostbaren Schrein ruhen Reliquien der Ärzteheiligen Cosmas und Damian.
+
+## Ein mutiger Prediger
+Auf dieser Kanzel stand in den 1920er und 1930er Jahren der Jesuit Rupert Mayer. Er predigte offen gegen die Nationalsozialisten, wurde verhaftet und kam ins Konzentrationslager Sachsenhausen. Als es ihm dort sehr schlecht ging, brachte man ihn ins Kloster Ettal, wo er bis Kriegsende festgehalten wurde. Danach kehrte er zurück. An Allerheiligen 1945 brach er hier während der Predigt zusammen und starb noch am selben Tag. Sein Grab liegt ein paar Schritte weiter in der Bürgersaalkirche, und es ist fast immer jemand dort.
 
 ## In der Fürstengruft
-Unter dem Chor liegen über 40 Wittelsbacher. Die meisten Besucher kommen wegen eines Sarges: Hier ruht König Ludwig der Zweite, der Märchenkönig, der Neuschwanstein bauen ließ und 1886 im Starnberger See unter nie ganz geklärten Umständen starb. Sein Sarg ist fast immer mit frischen Blumen geschmückt. Sein Herz wurde, wie es Brauch war, getrennt in Altötting beigesetzt.`},
+Unter dem Chor liegen mehr als 30 Wittelsbacher in Särgen aus Metall, darunter der Bauherr Wilhelm der Fünfte und Kurfürst Maximilian der Erste, der die Mariensäule aufstellen ließ.
+
+Die meisten Besucher kommen aber wegen eines anderen: Hier ruht König Ludwig der Zweite, der Neuschwanstein bauen ließ. Er starb im Juni 1886 im Starnberger See, und wie genau, ist bis heute umstritten. Wenige Tage später wurde er hier beigesetzt. Auf seinem Sarg liegen fast immer frische Blumen. Sein Herz ist nicht dabei. Es kam, wie es bei den Wittelsbachern Brauch war, in einer silbernen Urne nach Altötting. Ganz in der Nähe steht der Sarg seines Bruders Otto, der nach ihm König wurde, aber wegen einer Geisteskrankheit nie regierte.`},
 {id:10, q:"Residenz München", n:"Residenz", c:"kolonial", lat:48.14111, lon:11.57806, m:120, r:3,
  wp:["de:Residenz München","de:Cuvilliés-Theater"], o:[["muenchen.de: Residenz","https://www.muenchen.de/sehenswuerdigkeiten/residenz"],["Bayerische Schlösserverwaltung: Residenz","https://www.residenz-muenchen.de"]],
  s:"Über 400 Jahre lang Stadtschloss der Wittelsbacher und eines der größten Schlossmuseen Europas: Antiquarium, Schatzkammer mit Kronen und Juwelen, dazu das Rokoko-Theater von Cuvilliés.",
  t:"Residenzmuseum oder Schatzkammer je ca. 10 €, Kombi ca. 15 €, unter 18 frei. Mindestens zwei Stunden einplanen.",
  l:`## Am Max-Joseph-Platz
-Was von außen wie ein einziges Schloss aussieht, ist in Wahrheit ein Labyrinth aus zehn Höfen und rund 130 Schauräumen, gewachsen über vier Jahrhunderte. Angefangen hat alles 1385 mit einer kleinen Burg, der Neuveste, am Rand der Stadt. Jeder Herrscher baute an, im Stil seiner Zeit: Renaissance, Barock, Rokoko und Klassizismus. Die Fassade zum Max-Joseph-Platz ließ König Ludwig der Erste nach dem Vorbild des Palazzo Pitti in Florenz bauen.
+Was von außen wie ein einziges Schloss aussieht, ist über vier Jahrhunderte zusammengewachsen. Am Anfang stand die Neuveste, eine Wasserburg aus dem späten 14. Jahrhundert am Rand der Stadt. 1508 zog der Herzog hierher um. Von da an regierten die Wittelsbacher Bayern von diesem Ort aus, bis zur Revolution im November 1918.
 
-Am Eingang zur Residenzstraße wachen vier Bronzelöwen mit Schilden. Viele Münchner reiben im Vorbeigehen die Nasen auf den Schilden, das soll Glück bringen. Darum glänzen sie so.
+Jeder Herrscher baute an, im Stil seiner Zeit. Die Fassade zum Max-Joseph-Platz ist einer der jüngsten Teile. König Ludwig der Erste liebte Italien und ließ sie nach Palästen in Florenz entwerfen, vor allem nach dem Palazzo Pitti.
+
+## Die Löwen in der Residenzstraße
+An den Portalen zur Residenzstraße wachen vier Löwen aus Bronze. Unten an ihren Schilden sitzen kleine Löwenköpfe mit blank geriebenen Nasen. Darüberstreichen soll Glück bringen, und Studenten tun das gern vor Prüfungen.
+
+Dazu erzählt man eine Geschichte. Ein Student soll um 1848 ein Spottgedicht auf Lola Montez, die Geliebte des Königs, an die Residenz geheftet haben. Ludwig setzte eine Belohnung auf den Täter aus. Da stellte sich der Student selbst und verlangte das Geld. Der König musste lachen und ließ ihn gehen, mit der Belohnung. Erleichtert hielt sich der Student draußen an der Löwennase fest.
 
 ## Im Antiquarium
-Der älteste und eindrucksvollste Raum ist das Antiquarium, ein rund 66 Meter langer Saal mit bemaltem Tonnengewölbe, gebaut ab 1568 für die Antikensammlung von Herzog Albrecht dem Fünften. Es ist der größte Renaissancesaal nördlich der Alpen. An der Decke siehst du Ansichten bayerischer Orte, wie sie um 1590 aussahen.
+Im Museum führt der Weg gleich zum ältesten Raum. Das Antiquarium ließ Herzog Albrecht der Fünfte ab 1568 für seine Sammlung antiker Skulpturen bauen, daher der Name. 66 Meter lang ist der Saal, einer der größten der Renaissance nördlich der Alpen. Seine Nachfolger machten daraus einen Festsaal.
 
-## Weitere Höhepunkte
-In der Ahnengalerie hängen über hundert Porträts der Wittelsbacher in goldenen Rahmen. Die Reichen Zimmer zeigen Rokoko in Gold und Spiegeln. Der Grottenhof mit seiner Muschelwand wirkt wie ein italienischer Garten.
+Schau in die Gewölbe über den Fenstern. Dort sind 102 Ansichten von Städten, Märkten und Schlössern gemalt, das Herzogtum Bayern, wie es vor über 400 Jahren aussah. An den Wänden reihen sich die Büsten römischer Herrscher.
 
-In der Schatzkammer liegen Kronen, Schwerter und Juwelen, darunter die bayerische Königskrone und eine kleine Statue des heiligen Georg aus Gold, Perlen und Edelsteinen. Wenn du noch Zeit hast, schau ins Cuvilliés-Theater. Der Saal aus vergoldetem Holz wurde im Krieg ausgebaut und gerettet. Hier wurde 1781 Mozarts Oper Idomeneo uraufgeführt.`},
-{id:11, q:"Feldherrnhalle München", n:"Odeonsplatz mit Feldherrnhalle und Theatinerkirche", c:"kolonial", lat:48.14168, lon:11.57716, m:20, r:3, sc:1,
- wp:["de:Odeonsplatz","de:Feldherrnhalle","de:Theatinerkirche"], o:[["muenchen.de: Odeonsplatz","https://www.muenchen.de/sehenswuerdigkeiten/odeonsplatz"]],
- s:"Einer der schönsten Plätze Münchens mit italienischem Flair: die Feldherrnhalle nach Florentiner Vorbild und die leuchtend gelbe Theatinerkirche, in der viele Wittelsbacher ruhen.",
- t:"Die Theatinerkirche ist frei zugänglich. Im Hofgarten gleich nebenan findest du Ruhe.",
+Gleich nebenan liegt der Grottenhof, ein kleiner Gartenhof mit einem Brunnen. Seine Wand ist über und über mit Muscheln besetzt.
+
+## Ahnengalerie und Reiche Zimmer
+In der Ahnengalerie hängen über hundert Porträts der Wittelsbacher, eingelassen in vergoldetes Schnitzwerk. Das ist Politik in Bildern. Kurfürst Karl Albrecht ließ den Gang ab 1726 einrichten, um zu zeigen, wie alt und bedeutend seine Familie war. Er wollte Kaiser werden, und 1742 gelang ihm das auch.
+
+Dem gleichen Ziel dienten die Reichen Zimmer, ab 1730 von François Cuvilliés entworfen. Sie gehören zum Besten, was das Rokoko in Deutschland geschaffen hat. Es beginnt im Audienzzimmer, wo der Kurfürst unter einem roten Baldachin Gesandte empfing, und steigert sich von Raum zu Raum. Am Ende kommst du in ein winziges Kabinett aus rotem Lack und Gold, mit 129 kleinen Gemälden.
+
+## Die Reiche Kapelle
+Übersieh diesen kleinen Raum nicht. Maximilian der Erste ließ ihn 1607 weihen, als private Kapelle für sich und seine Frau. Wände und Boden sehen aus wie Bilder aus buntem Stein. Vieles davon ist Scagliola, eine Masse aus gefärbtem Gips, die so lange poliert wird, bis sie wie Marmor glänzt.
+
+## Zerstört und wieder aufgebaut
+Fast alles, was du siehst, stand 1944 in Flammen. Von rund 23500 Quadratmetern Dach blieben nach den Luftangriffen nur etwa 50 unversehrt. Möbel, Bilder, Wandbehänge und sogar Teile der Wandverkleidung hatte man rechtzeitig in Sicherheit gebracht. Nur deshalb konnte man die Räume wieder einrichten. Der Wiederaufbau dauerte Jahrzehnte. Die Gelbe Treppe ist erst seit 2021 wieder zugänglich.
+
+## Schatzkammer und Theater
+In der Schatzkammer, für die du ein eigenes Ticket brauchst, liegen über tausend Kostbarkeiten. 1565 legte Albrecht der Fünfte fest, dass der Familienschatz nie mehr verkauft werden darf. Such die Krone der bayerischen Könige und den kleinen Ritter Georg zu Pferd, ganz aus Gold, Email und Edelsteinen.
+
+Auch das Cuvilliés-Theater hat eine Rettungsgeschichte. Im Krieg baute man die geschnitzten Logen aus und brachte sie weg, bevor das Gebäude zerstört wurde. Heute sitzen sie an neuer Stelle in der Residenz. In diesem Theater wurde 1781 Mozarts Oper Idomeneo uraufgeführt.`},
+{id:11, q:"Feldherrnhalle München", n:"Odeonsplatz und Feldherrnhalle", c:"kolonial", lat:48.14168, lon:11.57716, m:15, r:3, sc:1,
+ wp:["de:Odeonsplatz","de:Feldherrnhalle"], o:[["muenchen.de: Odeonsplatz","https://www.muenchen.de/sehenswuerdigkeiten/odeonsplatz"]],
+ s:"Einer der schönsten Plätze Münchens mit italienischem Flair: die Feldherrnhalle nach Florentiner Vorbild, das Reiterdenkmal für Ludwig den Ersten und gleich daneben der Hofgarten.",
+ t:"Die Feldherrnhalle ist wegen Sanierung eingerüstet, voraussichtlich bis 2028. Im Hofgarten gleich nebenan findest du Ruhe.",
  l:`## Auf dem Platz
-Hier beginnt die Ludwigstraße, die König Ludwig der Erste im 19. Jahrhundert als Prachtstraße nach Norden bauen ließ. Der Odeonsplatz war sein Tor zur Stadt. Wenn du dich umschaust, fühlst du dich ein bisschen wie in Italien, und genau das war gewollt.
+Bis 1817 stand hier das Schwabinger Tor mit Wall und Graben, dahinter begannen Felder. Dann wuchs München nach Norden. Kronprinz Ludwig, der spätere König Ludwig der Erste, beauftragte den Architekten Leo von Klenze mit einer Prachtstraße, und dieser Platz wurde ihr Anfang. Ludwig liebte Italien, und das sieht man.
+
+Seinen Namen hat der Platz vom Odeon, einem Konzert- und Ballsaal von 1828. Du findest es auf der Westseite. Es sieht dem Palais Leuchtenberg daneben zum Verwechseln ähnlich, denn Klenze baute die beiden als Spiegelbilder. Der Konzertsaal wurde im Krieg zerstört, heute arbeitet hier das Innenministerium.
+
+Die leuchtend gelbe Kirche mit den zwei Türmen ist die Theatinerkirche. Sie hat hier eine eigene Führung.
+
+Auf der anderen Seite des Platzes führt das Hofgartentor in den Hofgarten. Es war Klenzes erster Bau in München.
+
+## Das Reiterdenkmal
+Weiter nördlich reitet Ludwig der Erste selbst über den Platz, aufgestellt 1862. Zwei Pagen begleiten ihn. Auf ihren Tafeln steht sein Wahlspruch: gerecht und beharrlich. Für das Denkmal mussten zwei Musiker umziehen, die vorher hier standen, Gluck und Orlando di Lasso. Sie stehen jetzt am Promenadeplatz.
 
 ## Die Feldherrnhalle
-Die offene Halle entstand 1841 bis 1844 nach dem Vorbild der Loggia dei Lanzi in Florenz. Sie ehrt das bayerische Heer, darum stehen hier die Feldherren Tilly und Wrede. Die beiden Löwen vorne kamen später dazu. Ein Löwe blickt grimmig zur Residenz, der andere scheint gelassener zur Kirche zu schauen.
+Die offene Halle am Südende baute Friedrich von Gärtner 1841 bis 1844, nach dem Vorbild der Loggia dei Lanzi in Florenz. Ludwig wollte damit das bayerische Heer ehren. In den seitlichen Bögen stehen zwei Feldherren: Tilly führte im Dreißigjährigen Krieg die Truppen der katholischen Seite, Fürst Wrede kämpfte erst für und dann gegen Napoleon. Gegossen wurden sie aus dem Metall alter Kanonen. Das Denkmal in der Mitte kam 1892 dazu und erinnert an den Krieg gegen Frankreich 1870 und 1871. Die beiden Löwen aus Marmor an der Treppe folgten kurz nach 1900.
 
-1923 endete hier der Hitlerputsch im Feuer der Landespolizei. Später machten die Nationalsozialisten die Halle zu einer Gedenkstätte, an der jeder Passant mit Hitlergruß grüßen musste. Viele Münchner wichen deshalb durch die kleine Viscardigasse dahinter aus. Bronzene Spuren im Pflaster dieser Gasse erinnern heute daran, dass man sie Drückebergergasse nannte.
+Seit dem Frühjahr 2025 wird die Halle saniert und ist eingerüstet, voraussichtlich bis 2028.
 
-## Die Theatinerkirche
-Die gelbe Kirche ließen Kurfürst Ferdinand Maria und seine Frau Henriette Adelaide von Savoyen ab 1663 bauen, aus Dank für die Geburt des lang ersehnten Thronfolgers Max Emanuel. Italienische Baumeister brachten den römischen Hochbarock nach München. Die Fassade mit den beiden Türmen gestaltete später François Cuvilliés. Innen ist die Kirche fast ganz weiß, mit üppigem Stuck. In der Fürstengruft ruhen unter anderem Kurfürst Max Emanuel und König Max der Erste.`},
+## Der 9. November 1923
+Am Mittag dieses Tages marschierten Adolf Hitler und seine Anhänger durch die Stadt, um die Macht an sich zu reißen. Hier, neben der Feldherrnhalle, stellte sich ihnen die Landespolizei entgegen. Es fielen Schüsse. Vier Polizisten, 13 Putschisten und ein unbeteiligter Zuschauer starben. Der Putsch war gescheitert.
+
+Nach 1933 machten die Nationalsozialisten daraus einen Heldenkult. An der Seite zur Residenzstraße hing eine Gedenktafel, bewacht von der SS, und wer vorbeiging, musste den Arm zum Hitlergruß heben.
+
+Viele Münchner wollten das nicht und bogen vorher in die kleine Viscardigasse ab. Die Leute nannten sie bald Drückebergergassl. Geh die paar Schritte dorthin und schau auf den Boden: Seit 1995 zieht sich eine Spur aus bronzenen Pflastersteinen durch die Gasse, ein Kunstwerk von Bruno Wank. Und gegenüber, an der Residenz, erinnert eine Tafel an die vier getöteten Polizisten.`},
+{id:58, q:"Theatinerkirche München", n:"Theatinerkirche", c:"tempel", lat:48.14203, lon:11.57661, m:20, r:3,
+ wp:["de:Theatinerkirche (München)"], o:[["muenchen.de: Theatinerkirche","https://www.muenchen.de/sehenswuerdigkeiten/kirchen-und-kloester/theatinerkirche-st-kajetan"],["Süddeutscher Barock: Kloster und Kirche der Theatiner (PDF)","https://www.sueddeutscher-barock.ch/PDF_Bau/Muenchen_Theatiner.pdf"]],
+ s:"Außen leuchtend gelb, innen ganz in Weiß: die erste Kirche des italienischen Hochbarock in München, gestiftet zum Dank für die Geburt des Thronfolgers Max Emanuel. In der Gruft ruhen viele Wittelsbacher.",
+ t:"Der Eintritt in die Kirche ist frei. Die Fürstengruft ist nur samstags offen und kostet wenige Euro.",
+ l:`## Ein Dank für den Thronfolger
+Diese Kirche ist ein eingelöstes Versprechen. Kurfürst Ferdinand Maria und seine Frau Henriette Adelaide von Savoyen warteten jahrelang auf einen Erben. Das Paar gelobte, den Orden der Theatiner nach München zu holen und ihm eine Kirche zu bauen, wenn der Kinderwunsch in Erfüllung ginge. 1662 kam Max Emanuel zur Welt, und schon im April 1663 wurde der Grundstein gelegt.
+
+Henriette Adelaide stammte aus Turin, und sie wollte eine Kirche, wie sie sie aus Italien kannte. Sie holte den Architekten Agostino Barelli aus Bologna. Sein Vorbild war die Kirche Sant'Andrea della Valle in Rom. So kam der italienische Hochbarock nach München.
+
+## Vor der Fassade
+Barelli zerstritt sich mit dem Bauleiter, einem Pater, und verließ München. Sein Nachfolger Enrico Zuccalli baute die Kuppel und die beiden Türme, fast 65 Meter hoch. Schau dir die großen Spiralen oben an den Turmhelmen an.
+
+Die Fassade dazwischen blieb rund hundert Jahre unvollendet. Erst 1765 entwarf François Cuvilliés der Ältere die geschwungene Front im Stil des Rokoko, sein Sohn stellte sie 1768 fertig. Das leuchtende Gelb ist heute ein Wahrzeichen der Stadt. Im 19. Jahrhundert war die Kirche zeitweise grau.
+
+## Im Innenraum
+Geh hinein. Nach all dem Gelb überrascht das Weiß. Hier gibt es kaum Farbe und kaum Gold, dafür Stuck, wohin du schaust. Italienische Künstler haben in den 1670er und 1680er Jahren Ranken, Früchte, Blüten und Engel geformt, darunter Giovanni Nicolò Perti. Weil alles weiß ist, zeichnen nur Licht und Schatten die Formen. Am schönsten ist das, wenn die Sonne durch die Kuppelfenster fällt.
+
+Schau an den mächtigen Halbsäulen entlang nach oben. Das Schiff ist 72 Meter lang, aber nur gut 15 Meter breit, deshalb wirkt es so steil. Stell dich dann unter die Kuppel. Sie ist über 60 Meter hoch, von innen siehst du bis hinauf in die Laterne.
+
+Aus dem Weiß tritt ein dunkles Stück hervor: die Kanzel. Andreas Faistenberger hat sie in den 1680er Jahren aus Holz geschnitzt. Auch die Altarbilder setzen Farbe. Im Querschiff hängt ein über acht Meter hohes Gemälde von Joachim von Sandrart. Es zeigt den heiligen Kajetan, den Gründer des Ordens, wie er während der Pest in Neapel um Hilfe für die Kranken bittet.
+
+## Was der Krieg zerstörte
+1944 und 1945 trafen Bomben Kirche und Kloster. Der Hochaltar mit seinem großen Gemälde ging verloren. Es zeigte die kurfürstliche Familie, der die Kirche ihr Entstehen verdankt. Auch die vier Evangelisten wurden beschädigt, fast drei Meter hohe Figuren, die Balthasar Ableithner in den 1670er Jahren schnitzte. Bis 2019 wurde die Kirche innen und außen restauriert.
+
+Die Theatiner selbst sind längst fort, ihr Kloster wurde 1801 aufgelöst. Seit 1954 betreuen Dominikaner die Kirche.
+
+## Die Gräber der Wittelsbacher
+Henriette Adelaide hat ihre Kirche nie fertig gesehen, sie starb 1676. Begraben ist sie hier, neben ihrem Mann. In der Fürstengruft unter der Kirche ruhen mehrere Dutzend Mitglieder der Familie, auch das Kind, dem die Kirche ihr Entstehen verdankt: Kurfürst Max Emanuel. Dazu kommen Kaiser Karl der Siebte, Bayerns erster König Max der Erste, König Otto von Griechenland und Prinzregent Luitpold. Die Gruft ist nur zu bestimmten Zeiten offen, zuletzt samstags, und kostet ein paar Euro.
+
+König Max der Zweite und seine Frau Marie, die Eltern von Ludwig dem Zweiten, liegen oben in einer eigenen Seitenkapelle.`},
 {id:12, q:"Hofgarten München", n:"Hofgarten", c:"spaziergang", lat:48.14283, lon:11.58010, m:20, r:2, sc:1,
  wp:["de:Hofgarten (München)"], o:[["Bayerische Schlösserverwaltung: Hofgarten","https://www.schloesser.bayern.de/deutsch/garten/objekte/mu_hofg.htm"]],
  s:"Der Renaissancegarten der Residenz von 1613 mit dem Dianatempel in der Mitte. Unter den Arkaden spielen oft Straßenmusiker, abends wird im Pavillon getanzt.",
@@ -179,23 +360,41 @@ Ein guter Ort für eine Pause auf einer der Bänke unter den Linden.`},
  s:"Einer der größten Stadtparks der Welt, größer als der Central Park. Mitten drin der hölzerne Chinesische Turm mit einem Biergarten für rund 7000 Gäste.",
  t:"Der Biergarten öffnet bei schönem Wetter, im Winter steht hier ein kleiner Weihnachtsmarkt. Zu Fuß vom Odeonsplatz ca. 20 Minuten.",
  l:`## Der Park
-Der Englische Garten entstand ab 1789. Die Idee hatte Benjamin Thompson, ein Amerikaner in bayerischen Diensten, später Graf Rumford. Er wollte einen Park, der nicht nur dem Hof, sondern allen Bürgern gehört. Das war damals revolutionär. Der Gartenkünstler Friedrich Ludwig von Sckell gestaltete ihn im Stil englischer Landschaftsgärten: geschwungene Wege, Wiesen, Baumgruppen, Bäche. Mit über 370 Hektar ist er größer als der Central Park in New York.
+Im August 1789, wenige Wochen nach dem Sturm auf die Bastille in Paris, bestimmte Kurfürst Karl Theodor das sumpfige Land an der Isar zum Park für das Volk. Die Idee stammte von einem Amerikaner in bayerischen Diensten, Benjamin Thompson, dem späteren Grafen Rumford. Er hatte zuerst Gärten für Soldaten anlegen lassen, in denen sie Gemüse anbauten.
 
-Hier trifft sich ganz München: Jogger, Familien, Radfahrer und Leute, die im Sommer am Eisbach in der Sonne liegen. Am Schwabinger Bach und am Kleinhesseloher See kannst du stundenlang spazieren.
+Ein Park für alle Bürger war damals etwas Besonderes. Eröffnet wurde er im Frühjahr 1792. Erst hieß er nach dem Kurfürsten Theodors Park, doch bald setzte sich der Name Englischer Garten durch. Denn er sollte nicht aussehen wie ein französischer Barockgarten mit geraden Achsen, sondern wie eine natürliche Landschaft, wie in England.
+
+Das Aussehen prägte der Gartenkünstler Friedrich Ludwig von Sckell. Geschwungene Wege, weite Wiesen, Baumgruppen, Bäche: Alles wirkt zufällig, aber jeder Blick ist geplant.
+
+Mit rund 375 Hektar ist der Park größer als der Central Park in New York. Er hat 78 Kilometer Wege und mehr als hundert Brücken und Stege. Im nördlichen Teil, der Hirschau, weiden im Sommer manchmal sogar Schafe.
 
 ## Am Chinesischen Turm
-Der hölzerne Turm wurde 1789 bis 1790 gebaut, als chinesische Motive in Europa große Mode waren. Vorbild war die Pagode im Londoner Kew Garden. Das Original brannte 1944 ab, und 1952 wurde er originalgetreu wieder aufgebaut. Auf der ersten Etage spielt an Wochenenden oft eine Blaskapelle.
+Der Turm ist fast so alt wie der Park. 1790 war er fertig, 25 Meter hoch und ganz aus Holz. China war damals in Europa große Mode. Das Vorbild steht in London, in den Kew Gardens, und ist doppelt so hoch. Unser Turm brannte mehrmals ab, zuletzt 1944 nach Bombenangriffen. Seit 1952 steht er wieder, genau wie vorher.
 
-Rund um den Turm liegt einer der größten Biergärten der Stadt mit rund 7000 Plätzen. Hier holst du dir am Ausschank eine Maß und an den Buden Brezn, Hendl oder Steckerlfisch und setzt dich an die langen Holztische. Eigenes Essen mitzubringen ist in Münchner Biergärten erlaubt, das ist eine alte Tradition.`},
+Oben auf dem Turm spielt oft eine Blaskapelle, und darunter liegt einer der größten Biergärten der Stadt mit rund 7000 Plätzen. Du holst dir dein Bier am Ausschank und an den Buden Brezn, Hendl oder Steckerlfisch.
+
+Gleich daneben dreht sich seit 1913 ein Kinderkarussell mit holzgeschnitzten Tieren.
+
+## Tanz im Morgengrauen
+Einmal im Jahr ist hier schon um sechs Uhr früh Hochbetrieb. Um 1880 trafen sich am Chinesischen Turm sonntags im Morgengrauen die Köchinnen, Dienstmädchen und Hausknechte zum Tanzen, manchmal bis zu 5000. Später am Tag hatten sie keine Zeit, da mussten sie arbeiten. 1904 verbot die Polizei den Ball, aus Mangel an Sittlichkeit, wie es hieß.
+
+1989, zum 200. Geburtstag des Parks, hat man ihn wiederbelebt. Seitdem kommen jedes Jahr am dritten Sonntag im Juli Tausende in Tracht zum Kocherlball.
+
+## Wenn du weitergehst
+Ein Stück südlich steht auf einem künstlichen Hügel der Monopteros, ein kleiner Rundtempel mit schönem Blick auf die Altstadt. Nach Norden sind es nur ein paar Minuten zum Kleinhesseloher See, dort kannst du im Sommer Boote ausleihen.`},
 {id:14, q:"Eisbachwelle München", n:"Eisbachwelle", c:"spaziergang", lat:48.14345, lon:11.58782, m:15, r:3,
  wp:["de:Eisbach (Isar)"], o:[["muenchen.de: Eisbach-Surferwelle","https://www.muenchen.de/sehenswuerdigkeiten/eisbach-surferwelle"],["Stadt München: Eisbachwelle wieder frei","https://stadt.muenchen.de/news/eisbachwelle-wieder-zum-surfen-frei.html"]],
  s:"Mitten in der Stadt surfen Leute auf einer stehenden Welle im Eisbach, gleich neben dem Haus der Kunst. Seit Mai 2026 ist Surfen hier wieder erlaubt.",
  t:"Von der Brücke an der Prinzregentenstraße aus zuschauen. Baden ist verboten, die Strömung ist gefährlich.",
- l:`Unter der Brücke an der Prinzregentenstraße schießt der Eisbach aus einem Tunnel und bildet eine stehende Welle, die fast einen Meter hoch werden kann. Seit den 1970er Jahren surfen hier Münchner, erst heimlich, inzwischen ist es eine Attraktion, die Menschen aus der ganzen Welt anlockt. Die Surfer stehen am Ufer Schlange, springen nacheinander aufs Wasser und reiten die Welle, bis sie fallen.
+ l:`## An der Brücke
+Unter der Brücke an der Prinzregentenstraße schießt der Eisbach aus einem Tunnel und bildet eine stehende Welle. Sie entstand in den 1970er Jahren durch Einbauten im Bachbett. Bald sprangen die Ersten mit dem Brett hinein. Jahrzehntelang war das nicht geregelt. Erst 2010 übernahm die Stadt das Gelände vom Freistaat, und das Surfen wurde offiziell geduldet.
 
-Die Welle hat eine bewegte Geschichte. Im Frühjahr 2025 verunglückte hier eine Surferin tödlich, danach wurde das Surfen verboten. Im Herbst 2025 verschwand die Welle nach Arbeiten am Bachbett ganz. Nach langem Streit zwischen Stadt, Freistaat und der Surfergemeinde hat sich wieder eine stabile Welle gebildet. Seit dem 8. Mai 2026 ist Surfen erlaubt, aber nur für Erfahrene, mit einer Leine, die sich selbst löst, und nicht nach 22 Uhr.
+Die Surfer stehen am Ufer Schlange, springen nacheinander aufs Wasser und reiten die Welle, bis sie fallen. Selbst im Winter stehen hier oft welche in dicken Neoprenanzügen. Der Bach wird auch im Sommer kaum wärmer als 15 Grad.
 
-Selbst im Winter, wenn das Wasser kaum wärmer als 5 Grad ist, stehen hier oft Surfer in dicken Neoprenanzügen. Schau eine Weile zu, es ist erstaunlich, wie lange die Guten auf der Welle bleiben.`},
+## Eine Welle mit Geschichte
+Im Frühjahr 2025 verunglückte hier eine Surferin tödlich, danach wurde das Surfen verboten. Im Herbst 2025 verschwand die Welle nach Arbeiten am Bachbett ganz, und es begann ein langer Streit darüber, wie man sie zurückholt. Seit dem 8. Mai 2026 ist Surfen wieder erlaubt, aber nur für Erfahrene, mit einer Leine, die sich selbst löst, und nicht nach 22 Uhr.
+
+Für alle anderen gilt: bitte nur zuschauen. Die Strömung ist stark, und unter Wasser liegen Steinblöcke.`},
 {id:15, q:"Monopteros München", n:"Monopteros", c:"aussicht", lat:48.14988, lon:11.59092, m:15, r:2, sc:1,
  wp:["de:Monopteros (München)"], o:[["Bayerische Schlösserverwaltung: Englischer Garten","https://www.schloesser.bayern.de/deutsch/garten/objekte/mu_engl.htm"]],
  s:"Ein kleiner griechischer Rundtempel von Leo von Klenze auf einem künstlichen Hügel im Englischen Garten. Von hier siehst du die Türme der Altstadt über den Bäumen.",
@@ -210,42 +409,70 @@ In den 1960er Jahren war der Monopteros ein Treffpunkt der Hippies und Studenten
  s:"Die Bayerische Staatsoper residiert im klassizistischen Nationaltheater von 1818. Davor sitzt König Max der Erste auf seinem Thron, und gleich hinter der Oper beginnt die Maximilianstraße.",
  t:"Restkarten und Stehplätze für die Oper gibt es oft günstig an der Tageskasse in der Maximilianstraße.",
  l:`## Auf dem Platz
-Der Max-Joseph-Platz ist nach dem ersten bayerischen König benannt, der hier in Bronze auf seinem Thron sitzt. Er wurde 1806 König, als Napoleon Bayern zum Königreich machte.
+Wo du jetzt stehst, war bis 1802 ein Franziskanerkloster mit Friedhof. Bayern löste damals seine Klöster auf, das Gebäude wurde abgerissen, und der Weg war frei für einen königlichen Platz.
+
+In der Mitte sitzt Max der Erste Joseph, seit 1806 Bayerns erster König. Das Denkmal entwarf der Berliner Bildhauer Christian Daniel Rauch. Der König selbst war nicht begeistert. Er wollte nicht im Sitzen dargestellt werden und soll sich sehr derb über den Stuhl geäußert haben. Aufgestellt wurde das Denkmal erst 1835, zehn Jahre nach seinem Tod. So konnte er sich nicht mehr wehren.
 
 ## Das Nationaltheater
-Der Tempel mit den acht Säulen und dem doppelten Giebel ist das Nationaltheater. Es wurde 1818 eröffnet, brannte schon 1823 ab und wurde sofort wieder aufgebaut. Im Krieg wurde es zerstört und erst 1963 wiedereröffnet. Hier wurden mehrere Opern von Richard Wagner uraufgeführt, darunter Tristan und Isolde und Die Meistersinger von Nürnberg, gefördert von König Ludwig dem Zweiten.
+Der Tempel mit den Säulen und dem doppelten Giebel ist das Nationaltheater, das Haus der Bayerischen Staatsoper. Der junge Architekt Karl von Fischer hat es entworfen, 1818 wurde es eröffnet.
 
-Heute spielt hier die Bayerische Staatsoper, eines der bekanntesten Opernhäuser der Welt. Mit über 2000 Plätzen gehört der Saal zu den größten Opernhäusern Deutschlands.
+Nur gut vier Jahre später, am 14. Januar 1823, fing während einer Vorstellung die Dekoration Feuer. Es war einer der kältesten Winter des Jahrhunderts, und das Löschwasser war eingefroren. Also, so wird erzählt, schaffte man Bier aus dem nahen Hofbräuhaus heran und löschte damit. Das Theater war trotzdem nicht zu retten. Schon zwei Jahre später war es wieder aufgebaut, diesmal unter Leo von Klenze.
+
+## Die Zeit Richard Wagners
+König Ludwig der Zweite verehrte Richard Wagner und gab viel Geld für ihn aus. So wurden hier vier seiner großen Opern uraufgeführt: Tristan und Isolde, Die Meistersinger von Nürnberg, Das Rheingold und Die Walküre.
+
+Im Oktober 1943 zerstörten Bomben das Haus bis auf die Außenmauern. Richard Strauss, der hier in München geboren war, traf das tief. Viele Münchner spendeten für den Wiederaufbau. Im November 1963 öffnete das Theater wieder, nach dem alten Vorbild. Rund 2100 Zuschauer passen hinein, und die Bühne gehört zu den größten der Welt.
 
 ## Die Maximilianstraße
-Östlich beginnt die Maximilianstraße, die König Max der Zweite ab 1852 bauen ließ, in einem eigenen Stil, den man Maximilianstil nennt, eine Mischung aus Gotik und Renaissance. Heute reihen sich hier Luxusgeschäfte. Am Ende der Straße siehst du über der Isar das Maximilianeum.`},
+Östlich beginnt die Maximilianstraße, die König Max der Zweite ab den 1850er Jahren anlegen ließ. Er wollte einen ganz neuen Baustil dafür, eine Mischung aus Gotik und Renaissance, die man nach ihm Maximilianstil nennt. Sein Vater Ludwig der Erste mochte das gar nicht und soll die Straße gemieden haben. Heute reihen sich hier Luxusgeschäfte. Ganz am Ende siehst du über der Isar das Maximilianeum, den Sitz des Bayerischen Landtags.`},
 {id:17, q:"Königsplatz München", n:"Königsplatz", c:"kolonial", lat:48.14595, lon:11.56575, m:20, r:2, sc:1,
  wp:["de:Königsplatz (München)","de:Glyptothek"], o:[["muenchen.de: Königsplatz","https://www.muenchen.de/sehenswuerdigkeiten/koenigsplatz"]],
  s:"König Ludwig der Erste ließ hier ein Stück Athen nachbauen: Propyläen, Glyptothek mit antiken Skulpturen und Antikensammlung, angeordnet um eine große Wiese.",
  t:"Die Glyptothek hat ein schönes Café im Innenhof. Sonntags kosten viele staatliche Museen nur 1 €.",
- l:`## Auf der Wiese
-Ludwig der Erste war von Griechenland begeistert. Er wollte München zu einem Isar-Athen machen. Hier, am Rand der damaligen Stadt, ließ er seinen Architekten Leo von Klenze einen Platz bauen, auf dem die drei klassischen Säulenordnungen der Antike vorkommen: dorisch, ionisch und korinthisch.
+ l:`## Ein Stück Griechenland
+Ludwig der Erste war von der Antike begeistert, und er wollte aus München ein Isar-Athen machen. Hier, damals noch am Rand der Stadt, entstand sein Traum. Die Idee zum Platz stammte von Karl von Fischer, gebaut hat ihn Leo von Klenze, das Vorbild war die Akropolis.
 
-Im Norden steht die Glyptothek mit ionischen Säulen, das erste öffentliche Museum der Stadt, eröffnet 1830. Darin stehen antike Skulpturen, darunter der berühmte Barberinische Faun, ein schlafender Satyr. Gegenüber liegt die Antikensammlung mit korinthischen Säulen, voller griechischer Vasen und Schmuck.
+Dreh dich einmal im Kreis. Du siehst die drei klassischen Säulenordnungen nebeneinander. Das Tor im Westen ist dorisch, schwer und schlicht. Die Glyptothek im Norden ist ionisch, mit den Schnecken oben an den Säulen. Und das Gebäude gegenüber ist korinthisch, geschmückt mit Blättern.
+
+## Glyptothek und Antikensammlungen
+Die Glyptothek wurde 1830 eröffnet, als erstes öffentliches Museum der Stadt. Schon als Kronprinz schickte Ludwig seine Agenten durch Italien und Griechenland, um die besten Stücke zu kaufen. Darunter ist der Barberinische Faun, ein schlafender Satyr, über 2200 Jahre alt. 1813 kamen die Giebelfiguren des Aphaiatempels von der Insel Ägina dazu. Nach den Bomben des Krieges hat man die bunt ausgemalten Säle nicht rekonstruiert. Die Skulpturen stehen seit 1972 vor schlichtem, hell geschlämmtem Backstein.
+
+Gegenüber zeigen die Staatlichen Antikensammlungen griechische Vasen, Bronzen und Goldschmuck.
 
 ## Die Propyläen
-Im Westen steht das Stadttor, die Propyläen, mit dorischen Säulen, nach dem Vorbild des Eingangstors zur Akropolis. Die Reliefs zeigen den griechischen Unabhängigkeitskrieg. Ludwigs Sohn Otto wurde 1832 König von Griechenland, und dieses Tor feiert ihn.
+Das große Tor im Westen war nie ein Stadttor, sondern ein Denkmal. Ludwigs Sohn Otto war seit 1832 König von Griechenland, und die Reliefs erzählen vom Freiheitskampf der Griechen gegen die Osmanen. In den Durchgängen stehen die Namen von Freiheitskämpfern, auch der des Dichters Lord Byron.
+
+Die Geschichte nahm eine bittere Wendung. Ludwig musste 1848 abdanken und bezahlte das Tor danach aus eigener Tasche. 1862 wurde es fertig, und noch im selben Jahr verlor Otto in Athen seinen Thron.
 
 ## Ein dunkles Kapitel
-Die Nationalsozialisten machten den Platz zu ihrem Aufmarschplatz und pflasterten die Wiese mit Granitplatten. Hier wurden 1933 auch Bücher verbrannt. An der Ostseite standen zwei Ehrentempel, deren Sockel man noch erahnen kann. Erst 1988 wurde der Platz wieder begrünt. Das NS-Dokumentationszentrum gleich nebenan erklärt diese Geschichte.`},
+Am 10. Mai 1933 brannten auf diesem Platz Bücher. Studenten warfen Werke von Erich Kästner, Kurt Tucholsky und vielen anderen ins Feuer. Seit 2021 erinnert ein Kunstwerk von Arnold Dreyblatt daran. Du findest es auf der Kiesfläche vor den Antikensammlungen: eine große runde Scheibe, auf der sich die Titel von 310 verbotenen Büchern in einer Spirale aneinanderreihen.
+
+Danach machten die Nationalsozialisten den Platz zu ihrem Aufmarschgelände. Das Gras verschwand unter rund 20000 Granitplatten. An der Ostseite entstanden zwei sogenannte Ehrentempel mit den Särgen der Putschisten von 1923. Die amerikanische Armee sprengte sie im Januar 1947, die überwucherten Sockel sind noch da. Daneben stehen die früheren Parteibauten. In einem davon, dem Führerbau, üben heute Musikstudenten.
+
+Nach dem Krieg war der Königsplatz jahrzehntelang ein Parkplatz. Erst 1988 waren die Platten weg und das Gras wieder da. Mehr über diese Zeit zeigt das NS-Dokumentationszentrum gleich nebenan.`},
 {id:18, q:"Alte Pinakothek München", n:"Alte Pinakothek", c:"museum", lat:48.14830, lon:11.56995, m:120, r:3,
  wp:["de:Alte Pinakothek"], o:[["Pinakotheken","https://www.pinakothek.de"],["muenchen.de: Alte Pinakothek","https://www.muenchen.de/sehenswuerdigkeiten/alte-pinakothek"]],
  s:"Eines der bedeutendsten Gemäldemuseen der Welt, eröffnet 1836: Dürer, Rubens, Raffael, Leonardo, Rembrandt. Allein Rubens hat hier einen eigenen riesigen Saal.",
  t:"Montags geschlossen. Sonntags Eintritt nur 1 €. Die Neue Pinakothek nebenan ist wegen Sanierung voraussichtlich noch Jahre zu.",
  l:`## Vor dem Gebäude
-Die Alte Pinakothek wurde 1836 eröffnet, gebaut von Leo von Klenze im Auftrag von Ludwig dem Ersten. Sie war damals eines der größten Museen der Welt und Vorbild für viele andere. Schau dir die Südfassade an: Dort siehst du große Flächen aus hellem Backstein, die nicht zur alten Fassade passen. Das sind Bombenschäden aus dem Krieg, die der Architekt Hans Döllgast bewusst sichtbar ließ. Er flickte die Lücken mit schlichten Ziegeln statt sie zu verstecken.
+Als die Alte Pinakothek 1836 eröffnet wurde, galt sie als größtes Museum der Welt. Leo von Klenze hatte sie für König Ludwig den Ersten gebaut, und sie war ihrer Zeit voraus: Die großen Säle bekommen ihr Licht von oben, die kleinen Kabinette von Norden. Viele Museen machten das nach, auch die Eremitage in Sankt Petersburg.
 
-## In den Sälen
-Die Sammlung der Wittelsbacher umfasst Malerei vom Mittelalter bis zum Rokoko. Höhepunkte im Obergeschoss: Albrecht Dürers Selbstbildnis im Pelzrock von 1500, in dem er sich fast wie Christus darstellt, und seine Vier Apostel. Dann Leonardos Madonna mit der Nelke, eines der wenigen Leonardo-Gemälde in Deutschland, und mehrere Bilder von Raffael.
+Schau dir die lange Fassade an. In der Mitte siehst du große Flächen aus schlichtem Backstein, ohne den Schmuck der übrigen Wand. Hier klaffte nach den Bomben des Zweiten Weltkriegs ein Loch von 45 Metern. Der Architekt Hans Döllgast hat es in den 1950er Jahren geschlossen, aber nicht versteckt. Die Narbe sollte sichtbar bleiben. Die Gemälde waren gleich zu Kriegsbeginn in Sicherheit gebracht worden.
 
-Im großen Rubenssaal hängt das Jüngste Gericht, das mit über sechs Metern Höhe so riesig ist, dass man das Museum um dieses Bild herum geplant hat. Dazu kommen Werke von Rembrandt, Tizian, El Greco, Murillo und Boucher.
+Innen führt Döllgasts Treppe an der Südseite nach oben, lang, gerade und hell. Viele halten sie für den schönsten Raum des Hauses.
 
-Nimm dir lieber wenige Säle in Ruhe vor als alle im Laufschritt. Die Bänke in der Mitte sind ideal, um ein Bild länger anzuschauen.`},
+## Dürer und Altdorfer
+Im Obergeschoss schaut dich Albrecht Dürer an. Sein Selbstbildnis im Pelzrock malte er im Jahr 1500, mit 28 Jahren. Frontal, mit langem Haar und dieser Handhaltung stellte man sonst nur Christus dar. Ob das Hochmut war oder Frömmigkeit, darüber streitet man bis heute. Von ihm sind auch die Vier Apostel. Sie gehörten der Stadt Nürnberg, bis Kurfürst Maximilian sie 1627 mit sanftem Druck nach München holte.
+
+Such dann Altdorfers Alexanderschlacht von 1529. Geh ganz nah heran: Tausende winzige Reiter und Soldaten kämpfen um den Sieg über die Perser. Dann tritt zurück, und du siehst, dass der Maler die ganze Welt dahinter gelegt hat, mit Meeren, Bergen und einem gekrümmten Horizont. Napoleon ließ das Bild nach Paris bringen. Es heißt, er habe es in sein Badezimmer gehängt.
+
+## Der Saal des Peter Paul Rubens
+Im größten Saal hängt das Jüngste Gericht, über sechs Meter hoch. Es ist das größte Bild des Hauses. Überhaupt ist die Sammlung von Werken des Rubens eine der größten der Welt. Zwölf seiner Bilder kaufte Kurfürst Max Emanuel 1698 auf einen Schlag in Antwerpen.
+
+## Italien, Holland, Frankreich
+Die Madonna mit der Nelke gilt als Frühwerk von Leonardo da Vinci, gemalt um 1473, als er gerade Anfang zwanzig war. Von Raffael sind mehrere Bilder da, das früheste ist die Heilige Familie aus dem Hause Canigiani. Rembrandt begegnest du als jungem Mann: Sein Selbstbildnis von 1629 ist ganz klein, das Gesicht liegt halb im Schatten. Und François Boucher malte 1756 Madame de Pompadour, die Geliebte des französischen Königs, in einem Kleid voller Rosen.
+
+Nimm dir lieber wenige Säle in Ruhe vor als alle im Laufschritt.`},
 {id:19, q:"Pinakothek der Moderne", n:"Pinakothek der Moderne", c:"museum", lat:48.14700, lon:11.57200, m:90, r:2,
  wp:["de:Pinakothek der Moderne"], o:[["Pinakotheken","https://www.pinakothek.de"]],
  s:"Vier Museen unter einem Dach: Kunst des 20. und 21. Jahrhunderts, Design, Architektur und Grafik. Schon die große Rotunde unter der Glaskuppel lohnt einen Blick.",
@@ -289,39 +516,71 @@ Achte auf die großen Fenster: Sie sind so gesetzt, dass du immer wieder auf die
  s:"Eines der größten Technikmuseen der Welt auf einer Insel in der Isar: Flugzeuge, Schiffe, Bergwerk, Musikinstrumente und Experimente. Bis 2028 wird es modernisiert, darum ist nicht alles offen.",
  t:"Täglich 9–17 Uhr, Eintritt ca. 18 €. Vorher auf der Website schauen, welche Bereiche gerade offen sind.",
  l:`## Auf der Museumsinsel
-Der Ingenieur Oskar von Miller gründete das Deutsche Museum 1903. Seine Idee: Technik und Naturwissenschaft nicht nur zeigen, sondern begreifbar machen. Besucher sollten Knöpfe drücken, Maschinen laufen sehen und selbst experimentieren. Das heutige Gebäude auf der Insel in der Isar wurde 1925 eröffnet. Der Turm trägt Instrumente, an denen du Uhrzeit, Luftdruck, Temperatur und Luftfeuchtigkeit ablesen kannst.
+Der Ingenieur Oskar von Miller gründete das Deutsche Museum 1903. Seine Idee war damals neu: Technik und Naturwissenschaft nicht nur zeigen, sondern begreifbar machen. Besucher sollten Knöpfe drücken, Maschinen laufen sehen und selbst experimentieren.
+
+Die Stadt stellte dafür die Kohleninsel in der Isar zur Verfügung, und 1906 legte Kaiser Wilhelm der Zweite den Grundstein. Dann kamen der Erste Weltkrieg und die Inflation. Eröffnet wurde das Haus erst am 7. Mai 1925, Millers 70. Geburtstag. Im Zweiten Weltkrieg wurden rund 80 Prozent der Gebäude zerstört oder beschädigt. 1948 ging es wieder los.
 
 ## In der Ausstellung
-Seit einigen Jahren wird das Museum grundlegend modernisiert. Die erste Hälfte ist seit 2022 neu eröffnet, der Rest folgt bis etwa 2028. Darum sind manche Bereiche zeitweise geschlossen. Zu den Höhepunkten gehören die Chemie mit Experimentierfeld, die Musikinstrumente mit Vorführungen, die Raumfahrt, die Luftfahrt mit historischen Flugzeugen und die Elektronik mit dem Schrotttornado.
+Das Museum wird gründlich modernisiert. Eine Hälfte ist seit Juli 2022 neu eröffnet, mit 19 Dauerausstellungen. Die andere Hälfte ist bis voraussichtlich 2028 geschlossen, darum fehlen zurzeit auch zwei alte Lieblinge, das Bergwerk und die Hochspannungsanlage mit ihren Blitzen.
 
-Fast jede Stunde gibt es kostenlose Vorführungen. Besonders spektakulär ist die Hochspannungsanlage, bei der Blitze durch die Halle zucken. Die genauen Zeiten stehen am Eingang.
+Offen ist trotzdem mehr, als du an einem Tag schaffst. In der großen Halle für Luftfahrt und Raumfahrt siehst du historische Flugzeuge wie die Ju 52. Bei den Musikinstrumenten und in der Chemie gibt es Vorführungen. Such auch den ersten Dieselmotor.
 
-Wer alles sehen will, braucht mehrere Tage. Such dir lieber zwei oder drei Bereiche aus, die dich interessieren. Zum Museum gehören auch das Verkehrszentrum auf der Theresienhöhe und die Flugwerft in Schleißheim.`},
+Ein unscheinbares Stück hat die Welt verändert: ein einfacher Tisch mit Messgeräten. Mit solchen Geräten, damals auf mehrere Räume verteilt, wiesen Otto Hahn und Fritz Straßmann 1938 in Berlin die Spaltung des Atomkerns nach, Lise Meitner lieferte kurz darauf die Erklärung dafür.
+
+Such dir zwei oder drei Bereiche aus, die dich interessieren. Zum Museum gehören auch das Verkehrszentrum auf der Theresienhöhe und die Flugwerft in Schleißheim.`},
 {id:24, q:"Schloss Nymphenburg", n:"Schloss Nymphenburg", c:"kolonial", lat:48.15830, lon:11.50330, m:150, r:3, sc:1,
  wp:["de:Schloss Nymphenburg","de:Amalienburg"], o:[["Bayerische Schlösserverwaltung: Nymphenburg","https://www.schloss-nymphenburg.de"],["muenchen.de: Schloss Nymphenburg","https://www.muenchen.de/sehenswuerdigkeiten/schloss-nymphenburg"]],
  s:"Die prächtige Sommerresidenz der Wittelsbacher mit über 600 Metern Fassade, der Schönheitengalerie und einem riesigen Park mit kleinen Lustschlössern wie der Amalienburg.",
  t:"Mit der Tram 17 ab Hauptbahnhof. Der Park ist frei, die Parkburgen sind im Winter geschlossen.",
  l:`## Vor dem Schloss
-Als der lang ersehnte Thronfolger Max Emanuel 1662 geboren wurde, schenkte Kurfürst Ferdinand Maria seiner Frau Henriette Adelaide von Savoyen dieses Gelände. Sie ließ eine kleine italienische Villa bauen, das heutige Mittelgebäude. Ihre Nachfolger erweiterten das Schloss immer mehr, bis die Fassade über 600 Meter lang war. Vor dir liegt der lange Kanal, auf dem im Winter oft Eisstockschützen spielen und im Sommer Schwäne ziehen.
+Nymphenburg ist ein Geschenk zur Geburt. Als 1662 endlich der Thronfolger Max Emanuel zur Welt kam, schenkte Kurfürst Ferdinand Maria seiner Frau Henriette Adelaide von Savoyen das Land vor der Stadt. Ab 1664 baute Agostino Barelli ihr ein Sommerschloss nach italienischem Vorbild. Er hatte auch die Theatinerkirche entworfen, die aus demselben Anlass entstand. Ihr Schloss ist der hohe Block in der Mitte.
 
-## Im Schloss
-Im Steinernen Saal mit seinen Deckenfresken von Johann Baptist Zimmermann gaben die Kurfürsten ihre Feste. Berühmt ist die Schönheitengalerie, die König Ludwig der Erste anlegen ließ: 36 Porträts schöner Frauen aus allen Ständen, darunter die Tänzerin Lola Montez, die Ludwig am Ende den Thron kostete, und die Schuhmacherstochter Helene Sedlmayr. Im Südflügel wurde 1845 König Ludwig der Zweite geboren, sein Geburtszimmer kann man sehen.
+Alles andere kam später. Max Emanuel, das Kind von damals, wollte es so groß wie sein Vorbild, der französische König. Er ließ Galerien und Pavillons anbauen. Heute misst die Anlage von einem Ende zum anderen über 600 Meter.
+
+Der Kanal vor dem Schloss führt schnurgerade auf die Stadt zu. Wenn er zufriert, trifft sich hier halb München zum Eisstockschießen und Schlittschuhlaufen.
+
+## Im Steinernen Saal
+Drinnen stehst du gleich im prächtigsten Raum. Der Steinerne Saal reicht über drei Stockwerke. Das Deckenbild und den Stuck schuf Johann Baptist Zimmermann in den 1750er Jahren. Oben fährt der Sonnengott Helios in seinem Wagen über den Himmel. Durch die hohen Fenster schaust du auf der einen Seite zur Stadt, auf der anderen weit in den Park.
+
+## Die Schönheitengalerie
+König Ludwig der Erste ließ ab 1827 schöne Frauen malen, 36 Porträts, alle von Joseph Stieler. Das Besondere: Es zählte nicht der Stand. Neben Adeligen hängt Helene Sedlmayr, die Tochter eines Schuhmachers, bis heute der Inbegriff der schönen Münchnerin.
+
+Such auch die Dame in Schwarz mit den roten Blumen im Haar. Das ist Lola Montez. Sie gab sich als spanische Tänzerin aus, kam aber aus Irland. Ludwig war über sechzig und verfiel ihr. Er machte sie zur Gräfin, und die Empörung darüber trug dazu bei, dass er 1848 abdanken musste.
+
+Ein paar Räume weiter liegt das Schlafzimmer der Königin. Hier kam am 25. August 1845 Ludwig der Zweite zur Welt, am Geburtstag seines Großvaters.
 
 ## Im Park
-Der riesige Park mit Kanälen, Wiesen und Wald ist frei zugänglich. Darin verstecken sich kleine Schlösser. Die Amalienburg ist ein Jagdschlösschen von François Cuvilliés und eines der schönsten Werke des Rokoko. Im runden Spiegelsaal schimmert alles in Silber und Hellblau. Dazu kommen die Badenburg mit einem frühen beheizten Hallenbad und die Pagodenburg mit chinesischen Motiven. Gleich nördlich liegt der Botanische Garten.`},
+Hinter dem Schloss beginnt ein Park von rund 180 Hektar. Nah am Schloss ist er streng und französisch, mit geraden Linien und Fontänen. Weiter hinten machte Friedrich Ludwig von Sckell ab 1804 eine englische Landschaft daraus, mit Seen, Wiesen und Wald.
+
+Zwischen den Bäumen verstecken sich vier kleine Schlösser. Das schönste ist die Amalienburg, die François Cuvilliés von 1734 bis 1739 als Jagdschlösschen für die Kurfürstin Maria Amalia baute. Im runden Spiegelsaal schimmert alles in Silber und Blau, und die Spiegel holen den Park herein. Gleich daneben gibt es sogar ein eigenes Zimmer für die Jagdhunde.
+
+Die Badenburg war ein Badehaus, mit einem gekachelten Becken, das groß genug zum Schwimmen ist. Von einer Galerie darüber konnte man zusehen. Die Pagodenburg spielt mit chinesischen Motiven, sie ist voraussichtlich bis April 2027 geschlossen. Und die Magdalenenklause wurde von Anfang an als Ruine gebaut, samt Rissen in der Wand. Hier wollte sich Max Emanuel vom Hofleben zurückziehen und über die Vergänglichkeit nachdenken. Er starb 1726, bevor sie fertig war.
+
+Alle vier Schlösschen sind nur von April bis Mitte Oktober offen. Der Park selbst kostet nichts.`},
 {id:25, q:"Olympiaberg München", n:"Olympiapark", c:"aussicht", lat:48.16950, lon:11.55180, m:90, r:3, sc:1,
  wp:["de:Olympiapark München","de:Olympiaturm"], o:[["Olympiapark München","https://www.olympiapark.de"],["muenchen.de: Olympiaturm","https://www.muenchen.de/sehenswuerdigkeiten/olympiaturm"]],
  s:"Der Park der Sommerspiele 1972 mit dem berühmten Zeltdach. Vom Olympiaberg, aus Trümmerschutt aufgeschüttet, hast du einen weiten Blick über die Stadt bis zu den Alpen.",
- t:"U3 bis Olympiazentrum. Der Olympiaturm ist bis 2027 wegen Sanierung geschlossen, der Olympiaberg ist frei und immer offen.",
+ t:"U3 bis Olympiazentrum. Der Olympiaturm ist bis voraussichtlich Ende 2027, das Stadion bis mindestens 2027 wegen Sanierung geschlossen, der Olympiaberg ist frei und immer offen.",
  l:`## Im Park
-1972 fanden in München die Olympischen Sommerspiele statt, die ersten in Deutschland seit 1936. Sie sollten heiter und offen sein, das Gegenteil der Spiele unter Hitler. Darum entwarfen die Architekten Günter Behnisch und Frei Otto keinen Monumentalbau, sondern eine Landschaft mit Hügeln, einem See und einem leichten, durchsichtigen Zeltdach aus Acrylglas, das über Stadion, Halle und Schwimmhalle schwebt.
+Bevor hier Sportler liefen, landeten Flugzeuge. Das Oberwiesenfeld war der Flughafen der Stadt. 1938 kam hier der britische Premierminister Chamberlain an, um das Münchner Abkommen zu unterschreiben. Nach dem Krieg lud man auf dem Gelände Trümmer ab.
 
-Der fröhliche Plan endete tragisch. Am 5. September 1972 überfielen palästinensische Terroristen die israelische Mannschaft im Olympischen Dorf. Elf Sportler und ein Polizist starben. Am Hügel nördlich des Stadions erinnert ein Erinnerungsort an die Opfer.
+1966 bekam München die Olympischen Spiele für 1972. Es sollten die ersten in Deutschland seit 1936 werden, und alles sollte anders sein als damals unter Hitler: heiter, offen, leicht. Der Architekt Günter Behnisch entwarf mit seinem Büro keine strengen Achsen, sondern eine Landschaft mit Hügeln und einem See. Die Stadien versenkte er in Mulden.
+
+## Das Zeltdach
+Darüber spannt sich das berühmte Dach. Es ist rund 75000 Quadratmeter groß, das sind mehr als zehn Fußballfelder. Ein Netz aus Stahlseilen hängt an hohen Masten, darauf liegen durchsichtige Platten aus Acrylglas. Der Ingenieur Frei Otto, der Fachmann für Zelte, half mit, die Form zu finden. So etwas hatte in dieser Größe noch niemand gebaut. Ursprünglich dachte man, das Dach nach den Spielen wieder abzubauen. Heute steht der ganze Park unter Denkmalschutz, und München bewirbt sich damit als Welterbe der UNESCO.
+
+Das Stadion ist seit September 2025 für zwei bis drei Jahre wegen Sanierung geschlossen.
+
+## Der 5. September 1972
+Zehn Tage lang waren es die heiteren Spiele. Dann überfielen am frühen Morgen palästinensische Terroristen die israelische Mannschaft im Olympischen Dorf und nahmen Geiseln. Zwei Sportler starben gleich in der Unterkunft. Die Befreiung der anderen auf dem Flugplatz Fürstenfeldbruck scheiterte in der Nacht. Elf Israelis und ein bayerischer Polizist wurden ermordet, fünf der Terroristen kamen um.
+
+Seit 2017 gibt es im Nordosten des Parks einen Erinnerungsort. Er ist wie eine Wunde in einen Hügel geschnitten. Dort lernst du jeden der zwölf Ermordeten kennen, mit Bild und Lebensgeschichte.
 
 ## Auf dem Olympiaberg
-Der Berg, auf dem du stehst, ist fast 60 Meter hoch und besteht aus dem Trümmerschutt der im Krieg zerbombten Stadt. Von oben siehst du das Zeltdach, das Stadion, den Olympiaturm und das BMW-Hochhaus. Im Süden liegt die Innenstadt mit den Frauentürmen, und bei Föhn steht dahinter die Alpenkette.
+Der Berg, auf dem du stehst, ist fast 60 Meter hoch und besteht aus dem Schutt der im Krieg zerbombten Häuser. Von oben siehst du das Zeltdach, den See und das BMW-Hochhaus. Im Süden liegt die Innenstadt mit den Frauentürmen, und bei Föhn steht dahinter die Alpenkette. Der Olympiaturm ist 291 Meter hoch, aber bis voraussichtlich Ende 2027 geschlossen.
 
-Der Olympiaturm ist 291 Meter hoch, aber bis voraussichtlich 2027 wegen Sanierung geschlossen. Im Sommer gibt es im Park Konzerte am See, im Winter rodeln Kinder den Berg hinunter.`},
+## Die Kirche des Einsiedlers
+Am südlichen Rand des Parks lebte jahrzehntelang der Russe Timofej Prochorow. Er kam 1952 nach München und baute mit seiner Gefährtin Natascha aus Trümmern eine kleine Kirche, ohne jede Genehmigung. Als die Olympiabauten kamen, sollte sie weg. Die Münchner protestierten, und sie durfte bleiben. Timofej starb 2004, mit wohl 110 Jahren. Die Kirche ist 2023 abgebrannt, sie soll neu entstehen. Haus, Kapelle und Garten gibt es noch, und du kannst sie besuchen.`},
 {id:26, q:"BMW Welt München", n:"BMW Welt und BMW Museum", c:"museum", lat:48.17722, lon:11.55638, m:90, r:2,
  wp:["de:BMW Welt","de:BMW Museum"], o:[["BMW Welt","https://www.bmw-welt.com"]],
  s:"Die geschwungene BMW Welt mit ihrem Doppelkegel ist frei zugänglich. Gegenüber steht das schüsselförmige BMW Museum, daneben das Hochhaus in Form von vier Zylindern.",
@@ -393,11 +652,19 @@ Der Friedhof ist in einen alten Teil und einen neuen Teil mit Arkaden gegliedert
  wp:["de:Siegestor","de:Ludwigstraße (München)"], o:[["muenchen.de: Siegestor","https://www.muenchen.de/sehenswuerdigkeiten/siegestor"]],
  s:"Der Triumphbogen am Ende der Ludwigstraße, gekrönt von der Bavaria mit vier Löwen. Auf der Rückseite die Inschrift: Dem Sieg geweiht, vom Krieg zerstört, zum Frieden mahnend.",
  t:"Von hier sind es nur ein paar Schritte in die Leopoldstraße und nach Schwabing.",
- l:`König Ludwig der Erste ließ das Siegestor 1843 bis 1852 nach dem Vorbild des Konstantinsbogens in Rom bauen. Es sollte das bayerische Heer ehren und den Abschluss der Ludwigstraße bilden. Oben steht die Bavaria in einem Wagen, gezogen von vier Löwen.
+ l:`## Am Siegestor
+König Ludwig der Erste wollte am Ende seiner Prachtstraße einen Triumphbogen, nach dem Vorbild des Konstantinsbogens in Rom. Gewidmet ist er dem bayerischen Heer. Friedrich von Gärtner begann 1843 mit dem Bau. Als das Tor 1850 fertig war, lebte der Architekt nicht mehr, und Ludwig war nicht mehr König.
 
-Im Krieg wurde das Tor schwer beschädigt. Man baute es nur teilweise wieder auf und ließ die Rückseite bewusst schlicht. Dort steht seit 1958 der Satz: Dem Sieg geweiht, vom Krieg zerstört, zum Frieden mahnend. Damit ist das Siegestor ein Mahnmal geworden.
+Oben steht die Bavaria in einem Wagen, den nicht Pferde ziehen, wie es üblich wäre, sondern vier Löwen. Die ganze Gruppe wiegt über 20 Tonnen. Sie schaut nach Norden, den heimkehrenden Soldaten entgegen.
 
-Die Ludwigstraße vom Odeonsplatz bis hierher ist einen Kilometer lang und schnurgerade. Links und rechts stehen die Bayerische Staatsbibliothek, die Ludwigskirche und die Universität. Nördlich des Tors wird die Straße zur Leopoldstraße, und du bist in Schwabing, dem früheren Künstlerviertel.`},
+Im Krieg wurde das Tor schwer beschädigt. Beim Wiederaufbau hat man das nicht versteckt. Geh auf die Südseite, zur Stadt hin. Dort blieb die Wand kahl, und statt der alten Inschrift steht ein Satz, der aus dem Siegestor ein Mahnmal macht: Dem Sieg geweiht, vom Krieg zerstört, zum Frieden mahnend. Die Löwen kamen erst 1972 zurück nach oben.
+
+## Die Ludwigstraße
+Vom Tor bis zur Feldherrnhalle verläuft die Ludwigstraße einen Kilometer schnurgerade. Im Süden baute Leo von Klenze, im Norden sein Nachfolger Gärtner. Der Stadt war das alles zu teuer und zu lang. Ludwig, damals noch Kronprinz, drohte, seine Residenz nach Ingolstadt oder Regensburg zu verlegen, und setzte sich durch.
+
+Auf dem Weg zum Odeonsplatz kommst du an der Universität vorbei, dann an der Ludwigskirche mit ihren zwei hellen Türmen. Geh dort kurz hinein. Hinter dem Altar malte Peter Cornelius das Jüngste Gericht, eines der größten Altarfresken der Welt. Danach folgt die Bayerische Staatsbibliothek.
+
+Nördlich des Tors beginnt die Leopoldstraße, und du bist in Schwabing, dem früheren Künstlerviertel.`},
 {id:34, q:"DenkStätte Weiße Rose", n:"Universität und DenkStätte Weiße Rose", c:"museum", lat:48.15094, lon:11.57984, m:30, r:1, g:1,
  wp:["de:Ludwig-Maximilians-Universität München","de:Weiße Rose"], o:[["Weiße Rose Stiftung","https://www.weisse-rose-stiftung.de"]],
  s:"Im Lichthof der Universität warfen Sophie und Hans Scholl 1943 Flugblätter gegen Hitler. Die kleine Ausstellung erinnert an die Widerstandsgruppe Weiße Rose. Eintritt frei.",
@@ -728,7 +995,7 @@ In Kirchen bitte während Gottesdiensten nicht herumlaufen. Im Biergarten sind T
 
 // Viertel für die Stadtteil-Übersicht (Format siehe quelle/viertel.js). Flächen vereinfacht, von Claude gezeichnet.
 MU.areas = [
-{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5], ids:[53,57],
+{k:"alt", n:"Altstadt", c:"#D99A12", s:"Marienplatz, Frauenkirche, Residenz, Viktualienmarkt", tags:["Erster Tag","Alles zu Fuß"], top:[1,3,4,10,5], ids:[53,57,58],
  poly:[[48.1390,11.5655],[48.1430,11.5700],[48.1440,11.5770],[48.1430,11.5850],[48.1350,11.5820],[48.1335,11.5750],[48.1340,11.5670]],
  x:`Die Altstadt liegt innerhalb des Altstadtrings, dort, wo früher die Stadtmauer verlief. Von ihr sind noch drei Tore erhalten: Karlstor, Sendlinger Tor und Isartor.
 
