@@ -74,7 +74,7 @@ body.sheet-open main .mapbox, body.sheet-open #v-tour .mapbox, body.sheet-open #
 .banner{background-size:cover;background-position:center}
 .banner .credit{position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;text-decoration:none;z-index:2}
 </style>
-<script>(function(){var B="81c92f0a18";
+<script>(function(){var B="a52a9f229f";
 function chk(cb){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B)cb(j.v)}).catch(function(){})}
 function go(v){try{var u=new URL(location.href);u.searchParams.set("v",v);location.replace(u.toString())}catch(e){location.reload()}}
 chk(function(v){var k="vtry-"+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v)});
@@ -433,7 +433,7 @@ details.evsec[open]>summary{margin-bottom:6px}
   <section class="view" id="v-list"><div class="wrap">
     <p class="intro" id="cityIntro" hidden></p>
     <div class="chips" id="chips" role="group" aria-label="Kategorien"></div>
-    <input class="search" id="q" type="search" placeholder="Suchen: Ort, Kategorie oder Stichwort">
+    <input class="search" id="q" type="search" enterkeyhint="search" placeholder="Suchen: Ort, Kategorie oder Stichwort">
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="note" style="margin:0" id="lmNote"></span><button class="btn small" id="lmToggle" type="button">Ausblenden</button></div>
     <div class="mapbox" id="mapList"></div>
     <div class="row" style="justify-content:space-between;margin-top:10px"><span class="row" style="gap:6px"><span class="note" style="margin:0" id="seenCount"></span><button class="btn small" id="seenOnly" hidden>Gesehene zeigen</button><button class="btn small ghost" id="seenReset" hidden>Alle zurücksetzen</button></span><label class="row" style="gap:6px;font-size:.88rem"><input type="checkbox" id="hideSeen"> <span>Gesehene ausblenden</span></label></div>
@@ -5682,7 +5682,7 @@ function pfRender(){
     f.innerHTML = `<span>Muss dabei sein</span><button class="tsum" type="button" id="tsPfBtn"><span class="tx"></span><span class="go">Auswählen</span></button>`;
     const sh = tSheet("tsPf", "Muss dabei sein"), body = sh.querySelector(".tbody");
     body.innerHTML = `<p class="note" style="margin:4px 0 0">Diese Orte kommen auf jeden Fall in die Tour, auch wenn ihre Art oder ihr Viertel nicht gewählt ist. Die übrigen Stopps plant die App drumherum.</p>
-      <input class="pfsearch" id="pfQ" type="search" placeholder="Ort suchen …" autocomplete="off"><div class="pflist" id="pfList"></div>`;
+      <input class="pfsearch" id="pfQ" type="search" enterkeyhint="search" placeholder="Ort suchen …" autocomplete="off"><div class="pflist" id="pfList"></div>`;
     body.addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if (!b) return; e.stopPropagation();
       if (b.dataset.pf === "*"){ S.pflicht.clear(); pfSave(); pfRender(); } else pfToggle(+b.dataset.pf); });
     body.querySelector("#pfQ").addEventListener("input", pfList);
@@ -7459,6 +7459,57 @@ if (window.SG_AND){   // gesetzt in desktopmodus.js
   { const f = $("#navApp")?.closest(".field"); if (f) f.hidden = true; }
   document.querySelectorAll("#locBox li").forEach(li => { if (/Apple Karten/.test(li.textContent)) li.hidden = true; });
   { const p = document.querySelector("#cLocBox > .note"); if (p) p.textContent = "Der Browser gibt den Standort hier nicht frei. Füge hier einen Google-Maps-Link oder Koordinaten ein."; }
+}
+
+/* ---------- Treffer über der Bildschirmtastatur (2027-01-02) ----------
+   Auswahlblätter (.fsheet) hängen am unteren Rand und sind nur so hoch wie ihr Inhalt. Beim Tippen schrumpft die
+   Trefferliste, das Blatt rutscht nach unten, und Suchfeld samt Treffern verschwinden hinter der Tastatur.
+   Darum auf Touch-Geräten, sobald in einem Blatt getippt wird: Das Blatt füllt genau den sichtbaren Bereich
+   (visualViewport, also ohne Tastatur), Titel und Suchfeld bleiben oben stehen, die Treffer scrollen darunter.
+   Das Blatt bleibt so, bis es geschlossen wird, damit beim Schließen der Tastatur nichts unter dem Finger verspringt.
+   Entdecken: Das Suchfeld rückt beim Antippen nach oben, und kurze Trefferlisten lassen es nicht wieder abrutschen. */
+{ const st = document.createElement("style"); st.textContent = `
+.fsheet.kb{top:var(--vvt,0px);height:var(--vvh,100%);bottom:auto}
+.fsheet.kb .dim{position:fixed}
+/* Schatten nach unten: hinter der durchscheinenden Tastatur bleibt die Blattfarbe. Platz unten: schwebende Leiste über der iOS-Tastatur */
+.fsheet.kb .pan{height:calc(100% - 8px);max-height:none;padding-top:0;padding-bottom:84px;box-shadow:0 30vh 0 0 var(--surface),0 60vh 0 0 var(--surface)}
+.fsheet.kb .grab{display:none}
+.fsheet.kb .top{position:sticky;top:0;z-index:2;background:var(--surface);margin:0;height:52px}
+.fsheet.kb :is(.pfsearch,.szs){position:sticky;top:52px;z-index:3}
+.fsheet.kb .pfsearch{margin-top:0}
+.fsheet.kb .szs{background:var(--surface);margin:0;padding:2px 0 8px}
+#tsPf.kb .tbody > .note{display:none}
+/* Start/Ende der Tour: feste Vorschläge weg, sobald etwas im Suchfeld steht */
+.fsheet.kb .tbody:has(.szs input:not(:placeholder-shown)) .szfix{display:none}
+body.qkb #list{min-height:100vh}`; document.body.appendChild(st); }   // ans Ende: die Haupt-CSS steht im <body>
+
+if (matchMedia("(pointer:coarse)").matches){
+  const vv = window.visualViewport, root = document.documentElement;
+  const types = a => a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && /^(search|text|tel|url|email|password)$/.test(a.type)));
+  const fit = () => { if (!vv || vv.scale > 1.01) return;
+    root.style.setProperty("--vvt", Math.max(0, vv.offsetTop) + "px"); root.style.setProperty("--vvh", vv.height + "px"); };
+  // Feld unter den festen Titel bzw. über die Tastatur holen, falls es verdeckt ist
+  const reveal = a => { const pan = a.closest(".pan"); if (!pan || a.closest(".szs,.pfsearch")) return;
+    const r = a.getBoundingClientRect(), p = pan.getBoundingClientRect(), lo = p.top + 76, hi = p.bottom - 84;
+    if (r.top < lo) pan.scrollTop -= lo - r.top; else if (r.bottom > hi) pan.scrollTop += Math.min(r.bottom - hi, r.top - lo); };
+  const upd = () => { fit(); const a = document.activeElement; if (types(a) && a.closest(".fsheet.kb")) reveal(a); };
+  vv?.addEventListener("resize", upd); vv?.addEventListener("scroll", fit);
+  // Blatt geschlossen: beim nächsten Öffnen wieder normal
+  const mo = new MutationObserver(ms => ms.forEach(m => { if (m.target.hidden){ m.target.classList.remove("kb"); } }));
+  document.addEventListener("focusin", e => { const a = e.target; if (!types(a)) return;
+    const fs = a.closest(".fsheet");
+    if (fs){ fit(); if (!fs.classList.contains("kb")){ fs.classList.add("kb"); mo.observe(fs, {attributes:true, attributeFilter:["hidden"]}); if (a.matches(".pfsearch")) a.closest(".pan").scrollTop = 0; } reveal(a); return; }
+    if (a.id === "q"){ document.body.classList.add("qkb"); qTop(); setTimeout(qTop, 350); } });
+  // Beim Tippen steht der erste Treffer direkt unter dem Suchfeld
+  document.addEventListener("input", e => { const a = e.target;
+    if (a.matches?.(".fsheet.kb .pfsearch, .fsheet.kb .szs input")) a.closest(".pan").scrollTop = 0;
+    else if (a.id === "q") qTop(); });
+  // „Suchen“ auf der Tastatur schließt sie, damit alle Treffer Platz haben
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.('#q, .fsheet input[type="search"]')) e.target.blur(); });
+  function qTop(){ const q = $("#q"); if (document.activeElement !== q || S.listMap) return;
+    const bar = document.querySelector("header"), y = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    document.body.scrollTop += q.getBoundingClientRect().top - y - 8; }
+  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q") && !$("#q").value) document.body.classList.remove("qkb"); }, 300));
 }
 
 /* ---------- Städte bei Bedarf nachladen (Audit B4) ----------
