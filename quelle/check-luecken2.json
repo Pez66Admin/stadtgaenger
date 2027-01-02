@@ -1,174 +1,31 @@
 [
  {
   "id": "sb33",
-  "n": "sb33",
-  "q": "Orangerie, Mirabellplatz 3, Salzburg",
+  "n": "Salzburger Barockmuseum",
+  "q": "Salzburger Barockmuseum",
   "lat": 47.8063,
   "lon": 13.043,
   "wp": [
-   "de:Schloss Mirabell"
+   "de:Salzburger Barockmuseum",
+   "de:Barockmuseum Salzburg"
   ]
  },
  {
-  "id": "sb33b",
-  "n": "sb33b",
-  "q": "Orangerie, Mirabellgarten, Salzburg",
+  "id": "sb33",
+  "n": "Panorama Welterbe, Mirabellplatz, Salzburg",
+  "q": "Panorama Welterbe, Mirabellplatz, Salzburg",
   "lat": 47.8063,
   "lon": 13.043,
   "wp": [
-   "de:Sattler-Panorama"
+   "de:Mirabellgarten"
   ]
  },
  {
-  "id": "sb34",
-  "n": "sb34",
-  "q": "Bürgerspitalgasse 2, Salzburg",
-  "lat": 47.8009,
-  "lon": 13.0385,
-  "wp": [
-   "de:Bürgerspital (Salzburg)",
-   "de:Bürgerspitalkirche St. Blasius"
-  ]
- },
- {
-  "id": "sb34b",
-  "n": "sb34b",
-  "q": "Spielzeugmuseum, Salzburg",
-  "lat": 47.8009,
-  "lon": 13.0385,
-  "wp": [
-   "de:Spielzeugmuseum Salzburg"
-  ]
- },
- {
-  "id": "sb35",
-  "n": "sb35",
-  "q": "",
-  "lat": 47.7982,
-  "lon": 13.0433,
-  "wp": [
-   "de:Rupertinum",
-   "de:Museum der Moderne Salzburg"
-  ]
- },
- {
-  "id": "fr39",
-  "n": "fr39",
-  "q": "",
-  "lat": 47.9954,
-  "lon": 7.8486,
-  "wp": [
-   "de:Uniseum",
-   "de:Alte Universität (Freiburg im Breisgau)"
-  ]
- },
- {
-  "id": "fr42",
-  "n": "fr42",
-  "q": "",
-  "lat": 47.9964,
-  "lon": 7.8524,
-  "wp": [
-   "de:Basler Hof (Freiburg)",
-   "de:Basler Hof"
-  ]
- },
- {
-  "id": "fr41",
-  "n": "fr41",
-  "q": "",
-  "lat": 48.03,
-  "lon": 7.85,
-  "wp": [
-   "de:PEAC Museum",
-   "de:Kunstraum Alexander Bürkle"
-  ]
- },
- {
-  "id": "ib34",
-  "n": "ib34",
-  "q": "",
-  "lat": 47.2635,
-  "lon": 11.3968,
-  "wp": [
-   "de:Audioversum"
-  ]
- },
- {
-  "id": "bz28",
-  "n": "bz28",
-  "q": "",
-  "lat": 46.4998,
-  "lon": 11.349,
-  "wp": [
-   "de:Stadtmuseum Bozen"
-  ]
- },
- {
-  "id": "bz29",
-  "n": "bz29",
-  "q": "Via Fago 14, Bolzano",
-  "lat": 46.5083,
-  "lon": 11.3424,
-  "wp": [
-   "it:Bunker H"
-  ]
- },
- {
-  "id": "bz29b",
-  "n": "bz29b",
-  "q": "Bunker H, Bolzano",
-  "lat": 46.5083,
-  "lon": 11.3424,
-  "wp": []
- },
- {
-  "id": "bz30",
-  "n": "bz30",
-  "q": "Via Rafenstein 19, Bolzano",
-  "lat": 46.515,
-  "lon": 11.356,
-  "wp": [
-   "de:Stiftung Antonio Dalle Nogare"
-  ]
- },
- {
-  "id": "bz30b",
-  "n": "bz30b",
-  "q": "Fondazione Antonio Dalle Nogare, Bolzano",
-  "lat": 46.515,
-  "lon": 11.356,
-  "wp": []
- },
- {
-  "id": "ro24",
-  "n": "ro24",
-  "q": "",
-  "lat": 47.8224,
-  "lon": 12.0782,
-  "wp": [
-   "de:St. Johann Baptist und Heilig Kreuz (Westerndorf am Wasen)",
-   "de:Heilig Kreuz (Westerndorf am Wasen)",
-   "de:Westerndorf am Wasen"
-  ]
- },
- {
-  "id": "mu57",
-  "n": "mu57",
-  "q": "",
-  "lat": 48.1392,
-  "lon": 11.5658,
-  "wp": [
-   "de:Karlsplatz (München)",
-   "de:Stachus"
-  ]
- },
- {
-  "id": "gt51",
-  "n": "gt51",
-  "q": "Waterfall Hilltop Temple, Penang",
-  "lat": 5.434,
-  "lon": 100.2958,
+  "id": "sb33",
+  "n": "Mirabellplatz 3, 5020 Salzburg",
+  "q": "Mirabellplatz 3, 5020 Salzburg",
+  "lat": 47.8063,
+  "lon": 13.043,
   "wp": []
  }
 ]

@@ -413,7 +413,7 @@ Seit dem Mittelalter kommen Pilger her, um sich mit dem Wasser die Augen zu wasc
 
 Draußen sitzt du unter Bäumen vor dem Gasthaus und hörst nur den Wald. Für viele Freiburger ist das der klassische Sonntagsspaziergang: hin über den Schlossberg, einkehren, und hinunter ins Dreisamtal.`},
 {id:39, q:"Uniseum Freiburg", n:"Uniseum", c:"museum", lat:47.99541, lon:7.84862, m:45, r:1, rain:1, g:1,
- o:[["visit.freiburg.de: Uniseum","https://visit.freiburg.de/en/uniseum-universitys-museum"],["visit.freiburg.de: Karzer der Universität","https://visit.freiburg.de/en/musste-man-mal-gemacht-haben-die-karzer-der-albert-ludwigs-universitaet-freiburg"]],
+ wp:["de:Uniseum"], o:[["visit.freiburg.de: Uniseum","https://visit.freiburg.de/en/uniseum-universitys-museum"],["visit.freiburg.de: Karzer der Universität","https://visit.freiburg.de/en/musste-man-mal-gemacht-haben-die-karzer-der-albert-ludwigs-universitaet-freiburg"]],
  s:"Das Museum der Freiburger Universität in der Alten Universität. Es erzählt von über 560 Jahren Forschung, Lehre und Studentenleben.",
  t:"Nur Donnerstag bis Samstag 14 bis 18 Uhr. Die Karzer sind nur mit Führung zu sehen, meist am zweiten Sonntag im Monat um 11 Uhr, kostenlos mit Anmeldung.",
  l:`Freiburg ohne seine Universität ist kaum vorstellbar. 1457 wurde sie gegründet, und seitdem prägen Studenten die Stadt. Hier in der Alten Universität saß fast 150 Jahre lang die Verwaltung. Heute zeigt das Uniseum im ersten Stock, wie sich Forschung und Lehre seit der Gründung verändert haben.
@@ -440,7 +440,7 @@ Neun Hallen, rund tausend Quadratmeter, viel Weiß und viel Ruhe. Im Mittelpunkt
 
 Dazu kommen Werke der Minimal Art und der Konzeptkunst sowie wechselnde Ausstellungen mit Künstlerinnen und Künstlern von heute. Wenn du Kunst lieber erklärt bekommst, nimm an einer der kostenlosen Führungen teil.`},
 {id:42, q:"Basler Hof Freiburg", n:"Basler Hof", c:"kolonial", lat:47.99641, lon:7.85240, m:10, r:1,
- o:[["visit.freiburg.de: Basler Hof","https://visit.freiburg.de/en/attractions/basler-hof-regional-council"],["Wikipedia (englisch): Konrad Stürtzel","https://en.wikipedia.org/wiki/Konrad_St%C3%BCrtzel"]],
+ wp:["de:Basler Hof"], o:[["visit.freiburg.de: Basler Hof","https://visit.freiburg.de/en/attractions/basler-hof-regional-council"],["Wikipedia (englisch): Konrad Stürtzel","https://en.wikipedia.org/wiki/Konrad_St%C3%BCrtzel"]],
  s:"Das prächtige Stadtpalais eines kaiserlichen Kanzlers aus dem späten 15. Jahrhundert. Später residierten hier das Basler Domkapitel und die Regierung Vorderösterreichs.",
  t:"Heute Sitz des Regierungspräsidiums, darum meist nur von außen zu sehen. Liegt an der Einkaufsstraße, ein kurzer Stopp genügt.",
  l:`Zwischen den Schaufenstern der Kaiser-Joseph-Straße übersieht man dieses Haus leicht. Dabei hat hier fast jede Epoche der Stadt ihre Spuren hinterlassen.

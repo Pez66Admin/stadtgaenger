@@ -457,7 +457,7 @@ Bei der Ausstellung gehst du durch die Welt des Bieres: Hopfen, Malz, Wasser und
 ## Ausgezeichnet
 Stiegl braut neben dem bekannten Goldbräu auch viele Kreativbiere und Bio-Biere vom eigenen Gut in Wildshut. Bei der Austrian Beer Challenge, der österreichischen Staatsmeisterschaft, wurde Stiegl 2026 zur Brauerei des Jahres gekürt, und ein Bier vom Gut Wildshut wurde Bier des Jahres. Im Bräustüberl mit Biergarten isst du Salzburger Klassiker dazu.`},
 {id:33, q:"Orangerie Mirabellgarten Salzburg", n:"Orangerie mit Sattler-Panorama", c:"museum", lat:47.80630, lon:13.04300, m:45, r:2, rain:1,
- o:[["salzburg.info: Orangerie Salzburg – Panorama | Welterbe","https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum"]],
+ wp:["de:Sattler-Panorama"], o:[["salzburg.info: Orangerie Salzburg – Panorama | Welterbe","https://www.salzburg.info/de/sehenswertes/museen/orangerie-salzburg-panorama-welterbezentrum"]],
  s:"Ein riesiges Rundgemälde zeigt Salzburg um 1829, gesehen von der Festung. Du stehst mittendrin. Dazu erfährst du, was die Altstadt zum Welterbe macht.",
  t:"Täglich 9 bis 17 Uhr, 8 €. Direkt am Mirabellgarten. Am schönsten, wenn du vorher oder nachher selbst auf der Festung stehst.",
  l:`## Mitten im Bild
@@ -470,7 +470,7 @@ Such die Orte, die du schon kennst: den Dom, die Salzach, den Mirabellgarten. Ac
 
 ## Zurück am Mirabell
 Das Bild war früher schon einmal für Jahrzehnte im Mirabellgarten zu Hause. Nun ist es dorthin zurückgekehrt, in die Orangerie. Digitale Stationen helfen dir, das alte und das neue Salzburg zu vergleichen.`},
-{id:34, q:"Spielzeug Museum Salzburg", n:"Spielzeug Museum im Bürgerspital", c:"museum", lat:47.80090, lon:13.03850, m:60, r:1, rain:1,
+{id:34, q:"Spielzeug Museum Salzburg", n:"Spielzeug Museum im Bürgerspital", c:"museum", lat:47.79965, lon:13.03992, m:60, r:1, rain:1,
  o:[["Salzburg Museum: Spielzeug Museum","https://salzburgmuseum.at/index.php?id=1833"],["visit-salzburg.net: Bürgerspital","https://visit-salzburg.net/sights/buergerspital-hospital.htm"],["visit-salzburg.net: Spielzeugmuseum","https://visit-salzburg.net/sights/toymuseum.htm"]],
  s:"Altes Spielzeug ansehen und neues ausprobieren: Murmelbahnen, Kasperltheater, Autorennbahn. Im alten Bürgerspital mit seinem schönen Arkadenhof.",
  t:"Montags geschlossen, sonst 9 bis 17 Uhr, 5 €. Ideal mit Kindern und bei Regen. Der Arkadenhof lohnt auch ohne Museumsbesuch.",
@@ -482,7 +482,7 @@ Heute geht es hier fröhlicher zu. Du findest Puppenküchen, Teddybären und Spi
 
 Erwachsene kommen übrigens oft später wieder heraus als geplant. Fast jeder findet hier irgendein Stück, bei dem er sagt: Das hatte ich auch.`},
 {id:35, q:"Rupertinum Salzburg", n:"Museum der Moderne – Rupertinum", c:"museum", lat:47.79820, lon:13.04328, m:50, r:1, rain:1,
- o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
+ wp:["de:Rupertinum"], o:[["salzburg.info: Sehenswürdigkeiten (PDF)","https://www.salzburg.info/PDF/02_Sehenswertes/Sehenswuerdigkeiten.pdf"]],
  s:"Das Altstadthaus des Museums der Moderne, mit Fotografie, Grafik und wechselnden Ausstellungen in einem ehemaligen Studentenhaus. An der Fassade hat sich Hundertwasser verewigt.",
  t:"Dienstag bis Sonntag 10 bis 18 Uhr, montags nur zur Festspielzeit. Mit dem Kombiticket kommst du auch ins Museum auf dem Mönchsberg.",
  l:`Schau zuerst an der Fassade hinauf. Unter einigen Fenstern hängen bunte Keramikstreifen heraus, als würde das Haus dir die Zunge zeigen. Friedensreich Hundertwasser hat sie Zungenbärte genannt. Sie kamen Anfang der 1980er Jahre an die alte Fassade.

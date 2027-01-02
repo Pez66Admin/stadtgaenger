@@ -370,7 +370,7 @@ Bis heute steigen Studenten vor Prüfungen hier herauf und hoffen auf Glück. F�
 
 Auf dem Weg liegt der Planötzenhof, ein alter Bauernhof mit Gaststube. Bei einer Brettljause oder einem Kaiserschmarrn schaust du über das ganze Inntal.`},
 {id:34, q:"Audioversum Innsbruck", n:"Audioversum", c:"museum", lat:47.26347, lon:11.39678, m:75, r:1, rain:1,
- o:[["Audioversum: Besucherinfo","https://www.audioversum.at/en/besucherinfo"],["tyrol.tl: Audioversum","https://tyrol.tl/en/highlights/museums-and-exhibitions/audioversum-science-center-innsbruck"]],
+ wp:["de:Audioversum"], o:[["Audioversum: Besucherinfo","https://www.audioversum.at/en/besucherinfo"],["tyrol.tl: Audioversum","https://tyrol.tl/en/highlights/museums-and-exhibitions/audioversum-science-center-innsbruck"]],
  s:"Ein Mitmachmuseum rund ums Hören: Du reist durch das Innere des Ohrs, spielst mit Klängen und erfährst, warum Stille so wertvoll ist.",
  t:"Montags geschlossen, sonst 10 bis 18 Uhr. 14 €, mit der Innsbruck Card frei. Gut bei Regen und mit Kindern.",
  l:`Hör einmal genau hin: Was nimmst du gerade alles wahr? Meist merken wir gar nicht, wie viel unsere Ohren leisten. In diesem Museum spielen sie die Hauptrolle.
